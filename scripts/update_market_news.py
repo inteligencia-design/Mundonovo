@@ -252,10 +252,21 @@ def photo_regions(item):
  title=(item.get("title_original","")+" "+(item.get("title_pt") or "")).lower()
  if item["category"]=="Economia Brasileira":return ["Brasil"]
  return [name for name,pattern in PHOTO_COUNTRIES.items() if re.search(pattern+"|"+re.escape(name.lower()),title,re.I)] or [name for name in item.get("regions",[]) if name in PHOTO_COUNTRIES]
+def trade_photo_theme(item):
+ title=canonical_title(item)
+ if re.search(r"chip|semiconductor|semicondutor|inteligencia artificial",title):return ("semiconductor factory","chip|semiconductor|microchip|electronics|wafer")
+ if re.search(r"agro|grain|agric|cereal|soja|soy",title):return ("grain export agriculture","grain|agricultur|harvest|soy|wheat|silo|farm")
+ if re.search(r"factory|industrial|industria|fabrica|manufactur",title):return ("industrial factory","factory|industr|manufactur|production")
+ return ("international trade cargo port","cargo|port|trade|shipping|logistics|freight|container|customs")
+
 def photo_relevant(photo,item):
  description=urllib.parse.unquote(photo.get("page","")+" "+photo.get("tags","")).replace("-"," ").lower()
  regions=photo_regions(item)
- if regions and not any(re.search(PHOTO_COUNTRIES[name],description,re.I) for name in regions):return False
+ if item["category"]=="Comércio exterior":
+  if not re.search(trade_photo_theme(item)[1],description):return False
+  named=[name for name,pattern in PHOTO_COUNTRIES.items() if re.search(pattern,description,re.I)]
+  if regions and named and not any(name in regions for name in named):return False
+ elif regions and not any(re.search(PHOTO_COUNTRIES[name],description,re.I) for name in regions):return False
  if item["category"]=="Economia Brasileira":
   theme=economy_theme(item)
   patterns={"fiscal":r"government|congress|brasilia|finance|econom|tax","rates":r"bank|finance|econom|interest","prices":r"market|shopping|food|retail","markets":r"stock|finance|market|exchange","trade":r"port|industry|factory|trade","currency":r"currency|money|banknote|real","general":r"econom|business|finance"}
@@ -366,7 +377,7 @@ def main():
    digests.add(digest); identities.add(identity)
    item["image"]=dict(photo,url=url); used.add(filename); count+=1
    if item["category"]=="Economia Brasileira":economy_record(photo)
- for item in ordered:
+ for item in sorted(ordered,key=lambda n:n["category"]!="Comércio exterior"):
   if "image" in item or stopped or not api_key: continue
   category=item["category"]
   country=COUNTRY_PHOTOS.get(item["id"])
@@ -385,6 +396,9 @@ def main():
   if regions:
    themes={"Economia Brasileira":{"fiscal":"government finance","rates":"central bank","prices":"supermarket","markets":"stock exchange","trade":"industry","currency":"currency","general":"economy"}[economy_theme(item)] if category=="Economia Brasileira" else "", "Óleo de palma":"oil palm plantation","Soja":"soybean field","Conflitos Internacionais":"diplomacy flags","Logística":"oil tanker","Petróleo":"oil refinery","Biodiesel":"biofuel","Câmbio":"currency","Comércio exterior":"trade"}
    queries=[PHOTO_QUERY[name]+" "+themes.get(category,"") for name in regions]
+  if category=="Comércio exterior":
+   theme=trade_photo_theme(item)[0]
+   queries=[PHOTO_QUERY[name]+" "+theme for name in regions]+[theme,theme.split(" ",1)[-1]]
   candidates=[]
   for query in queries:
    if query not in pools:pools[query]=pixabay_images(query,api_key)
