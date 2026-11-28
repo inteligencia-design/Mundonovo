@@ -265,11 +265,28 @@ def trade_photo_theme(item):
  if re.search(r"factory|industrial|industria|fabrica|manufactur",title):return ("industrial factory","factory|industr|manufactur|production")
  return ("international trade cargo port","cargo|port|trade|shipping|logistics|freight|container|customs")
 
+AVIATION_THEMES=[
+ (r"cargo|freight|carga|logistic|data center",["air cargo loading","airport cargo pallets","airport cargo terminal"],r"cargo|freight|pallet|loading|logistic"),
+ (r"fuel|combust|querosene|\bsaf\b|\bqav\b",["commercial aircraft refueling","airport fuel truck","jet fuel airport"],r"refuel|fuel|kerosene|tanker truck"),
+ (r"passenger|passageir|travel|viagem|touris",["airport passenger terminal","airliner cabin","airport boarding"],r"passenger|terminal|boarding|cabin|airport"),
+ (r"runway|pista|airport|aeroport|terminal",["airport runway","airport terminal architecture"],r"airport|runway|terminal"),
+ (r"factory|manufactur|production|fabrica|produ[cç]",["commercial aircraft hangar","airplane maintenance"],r"hangar|maintenance|assembly|factory"),
+]
+def aviation_theme(item):
+ text=" ".join(str(item.get(k) or "") for k in ("title_original","title_pt","summary_original","summary_pt","context_confirmed")).lower()
+ for pattern,queries,tags in AVIATION_THEMES:
+  if re.search(pattern,text):return queries,tags
+ return ["commercial airliner","passenger aircraft airport"],r"airliner|commercial|passenger|airport"
+def aviation_allowed(photo,item):
+ desc=urllib.parse.unquote(photo.get("page","")+" "+photo.get("tags","")).replace("-"," ").lower()
+ if re.search(r"\b(military|fighter|combat|warplane|air force|usaf|navy|army|weapon|bomber|missile|f22|f35|f16|raf|aerial refueling)\b|f\s*(16|22|35)\b",desc):return False
+ return bool(re.search(aviation_theme(item)[1],desc))
+
 def photo_relevant(photo,item):
  description=urllib.parse.unquote(photo.get("page","")+" "+photo.get("tags","")).replace("-"," ").lower()
  regions=photo_regions(item)
  if item["category"]=="Aviação":
-  return bool(re.search(r"airplane|aircraft|airport|aviation|airliner|jet|runway|air cargo|plane",description))
+  return aviation_allowed(photo,item)
  if item["category"]=="Comércio exterior":
   if not re.search(trade_photo_theme(item)[1],description):return False
   named=[name for name,pattern in PHOTO_COUNTRIES.items() if re.search(pattern,description,re.I)]
@@ -362,7 +379,7 @@ def main():
   previous={n["id"]:n.get("image") for n in json.loads(OUT.read_text(encoding="utf-8"))["news"]}
  except (OSError,ValueError,KeyError,TypeError): pass
  identities=set(); digests=set(); used=set(); pools={}; attempts=0; count=0; stopped=False; failures=0
- economy_counts={}; economy_authors={}; theme_counts={}
+ economy_counts={}; economy_authors={}; theme_counts={}; aviation_authors=set()
  economy_total=sum(n["category"]=="Economia Brasileira" for n in ordered)
  visual_limit=max(2,(economy_total+5)//6)
  def economy_allowed(photo):
@@ -376,6 +393,7 @@ def main():
   item.pop("image",None)
   photo=previous.get(item["id"])
   if not isinstance(photo,dict) or not photo_relevant(photo,item): continue
+  if item["category"]=="Aviação" and photo.get("author") in aviation_authors:continue
   # Retain valid unique photographs.
   identity=photo_identity(photo,item["category"])
   if not identity or identity in identities:continue
@@ -388,6 +406,7 @@ def main():
    if digest in digests:continue
    digests.add(digest); identities.add(identity)
    item["image"]=dict(photo,url=url); used.add(filename); count+=1
+   if item["category"]=="Aviação":aviation_authors.add(photo.get("author"))
    if item["category"]=="Economia Brasileira":economy_record(photo)
  priority={}; category_counts={}
  for item in sorted(ordered,key=lambda n:{"Alto":0,"Médio":1,"Baixo":2}.get(n.get("impact"),3)):
@@ -421,7 +440,7 @@ def main():
    neutral={"fiscal":["government building","finance"],"rates":["central bank","interest rates","finance chart"],"prices":["supermarket","food market"],"markets":["stock market","financial chart"],"trade":["cargo port","factory"],"currency":["brazilian real","currency exchange"],"general":["finance","business meeting"]}
    queries+=ECONOMY_QUERIES[economy_theme(item)]+neutral[economy_theme(item)]
   if category=="Aviação":
-   queries=["airplane refueling","commercial airplane airport","air cargo aircraft","airport runway"]
+   queries=aviation_theme(item)[0]
   if category=="Logística":
    queries+=["bulk carrier","grain terminal","cargo ship port","freight ship"]
   candidates=[]
@@ -432,6 +451,7 @@ def main():
    candidates.sort(key=lambda p:(economy_counts.get(economy_visual(p),0),economy_authors.get(p.get("author",""),0)))
   for photo in candidates:
    if not photo_relevant(photo,item):continue
+   if category=="Aviação" and photo.get("author") in aviation_authors:continue
    # Prefer diversity through candidate sorting.
    if country:
     if not re.search(country[2],photo["page"]+" "+photo.get("tags",""),re.I):continue
@@ -457,6 +477,7 @@ def main():
     identities.add(identity); digests.add(digest)
     item["image"]={"illustrative_country":photo.get("illustrative_country"),"tags":photo.get("tags",""),"url":base+filename,"page":photo["page"],"author":photo["author"]}
     if category=="Economia Brasileira":economy_record(photo)
+    if category=="Aviação":aviation_authors.add(photo.get("author"))
     count+=1; failures=0; break
    except urllib.error.HTTPError as exc:
     print("Falha no download: HTTP",exc.code); failures+=1
