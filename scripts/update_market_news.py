@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Coleta RSS pública, sem scraping de matérias nem análise inventada."""
 import os
+import unicodedata
+from difflib import SequenceMatcher
 import html
 import urllib.error
 import datetime as dt, email.utils, hashlib, json, pathlib, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
@@ -213,6 +215,56 @@ def translate_titles(items):
   print('Argos',code,': traduzidas',sum(bool(n.get('title_pt')) for n in pending),'de',len(pending))
  print('Argos: notícias traduzidas',sum(bool(n.get('title_pt')) for n in items),'de',len(items))
 
+
+def canonical_title(item):
+ title=item.get("title_original") or item.get("title_pt") or ""
+ source=item.get("source","")
+ if source: title=re.sub(r"\s*[-–—]\s*"+re.escape(source)+r"\s*$","",title,flags=re.I)
+ title=title.split("|")[0]
+ return " ".join(re.findall(r"\w+",unicodedata.normalize("NFKD",title.casefold()).encode("ascii","ignore").decode()))
+
+def deduplicate_news(articles):
+ kept=[]; seen=set()
+ for item in sorted(articles,key=lambda n:(bool(n.get("context_confirmed")),bool(n.get("summary_pt")),n.get("published_at","")),reverse=True):
+  title=canonical_title(item)
+  if not title or title in seen:continue
+  if any(item.get("source")==other.get("source") and abs((dt.datetime.fromisoformat(item["published_at"])-dt.datetime.fromisoformat(other["published_at"])).total_seconds())<=172800 and SequenceMatcher(None,title,canonical_title(other)).ratio()>=.94 for other in kept):continue
+  kept.append(item);seen.add(title)
+ return kept
+
+PHOTO_COUNTRIES={
+ "Brasil":r"brazil|brasil|brasilia|sao paulo|rio de janeiro|brazilian",
+ "Malásia":r"malaysia|malaysian|kuala lumpur",
+ "Indonésia":r"indonesia|indonesian|jakarta|sumatra|borneo",
+ "China":r"china|chinese|beijing|shanghai",
+ "Índia":r"india|indian|mumbai|delhi",
+ "Argentina":r"argentina|argentine|buenos aires",
+ "Estados Unidos":r"united states|usa|american|washington",
+ "Ucrânia":r"ukraine|ukrainian|kyiv|kiev",
+ "Rússia":r"russia|russian|moscow",
+ "Irã":r"iran|iranian|tehran",
+ "Taiwan":r"taiwan|taipei",
+ "Israel":r"israel|israeli|jerusalem",
+ "Sudão":r"sudan|sudanese|khartoum",
+}
+PHOTO_QUERY={"Brasil":"Brazil","Malásia":"Malaysia","Indonésia":"Indonesia","China":"China","Índia":"India","Argentina":"Argentina","Estados Unidos":"United States","Ucrânia":"Ukraine","Rússia":"Russia","Irã":"Iran","Taiwan":"Taiwan","Israel":"Israel","Sudão":"Sudan"}
+def photo_regions(item):
+ title=(item.get("title_original","")+" "+(item.get("title_pt") or "")).lower()
+ if item["category"]=="Economia Brasileira":return ["Brasil"]
+ return [name for name,pattern in PHOTO_COUNTRIES.items() if re.search(pattern+"|"+re.escape(name.lower()),title,re.I)] or [name for name in item.get("regions",[]) if name in PHOTO_COUNTRIES]
+def photo_relevant(photo,item):
+ description=urllib.parse.unquote(photo.get("page","")+" "+photo.get("tags","")).replace("-"," ").lower()
+ regions=photo_regions(item)
+ if regions and not any(re.search(PHOTO_COUNTRIES[name],description,re.I) for name in regions):return False
+ if item["category"]=="Economia Brasileira":
+  theme=economy_theme(item)
+  patterns={"fiscal":r"government|congress|brasilia|finance|econom|tax","rates":r"bank|finance|econom|interest","prices":r"market|shopping|food|retail","markets":r"stock|finance|market|exchange","trade":r"port|industry|factory|trade","currency":r"currency|money|banknote|real","general":r"econom|business|finance"}
+  if not re.search(patterns[theme],description):return False
+ if item["category"]=="Óleo de palma" and not re.search(r"palm|plantation|oil palm",description):return False
+ if item["category"]=="Soja" and not re.search(r"soy|soja|soybean",description):return False
+ return True
+
+
 def main():
  items={};errors=[]
  for category,query,language in TOPICS:
@@ -256,7 +308,7 @@ def main():
    if article["id"] in items and items[article["id"]]["category"]=="Economia Brasileira":
     items[article["id"]]=dict(article,category="Economia Brasileira",regions=list(dict.fromkeys(["Brasil",*article.get("regions",[])])))
    else:items.setdefault(article["id"],article)
- ranked=sorted(items.values(),key=lambda article:article["published_at"],reverse=True)
+ ranked=sorted(deduplicate_news(items.values()),key=lambda article:article["published_at"],reverse=True)
  reserved={}
  groups=[
   (sorted({topic[0] for topic in TOPICS}),lambda n:[n["category"]]),
@@ -300,7 +352,7 @@ def main():
  for item in ordered:
   item.pop("image",None)
   photo=previous.get(item["id"])
-  if not isinstance(photo,dict): continue
+  if not isinstance(photo,dict) or not photo_relevant(photo,item): continue
   if item["category"]=="Economia Brasileira" and api_key and not economy_allowed(photo):continue
   identity=photo_identity(photo,item["category"])
   if not identity or identity in identities:continue
@@ -329,6 +381,10 @@ def main():
    elif re.search(r"sanction|san[cç]|sancion|embargo",headline):queries=["international flags","world map","government building"]
    else:queries=["world map diplomacy","international flags","city skyline","humanitarian aid"]
   else:queries=[query]
+  regions=photo_regions(item)
+  if regions:
+   themes={"Economia Brasileira":{"fiscal":"government finance","rates":"central bank","prices":"supermarket","markets":"stock exchange","trade":"industry","currency":"currency","general":"economy"}[economy_theme(item)] if category=="Economia Brasileira" else "", "Óleo de palma":"oil palm plantation","Soja":"soybean field","Conflitos Internacionais":"diplomacy flags","Logística":"oil tanker","Petróleo":"oil refinery","Biodiesel":"biofuel","Câmbio":"currency","Comércio exterior":"trade"}
+   queries=[PHOTO_QUERY[name]+" "+themes.get(category,"") for name in regions]
   candidates=[]
   for query in queries:
    if query not in pools:pools[query]=pixabay_images(query,api_key)
@@ -336,6 +392,7 @@ def main():
   if category=="Economia Brasileira":
    candidates.sort(key=lambda p:(economy_counts.get(economy_visual(p),0),economy_authors.get(p.get("author",""),0)))
   for photo in candidates:
+   if not photo_relevant(photo,item):continue
    if category=="Economia Brasileira" and not economy_allowed(photo):continue
    if country:
     if not re.search(country[2],photo["page"]+" "+photo.get("tags",""),re.I):continue
