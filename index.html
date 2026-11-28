@@ -1067,7 +1067,6 @@ async function refresh(){
       try{cache[key]=await loadTvSource(path);ok++}catch(error){}
     }));
     renderTvQuotes();
-    renderTvQuotes($('mn-home-quotes'));
     render();
     const total=Object.keys(sources).length;
     $('mt-state').textContent=(ok===total?'Arquivos consultados':ok+' de '+total+' fontes acessíveis')+' · '+new Date().toLocaleTimeString('pt-BR')+' | Datas dos dados nos cards';
@@ -1868,4 +1867,70 @@ observer.observe(source,{childList:true,subtree:true,characterData:true});render
 #executive-section-1 #palm-oil-market-intelligence .pi-panels>article:last-child{grid-column:auto}
 @media(max-width:1050px){#executive-section-1 #verified-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#executive-section-1 #palm-oil-market-intelligence .pi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#executive-section-1 #verified-chart-grid,#executive-section-1 #palm-oil-market-intelligence .pi-panels{grid-template-columns:minmax(0,1fr)!important}#executive-section-1 #verified-chart-grid .mn-echart{height:180px!important}#executive-section-1 #verified-chart-grid>.mn-fcpo-primary .mn-echart{height:180px!important}}
-</style><style>#executive-section-1 #palm-oil-market-intelligence .pi-panels>article{grid-column:auto!important;min-width:0}#palm-oil-market-intelligence .pi-insight{border-left:2px solid #D4AF37;padding:0 0 0 10px;margin:0 0 12px}#palm-oil-market-intelligence .pi-insight b{font-size:11px;color:#D4AF37;letter-spacing:.4px}#palm-oil-market-intelligence .pi-insight p{margin:4px 0;font-size:12px;line-height:1.45}</style><style id="home-vertical-scroll">html:has(body[data-portal-page="home"]:not(.mn-tv-mode)){height:auto!important;min-height:100%;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-color:#D4AF37 #111;scrollbar-width:auto}body[data-portal-page="home"]:not(.mn-tv-mode){height:auto!important;min-height:100dvh;overflow:visible!important}body[data-portal-page="home"]:not(.mn-tv-mode)>*{flex-shrink:0}html:has(body[data-portal-page="home"]:not(.mn-tv-mode))::-webkit-scrollbar{width:12px}html:has(body[data-portal-page="home"]:not(.mn-tv-mode))::-webkit-scrollbar-track{background:#111}html:has(body[data-portal-page="home"]:not(.mn-tv-mode))::-webkit-scrollbar-thumb{background:#D4AF37;border:3px solid #111;border-radius:10px}</style><style id="home-scroll-content-fit">/* Let the home page end after the last card and image credits, not at an artificial viewport height. */html:has(body[data-portal-page="home"]:not(.mn-tv-mode)){height:auto!important;min-height:0!important}body[data-portal-page="home"]:not(.mn-tv-mode){height:auto!important;min-height:0!important;max-height:none!important;padding-bottom:10px!important}body[data-portal-page="home"] #portal-home{margin-bottom:0!important;padding-bottom:0!important}body[data-portal-page="home"] #portal-home .portal-card-grid{height:auto!important;grid-auto-rows:auto!important;align-items:stretch!important}body[data-portal-page="home"] #portal-home .liquid-image-credits{margin-bottom:0!important}</style><style id="mt-primary-news-complete">#mn-tv #mt-news .mt-card>img{display:block;width:100%;height:clamp(48px,9vh,115px);object-fit:cover;flex-shrink:0}#mn-tv #mt-news .mt-summary{color:#fff!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;font-size:clamp(12px,1vw,18px)}#mn-tv #mt-news .mt-news{color:#D4AF37!important;-webkit-line-clamp:2;flex-shrink:0}#mn-tv #mt-news .mt-small{color:#fff}</style></body></html>
+</style><style>#executive-section-1 #palm-oil-market-intelligence .pi-panels>article{grid-column:auto!important;min-width:0}#palm-oil-market-intelligence .pi-insight{border-left:2px solid #D4AF37;padding:0 0 0 10px;margin:0 0 12px}#palm-oil-market-intelligence .pi-insight b{font-size:11px;color:#D4AF37;letter-spacing:.4px}#palm-oil-market-intelligence .pi-insight p{margin:4px 0;font-size:12px;line-height:1.45}</style><style id="home-vertical-scroll">html:has(body[data-portal-page="home"]:not(.mn-tv-mode)){height:auto!important;min-height:100%;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-color:#D4AF37 #111;scrollbar-width:auto}body[data-portal-page="home"]:not(.mn-tv-mode){height:auto!important;min-height:100dvh;overflow:visible!important}body[data-portal-page="home"]:not(.mn-tv-mode)>*{flex-shrink:0}html:has(body[data-portal-page="home"]:not(.mn-tv-mode))::-webkit-scrollbar{width:12px}html:has(body[data-portal-page="home"]:not(.mn-tv-mode))::-webkit-scrollbar-track{background:#111}html:has(body[data-portal-page="home"]:not(.mn-tv-mode))::-webkit-scrollbar-thumb{background:#D4AF37;border:3px solid #111;border-radius:10px}</style><style id="home-scroll-content-fit">/* Let the home page end after the last card and image credits, not at an artificial viewport height. */html:has(body[data-portal-page="home"]:not(.mn-tv-mode)){height:auto!important;min-height:0!important}body[data-portal-page="home"]:not(.mn-tv-mode){height:auto!important;min-height:0!important;max-height:none!important;padding-bottom:10px!important}body[data-portal-page="home"] #portal-home{margin-bottom:0!important;padding-bottom:0!important}body[data-portal-page="home"] #portal-home .portal-card-grid{height:auto!important;grid-auto-rows:auto!important;align-items:stretch!important}body[data-portal-page="home"] #portal-home .liquid-image-credits{margin-bottom:0!important}</style><style id="mt-primary-news-complete">#mn-tv #mt-news .mt-card>img{display:block;width:100%;height:clamp(48px,9vh,115px);object-fit:cover;flex-shrink:0}#mn-tv #mt-news .mt-summary{color:#fff!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;font-size:clamp(12px,1vw,18px)}#mn-tv #mt-news .mt-news{color:#D4AF37!important;-webkit-line-clamp:2;flex-shrink:0}#mn-tv #mt-news .mt-small{color:#fff}</style><script id="mn-home-quotes-loader">
+(()=>{const strip=document.getElementById('mn-home-quotes');if(!strip||new URLSearchParams(location.search).get('page')==='intelligence')return;
+const cache={},$=id=>document.getElementById(id),fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function node(tag,t,cls){const e=document.createElement(tag);e.textContent=t||'';if(cls)e.className=cls;return e}
+function renderTvQuotes(strip=$('mt-tv-quotes')){
+ if(!strip)return;
+ const entries=[];
+ function add(name,rows,unit,source,precision=2){
+ const valid=rows.filter(x=>Number.isFinite(x.value)&&x.value>0);
+ const last=valid[valid.length-1],prev=valid[valid.length-2];
+ entries.push({name,price:last?.value,change:prev?(last.value/prev.value-1)*100:null,date:last?.date||last?.time,unit,source,precision});
+ }
+ const p=cache.cpo?.latest?.selected;
+ add('Palma · FCPO',[{value:p?.previous_myr_per_tonne},{value:p?.settlement_myr_per_tonne,date:p?.date}], 'MYR/t','Bursa Malaysia');
+ add('Óleo de soja · USDA semanal',(cache.oil?.history||[]).map(x=>({date:x.period_end,value:x.price})),'US¢/lb','USDA AMS');
+ add('Soja · CBOT',cache.soy?.last_three||[],'US¢/bu','Yahoo Finance · indicativo');
+ add('Brent · spot',cache.brent?.last_three||[],'USD/barril','EIA/FRED');
+ if(!strip.querySelector('.mt-footer-row')){
+ strip.replaceChildren();
+ const row=node('div','','mt-footer-row'),windowEl=node('div','','mt-footer-window'),dollar=node('div','','mt-footer-dollar');
+ const widget=document.createElement('tv-ticker-tape');
+ widget.setAttribute('symbols','FX_IDC:USDBRL');widget.setAttribute('theme','dark');widget.setAttribute('item-size','compact');
+ dollar.setAttribute('aria-label','Cotação do dólar USD/BRL · TradingView');
+ dollar.append(widget);row.append(windowEl,dollar);strip.append(row);
+ const stocksTitle=node('strong','BOLSAS DE VALORES','mt-footer-title mt-stocks-title');
+ const stocksRow=node('div','','mt-footer-row mt-stocks-row'),stocksWindow=node('div','','mt-footer-window mt-stocks-window'),ibov=node('div','','mt-footer-dollar mt-footer-ibov');
+ const tape=document.createElement('tv-ticker-tape');
+ tape.setAttribute('symbols','AMEX:EWM,AMEX:EIDO,AMEX:SOYB,FOREXCOM:SPXUSD,AMEX:INDA,FOREXCOM:JPXJPY,AMEX:ASHR,EURONEXT:N100');
+ tape.setAttribute('theme','dark');tape.setAttribute('item-size','compact');
+ stocksWindow.setAttribute('aria-label','Mercados internacionais · TradingView');stocksWindow.append(tape);
+ const fixed=document.createElement('tv-ticker-tape');
+ fixed.setAttribute('symbols','BMFBOVESPA:IBOV');fixed.setAttribute('theme','dark');fixed.setAttribute('item-size','compact');
+ ibov.setAttribute('aria-label','Ibovespa fixo · TradingView');ibov.append(fixed);
+ stocksRow.append(stocksWindow,ibov);if(strip.id==='mt-tv-quotes')strip.append(stocksTitle);strip.append(stocksRow);
+ }
+ const windowEl=strip.querySelector('.mt-footer-window');
+ const group=node('div','','mt-tv-quotes-group');
+ for(const q of entries){
+ const item=node('div','','mt-tv-quote');
+ item.append(node('strong',q.name),node('span',Number.isFinite(q.price)?fmt(q.price,q.precision)+' '+q.unit:'Indisponível'));
+ if(Number.isFinite(q.change))item.append(node('span',(q.change>0?'+':'')+fmt(q.change)+'%',q.change>0?'up':q.change<0?'down':''));
+ item.append(node('small',q.date?q.date.slice(0,10):'Sem dado'));
+ item.title=q.source;
+ group.append(item);
+ }
+ const track=node('div','','mt-tv-quotes-track');
+ const cycle=node('div','','mt-tv-quotes-cycle');
+ cycle.append(group);track.append(cycle);windowEl.replaceChildren(track);
+ function fillCycle(){
+  track.querySelectorAll('.mt-tv-quotes-cycle[aria-hidden="true"]').forEach(el=>el.remove());
+  cycle.querySelectorAll('.mt-tv-quotes-group[aria-hidden="true"]').forEach(el=>el.remove());
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const width=group.getBoundingClientRect().width;
+  const copies=width>0?Math.max(1,Math.ceil(windowEl.clientWidth/width)):1;
+  for(let i=1;i<copies;i++){const copy=group.cloneNode(true);copy.setAttribute('aria-hidden','true');cycle.append(copy)}
+  const repeat=cycle.cloneNode(true);repeat.setAttribute('aria-hidden','true');track.append(repeat);
+ }
+ fillCycle();
+ windowEl._quotesObserver?.disconnect();
+ if(typeof ResizeObserver!=='undefined'){windowEl._quotesObserver=new ResizeObserver(fillCycle);windowEl._quotesObserver.observe(windowEl);windowEl._quotesObserver.observe(group)}
+}
+
+let busy=false;async function refreshHome(){if(busy)return;busy=true;try{await Promise.all(Object.entries({cpo:'cpo-history',oil:'usda-soybean-oil',soy:'soybean-history',brent:'brent-history'}).map(async ([key,path])=>{try{const response=await fetch('data/'+path+'.json',{cache:'no-cache'});if(!response.ok)throw Error(path);cache[key]=await response.json();renderTvQuotes(strip)}catch(e){}}));}finally{busy=false}}
+renderTvQuotes(strip);refreshHome();setInterval(refreshHome,900000);window.addEventListener('online',refreshHome);
+})();
+</script>
+</body></html>
