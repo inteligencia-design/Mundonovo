@@ -5,6 +5,11 @@ key=os.environ.get("PIXABAY_API_KEY","").strip()
 if not key: raise SystemExit("PIXABAY_API_KEY ausente")
 # Each group must match at least one exact tag. Never infer geographic location.
 rules={
+
+"industrialfood":(["margarine spread","butter bread","cooking vegetable oil"],[{"margarine","butter","vegetable oil","cooking oil"},{"food","bread","spread","cooking","bottle","breakfast"}],set()),
+"industrialhygiene":(["personal hygiene products","toothpaste toothbrush","cosmetics bottles"],[{"toothpaste","toothbrush","cosmetics","hygiene","shampoo"},{"hygiene","bathroom","care","bottle","toothbrush","beauty"}],set()),
+"industrialsoap":(["soap bars handmade","bar soap"],[{"soap","bar soap","handmade soap"},{"soap","bath","hygiene","handmade","cleaning"}],set()),
+"industrialresearch":(["laboratory fermentation","laboratory glassware"],[{"laboratory","lab","research","science"},{"laboratory","glassware","experiment","chemistry","research"}],set()),
 "climatepara":(["drought dry landscape","dry river drought","drought dry field"],[{"drought","dry","arid"},{"landscape","river","field","soil","earth","lake","reservoir"}],{"fire","flame","wildfire","corn","cornfield"}),
 "cropstress":(["cracked dry soil","drought cracked earth"],[{"drought","dry","arid"},{"soil","earth","cracked soil","cracks","ground"}],{"corn","cornfield"}),
 "rainrisk":(["dry reservoir drought","drought river low water"],[{"drought","dry","water shortage"},{"river","reservoir","lake","water","riverbed"}],set()),
