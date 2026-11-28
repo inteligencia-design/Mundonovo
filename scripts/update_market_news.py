@@ -266,6 +266,10 @@ def photo_relevant(photo,item):
   if not re.search(trade_photo_theme(item)[1],description):return False
   named=[name for name,pattern in PHOTO_COUNTRIES.items() if re.search(pattern,description,re.I)]
   if regions and named and not any(name in regions for name in named):return False
+ elif item["category"] in ("Economia Brasileira","Logística"):
+  named=[name for name,pattern in PHOTO_COUNTRIES.items() if re.search(pattern,description,re.I)]
+  if regions and named and not any(name in regions for name in named):return False
+  if item["category"]=="Logística" and not re.search(r"ship|cargo|port|tanker|grain|freight|vessel",description):return False
  elif regions and not any(re.search(PHOTO_COUNTRIES[name],description,re.I) for name in regions):return False
  if item["category"]=="Economia Brasileira":
   theme=economy_theme(item)
@@ -364,7 +368,7 @@ def main():
   item.pop("image",None)
   photo=previous.get(item["id"])
   if not isinstance(photo,dict) or not photo_relevant(photo,item): continue
-  if item["category"]=="Economia Brasileira" and api_key and not economy_allowed(photo):continue
+  # Retain valid unique photographs.
   identity=photo_identity(photo,item["category"])
   if not identity or identity in identities:continue
   url=photo.get("url","")
@@ -377,7 +381,12 @@ def main():
    digests.add(digest); identities.add(identity)
    item["image"]=dict(photo,url=url); used.add(filename); count+=1
    if item["category"]=="Economia Brasileira":economy_record(photo)
- for item in sorted(ordered,key=lambda n:(n["category"]!="Comércio exterior",{"Alto":0,"Médio":1,"Baixo":2}.get(n.get("impact"),3))):
+ priority={}; category_counts={}
+ for item in sorted(ordered,key=lambda n:{"Alto":0,"Médio":1,"Baixo":2}.get(n.get("impact"),3)):
+  category=item["category"]
+  priority[item["id"]]=category_counts.get(category,0)
+  category_counts[category]=priority[item["id"]]+1
+ for item in sorted(ordered,key=lambda n:(priority[n["id"]],n["category"] not in ("Comércio exterior","Economia Brasileira","Logística"))):
   if "image" in item or stopped or not api_key: continue
   category=item["category"]
   country=COUNTRY_PHOTOS.get(item["id"])
@@ -400,15 +409,20 @@ def main():
    theme=trade_photo_theme(item)[0]
    fallback={"semiconductor factory":["semiconductor","microchip","electronics","circuit board"],"grain export agriculture":["grain silo","wheat harvest","agriculture","grain"],"industrial factory":["factory","manufacturing","industrial production"],"international trade cargo port":["cargo port","customs","freight","shipping port"]}
    queries=[PHOTO_QUERY[name]+" "+theme for name in regions]+fallback.get(theme,[theme])
+  if category=="Economia Brasileira":
+   neutral={"fiscal":["government building","finance"],"rates":["central bank","interest rates","finance chart"],"prices":["supermarket","food market"],"markets":["stock market","financial chart"],"trade":["cargo port","factory"],"currency":["brazilian real","currency exchange"],"general":["finance","business meeting"]}
+   queries+=ECONOMY_QUERIES[economy_theme(item)]+neutral[economy_theme(item)]
+  if category=="Logística":
+   queries+=["bulk carrier","grain terminal","cargo ship port","freight ship"]
   candidates=[]
-  for query in queries:
+  for query in dict.fromkeys(queries):
    if query not in pools:pools[query]=pixabay_images(query,api_key)
    candidates.extend(pools[query])
   if category=="Economia Brasileira":
    candidates.sort(key=lambda p:(economy_counts.get(economy_visual(p),0),economy_authors.get(p.get("author",""),0)))
   for photo in candidates:
    if not photo_relevant(photo,item):continue
-   if category=="Economia Brasileira" and not economy_allowed(photo):continue
+   # Prefer diversity through candidate sorting.
    if country:
     if not re.search(country[2],photo["page"]+" "+photo.get("tags",""),re.I):continue
     photo=dict(photo,illustrative_country=country[0])
