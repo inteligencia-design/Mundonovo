@@ -778,6 +778,16 @@ body[data-portal-page="home"] #global-market-ticker{padding:4px!important;margin
 @media(max-width:600px){#mn-home-quotes .mt-footer-dollar{flex-basis:46%}}
 @media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-tv-quotes-track{animation:none}#mn-home-quotes .mt-footer-window{overflow-x:auto}#mn-home-quotes [aria-hidden="true"]{display:none}}
 </style>
+<style id="news20-uniform-six">
+.news20 .news20-feed{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;align-items:stretch}
+.news20 .news20-feed>.news20-card{grid-column:auto!important;grid-row:auto!important;display:flex!important;flex-direction:column;min-width:0}
+.news20 .news20-feed>.news20-card .news20-card-art{height:150px!important;min-height:150px!important;max-height:150px!important}
+.news20 .news20-feed>.news20-card h3{font-size:clamp(16px,1.3vw,22px)!important}
+.news20 .news20-feed>.news20-card .news20-card-body{flex:1}
+.news20 .news20-feed>.news20-card:nth-of-type(n+7){display:none!important}
+@media(max-width:800px){.news20 .news20-feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.news20 .news20-feed{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="quotes-header"><div class="header-brand"><div class="brand">TRADING GLOBAL</div><h1>Mercado Global de Inteligência</h1><div class="muted">All in the right direction.</div></div><div class="header-clock"><div id="clock"></div><small>Dados históricos</small></div></header>
@@ -1477,11 +1487,11 @@ function renderMarketNews(){
  const card=(n,i)=>{
   const link=original(n),photo=news21Image(n),context=n.context_confirmed||"O conteúdo integral ainda não foi verificado; a manchete e a fonte são metadados do feed.";
   const analysis=n.commercial_analysis||"Sem análise comercial confirmada. Verificar o texto original e os dados oficiais antes de inferir efeitos para a Mundo Novo.";
-  return '<article class="news-card news20-card '+(i===0?'news20-feature':'')+'"><div class="news20-card-art news21-photo">'+(photo?'<img src="'+newsSafe(photo)+'" alt="Imagem temática ilustrativa do Pixabay; não documenta o acontecimento" loading="'+(i===0?'eager':'lazy')+'" decoding="async" onerror="this.style.display=\'none\'">':'')+'<span>IMAGEM TEMÁTICA ILUSTRATIVA · NÃO DOCUMENTAL</span></div><div class="news20-card-body"><div class="news-top"><span class="intel-kicker">'+newsSafe((n.regions||["Global"]).join(", "))+' · '+newsSafe(n.category)+'</span><span class="news-impact">'+newsSafe(n.impact||"Não definido")+' impacto potencial</span></div><h3>'+newsSafe(n.title_pt||n.title_original)+'</h3><div class="news-meta">'+meta(n)+'</div>'+(n.summary_pt?'<p class="intel-summary">'+newsSafe(n.summary_pt)+'</p>':'')+'<details><summary>Fato, contexto e inteligência comercial</summary><p><b>Fato disponível:</b> '+newsSafe(context)+'</p><p><b>Critério editorial:</b> '+newsSafe(n.impact_reason||"Não informado")+'</p><p><b>Leitura comercial:</b> '+newsSafe(analysis)+'</p></details>'+(link?'<a href="'+newsSafe(link)+'" target="_blank" rel="noopener noreferrer">Ler publicação original ↗</a>':'')+'</div></article>';
+  return '<article class="news-card news20-card ' +''+'"><div class="news20-card-art news21-photo">'+(photo?'<img src="'+newsSafe(photo)+'" alt="Imagem temática ilustrativa do Pixabay; não documenta o acontecimento" loading="'+(i===0?'eager':'lazy')+'" decoding="async" onerror="this.style.display=\'none\'">':'')+'<span>IMAGEM TEMÁTICA ILUSTRATIVA · NÃO DOCUMENTAL</span></div><div class="news20-card-body"><div class="news-top"><span class="intel-kicker">'+newsSafe((n.regions||["Global"]).join(", "))+' · '+newsSafe(n.category)+'</span><span class="news-impact">'+newsSafe(n.impact||"Não definido")+' impacto potencial</span></div><h3>'+newsSafe(n.title_pt||n.title_original)+'</h3><div class="news-meta">'+meta(n)+'</div>'+(n.summary_pt?'<p class="intel-summary">'+newsSafe(n.summary_pt)+'</p>':'')+'<details><summary>Fato, contexto e inteligência comercial</summary><p><b>Fato disponível:</b> '+newsSafe(context)+'</p><p><b>Critério editorial:</b> '+newsSafe(n.impact_reason||"Não informado")+'</p><p><b>Leitura comercial:</b> '+newsSafe(analysis)+'</p></details>'+(link?'<a href="'+newsSafe(link)+'" target="_blank" rel="noopener noreferrer">Ler publicação original ↗</a>':'')+'</div></article>';
  };
  const status=recent.length<4?'<div class="placeholder" style="grid-column:1/-1" role="status">'+recent.length+' no período selecionado.'+(archive.length?' Abaixo, publicações do mesmo filtro fora do período.':'')+(recent.length+archive.length<4?' Ainda há menos de quatro publicações com esses filtros.':'')+'</div>':'';
  const older=archive.length?'<div class="placeholder" style="grid-column:1/-1">PUBLICAÇÕES ANTERIORES · ATÉ 30 DIAS</div>'+archive.map(n=>card(n,1)).join(""):'';
- feed.innerHTML=status+ranked.slice(0,9).map(card).join("")+older;
+ feed.innerHTML=status+ranked.slice(0,6).map(card).join("")+older;
  const counts={};recent.forEach(n=>(n.regions||["Global"]).forEach(r=>counts[r]=(counts[r]||0)+1));
  const regions=document.getElementById("news20-regions");
  regions.innerHTML=Object.keys(counts).length?Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,9).map(([r,v])=>'<div class="news20-region"><span>'+newsSafe(r)+'</span><div class="news20-track"><i style="width:'+Math.round(100*v/Math.max(...Object.values(counts)))+'%"></i></div><b>'+v+'</b></div>').join(""):'<p class="muted">Nenhuma região identificada neste filtro.</p>';
