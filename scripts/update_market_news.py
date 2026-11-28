@@ -254,7 +254,7 @@ def photo_regions(item):
  return [name for name,pattern in PHOTO_COUNTRIES.items() if re.search(pattern+"|"+re.escape(name.lower()),title,re.I)] or [name for name in item.get("regions",[]) if name in PHOTO_COUNTRIES]
 def trade_photo_theme(item):
  title=canonical_title(item)
- if re.search(r"chip|semiconductor|semicondutor|inteligencia artificial",title):return ("semiconductor factory","chip|semiconductor|microchip|electronics|wafer")
+ if re.search(r"chip|semiconductor|semicondutor|inteligencia artificial|\bai\b",title):return ("semiconductor factory","chip|semiconductor|microchip|electronics|wafer")
  if re.search(r"agro|grain|agric|cereal|soja|soy",title):return ("grain export agriculture","grain|agricultur|harvest|soy|wheat|silo|farm")
  if re.search(r"factory|industrial|industria|fabrica|manufactur",title):return ("industrial factory","factory|industr|manufactur|production")
  return ("international trade cargo port","cargo|port|trade|shipping|logistics|freight|container|customs")
@@ -377,7 +377,7 @@ def main():
    digests.add(digest); identities.add(identity)
    item["image"]=dict(photo,url=url); used.add(filename); count+=1
    if item["category"]=="Economia Brasileira":economy_record(photo)
- for item in sorted(ordered,key=lambda n:n["category"]!="Comércio exterior"):
+ for item in sorted(ordered,key=lambda n:(n["category"]!="Comércio exterior",{"Alto":0,"Médio":1,"Baixo":2}.get(n.get("impact"),3))):
   if "image" in item or stopped or not api_key: continue
   category=item["category"]
   country=COUNTRY_PHOTOS.get(item["id"])
@@ -398,7 +398,8 @@ def main():
    queries=[PHOTO_QUERY[name]+" "+themes.get(category,"") for name in regions]
   if category=="Comércio exterior":
    theme=trade_photo_theme(item)[0]
-   queries=[PHOTO_QUERY[name]+" "+theme for name in regions]+[theme,theme.split(" ",1)[-1]]
+   fallback={"semiconductor factory":["semiconductor","microchip","electronics","circuit board"],"grain export agriculture":["grain silo","wheat harvest","agriculture","grain"],"industrial factory":["factory","manufacturing","industrial production"],"international trade cargo port":["cargo port","customs","freight","shipping port"]}
+   queries=[PHOTO_QUERY[name]+" "+theme for name in regions]+fallback.get(theme,[theme])
   candidates=[]
   for query in queries:
    if query not in pools:pools[query]=pixabay_images(query,api_key)
@@ -435,10 +436,11 @@ def main():
     count+=1; failures=0; break
    except urllib.error.HTTPError as exc:
     print("Falha no download: HTTP",exc.code); failures+=1
-    if exc.code in (403,429) or failures>=5: stopped=True; break
+    if exc.code in (403,429): stopped=True; break
+    if failures>=5: failures=0; break
    except Exception as exc:
     print("Falha ao baixar imagem:",type(exc).__name__); failures+=1
-    if failures>=5: stopped=True; break
+    if failures>=5: failures=0; break
  print("Pixabay: downloads tentados",attempts,"notícias com imagens",count,"de",len(ordered))
  translate_titles(ordered)
  payload={"updated_at_utc":NOW.isoformat(),"feed":"Google News RSS — manchetes e metadados de terceiros","limitations":"Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.","errors":errors,"news":ordered}
