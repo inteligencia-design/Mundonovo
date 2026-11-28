@@ -10,6 +10,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/"data"/"market-news.json"
 NOW=dt.datetime.now(dt.timezone.utc)
 TOPICS=[
+ ("Aviação","(aviação OR companhias aéreas OR aeroportos OR QAV) (combustível OR preço OR investimento OR demanda OR carga OR regulação) (site:gov.br OR site:agenciabrasil.ebc.com.br OR site:panrotas.com.br OR site:valor.globo.com)","pt"),
+ ("Aviação","(sustainable aviation fuel OR SAF OR jet fuel) (price OR supply OR feedstock OR mandate OR production) (site:iata.org OR site:icao.int OR site:reuters.com OR site:eia.gov)","en"),
+ ("Aviação","(airline OR aviation OR air cargo) (fuel costs OR freight OR demand OR capacity OR investment) (site:reuters.com OR site:iata.org OR site:icao.int)","en"),
  ("Conflitos Internacionais","(war OR armed conflict OR ceasefire OR geopolitical tensions) (Ukraine OR Russia OR Middle East OR Sudan OR Taiwan)","en"),
  ("Conflitos Internacionais","(Red Sea OR Strait of Hormuz OR sanctions OR maritime blockade) (conflict OR tensions OR shipping OR war)","en"),
  ("Conflitos Internacionais","(guerra OR conflito armado OR cessar-fogo OR tensões geopolíticas OR sanções internacionais) (Ucrânia OR Rússia OR Oriente Médio OR Sudão OR Taiwan OR Irã)","pt"),
@@ -41,10 +44,12 @@ MED=["export","import","stock","harvest","demand","price","interest rate","freig
 COUNTRIES["união europeia"] += ["european commission","comissão europeia","european central bank","union europea"]
 COUNTRIES["estados unidos"] += ["estados unidos","eia","epa"]
 HIGH += ["proibição de exportação","corte de produção","embargo","sanções","cierre de puerto","recorte de producción","suba de aranceles","b40","b50"]
-MED += ["exportação","importação","estoque","safra","preço","juros","câmbio","frete","exportaciones","importaciones","cosecha","precios","molienda"]
+HIGH += ["jet fuel shortage","airspace closure","saf mandate","escassez de querosene"]
+MED += ["jet fuel","sustainable aviation fuel","air cargo","querosene","combustível sustentável","aviação","exportação","importação","estoque","safra","preço","juros","câmbio","frete","exportaciones","importaciones","cosecha","precios","molienda"]
 LOCALES={"en":"hl=en-US&gl=US&ceid=US:en","es":"hl=es-419&gl=AR&ceid=AR:es-419","pt":"hl=pt-BR&gl=BR&ceid=BR:pt-419"}
 
 MARKET_TERMS={
+ "Aviação":r"avia[cç][aã]o|a[eé]re[ao]s?|aeroport|airline|aviation|air cargo|air freight|jet fuel|\\bqav\\b|\\bsaf\\b|probioqav|querosene|aircraft",
  "Conflitos Internacionais":r"\bwar\b|\bguerra\b|conflict|conflit|ceasefire|cessar.fogo|alto el fuego|geopol[ií]tic|sanction|san[cç][õo]|sancion|blockade|bloqueio|tensions|tens[õo]|hostilities|hostilidades|peace talks",
  "Economia Brasileira":r"fazenda|copom|selic|ipca|\\bpib\\b|infla[cç][aã]o|fiscal|d[ií]vida p[uú]blica|d[oó]lar|c[aâ]mbio|juros|banco central|balan[cç]a comercial|reforma tribut[aá]ria|finance minister|central bank|inflation|interest rates|brazilian real",
  "Óleo de palma":r"palm oil|oil palm|óleo de palma|azeite de dendê|\bdendê\b|\bcpo\b|\bmpob\b",
@@ -76,6 +81,7 @@ def parse_date(raw):
  except (TypeError,ValueError,OverflowError):return None
 # Pixabay: busca imagens temáticas; a chave fica apenas no GitHub Actions.
 PIXABAY_TERMS={
+ "Aviação":"commercial airplane airport",
  "Conflitos Internacionais":"world map diplomacy",
  "Economia Brasileira":"Brazil finance economy currency",
  "Óleo de palma":"oil palm plantation",
@@ -103,7 +109,7 @@ def photo_identity(photo, category):
  if not match:return None
  description=(page+" "+photo.get("tags","")).lower()
  if "container" in description:return None
- maritime=(category=="Logística" and not photo.get("illustrative_country")) or (category!="Comércio exterior" and re.search(r"\b(ship|freighter|cargo|dock|harbour|harbor)\b",description))
+ maritime=(category=="Logística" and not photo.get("illustrative_country")) or (category not in ("Comércio exterior","Aviação") and re.search(r"\b(ship|freighter|cargo|dock|harbour|harbor)\b",description))
  if maritime and (not re.search(r"\btanker\b",description) or re.search(r"\b(truck|aircraft|plane|firefighter)\b",description)):return None
  return match.group(1)
 
@@ -262,6 +268,8 @@ def trade_photo_theme(item):
 def photo_relevant(photo,item):
  description=urllib.parse.unquote(photo.get("page","")+" "+photo.get("tags","")).replace("-"," ").lower()
  regions=photo_regions(item)
+ if item["category"]=="Aviação":
+  return bool(re.search(r"airplane|aircraft|airport|aviation|airliner|jet|runway|air cargo|plane",description))
  if item["category"]=="Comércio exterior":
   if not re.search(trade_photo_theme(item)[1],description):return False
   named=[name for name,pattern in PHOTO_COUNTRIES.items() if re.search(pattern,description,re.I)]
@@ -412,6 +420,8 @@ def main():
   if category=="Economia Brasileira":
    neutral={"fiscal":["government building","finance"],"rates":["central bank","interest rates","finance chart"],"prices":["supermarket","food market"],"markets":["stock market","financial chart"],"trade":["cargo port","factory"],"currency":["brazilian real","currency exchange"],"general":["finance","business meeting"]}
    queries+=ECONOMY_QUERIES[economy_theme(item)]+neutral[economy_theme(item)]
+  if category=="Aviação":
+   queries=["airplane refueling","commercial airplane airport","air cargo aircraft","airport runway"]
   if category=="Logística":
    queries+=["bulk carrier","grain terminal","cargo ship port","freight ship"]
   candidates=[]
