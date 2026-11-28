@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 
-def get_text(req, attempts=4, timeout=30):
+def get_text(req, attempts=2, timeout=25):
     """Retry transient FRED network failures; never replace a valid snapshot with an error."""
     for attempt in range(attempts):
         try:
@@ -25,9 +25,9 @@ def get_text(req, attempts=4, timeout=30):
             if code is not None and code not in (408, 429, 500, 502, 503, 504):
                 raise
             if attempt == attempts - 1:
-                raise RuntimeError("Fonte FRED indisponível após 4 tentativas; histórico Brent preservado") from exc
+                raise RuntimeError("Fonte indisponível após tentativas") from exc
             wait = min(30, 3 * (2 ** attempt)) + random.uniform(0, 1)
-            print(f"FRED indisponível ({type(exc).__name__}); tentativa {attempt+1}/{attempts}; aguardando {wait:.1f}s", flush=True)
+            print(f"Fonte indisponível ({type(exc).__name__}); tentativa {attempt+1}/{attempts}; aguardando {wait:.1f}s", flush=True)
             time.sleep(wait)
 
 
@@ -41,17 +41,55 @@ today = now.date()
 start = today - dt.timedelta(days=75)
 rows = []
 key = os.getenv("FRED_API_KEY", "").strip()
-if key:
-    from urllib.parse import urlencode
-    url = API_URL + "?" + urlencode({"series_id": SERIES, "api_key": key, "file_type": "json", "observation_start": start.isoformat()})
-    req = Request(url, headers={"User-Agent": "TradingGlobal/2.4", "Accept": "application/json"})
-    payload = json.loads(get_text(req))
-    rows = [{"date": x["date"], "value": x["value"]} for x in payload.get("observations", [])]
-else:
-    # CSV público do gráfico FRED: não é a API contratual; pode mudar sem aviso.
-    req = Request(CSV_URL + "&cosd=" + start.isoformat(), headers={"User-Agent": "TradingGlobal/2.4", "Accept": "text/csv"})
-    content = get_text(req)
-    rows = [{"date": r.get("observation_date") or r.get("DATE"), "value": r.get(SERIES)} for r in csv.DictReader(io.StringIO(content))]
+from html.parser import HTMLParser
+from urllib.parse import urlencode
+
+class EIAParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cells = []
+        self.current = None
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr": self.cells = []
+        if tag in ("td", "th"): self.current = ""
+    def handle_data(self, data):
+        if self.current is not None: self.current += data
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.current is not None:
+            self.cells.append(self.current.strip())
+            self.current = None
+        if tag == "tr" and len(self.cells) >= 6:
+            try:
+                left, right = self.cells[0].split(" to ")
+                first = dt.datetime.strptime(left.strip(), "%Y %b-%d").date()
+                for i, value in enumerate(self.cells[1:6]):
+                    day = first + dt.timedelta(days=i)
+                    if start <= day <= today:
+                        rows.append({"date": day.isoformat(), "value": value})
+            except ValueError:
+                pass
+
+def fred():
+    if key:
+        url = API_URL + "?" + urlencode({"series_id": SERIES, "api_key": key, "file_type": "json", "observation_start": start.isoformat()})
+        payload = json.loads(get_text(Request(url, headers={"User-Agent":"TradingGlobal/2.4","Accept":"application/json"})))
+        return [{"date":x["date"],"value":x["value"]} for x in payload.get("observations", [])]
+    content = get_text(Request(CSV_URL+"&cosd="+start.isoformat(),headers={"User-Agent":"TradingGlobal/2.4","Accept":"text/csv"}))
+    return [{"date":r.get("observation_date") or r.get("DATE"),"value":r.get(SERIES)} for r in csv.DictReader(io.StringIO(content))]
+
+source = "U.S. Energy Information Administration (EIA), via FRED"
+source_url = "https://fred.stlouisfed.org/series/" + SERIES
+try:
+    rows = fred()
+    if len(rows)<20: raise ValueError("FRED retornou histórico insuficiente")
+except Exception as exc:
+    print("FRED indisponível; consultando EIA diretamente:", type(exc).__name__, flush=True)
+    rows = []
+    source_url = "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D"
+    source = "U.S. Energy Information Administration (EIA), consulta direta"
+    parser = EIAParser()
+    parser.feed(get_text(Request(source_url,headers={"User-Agent":"Mozilla/5.0","Accept":"text/html"})))
+    if len(rows)<20: raise RuntimeError("EIA retornou histórico insuficiente; arquivo anterior preservado")
 
 valid = {}
 for row in rows:
@@ -77,8 +115,8 @@ delta = round(latest["value"] - baseline["value"], 4)
 percent = round((latest["value"] / baseline["value"] - 1) * 100, 4)
 output = {
     "series": SERIES,
-    "source": "U.S. Energy Information Administration (EIA), via FRED",
-    "source_url": "https://fred.stlouisfed.org/series/" + SERIES,
+    "source": source,
+    "source_url": source_url,
     "unit": "USD/barril",
     "price_type": "Spot Brent Europe (referência diária; não é futuro ICE)",
     "updated_at_utc": now.isoformat(),
@@ -94,6 +132,8 @@ dest.parent.mkdir(parents=True, exist_ok=True)
 # Não gravar se não houve nova observação: evita commits a cada 3 horas.
 if dest.exists():
     old = json.loads(dest.read_text(encoding="utf-8"))
+    if old.get("latest", {}).get("date", "") > latest["date"]:
+        raise RuntimeError("Fonte retornou dados anteriores ao histórico existente; preservado")
     if old.get("latest") == latest and old.get("baseline_30d") == baseline and old.get("last_three") == last_three:
         print("Brent sem nova observação; JSON mantido")
         raise SystemExit(0)
