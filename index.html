@@ -1088,7 +1088,7 @@ async function refresh(){
     loading=false;
   }
 }
-function go(){positions=positions.map(x=>x+1);start=performance.now();elapsed=0;try{displaySlots()}catch(error){console.warn('Rotação automática',error)}}setInterval(()=>{if(!paused){elapsed=performance.now()-start;if(elapsed>=35000)go()}$('mt-progress').style.width=Math.min(100,elapsed/350)+'%';},100);$('mt-pause').onclick=()=>{paused=!paused;root.classList.toggle('mt-paused',paused);if(!paused)start=performance.now()-elapsed;$('mt-pause').textContent=paused?'Continuar':'Pausar'};const tvButton=$('mt-full');
+function go(){positions=positions.map(x=>x+1);start=performance.now();elapsed=0;try{displaySlots()}catch(error){console.warn('Rotação automática',error)}}setInterval(()=>{if(!paused){elapsed=performance.now()-start;if(elapsed>=25000)go()}$('mt-progress').style.width=Math.min(100,elapsed/250)+'%';},100);$('mt-pause').onclick=()=>{paused=!paused;root.classList.toggle('mt-paused',paused);if(!paused)start=performance.now()-elapsed;$('mt-pause').textContent=paused?'Continuar':'Pausar'};const tvButton=$('mt-full');
 function setTvMode(active){
   document.body.classList.toggle('mn-tv-mode',active);
   tvButton.textContent=active?'SAIR DO MODO TV':'ATIVAR MODO TV';
