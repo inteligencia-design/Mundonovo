@@ -1,0 +1,33 @@
+name: NCM pneus - Classif
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 9 * * *'
+  push:
+    paths:
+      - 'scripts/update_tire_ncm.py'
+      - '.github/workflows/tire-ncm.yml'
+permissions:
+  contents: write
+concurrency:
+  group: tire-ncm
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_tire_ncm.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/tire-ncm.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Atualiza NCM oficial de pneus'
+          for i in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
