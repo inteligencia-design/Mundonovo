@@ -1,6 +1,10 @@
 name: Market movers
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/market_movers.py'
+      - '.github/workflows/market-movers.yml'
   schedule:
     - cron: '15 15,18,21 * * 1-5'
 permissions:
