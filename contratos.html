@@ -213,17 +213,41 @@ $('archive').onclick=()=>run(async()=>{
  q.oninput=f.onchange=k.onchange=y.onchange=sort.onchange=()=>{page=0;chosen=null;render()};render();
 });
 $('dashboard').onclick=()=>run(async()=>{
- workspaceReset('DASHBOARD MENSAL','Consultando vendas estruturadas…');await renew();
- const data=await records('contract_monthly_sales','select=month,currency,contract_count,gross_value,net_value,quantity_kg,signed_gross_value,signed_count&order=month.desc&limit=1000');
- const root=rootContent();$('workspaceNotice').textContent='Vendas contratadas por mês de emissão. Não é faturamento fiscal do ERP Maxys. Moedas não são somadas entre si.';
- const currencies=[...new Set(data.map(x=>String(x.currency).trim()))].sort(),filters=block('module-filters');
- const [cl,c]=selectControl('Moeda',(currencies.length?currencies:['BRL']).map(x=>[x,x])),[pl,p]=selectControl('Período',[['12','Últimos 12 meses com dados'],['6','Últimos 6 meses com dados'],['3','Últimos 3 meses com dados'],['all','Todo o histórico']]);filters.append(cl,pl);root.append(filters);const body=block('');root.append(body);
- function render(){body.replaceChildren();const all=data.filter(x=>String(x.currency).trim()===c.value).sort((a,b)=>b.month.localeCompare(a.month));const rows=p.value==='all'?all:all.slice(0,Number(p.value));const sum=k=>rows.reduce((a,x)=>a+Number(x[k]||0),0),has=rows.length>0,v=sum('quantity_kg'),g=sum('gross_value'),net=sum('net_value');
- kpis(body,[['CONTRATOS',has?num(sum('contract_count')):'—','Vendas estruturadas'],['VALOR BRUTO',has?money(g,c.value):'—',c.value],['VALOR LÍQUIDO',has?money(net,c.value):'—',c.value],['VOLUME',has?num(v/1000)+' t':'—','Toneladas'],['PREÇO LÍQUIDO MÉDIO',has&&v>0?money(net/v,c.value)+'/kg':'—','Ponderado pelo volume'],['ASSINADOS',has?num(sum('signed_count')):'—',has?money(sum('signed_gross_value'),c.value):'Sem dados']]);
- const chart=box('Evolução mensal · valor bruto');body.append(chart);if(!has){empty(chart,'Nenhum contrato estruturado nesta moeda. Os arquivos históricos ainda precisam de extração e revisão; não há valores estimados.');return}
- const max=Math.max(1,...rows.map(x=>Math.max(0,Number(x.gross_value||0))));for(const x of [...rows].reverse()){const bar=block('module-bar'),track=block('module-track'),fill=element('i');fill.style.width=(Math.max(0,Number(x.gross_value||0))/max*100)+'%';track.append(fill);bar.append(element('span',monthLabel(x.month)),track,element('span',money(x.gross_value,c.value)));chart.append(bar)}
- const detail=box('Detalhamento mensal');body.append(detail);table(['Mês','Contratos','Bruto','Líquido','Volume kg','Assinados','Bruto assinado'],rows.map(x=>[monthLabel(x.month),num(x.contract_count),money(x.gross_value,c.value),money(x.net_value,c.value),num(x.quantity_kg),num(x.signed_count),money(x.signed_gross_value,c.value)]),detail)
- }c.onchange=p.onchange=render;render();
+ workspaceReset('DASHBOARD MENSAL','Consultando acervo e vendas estruturadas…');await renew();
+ const [historical,structured]=await Promise.all([
+ records('contract_archive','select=id,filename,file_type,original_gross_brl,original_document_date,issue_year,buyer_label,product_family,original_price_kg_brl&order=filename.asc&limit=1000'),
+ records('contract_monthly_sales','select=month,currency,contract_count,gross_value,net_value,quantity_kg,signed_gross_value,signed_count&order=month.desc&limit=1000')]);
+ const archive=historical.map(archiveIndex).filter(x=>x.file_type==='pdf'&&x.kind==='contract'&&!x.cancelled),root=rootContent();
+ const filters=block('module-filters'),[sl,source]=selectControl('Base de dados',[['archive','Acervo histórico'],['structured','Vendas estruturadas']]),[cl,c]=selectControl('Moeda',[['BRL','BRL']]),[pl,p]=selectControl('Período',[['12','Últimos 12 meses'],['6','Últimos 6 meses'],['3','Últimos 3 meses'],['all','Todo o histórico']]);
+ filters.append(sl,cl,pl);root.append(filters);const body=block('');root.append(body);
+ const validMonth=x=>/^\d{4}-(0[1-9]|1[0-2])/.test(String(x.original_document_date||''))&&(!x.issue_year||String(x.original_document_date).slice(0,4)===String(x.issue_year));
+ const monthKey=x=>String(x.original_document_date||'').slice(0,7);
+ const sum=(arr,key)=>arr.reduce((a,x)=>a+Number(x[key]||0),0);
+ function currencyOptions(){const options=source.value==='archive'?['BRL']:[...new Set(structured.map(x=>String(x.currency).trim()))].sort();const previous=c.value;c.replaceChildren();for(const val of options.length?options:['BRL']){const opt=element('option',val);opt.value=val;c.append(opt)}if([...c.options].some(x=>x.value===previous))c.value=previous;}
+ function render(){
+ body.replaceChildren();const isArchive=source.value==='archive';
+ $('workspaceNotice').textContent=isArchive?'Acervo histórico · valores brutos originais em BRL por mês da data cadastrada. Base parcial, não conciliada nem deduplicada. Exclui aditivos, distratos e arquivos marcados como cancelados. Não representa faturamento ou saldo vigente.':'Vendas estruturadas por mês de emissão. Não representa faturamento fiscal do ERP Maxys. As duas bases não são somadas.';
+ const today=new Date(),endMonth=today.getFullYear()*12+today.getMonth(),first=endMonth-Number(p.value)+1;
+ const inPeriod=m=>{const match=String(m||'').match(/^(\d{4})-(\d{2})/);if(!match)return false;const n=Number(match[1])*12+Number(match[2])-1;return p.value==='all'||(n>=first&&n<=endMonth)};
+ let rows=[];
+ if(isArchive){
+ const valued=archive.filter(x=>x.original_gross_brl!=null&&Number.isFinite(Number(x.original_gross_brl))&&Number(x.original_gross_brl)>0);
+ const dated=valued.filter(validMonth),unknown=valued.filter(x=>!validMonth(x)),selected=dated.filter(x=>inPeriod(monthKey(x))),groups=new Map();
+ for(const x of selected){const m=monthKey(x),g=groups.get(m)||{month:m,contract_count:0,gross_value:0};g.contract_count++;g.gross_value+=Number(x.original_gross_brl);groups.set(m,g)}
+ rows=[...groups.values()].sort((a,b)=>b.month.localeCompare(a.month));
+ kpis(body,[['CONTRATOS COM VALOR E DATA',num(selected.length),'No período selecionado · arquivos'],['VALOR BRUTO ORIGINAL',selected.length?money(sum(selected,'original_gross_brl'),'BRL'):'—','Somente valores com mês identificado'],['TICKET MÉDIO ORIGINAL',selected.length?money(sum(selected,'original_gross_brl')/selected.length,'BRL'):'—','Por arquivo incluído'],['SEM MÊS CONFIRMADO',num(unknown.length),money(sum(unknown,'original_gross_brl'),'BRL')+' · fora da evolução mensal'],['SEM VALOR CADASTRADO',num(archive.length-valued.length),'Todo o acervo elegível'],['COBERTURA FINANCEIRA',archive.length?num(valued.length)+' / '+num(archive.length):'—','Arquivos com valor · todo o acervo']]);
+ const pending=box('Pendências de classificação mensal');pending.append(element('p','Os valores sem mês confirmado não são atribuídos ao período selecionado. Indicadores líquidos, volume e assinatura não são estimados a partir do acervo.'));body.append(pending);
+ }else{
+ rows=structured.filter(x=>String(x.currency).trim()===c.value&&inPeriod(x.month)).sort((a,b)=>b.month.localeCompare(a.month));const has=rows.length>0,v=sum(rows,'quantity_kg'),net=sum(rows,'net_value');
+ kpis(body,[['CONTRATOS',has?num(sum(rows,'contract_count')):'—','Vendas estruturadas'],['VALOR BRUTO',has?money(sum(rows,'gross_value'),c.value):'—',c.value],['VALOR LÍQUIDO',has?money(net,c.value):'—',c.value],['VOLUME',has?num(v/1000)+' t':'—','Toneladas'],['PREÇO LÍQUIDO MÉDIO',has&&v>0?money(net/v,c.value)+'/kg':'—','Ponderado pelo volume'],['ASSINADOS',has?num(sum(rows,'signed_count')):'—',has?money(sum(rows,'signed_gross_value'),c.value):'Sem dados']]);
+ }
+ const chart=box('Evolução mensal · valor bruto');body.append(chart);if(!rows.length){empty(chart,'Nenhum valor com mês cadastrado nesta seleção.');return}
+ const max=Math.max(1,...rows.map(x=>Number(x.gross_value||0)));for(const x of [...rows].reverse()){const bar=block('module-bar'),track=block('module-track'),fill=element('i');fill.style.width=(Math.max(0,Number(x.gross_value||0))/max*100)+'%';track.append(fill);bar.append(element('span',monthLabel(x.month)),track,element('span',money(x.gross_value,c.value)));chart.append(bar)}
+ const detail=box('Detalhamento mensal');body.append(detail);
+ if(isArchive)table(['Mês','Arquivos com valor','Bruto original'],rows.map(x=>[monthLabel(x.month),num(x.contract_count),money(x.gross_value,'BRL')]),detail);
+ else table(['Mês','Contratos','Bruto','Líquido','Volume kg','Assinados','Bruto assinado'],rows.map(x=>[monthLabel(x.month),num(x.contract_count),money(x.gross_value,c.value),money(x.net_value,c.value),num(x.quantity_kg),num(x.signed_count),money(x.signed_gross_value,c.value)]),detail);
+ }
+ source.onchange=()=>{currencyOptions();render()};c.onchange=p.onchange=render;currencyOptions();render();
 });
 const kindNames={customer:'Cliente',supplier:'Fornecedor',both:'Cliente e fornecedor',unclassified:'Não classificado'};
 async function addParty(values){await renew();const res=await fetch(db+'rest/v1/contract_parties',{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(values),cache:'no-store',credentials:'omit',redirect:'error'});if(!res.ok){if(res.status===409)throw Error('Documento fiscal já cadastrado. Consulte os parceiros existentes.');throw Error('Cadastro não concluído (HTTP '+res.status+'). Verifique os campos e permissões.')} }
