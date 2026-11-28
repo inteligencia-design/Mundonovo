@@ -103,7 +103,7 @@ def photo_identity(photo, category):
  if not match:return None
  description=(page+" "+photo.get("tags","")).lower()
  if "container" in description:return None
- maritime=(category in ("Logística","Comércio exterior") and not photo.get("illustrative_country")) or re.search(r"\b(ship|freighter|cargo|dock|harbour|harbor)\b",description)
+ maritime=(category=="Logística" and not photo.get("illustrative_country")) or (category!="Comércio exterior" and re.search(r"\b(ship|freighter|cargo|dock|harbour|harbor)\b",description))
  if maritime and (not re.search(r"\btanker\b",description) or re.search(r"\b(truck|aircraft|plane|firefighter)\b",description)):return None
  return match.group(1)
 
