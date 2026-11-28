@@ -5,8 +5,32 @@ import datetime as dt
 import io
 import json
 import os
+import random
+import time
+import socket
+import urllib.error
 from pathlib import Path
 from urllib.request import Request, urlopen
+
+
+def get_text(req, attempts=4, timeout=30):
+    """Retry transient FRED network failures; never replace a valid snapshot with an error."""
+    for attempt in range(attempts):
+        try:
+            with urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8-sig")
+        except (TimeoutError, socket.timeout, ConnectionError, urllib.error.URLError, urllib.error.HTTPError) as exc:
+            # HTTP authentication/bad requests are not transient.
+            code = getattr(exc, "code", None)
+            if code is not None and code not in (408, 429, 500, 502, 503, 504):
+                raise
+            if attempt == attempts - 1:
+                raise RuntimeError("Fonte FRED indisponível após 4 tentativas; histórico Brent preservado") from exc
+            wait = min(30, 3 * (2 ** attempt)) + random.uniform(0, 1)
+            print(f"FRED indisponível ({type(exc).__name__}); tentativa {attempt+1}/{attempts}; aguardando {wait:.1f}s", flush=True)
+            time.sleep(wait)
+
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SERIES = "DCOILBRENTEU"
@@ -21,14 +45,12 @@ if key:
     from urllib.parse import urlencode
     url = API_URL + "?" + urlencode({"series_id": SERIES, "api_key": key, "file_type": "json", "observation_start": start.isoformat()})
     req = Request(url, headers={"User-Agent": "TradingGlobal/2.4", "Accept": "application/json"})
-    with urlopen(req, timeout=40) as resp:
-        payload = json.load(resp)
+    payload = json.loads(get_text(req))
     rows = [{"date": x["date"], "value": x["value"]} for x in payload.get("observations", [])]
 else:
     # CSV público do gráfico FRED: não é a API contratual; pode mudar sem aviso.
     req = Request(CSV_URL + "&cosd=" + start.isoformat(), headers={"User-Agent": "TradingGlobal/2.4", "Accept": "text/csv"})
-    with urlopen(req, timeout=40) as resp:
-        content = resp.read().decode("utf-8-sig")
+    content = get_text(req)
     rows = [{"date": r.get("observation_date") or r.get("DATE"), "value": r.get(SERIES)} for r in csv.DictReader(io.StringIO(content))]
 
 valid = {}
