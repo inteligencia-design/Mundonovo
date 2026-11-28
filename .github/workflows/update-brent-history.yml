@@ -1,10 +1,17 @@
 name: Atualizar histórico Brent
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/update_brent_history.py'
+      - '.github/workflows/update-brent-history.yml'
   schedule:
     - cron: '41 */3 * * *'
 permissions:
   contents: write
+concurrency:
+  group: update-brent-history
+  cancel-in-progress: false
 jobs:
   brent:
     runs-on: ubuntu-latest
@@ -22,4 +29,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/brent-history.json
-          git diff --cached --quiet || (git commit -m "Atualiza histórico spot Brent EIA/FRED" && git push)
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Atualiza histórico spot Brent EIA/FRED"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::Conflito no histórico Brent; arquivo remoto preservado."
+              exit 1
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          echo "::error::Publicação falhou após quatro tentativas."
+          exit 1
