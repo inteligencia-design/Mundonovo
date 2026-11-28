@@ -939,7 +939,12 @@ function chart(rows,unit){const el=node('div','','mt-chart');el.style.cssText='w
     image.src=path+'?v=20261125-climate-v4-'+encodeURIComponent(entry?.page||'');
   }
   return card;
-}function displaySlots(){
+}function relevance(n){
+ const t=[n.title_pt,n.title_original,n.summary_pt,n.category].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const rules=[[35,/brasil|brasileir|ibovespa|banco central|selic|copom|real brasileiro/],[30,/dolar|cambio|usd\/brl|fed|juros|inflacao|fiscal/],[28,/oleo de palma|palm oil|fcpo|oleo de soja|biodiesel|dende/],[20,/china|malasia|indonesia|soja|petroleo|brent/],[18,/frete|porto|embarque|importa|exporta|tarifa/],[10,/eua|estados unidos|commodit|mercado financeiro/]];
+ return rules.reduce((sum,[weight,re])=>sum+(re.test(t)?weight:0),0)+(n.category==='Economia Brasileira'?15:0);
+}
+function displaySlots(){
   const now=Date.now();
   const seen=new Set();
   const week=(cache.news?.news||[]).filter(n=>{
@@ -954,22 +959,22 @@ function chart(rows,unit){const el=node('div','','mt-chart');el.style.cssText='w
   const edition=Array.isArray(cache.edition)?cache.edition:[];
   function matches(article,event){
     const headline=(article.title_original||'').toLowerCase();
-    return event.ids.includes(article.id)||article.url===event.url||event.terms.every(term=>headline.includes(term));
+    return (Array.isArray(event.ids)&&event.ids.includes(article.id))||article.url===event.url||(Array.isArray(event.terms)&&event.terms.length>0&&event.terms.every(term=>headline.includes(term)));
   }
   const eligible=edition.filter(event=>{
     const age=now-Date.parse(event.date);
     return age>=0 && age<=48*3600000 && week.some(article=>matches(article,event));
-  }).sort((a,b)=>a.priority-b.priority);
+  }).sort((a,b)=>(relevance(b)+relevance({title_pt:b.title,summary_pt:b.fact})-(Number(b.priority)||0)*4)-(relevance(a)+relevance({title_pt:a.title,summary_pt:a.fact})-(Number(a.priority)||0)*4)||Date.parse(b.date)-Date.parse(a.date));
   const event=eligible[positions[0]%eligible.length];
   const other=event?week.filter(article=>!matches(article,event)):week;
   const complete=other.filter(n=>{try{return !!String(n.summary_pt||n.summary_original||'').trim()&&new URL(n.image?.url||'invalid',location.href).origin===location.origin&&!!n.image?.url}catch{return false}});
-  const economy=complete.filter(n=>n.category==="Economia Brasileira");
-  const first=positions[0]%3===0&&economy.length?economy[Math.floor(positions[0]/3)%economy.length]:complete[positions[0]%complete.length];
-  const primary=$('mt-news');
+  complete.sort((a,b)=>relevance(b)-relevance(a)||Date.parse(b.published_at)-Date.parse(a.published_at));
+  const first=complete[positions[0]%complete.length];
+  try{const primary=$('mt-news');
   const primaryCard=first?newsCard(first):card('Aguardando notícia com resumo e imagem disponíveis',null,['Fonte e conteúdo pendentes de validação']);
   if(first){const img=primaryCard.querySelector('img');if(img){img.alt='Imagem temática ilustrativa · Pixabay';img.onerror=()=>{img.remove();primaryCard.prepend(node('p','Imagem ilustrativa indisponível','mt-small'))}}}
-  primary.replaceChildren(primaryCard);
-  const slot=$('mt-news-secondary');
+  primary.replaceChildren(primaryCard);}catch(error){console.warn('Rotação notícias',error)}
+  try{const slot=$('mt-news-secondary');
   if(event){
     const article=week.find(n=>matches(n,event));
     const entry=newsCard({...article,title_pt:event.title,url:event.url,summary_pt:null,summary_original:null});
@@ -982,19 +987,19 @@ function chart(rows,unit){const el=node('div','','mt-chart');el.style.cssText='w
       entry.insertBefore(line,source);
     }
     slot.replaceChildren(entry);
-  }else slot.replaceChildren(card('Aguardando impacto verificado nas últimas 48 horas',null,[]));
+  }else slot.replaceChildren(card('Aguardando impacto verificado nas últimas 48 horas',null,[]));}catch(error){console.warn('Rotação impactos',error)}
   ['mt-fin','mt-supply'].forEach((id,index)=>{
     const rotation=index+1,entries=rotations[rotation];
     if(!entries.length)return;
-    const slot=$(id),entry=entries[positions[rotation]%entries.length]();
+    try{const slot=$(id),entry=entries[positions[rotation]%entries.length]();
     slot.querySelectorAll('.mt-chart').forEach(chart=>chart._dispose?.());
     slot.replaceChildren(entry);
-    entry._mount?.();
+    entry._mount?.();}catch(error){console.warn('Rotação '+id,error)}
   });
 }
 function render(){
   const c=cache.cpo?.latest?.selected;
-  rotations[1]=[['S&P 500 · referência CFD','FOREXCOM:SPXUSD'],['Ibovespa','BMFBOVESPA:IBOV'],['Índia · ETF INDA','AMEX:INDA'],['Japão · referência CFD','FOREXCOM:JPXJPY'],['China · ETF ASHR (CSI 300)','AMEX:ASHR'],['Euronext 100','EURONEXT:N100']].map(([t,s])=>()=>tvCard(t,s,'Mercado internacional · referência conforme símbolo'));rotations[2]=[()=>metric('Óleo de palma · FCPO',(cache.cpo?.observations||[]).map(x=>({date:x.date,value:x.selected?.settlement_myr_per_tonne})),'MYR/t','Bursa Malaysia · ajuste oficial · contrato '+(c?.contract_month||'—')),()=>tvCard('Petróleo WTI · EUA','TVC:USOIL','USD/barril · referência de mercado'),()=>tvCard('Petróleo Brent','TVC:UKOIL','USD/barril · referência de mercado, distinta do spot EIA'),()=>metric('Soja · CBOT',cache.soy?.last_three||[],'US¢/bu','Yahoo Finance · fechamento diário indicativo'),()=>metric('Óleo de soja',(cache.oil?.history||[]).map(x=>({date:x.period_end,value:x.price})),'US¢/lb','USDA AMS · semanal')];displaySlots();}function renderTvQuotes(strip=$('mt-tv-quotes')){
+  rotations[1]=[['Ibovespa','BMFBOVESPA:IBOV'],['S&P 500 · referência CFD','FOREXCOM:SPXUSD'],['China · ETF ASHR (CSI 300)','AMEX:ASHR'],['Euronext 100','EURONEXT:N100'],['Índia · ETF INDA','AMEX:INDA'],['Japão · referência CFD','FOREXCOM:JPXJPY']].map(([t,s])=>()=>tvCard(t,s,'Mercado internacional · referência conforme símbolo'));rotations[2]=[()=>metric('Óleo de palma · FCPO',(cache.cpo?.observations||[]).map(x=>({date:x.date,value:x.selected?.settlement_myr_per_tonne})),'MYR/t','Bursa Malaysia · ajuste oficial · contrato '+(c?.contract_month||'—')),()=>metric('Óleo de soja',(cache.oil?.history||[]).map(x=>({date:x.period_end,value:x.price})),'US¢/lb','USDA AMS · semanal'),()=>metric('Soja · CBOT',cache.soy?.last_three||[],'US¢/bu','Yahoo Finance · fechamento diário indicativo'),()=>tvCard('Petróleo Brent','TVC:UKOIL','USD/barril · referência de mercado, distinta do spot EIA'),()=>tvCard('Petróleo WTI · EUA','TVC:USOIL','USD/barril · referência de mercado')];displaySlots();}function renderTvQuotes(strip=$('mt-tv-quotes')){
  if(!strip)return;
  const entries=[];
  function add(name,rows,unit,source,precision=2){
@@ -1083,7 +1088,7 @@ async function refresh(){
     loading=false;
   }
 }
-function go(){positions=positions.map(x=>x+1);start=performance.now();elapsed=0;displaySlots()}setInterval(()=>{if(!paused){elapsed=performance.now()-start;if(elapsed>=35000)go()}$('mt-progress').style.width=Math.min(100,elapsed/350)+'%';},100);$('mt-pause').onclick=()=>{paused=!paused;root.classList.toggle('mt-paused',paused);if(!paused)start=performance.now()-elapsed;$('mt-pause').textContent=paused?'Continuar':'Pausar'};const tvButton=$('mt-full');
+function go(){positions=positions.map(x=>x+1);start=performance.now();elapsed=0;try{displaySlots()}catch(error){console.warn('Rotação automática',error)}}setInterval(()=>{if(!paused){elapsed=performance.now()-start;if(elapsed>=35000)go()}$('mt-progress').style.width=Math.min(100,elapsed/350)+'%';},100);$('mt-pause').onclick=()=>{paused=!paused;root.classList.toggle('mt-paused',paused);if(!paused)start=performance.now()-elapsed;$('mt-pause').textContent=paused?'Continuar':'Pausar'};const tvButton=$('mt-full');
 function setTvMode(active){
   document.body.classList.toggle('mn-tv-mode',active);
   tvButton.textContent=active?'SAIR DO MODO TV':'ATIVAR MODO TV';
