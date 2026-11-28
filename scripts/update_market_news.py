@@ -8,6 +8,10 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/"data"/"market-news.json"
 NOW=dt.datetime.now(dt.timezone.utc)
 TOPICS=[
+ ("Conflitos Internacionais","(war OR armed conflict OR ceasefire OR geopolitical tensions) (Ukraine OR Russia OR Middle East OR Sudan OR Taiwan)","en"),
+ ("Conflitos Internacionais","(Red Sea OR Strait of Hormuz OR sanctions OR maritime blockade) (conflict OR tensions OR shipping OR war)","en"),
+ ("Conflitos Internacionais","(guerra OR conflito armado OR cessar-fogo OR tensões geopolíticas OR sanções internacionais) (Ucrânia OR Rússia OR Oriente Médio OR Sudão OR Taiwan OR Irã)","pt"),
+ ("Conflitos Internacionais","(guerra OR conflicto armado OR alto el fuego OR sanciones internacionales) (Ucrania OR Rusia OR Oriente Medio OR Sudán)","es"),
  ("Economia Brasileira","(Fazenda OR Copom OR Selic OR IPCA OR PIB OR risco fiscal OR dívida pública OR dólar) (site:agenciabrasil.ebc.com.br OR site:gov.br OR site:bcb.gov.br OR site:ibge.gov.br OR site:valor.globo.com)","pt"),
  ("Economia Brasileira","Brazil (real OR fiscal OR central bank OR finance minister OR inflation OR interest rates) (site:reuters.com OR site:imf.org)","en"),
  ("Economia Brasileira","(Federal Reserve OR Fed OR juros americanos) (dólar OR real OR Brasil) (site:agenciabrasil.ebc.com.br OR site:valor.globo.com)","pt"),
@@ -39,6 +43,7 @@ MED += ["exportação","importação","estoque","safra","preço","juros","câmbi
 LOCALES={"en":"hl=en-US&gl=US&ceid=US:en","es":"hl=es-419&gl=AR&ceid=AR:es-419","pt":"hl=pt-BR&gl=BR&ceid=BR:pt-419"}
 
 MARKET_TERMS={
+ "Conflitos Internacionais":r"\bwar\b|\bguerra\b|conflict|conflit|ceasefire|cessar.fogo|alto el fuego|geopol[ií]tic|sanction|san[cç][õo]|sancion|blockade|bloqueio|tensions|tens[õo]|hostilities|hostilidades|peace talks",
  "Economia Brasileira":r"fazenda|copom|selic|ipca|\\bpib\\b|infla[cç][aã]o|fiscal|d[ií]vida p[uú]blica|d[oó]lar|c[aâ]mbio|juros|banco central|balan[cç]a comercial|reforma tribut[aá]ria|finance minister|central bank|inflation|interest rates|brazilian real",
  "Óleo de palma":r"palm oil|oil palm|óleo de palma|azeite de dendê|\bdendê\b|\bcpo\b|\bmpob\b",
  "Soja":r"\bsoja\b|\bsoy\b|soybeans?|soybean oil|aceite de soja|oleaginosas|oilseeds",
@@ -69,6 +74,7 @@ def parse_date(raw):
  except (TypeError,ValueError,OverflowError):return None
 # Pixabay: busca imagens temáticas; a chave fica apenas no GitHub Actions.
 PIXABAY_TERMS={
+ "Conflitos Internacionais":"world map diplomacy",
  "Economia Brasileira":"Brazil finance economy currency",
  "Óleo de palma":"oil palm plantation",
  "Soja":"soybean field",
@@ -239,7 +245,7 @@ def main():
     "verification":"Metadados RSS; conteúdo integral não verificado","language":language,"source_type":"Google News RSS (agregador)"}
    if category=="Economia Brasileira":
     obj["regions"]=list(dict.fromkeys(["Brasil",*regions]))
-   if key not in items or (items[key]["category"]!="Economia Brasileira" and (category=="Economia Brasileira" or pub>dt.datetime.fromisoformat(items[key]["published_at"]))):items[key]=obj
+   if key not in items or (category=="Conflitos Internacionais" and items[key]["category"]!="Economia Brasileira") or (items[key]["category"]!="Economia Brasileira" and (category=="Economia Brasileira" or pub>dt.datetime.fromisoformat(items[key]["published_at"]))):items[key]=obj
  try:
   archive=json.loads(OUT.read_text(encoding="utf-8")).get("news",[])
  except (OSError,ValueError,TypeError):
@@ -316,6 +322,12 @@ def main():
   if category=="Economia Brasileira":
    theme=economy_theme(item); queries=ECONOMY_QUERIES[theme]; offset=theme_counts.get(theme,0)%len(queries); theme_counts[theme]=theme_counts.get(theme,0)+1
    queries=queries[offset:]+queries[:offset]
+  elif category=="Conflitos Internacionais":
+   headline=item.get("title_original","").lower()
+   if re.search(r"ceasefire|peace|diploma|cessar|negocia|alto el fuego",headline):queries=["diplomatic meeting","international flags","conference room"]
+   elif re.search(r"shipping|maritime|hormuz|red sea|mar[ií]tim|frete",headline):queries=["oil tanker sea","oil tanker port","world map"]
+   elif re.search(r"sanction|san[cç]|sancion|embargo",headline):queries=["international flags","world map","government building"]
+   else:queries=["world map diplomacy","international flags","city skyline","humanitarian aid"]
   else:queries=[query]
   candidates=[]
   for query in queries:
