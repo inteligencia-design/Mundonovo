@@ -2,6 +2,10 @@ name: Atualizar notícias Trading Global
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/update_market_news.py'
+      - '.github/workflows/update-market-news.yml'
   schedule:
     - cron: '23 */3 * * *'
 
