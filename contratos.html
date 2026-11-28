@@ -326,7 +326,12 @@ $('templates').onclick=()=>run(async()=>{
  q.oninput=f.onchange=()=>{page=0;render()};render();
  if(!data.some(x=>x.approved))empty(root,['admin','director'].includes(role)?'Nenhum modelo homologado. Revise os documentos originais antes de qualquer aprovação. A emissão automática e o envio real permanecem bloqueados.':'Nenhum modelo homologado disponível para o perfil Comercial. A administração precisa revisar e aprovar os modelos.');
 });
-async function restore(){const token=stored();if(!token)return;show('login');await run(async()=>{try{accept((await request('contract-auth',{action:'refresh',refresh_token:token})).session);approved=true;remember();show('panel')}catch{clear();throw Error('Sessão expirada ou indisponível. Entre novamente.')}})}
+const workspaceRoutes=['archive','dashboard','parties','templates'];
+function workspaceRoute(id){const url=new URL(location.href);if(workspaceRoutes.includes(id))url.searchParams.set('workspace',id);else url.searchParams.delete('workspace');history.replaceState(history.state,'',url);}
+for(const id of workspaceRoutes)$(id).addEventListener('click',()=>{if(approved)workspaceRoute(id)},true);
+$('moduleBack').addEventListener('click',()=>{if(!busy)workspaceRoute(null)},true);
+$('logout').addEventListener('click',()=>workspaceRoute(null),true);
+async function restore(){const token=stored();if(!token)return;show('login');await run(async()=>{try{accept((await request('contract-auth',{action:'refresh',refresh_token:token})).session);approved=true;remember();show('panel')}catch{clear();throw Error('Sessão expirada ou indisponível. Entre novamente.')}})const id=new URLSearchParams(location.search).get('workspace');if(approved&&workspaceRoutes.includes(id))$(id).click()}
 window.addEventListener('pagehide',()=>{resetMfaSetup();session=null;approved=false;factor=null;$('password').value='';$('code').value='';closeWorkspace();$('result').textContent='';$('downloads').hidden=true;show('login')});
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 restore();
