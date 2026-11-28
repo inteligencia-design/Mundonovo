@@ -280,7 +280,12 @@ def aviation_theme(item):
 def aviation_allowed(photo,item):
  desc=urllib.parse.unquote(photo.get("page","")+" "+photo.get("tags","")).replace("-"," ").lower()
  if re.search(r"\b(military|fighter|combat|warplane|air force|usaf|navy|army|weapon|bomber|missile|f22|f35|f16|raf|aerial refueling)\b|f\s*(16|22|35)\b",desc):return False
- return bool(re.search(aviation_theme(item)[1],desc))
+ if not re.search(r"\b(airplane|aircraft|airport|airliner|aviation|plane|runway|air cargo|air freight)\b",desc):return False
+ if re.search(r"\b(harbor|harbour|seaport|shipping|maritime|port cranes|ship)\b",desc):return False
+ queries,pattern=aviation_theme(item)
+ if queries[0]=="commercial aircraft refueling":
+  return bool(re.search(r"refuel|fueling|fuelling|fuel truck|tank truck|tank vehicle",desc))
+ return bool(re.search(pattern,desc))
 
 def photo_relevant(photo,item):
  description=urllib.parse.unquote(photo.get("page","")+" "+photo.get("tags","")).replace("-"," ").lower()
