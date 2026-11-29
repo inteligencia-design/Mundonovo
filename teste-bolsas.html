@@ -11,7 +11,13 @@
 </style>
 <section id="mn-economic" aria-labelledby="economic-title">
 <h2 id="economic-title">10 indicadores para o mercado de óleos vegetais</h2>
-<ul></ul><p role="status">Carregando indicadores…</p>
+<ul></ul>
+<h2>Banco Central do Brasil</h2>
+<h3 id="mn-focus-title">Projeções do Focus</h3>
+<ul id="mn-focus" aria-labelledby="mn-focus-title"></ul>
+<h3 id="mn-sgs-title">Indicadores observados</h3>
+<ul id="mn-sgs" aria-labelledby="mn-sgs-title"></ul>
+<p role="status">Carregando indicadores…</p>
 </section>
 <script>
 (async function renderEconomicIndicators() {
@@ -35,7 +41,16 @@
     const response = await fetch('data/global-economic-indicators.json', {cache:'no-store'});
     if (!response.ok) throw Error(response.status);
     const data = await response.json();
-    for (const [id, title, meaning] of selection) {
+    const year = new Date(data.checked_at).getUTCFullYear() + 1;
+    document.querySelector('#mn-focus-title').textContent = 'Projeções do Focus para ' + year;
+    const focus = ['Câmbio', 'Selic', 'PIB Total', 'IPCA'].map(name => [
+      'focus_' + name + '_' + year, name, 'Mediana das expectativas de mercado para ' + year + '.'
+    ]);
+    const observed = [
+      ['bcb_4189', 'Selic efetiva', 'Taxa acumulada no mês, expressa ao ano.'],
+      ['bcb_24364', 'IBC-Br', 'Índice mensal de atividade econômica com ajuste sazonal.']
+    ];
+    function renderItem(list, [id, title, meaning]) {
       const item = document.createElement('li');
       item.append(title);
       const series = data.series[id];
@@ -45,7 +60,9 @@
         value.textContent = format.format(latest.value) + ' ' + series.unit;
         const reference = document.createElement('small');
         const link = document.createElement('a');
-        link.href = series.source_url;
+        link.href = id.startsWith('bcb_')
+          ? 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.' + id.slice(4) + '/dados/ultimos/1?formato=json'
+          : series.source_url;
         link.textContent = series.source;
         reference.append(latest.date.split('-').reverse().join('/') + ' · ', link);
         const description = document.createElement('small');
@@ -55,6 +72,10 @@
         item.append(' · Dado indisponível');
       }
       list.append(item);
+    }
+    for (const [target, rows] of [[list, selection], [document.querySelector('#mn-focus'), focus],
+                                 [document.querySelector('#mn-sgs'), observed]]) {
+      rows.forEach(row => renderItem(target, row));
     }
     status.textContent = '';
   } catch {
