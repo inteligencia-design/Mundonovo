@@ -199,8 +199,17 @@
 #mn-news .news-track,#mn-news .news-group { display:flex;align-items:center;width:max-content }
 #mn-news .news-track.running { animation:news-slide var(--duration) linear infinite }
 #mn-news .news-window:hover .news-track,#mn-news .news-window:focus-within .news-track { animation-play-state:paused }
-#mn-news a { display:inline-block;margin-right:24px;border-left:2px solid #d4af37;padding-left:12px;color:white;font-size:14px;text-decoration:none }
-#mn-news a:hover,#mn-news a:focus-visible { color:#d4af37;text-decoration:underline }
+#mn-news .news-window { container-type:inline-size }
+#mn-news .news-group { align-items:stretch;gap:12px;padding-right:12px }
+#mn-news .news-card { box-sizing:border-box;flex:none;width:min(600px,94cqw);display:flex;flex-direction:column;overflow:hidden;border:1px solid #67562c;border-radius:12px;color:white;text-decoration:none;background:linear-gradient(120deg,#171610,#443a20) }
+#mn-news .news-card:hover,#mn-news .news-card:focus-visible { box-shadow:inset 0 0 38px #d4af3773;border-color:#d4af37 }
+#mn-news .news-photo { position:relative;height:clamp(100px,25cqw,150px);background:#242017;flex:none }
+#mn-news .news-photo img { display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.82) }
+#mn-news .news-photo small { position:absolute;bottom:8px;left:12px;padding:3px 7px;background:#000c;color:#eee;border-radius:4px;font-size:10px }
+#mn-news .news-body { flex:1;display:flex;flex-direction:column;gap:7px;padding:12px clamp(10px,3cqw,22px) }
+#mn-news .news-tags { display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;color:#d4af37;font-size:12px;font-weight:700 }
+#mn-news .news-card strong { font-size:clamp(16px,5cqw,22px);line-height:1.2;overflow-wrap:anywhere }
+#mn-news .news-meta { color:#ddd;font-size:11px;margin-top:auto }
 @keyframes news-slide { to { transform:translateX(-50%) } }
 @media(max-width:600px) { #mn-news { grid-template-columns:82px minmax(0,1fr);gap:6px;padding:3px 6px } #mn-news h2 { font-size:10px } }
 @media(prefers-reduced-motion:reduce) { #mn-news .news-track.running { animation:none } #mn-news .news-window { overflow-x:auto } #mn-news [aria-hidden] { display:none } }
@@ -218,6 +227,15 @@
     const {news} = await response.json();
     const group = document.createElement('div');
     group.className = 'news-group';
+    const dateFormat = new Intl.DateTimeFormat('pt-BR', {
+      day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'
+    });
+    function part(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
     for (const story of news) {
       const title = story.title_pt || story.title_original;
       if (!title || !/^https?:\/\//i.test(story.url)) continue;
@@ -225,7 +243,27 @@
       link.href = story.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = title;
+      link.className = 'news-card';
+      const url = story.image?.url;
+      if (url && /^(?:\.\/)?data\/news-images\/|^https:\/\//i.test(url)) {
+        const photo = part('div','news-photo');
+        const img = document.createElement('img');
+        img.alt = '';
+        img.loading = group.childElementCount < 3 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        img.src = url;
+        photo.append(img,part('small','','Imagem temática ilustrativa'));
+        link.append(photo);
+      }
+      const body = part('div','news-body');
+      const tags = part('div','news-tags');
+      tags.append(part('span','',[...(story.regions || []),story.category].filter(Boolean).join(' · ')));
+      if (story.impact) tags.append(part('span','',story.impact + ' impacto potencial'));
+      const date = new Date(story.published_at);
+      const when = story.published_at && Number.isFinite(+date) ? dateFormat.format(date) + ' (Brasília)' : '';
+      const meta = [story.source,when,story.verification].filter(Boolean).join(' · ');
+      body.append(tags,part('strong','',title),part('small','news-meta',meta));
+      link.append(body);
       group.append(link);
     }
     if (!group.childElementCount) throw Error('Sem manchetes');
