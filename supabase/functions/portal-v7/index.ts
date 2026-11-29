@@ -41,7 +41,48 @@ Deno.serve(async request => {
     return empty(400);
   }
 
-  if (body?.action !== "validate" && body?.action !== "logout" && body?.action !== "refinery-catalog") return empty(501);
+  if (body?.action !== "validate" && body?.action !== "logout" && body?.action !== "refinery-catalog" && body?.action !== "exchange-mfa") return empty(501);
+  if (body.action === "exchange-mfa") {
+    if (body.issuer !== "contracts" && body.issuer !== "pricing") return empty(400);
+    const accessToken = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/
+      .exec(request.headers.get("Authorization") ?? "")?.[1];
+    if (!accessToken || accessToken.length > 8192) return empty(401);
+
+    try {
+      const issuer = issuerClient(body.issuer);
+      const { data, error } = await issuer.auth.getUser(accessToken);
+      if (error || !data.user) return empty(401);
+
+      // Read claims only after the issuer has validated the access token.
+      const encoded = accessToken.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      const claims = JSON.parse(atob(encoded.padEnd(Math.ceil(encoded.length / 4) * 4, "=")));
+      if (claims.sub !== data.user.id || claims.aal !== "aal2" ||
+          typeof claims.session_id !== "string") return empty(401);
+
+      const verification = await issuer.rpc("portal_v7_verify_issuer_session", {
+        p_user_id: data.user.id,
+        p_session_id: claims.session_id,
+      });
+      if (verification.error) return empty(503);
+      if (verification.data !== true) return empty(401);
+
+      const bytes = crypto.getRandomValues(new Uint8Array(32));
+      const token = btoa(String.fromCharCode(...bytes))
+        .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      const registered = await issuerClient("contracts").rpc("portal_v7_register_session", {
+        p_digest: await digest(token),
+        p_issuer: body.issuer,
+        p_user_id: data.user.id,
+        p_auth_session_id: claims.session_id,
+      });
+      if (registered.error) return empty(503);
+      if (registered.data !== true) return empty(403);
+      return Response.json({ token }, { headers });
+    } catch {
+      return empty(503);
+    }
+  }
+
   const match = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(request.headers.get("Authorization") ?? "");
   if (!match) return empty(401);
 
