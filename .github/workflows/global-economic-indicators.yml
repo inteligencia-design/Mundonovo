@@ -1,0 +1,33 @@
+name: Inteligência econômica global
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 10 * * *'
+  push:
+    paths:
+      - scripts/update_global_economic_indicators.py
+      - .github/workflows/global-economic-indicators.yml
+permissions:
+  contents: write
+concurrency:
+  group: global-economic-indicators
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_global_economic_indicators.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/global-economic-indicators.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Atualiza indicadores econômicos globais'
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
