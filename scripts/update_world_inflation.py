@@ -34,9 +34,21 @@ try:
     save("BRA",[{"date":datetime.datetime.strptime(r["data"],"%d/%m/%Y").strftime("%Y-%m"),"value":float(r["valor"])} for r in rows],"BCB/IBGE · IPCA 12m")
 except Exception as e: print("BRA",e)
 try:
-    rows=csv.DictReader(io.StringIO(fetch("https://storage.dosm.gov.my/cpi/cpi_headline.csv","text/csv")))
+    rows=csv.DictReader(io.StringIO(fetch("https://storage.dosm.gov.my/cpi/cpi_2d_inflation.csv","text/csv")))
     save("MYS",[{"date":r["date"][:7],"value":float(r["inflation_yoy"])} for r in rows if r.get("inflation_yoy") and r.get("division","overall")=="overall"],"DOSM · CPI 12m")
 except Exception as e: print("MYS",e)
+try:
+    import urllib.parse
+    params={"lang":"en","freq":"M","unit":"RCH_A","geo":"EA21","coicop18":"TOTAL","sinceTimePeriod":start}
+    url="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?"+urllib.parse.urlencode(params)
+    d=json.loads(fetch(url,"application/json"))
+    if any(n!=1 for k,n in zip(d["id"],d["size"]) if k!="time"): raise ValueError("Dimensões ambíguas")
+    times=d["dimension"]["time"]["category"]["index"]
+    values=d["value"]
+    statuses=d.get("status",{})
+    rows=[{"date":t,"value":float(values[str(i)])} for t,i in times.items() if str(i) in values and "p" not in statuses.get(str(i),"") and "e" not in statuses.get(str(i),"")]
+    save("EA20",rows,"Eurostat · HICP 12m · EA21")
+except Exception as e: print("Eurostat",e)
 if not out: raise SystemExit("Nenhuma série válida")
 P.parent.mkdir(exist_ok=True)
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n")
