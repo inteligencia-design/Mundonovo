@@ -64,10 +64,10 @@ export function startAlerts() {
     card.style.cssText = 'position:fixed;top:0;right:0;z-index:2147483000;width:min(390px,100vw);box-sizing:border-box;background:#050505;border:1px solid #51452e;border-radius:0 0 0 6px;padding:6px;margin:0;min-height:78px;overflow:hidden';
     const container = document.createElement('div');
     container.className = 'tradingview-widget-container';
-    container.style.cssText = 'width:100%;height:64px';
+    container.style.cssText = 'width:100%;height:auto';
     const widget = document.createElement('div');
     widget.className = 'tradingview-widget-container__widget';
-    widget.style.cssText = 'width:100%;height:44px';
+    widget.style.cssText = 'width:100%;height:auto';
     container.append(widget);
     const credit = document.createElement('div');
     credit.style.cssText = 'text-align:center;font:13px Arial,sans-serif;padding-top:3px';
@@ -76,22 +76,20 @@ export function startAlerts() {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.style.color = '#8db8ff';
-    link.textContent = 'Ticker tape by TradingView';
+    link.textContent = 'USD/BRL · TradingView';
     credit.append(link);
     container.append(credit);
     const script = document.createElement('script');
-    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';
     script.async = true;
     script.textContent = JSON.stringify({
-      symbols: [{proName:'FX_IDC:USDBRL',title:'USDBRL'}],
-      colorTheme:'dark', locale:'br', isTransparent:false, showSymbolLogo:true,
-      displayMode:'regular'
+      symbol:'FX_IDC:USDBRL', width:'100%', colorTheme:'dark', locale:'br', isTransparent:false
     });
     container.append(script);
     card.append(container);
     document.body.append(card);
     window.dispatchEvent(new CustomEvent('mundonovo:dolar', {
-      detail:{pair:'FX_IDC:USDBRL',scheduledSlot:slot,source:'TradingView ticker tape'}
+      detail:{pair:'FX_IDC:USDBRL',scheduledSlot:slot,source:'TradingView Single Ticker'}
     }));
     setTimeout(() => card.remove(), 30000);
   }
