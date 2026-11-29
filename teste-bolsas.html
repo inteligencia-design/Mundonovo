@@ -12,14 +12,20 @@
 #mn-economic strong { align-self:center; color:#d4af37; font-size:17px; line-height:1.1 }
 #mn-economic small { color:#ccc; font-size:11px; line-height:1.2 }
 #mn-economic .econ-plot { width:100%; height:32px; min-width:0 }
+#mn-economic .econ-band { display:grid; grid-template-columns:clamp(90px,12vw,148px) minmax(0,1fr); gap:12px; border:1px solid #66532a; border-radius:12px; padding:3px 12px; background:#000 }
+#mn-economic #economic-title { display:grid; place-items:center; text-align:center; border-right:1px solid #66532a; margin:0; padding:3px 8px; font-size:12px; line-height:1.35; letter-spacing:.04em; text-transform:uppercase }
+@media(max-width:600px) {
+  #mn-economic .econ-band { grid-template-columns:82px minmax(0,1fr); gap:6px; padding:3px 6px }
+  #mn-economic #economic-title { font-size:10px; padding:6px 3px; letter-spacing:0 }
+}
 #mn-economic .econ-window { overflow:hidden; min-width:0; container-type:inline-size }
 #mn-economic .econ-track { display:flex; width:max-content; animation:econ-slide 180s linear infinite }
 #mn-economic .econ-track ul { display:flex; flex:none; gap:12px; padding-right:12px }
-#mn-economic .econ-track li { box-sizing:border-box; width:min(var(--econ-width,460px),96cqw); min-height:176px; align-content:center; padding:14px 18px; gap:6px 8px }
-#mn-economic .econ-track b { font-size:clamp(18px,2vw,24px) }
-#mn-economic .econ-track strong { font-size:clamp(24px,2.3vw,32px) }
-#mn-economic .econ-track small { font-size:clamp(14px,1.3vw,18px) }
-#mn-economic .econ-track .econ-plot { height:64px }
+#mn-economic .econ-track li { box-sizing:border-box; width:min(var(--econ-width,322px),96cqw); min-height:123.2px; align-content:center; padding:9.8px 12.6px; gap:4.2px 5.6px }
+#mn-economic .econ-track b { font-size:clamp(13px,1.4vw,16.8px) }
+#mn-economic .econ-track strong { font-size:clamp(17px,1.61vw,22.4px) }
+#mn-economic .econ-track small { font-size:clamp(11px,.91vw,12.6px) }
+#mn-economic .econ-track .econ-plot { height:44.8px }
 @keyframes econ-slide { to { transform:translateX(-50%) } }
 #mn-economic .econ-window:hover .econ-track,#mn-economic .econ-window:focus-within .econ-track,
 #mn-tapes.paused ~ #mn-economic .econ-track { animation-play-state:paused }
@@ -31,10 +37,11 @@
 #mn-economic [role="status"]:empty { display:none }
 </style>
 <section id="mn-economic" aria-labelledby="economic-title">
-<h2 id="economic-title">10 indicadores para o mercado de óleos vegetais</h2>
+<div class="econ-band">
+<h2 id="economic-title">Indicadores para o mercado</h2>
 <div class="econ-window"><div class="econ-track">
 <ul></ul><ul aria-hidden="true"></ul>
-</div></div>
+</div></div></div>
 <h2>Banco Central do Brasil</h2>
 <h3 id="mn-focus-title">Projeções do Focus</h3>
 <ul id="mn-focus" aria-labelledby="mn-focus-title"></ul>
@@ -146,10 +153,10 @@
     for (const row of selection) renderItem(copy, row);
     copy.querySelectorAll('a').forEach(link => link.tabIndex = -1);
     function sizeTicker() {
-      const width = viewport.clientWidth;
+      const width = section.clientWidth;
       const columns = Math.max(1, Math.floor((width + 6) / 236));
-      track.style.setProperty('--econ-width', (2 * (width - 6 * (columns - 1)) / columns) + 'px');
-      track.style.animationDuration = (list.offsetWidth / 20) + 's';
+      track.style.setProperty('--econ-width', (0.7 * Math.min(2 * (width - 6 * (columns - 1)) / columns, 0.96 * width)) + 'px');
+      track.style.animationDuration = (list.offsetWidth / 40) + 's';
     }
     sizeTicker();
     new ResizeObserver(sizeTicker).observe(viewport);
