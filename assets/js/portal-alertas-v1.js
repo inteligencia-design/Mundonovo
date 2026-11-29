@@ -10,16 +10,13 @@ const closed = new Set((
   '2027-09-07 2027-10-12 2027-11-02 2027-11-15 2027-12-24 2027-12-31'
 ).split(' '));
 
-// B3 regular equities session. Outside the covered calendar, wait for an update.
+// Dispatch at :01 each hour from 09:01 through 18:01, São Paulo time.
 function dollarSlot(now) {
   const [date, time] = clock.format(now).split(' ');
   const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
-  if (date < '2026-11-03' || date > '2027-12-31' || !weekday || weekday === 6 || closed.has(date)) return null;
+  if (!weekday || weekday === 6 || closed.has(date)) return null;
   const [hour, minutes] = time.split(':').map(Number);
-  const open = date === '2027-02-10' ? 13 : 10;
-  // Summer schedule ends before 17:01. Last eligible slot is 16:01.
-  const lastHour = date >= '2027-03-15' && date < '2027-11-08' ? 16 : 17;
-  if (hour < open || hour > lastHour || minutes !== 1) return null;
+  if (hour < 9 || hour > 18 || minutes !== 1) return null;
   return date + '/' + hour;
 }
 
@@ -60,26 +57,48 @@ export function startAlerts() {
     } catch { /* Retry on next poll. */ } finally { newsBusy = false; }
   }
 
-  let quoteBusy = false;
-  async function quote() {
+  function dollarWidget(slot) {
+    const card = document.createElement('div');
+    card.style.cssText = 'background:#050505;border:1px solid #51452e;border-radius:4px;padding:6px;margin:4px;min-height:78px;overflow:hidden';
+    const container = document.createElement('div');
+    container.className = 'tradingview-widget-container';
+    container.style.cssText = 'width:100%;height:64px';
+    const widget = document.createElement('div');
+    widget.className = 'tradingview-widget-container__widget';
+    widget.style.cssText = 'width:100%;height:44px';
+    container.append(widget);
+    const credit = document.createElement('div');
+    credit.style.cssText = 'text-align:center;font:13px Arial,sans-serif;padding-top:3px';
+    const link = document.createElement('a');
+    link.href = 'https://www.tradingview.com/symbols/FX_IDC-USDBRL/';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.style.color = '#8db8ff';
+    link.textContent = 'Ticker tape by TradingView';
+    credit.append(link);
+    container.append(credit);
+    const script = document.createElement('script');
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+    script.async = true;
+    script.textContent = JSON.stringify({
+      symbols: [{proName:'FX_IDC:USDBRL',title:'USDBRL'}],
+      colorTheme:'dark', locale:'br', isTransparent:false, showSymbolLogo:true,
+      displayMode:'regular'
+    });
+    container.append(script);
+    card.append(container);
+    box.append(card);
+    window.dispatchEvent(new CustomEvent('mundonovo:dolar', {
+      detail:{pair:'FX_IDC:USDBRL',scheduledSlot:slot,source:'TradingView ticker tape'}
+    }));
+    setTimeout(() => card.remove(), 60000);
+  }
+
+  function quote() {
     const slot = dollarSlot(new Date());
-    if (!slot || document.hidden || quoteBusy || sessionStorage.getItem('mn.alerts.usd.slot') === slot) return;
-    quoteBusy = true;
-    try {
-      const response = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL', {
-        credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(8000)
-      });
-      if (!response.ok) return;
-      const {USDBRL: q} = await response.json();
-      const value = Number(q.bid), stamp = Number(q.timestamp) * 1000;
-      const age = Date.now() - stamp;
-      if (!Number.isFinite(value) || value <= 0 || !Number.isFinite(age) || age < -60000 || age > 5 * minute) return;
-      if (document.hidden || dollarSlot(new Date()) !== slot) return;
-      sessionStorage.setItem('mn.alerts.usd.slot', slot);
-      announce('dolar', {pair:'USD/BRL', bid:value, timestamp:new Date(stamp).toISOString(), source:'AwesomeAPI'},
-        'Dólar compra · ' + value.toLocaleString('pt-BR', {style:'currency', currency:'BRL',minimumFractionDigits:4}) +
-        ' · ' + clock.format(new Date(stamp)).split(' ')[1]);
-    } catch { /* Never show an old quote as a new update. */ } finally { quoteBusy = false; }
+    if (!slot || document.hidden || sessionStorage.getItem('mn.alerts.usd.slot') === slot) return;
+    sessionStorage.setItem('mn.alerts.usd.slot', slot);
+    dollarWidget(slot);
   }
   news(); quote();
   setInterval(news, minute);
