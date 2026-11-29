@@ -42,6 +42,6 @@ document.querySelector('#logout').onclick=async()=>{try{const r=await api('logou
  doc.querySelectorAll('script[src$="tv-auto-update.js"]').forEach(el=>el.remove());
  window.addEventListener('message',async event=>{if(event.source!==frame.contentWindow)return;if(event.data?.mnLogout===true){try{const result=await api('logout');if(!result.ok&&result.status!==401)throw Error();localStorage.removeItem(key);sessionStorage.removeItem('mn.v7.return');location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}return}if(all.includes(event.data?.mnNavigate))location.assign('?page='+event.data.mnNavigate)});
  frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
- import('./assets/js/portal-alertas-v1.js').then(({startAlerts}) => startAlerts()).catch(() => {});
+ import('./assets/js/portal-alertas-v1.js?v=9e5b8aa').then(({startAlerts}) => startAlerts()).catch(() => {});
 })().catch(()=>notice.textContent='Não foi possível carregar a página. Atualize para tentar novamente.');
 </script></html>
