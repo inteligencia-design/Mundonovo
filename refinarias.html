@@ -390,7 +390,7 @@ a{color:#D4AF37}
       <label class="field">Tipo de documento<select id="docType"><option value="">Todos os tipos</option></select></label>
       <label class="field">Vencimento<select id="docStatus"><option value="">Todos os estados</option><option value="expired">Vencido na cópia</option><option value="warning">Até 90 dias</option><option value="valid">Prazo superior a 90 dias</option><option value="unknown">Data não confirmada</option></select></label>
     </div>
-<div class="table-wrap"><table class="table"><thead><tr><th>Refinaria</th><th>Documento</th><th>Tipo</th><th>Validade extraída</th><th>Controle</th></tr></thead><tbody id="docsBody"><tr><td colspan="5" class="none">Carregando catálogo público de documentos…</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Refinaria</th><th>Documento</th><th>Tipo</th><th>Validade extraída</th><th>Controle</th></tr></thead><tbody id="docsBody"><tr><td colspan="5" class="none">Carregando catálogo de documentos…</td></tr></tbody></table></div>
   </section>
   <hr class="section-rule">
   <div class="section-title"><h2>QUALIFICAÇÃO & INTELIGÊNCIA MARÍTIMA</h2></div>
@@ -923,14 +923,13 @@ function renderDocs(){
   const td=document.createElement("td"),badge=document.createElement("button");badge.type="button";badge.className="status status-btn "+st.key;badge.textContent=st.label;badge.title="Filtrar documentos desta situação";badge.addEventListener("click",()=>setStatus(st.key));td.append(badge);tr.append(td);body.append(tr);
  }
 }
-async function loadPublicCatalog(){
+async function loadProtectedCatalog(){
   const state=$("inventoryStatus");
   state.hidden=false;
   state.textContent="Carregando catálogo público de documentos…";
   try{
-    const response=await fetch("./data/refinarias/catalogo.json",{cache:"no-store"});
-    if(!response.ok)throw Error("HTTP "+response.status);
-    const data=await response.json();
+    const { loadRefineryCatalog } = await import("./assets/js/portal-v7-resource.js");
+    const data = await loadRefineryCatalog();
     if(data?.version!==1||!Array.isArray(data.documents)||data.documents.length>2000||!data.documents.every(d=>d&&typeof d.filename==="string"&&typeof d.category==="string"&&typeof d.unit==="string"))throw Error("Formato do catálogo inválido.");
     inventory={documents:data.documents.map(d=>({filename:String(d.filename).slice(0,220),category:String(d.category).slice(0,80),unit:String(d.unit).slice(0,60),validUntil:typeof d.validUntil==="string"?d.validUntil:null}))};
     $("exportCSV").disabled=false;
@@ -944,7 +943,7 @@ async function loadPublicCatalog(){
   }
 }
 $("exportCSV").addEventListener("click",()=>{if(!inventory)return;const rows=[["Unidade","Documento","Categoria","Validade","Situação"],...filteredDocs().map(d=>[d.unit,d.filename,d.category,d.validUntil||"",statusOf(d).label])];const csv="\uFEFF"+rows.map(row=>row.map(escapeCsv).join(";")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="MundoNovo_Refinarias_Conferencia.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);});
-$("reloadCatalog").addEventListener("click",loadPublicCatalog);
+$("reloadCatalog").addEventListener("click",loadProtectedCatalog);
 ["docType","docStatus"].forEach(id=>$(id).addEventListener("change",renderAll));
 $("docUnit").addEventListener("change",()=>{selected=selectedUnit()||null;renderAll();if(map&&selected&&byId[selected])map.flyTo({center:[byId[selected].lng,byId[selected].lat],zoom:6.5,essential:true});});
 $("search").addEventListener("input",()=>{const f=byId[selectedUnit()];if(f&&!unitMatches(f)){$("docUnit").value="";selected=null;}renderAll();});
@@ -959,7 +958,7 @@ for(const [id,style] of [["modeDark","fiord"],["modeLight","liberty"]]){
   for(const button of $("modeDark").parentElement.querySelectorAll("button")){button.classList.toggle("active",button.id===id);button.setAttribute("aria-pressed",String(button.id===id));}
  });
 }
-setupQualificationGallery();renderDocOptions();renderMap();renderAll();loadBrazilMaritime();loadPublicCatalog();
+setupQualificationGallery();renderDocOptions();renderMap();renderAll();loadBrazilMaritime();loadProtectedCatalog();
 </script>
 </body>
 </html>
