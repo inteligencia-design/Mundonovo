@@ -21,17 +21,28 @@ function dollarSlot(now) {
 }
 
 export function startAlerts() {
+  if (document.getElementById('mn-alert-slot')) return;
   const box = document.createElement('aside');
+  box.id = 'mn-alert-slot';
+  box.hidden = true;
   box.setAttribute('aria-live', 'polite');
-  box.style.cssText = 'position:fixed;top:0;right:0;z-index:2147483000;width:min(273px,70vw);max-height:100dvh;overflow:auto;display:grid;align-content:start';
+  box.style.cssText = 'position:fixed;top:0;right:0;z-index:2147483000;width:min(273px,calc(100vw - 8px));height:101px;max-height:100dvh;overflow:hidden;box-sizing:border-box;isolation:isolate';
   document.body.append(box);
   const queue = [];
-  const cardStyle = 'zoom:.9;width:100%;height:112px;min-width:0;box-sizing:border-box;background:#080808;color:white;border:1px solid #806a32;border-radius:0 0 0 6px;padding:6px;margin:0;overflow:hidden;';
+  const cardStyle = 'position:absolute;inset:0;width:100%;height:100%;min-width:0;box-sizing:border-box;background:#080808;color:white;border:1px solid #806a32;border-radius:0 0 0 6px;padding:0;margin:0;overflow:hidden;';
+  let active = false;
   function showNext() {
-    if (box.firstChild || !queue.length || document.hidden) return;
+    if (active || !queue.length || document.hidden) return;
     const {card, duration} = queue.shift();
-    box.append(card);
-    setTimeout(() => { card.remove(); showNext(); }, duration);
+    active = true;
+    box.replaceChildren(card);
+    box.hidden = false;
+    setTimeout(() => {
+      box.replaceChildren();
+      box.hidden = true;
+      active = false;
+      showNext();
+    }, duration);
   }
   function enqueue(card, duration, priority = false) {
     const entry = {card, duration};
@@ -43,15 +54,15 @@ export function startAlerts() {
     const title = (item.title_pt || item.title_original || '').trim();
     if (!title) return;
     const card = document.createElement('a');
-    card.style.cssText = cardStyle + 'display:flex;align-items:center;padding:10px;font:600 15px/1.3 system-ui;text-decoration:none;';
+    card.style.cssText = cardStyle + 'display:flex;align-items:center;padding:9px 10px;font:600 14px/1.3 system-ui;text-decoration:none;';
     card.href = '?page=news&noticia=' + encodeURIComponent(item.id);
     const headline = document.createElement('span');
     headline.textContent = title;
-    headline.style.cssText = 'display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;';
+    headline.style.cssText = 'display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;';
     card.title = title;
     card.append(headline);
     window.dispatchEvent(new CustomEvent(preview ? 'mundonovo:previa-noticia' : 'mundonovo:noticia-alta', {detail:{id:item.id,title,category:item.category,publishedAt:item.published_at,source:item.source,url:item.url}}));
-    enqueue(card, Math.min(16000, Math.max(8000, title.split(/\s+/).length * 450 + 2500)));
+    enqueue(card, Math.min(18000, Math.max(10000, title.split(/\s+/).length * 550 + 3000)));
   }
   let previewNews = new URLSearchParams(location.search).get('testeNoticia') === '1';
   let newsBusy = false;
@@ -89,12 +100,12 @@ export function startAlerts() {
     widget.style.cssText = 'width:100%;height:auto';
     container.append(widget);
     const credit = document.createElement('div');
-    credit.style.cssText = 'text-align:center;font:13px Arial,sans-serif;padding-top:3px';
+    credit.style.cssText = 'text-align:center;font:11px/14px Arial,sans-serif;padding-top:1px';
     const link = document.createElement('a');
     link.href = 'https://www.tradingview.com/symbols/FX_IDC-USDBRL/';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.style.color = '#8db8ff';
+    link.style.cssText = 'color:#8db8ff;padding:0;border:0;background:transparent;font:inherit';
     link.textContent = 'USD/BRL · TradingView';
     credit.append(link);
     container.append(credit);
