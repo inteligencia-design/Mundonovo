@@ -4,7 +4,7 @@
 <script>
 const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/portal-v7';
 const key='mundonovo.v7.homologacao.session';
-const base='https://inteligencia-design.github.io/Mundonovo-global-oils/';
+const base=new URL('./',location.href).href;
 const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logistica.html':'shipping','refinarias.html':'refineries','contratos.html':'contracts','outros-produtos.html':'products','curva-mensal.html':'curve'};
 const sections=['home','quotes','supply','news','intelligence'];
 const all=[...sections,...Object.values(paths)];
