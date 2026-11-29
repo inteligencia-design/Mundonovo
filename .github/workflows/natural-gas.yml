@@ -1,0 +1,32 @@
+name: Henry Hub history
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 12,21 * * *'
+  push:
+    paths:
+      - scripts/update_natural_gas.py
+      - .github/workflows/natural-gas.yml
+permissions:
+  contents: write
+concurrency:
+  group: natural-gas-history
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_natural_gas.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/natural-gas-history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Henry Hub spot history"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
