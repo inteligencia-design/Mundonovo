@@ -23,7 +23,7 @@ document.querySelector('#logout').onclick=async()=>{try{const r=await api('logou
  document.querySelector('nav').hidden=false;
  if(response.status===403){notice.textContent='Sua conta não tem acesso a este módulo.';return}
  if(!response.ok)throw Error();
- import('./assets/js/portal-alertas-v1.js?v=983359b').then(({startAlerts}) => startAlerts()).catch(() => {});
+ import('./assets/js/portal-alertas-v1.js?v=a606e33').then(({startAlerts}) => startAlerts()).catch(() => {});
  let {html}=await response.json();
  if(screen==='refineries'){
   const catalog=await api('refinery-catalog');if(!catalog.ok)throw Error();
