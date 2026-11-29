@@ -41,7 +41,7 @@ Deno.serve(async request => {
     return empty(400);
   }
 
-  if (body?.action !== "validate" && body?.action !== "logout") return empty(501);
+  if (body?.action !== "validate" && body?.action !== "logout" && body?.action !== "refinery-catalog") return empty(501);
   const match = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(request.headers.get("Authorization") ?? "");
   if (!match) return empty(401);
 
@@ -55,7 +55,7 @@ Deno.serve(async request => {
 
     const { data: entry, error } = await registry.rpc("portal_v7_authorize_module", {
       p_digest: tokenDigest,
-      p_module: "portal",
+      p_module: body.action === "refinery-catalog" ? "refineries" : "portal",
     }).maybeSingle();
     if (error) return empty(503);
     if (!entry) return empty(401);
@@ -66,7 +66,12 @@ Deno.serve(async request => {
       p_session_id: entry.auth_session_id,
     });
     if (result.error) return empty(503);
-    return empty(result.data === true ? 204 : 401);
+    if (result.data !== true) return empty(401);
+    if (body.action === "validate") return empty(204);
+
+    const catalog = await registry.rpc("portal_v7_read_refinery_catalog");
+    if (catalog.error || !catalog.data) return empty(503);
+    return Response.json(catalog.data, { headers });
   } catch {
     return empty(503);
   }
