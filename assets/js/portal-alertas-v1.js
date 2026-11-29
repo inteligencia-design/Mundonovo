@@ -26,10 +26,13 @@ export function startAlerts() {
   box.id = 'mn-alert-slot';
   box.hidden = true;
   box.setAttribute('aria-live', 'polite');
-  box.style.cssText = 'position:fixed;top:0;right:0;z-index:2147483000;width:min(273px,calc(100vw - 8px));height:101px;max-height:100dvh;overflow:hidden;box-sizing:border-box;isolation:isolate';
+  box.style.cssText = 'position:fixed;top:0;right:0;z-index:2147483000;width:min(273px,calc(100vw - 8px));height:101px;max-height:100dvh;overflow:visible;box-sizing:border-box;isolation:isolate';
+  const alertStyle = document.createElement('style');
+  alertStyle.textContent = '#mn-alert-slot:hover > *, #mn-alert-slot > a:focus-visible {border-color:#f4d575!important;box-shadow:inset 0 0 18px rgba(212,175,55,.45), 0 5px 18px rgba(212,175,55,.45);}' ;
+  document.head.append(alertStyle);
   document.body.append(box);
   const queue = [];
-  const cardStyle = 'position:absolute;inset:0;width:100%;height:100%;min-width:0;box-sizing:border-box;background:#080808;color:white;border:1px solid #806a32;border-radius:0 0 0 6px;padding:0;margin:0;overflow:hidden;';
+  const cardStyle = 'position:absolute;inset:0;width:100%;height:100%;min-width:0;box-sizing:border-box;background:#080808;color:white;border:2px solid #D4AF37;border-radius:14px;padding:0;margin:0;overflow:hidden;transition:box-shadow .22s ease,border-color .22s ease;';
   let active = false;
   function showNext() {
     if (active || !queue.length || document.hidden) return;
