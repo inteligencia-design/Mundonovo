@@ -41,7 +41,7 @@ Deno.serve(async request => {
     return empty(400);
   }
 
-  if (body?.action !== "validate" && body?.action !== "logout" && body?.action !== "refinery-catalog" && body?.action !== "exchange-mfa") return empty(501);
+  if (body?.action !== "validate" && body?.action !== "logout" && body?.action !== "refinery-catalog" && body?.action !== "exchange-mfa" && body?.action !== "menu") return empty(501);
   if (body.action === "exchange-mfa") {
     if (body.issuer !== "contracts" && body.issuer !== "pricing") return empty(400);
     const accessToken = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/
@@ -109,6 +109,16 @@ Deno.serve(async request => {
     if (result.error) return empty(503);
     if (result.data !== true) return empty(401);
     if (body.action === "validate") return empty(204);
+    if (body.action === "menu") {
+      const access = await registry.rpc("portal_v7_authorize_module", {
+        p_digest: tokenDigest,
+        p_module: "refineries",
+      }).maybeSingle();
+      if (access.error) return empty(503);
+      return Response.json({
+        modules: access.data ? [{ id: "refineries", title: "Inteligência de Refinarias" }] : [],
+      }, { headers });
+    }
 
     const catalog = await registry.rpc("portal_v7_read_refinery_catalog");
     if (catalog.error || !catalog.data) return empty(503);
