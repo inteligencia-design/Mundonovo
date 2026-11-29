@@ -58,8 +58,10 @@ export function startAlerts() {
   }
 
   function dollarWidget(slot) {
+    document.querySelector('[data-mn-dollar-widget]')?.remove();
     const card = document.createElement('div');
-    card.style.cssText = 'background:#050505;border:1px solid #51452e;border-radius:4px;padding:6px;margin:4px;min-height:78px;overflow:hidden';
+    card.dataset.mnDollarWidget = 'true';
+    card.style.cssText = 'position:fixed;top:0;right:0;z-index:2147483000;width:min(390px,100vw);box-sizing:border-box;background:#050505;border:1px solid #51452e;border-radius:0 0 0 6px;padding:6px;margin:0;min-height:78px;overflow:hidden';
     const container = document.createElement('div');
     container.className = 'tradingview-widget-container';
     container.style.cssText = 'width:100%;height:64px';
@@ -87,11 +89,11 @@ export function startAlerts() {
     });
     container.append(script);
     card.append(container);
-    box.append(card);
+    document.body.append(card);
     window.dispatchEvent(new CustomEvent('mundonovo:dolar', {
       detail:{pair:'FX_IDC:USDBRL',scheduledSlot:slot,source:'TradingView ticker tape'}
     }));
-    setTimeout(() => card.remove(), 60000);
+    setTimeout(() => card.remove(), 30000);
   }
 
   function quote() {
