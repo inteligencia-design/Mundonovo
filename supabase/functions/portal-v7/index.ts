@@ -1,0 +1,73 @@
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+
+const options = { auth: { persistSession: false, autoRefreshToken: false } };
+const origin = "https://inteligencia-design.github.io";
+const headers = {
+  "Access-Control-Allow-Origin": origin,
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "authorization, content-type",
+  "Cache-Control": "no-store",
+  "Vary": "Origin",
+};
+
+function issuerClient(issuer: "contracts" | "pricing") {
+  const url = issuer === "contracts"
+    ? Deno.env.get("SUPABASE_URL")
+    : "https://hkalmvrygmkkxkuiplkz.supabase.co";
+  const key = Deno.env.get(issuer === "contracts"
+    ? "SUPABASE_SERVICE_ROLE_KEY"
+    : "PORTAL_V7_PRICING_SERVICE_KEY");
+  if (!url || !key) throw new Error("Issuer configuration missing");
+  return createClient(url, key, options);
+}
+
+function empty(status: number) {
+  return new Response(null, { status, headers });
+}
+
+async function digest(token: string) {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+Deno.serve(async request => {
+  if (request.headers.get("Origin") !== origin) return empty(403);
+  if (request.method === "OPTIONS") return empty(204);
+  if (request.method !== "POST") return empty(405);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return empty(400);
+  }
+
+  if (body?.action !== "validate" && body?.action !== "logout") return empty(501);
+  const match = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(request.headers.get("Authorization") ?? "");
+  if (!match) return empty(401);
+
+  try {
+    const tokenDigest = await digest(match[1]);
+    const registry = issuerClient("contracts");
+    if (body.action === "logout") {
+      const { error } = await registry.rpc("portal_v7_revoke_session", { p_digest: tokenDigest });
+      return empty(error ? 503 : 204);
+    }
+
+    const { data: entry, error } = await registry.rpc("portal_v7_authorize_module", {
+      p_digest: tokenDigest,
+      p_module: "portal",
+    }).maybeSingle();
+    if (error) return empty(503);
+    if (!entry) return empty(401);
+    if (entry.issuer !== "contracts" && entry.issuer !== "pricing") return empty(503);
+
+    const result = await issuerClient(entry.issuer).rpc("portal_v7_verify_issuer_session", {
+      p_user_id: entry.user_id,
+      p_session_id: entry.auth_session_id,
+    });
+    if (result.error) return empty(503);
+    return empty(result.data === true ? 204 : 401);
+  } catch {
+    return empty(503);
+  }
+});
