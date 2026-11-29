@@ -60,7 +60,8 @@ def worldbank(ind,label,unit):
     return out
 def focus(ind,unit):
     year=today.year+1
-    q=urllib.parse.urlencode({"$filter":f"Indicador eq '{ind}' and DataReferencia eq '{year}' and baseCalculo eq 0","$orderby":"Data desc","$top":300,"$format":"json","$select":"Data,Mediana"})
+    q=urllib.parse.urlencode({"$filter":f"Indicador eq '{ind}' and DataReferencia eq '{year}' and baseCalculo eq 0","$orderby":"Data desc","$top":300,"$format":"json","$select":"Data,Mediana"},
+                             quote_via=urllib.parse.quote, safe="$,")
     url="https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?"+q
     rows=json.loads(get(url))["value"]
     # Última observação disponível de cada mês, não média mensal
@@ -69,7 +70,10 @@ def focus(ind,unit):
         if r["Mediana"] is not None:p[r["Data"][:7]]=r["Mediana"]
     return [pack("focus_"+ind+"_"+str(year),"Focus · "+ind+" "+str(year),"BCB · expectativas de mercado","https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado",unit,"mensal",list(p.items()),{"note":"Mediana das expectativas para "+str(year)+" na última coleta disponível do mês. Projeção, não valor observado.","license":"ODbL"})]
 def bcb(code,label,unit):
-    url=f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados/ultimos/24?formato=json"
+    first_month = (today.replace(day=1) - dt.timedelta(days=800)).replace(day=1)
+    query = urllib.parse.urlencode({"formato": "json", "dataInicial": first_month.strftime("%d/%m/%Y"),
+                                    "dataFinal": today.strftime("%d/%m/%Y")}, safe="/")
+    url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?{query}"
     rows=json.loads(get(url))
     return [pack("bcb_"+str(code),label,"BCB · SGS",f"https://dadosabertos.bcb.gov.br/dataset/{code}",unit,"mensal",[(dt.datetime.strptime(r["data"],"%d/%m/%Y").strftime("%Y-%m"),r["valor"]) for r in rows])]
 jobs={"BIS":bis,"OCDE":oecd,
