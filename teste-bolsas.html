@@ -13,10 +13,27 @@
 #mn-economic small { color:#ccc; font-size:11px; line-height:1.2 }
 #mn-economic .econ-plot { width:100%; height:32px; min-width:0 }
 #mn-economic .econ-band { display:grid; grid-template-columns:clamp(90px,12vw,148px) minmax(0,1fr); gap:12px; border:1px solid #66532a; border-radius:12px; padding:3px 12px; background:#000 }
-#mn-economic #economic-title { display:grid; place-items:center; text-align:center; border-right:1px solid #66532a; margin:0; padding:3px 8px; font-size:12px; line-height:1.35; letter-spacing:.04em; text-transform:uppercase }
+#mn-economic .econ-band > h2 { display:grid; place-items:center; text-align:center; border-right:1px solid #66532a; margin:0; padding:3px 8px; font-size:12px; line-height:1.35; letter-spacing:.04em; text-transform:uppercase }
 @media(max-width:600px) {
   #mn-economic .econ-band { grid-template-columns:82px minmax(0,1fr); gap:6px; padding:3px 6px }
-  #mn-economic #economic-title { font-size:10px; padding:6px 3px; letter-spacing:0 }
+  #mn-economic .econ-band > h2 { font-size:10px; padding:6px 3px; letter-spacing:0 }
+}
+#mn-economic .bc-band { margin-top:6px }
+#mn-economic .bc-groups { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:8px; padding-bottom:3px }
+#mn-economic .bc-groups section { min-width:0 }
+#mn-economic .bc-groups h3 { margin:3px 0 5px; font-size:12px }
+#mn-economic #mn-focus { grid-template-columns:repeat(4,minmax(0,1fr)) }
+#mn-economic #mn-sgs { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#mn-economic .bc-groups li { grid-template-columns:minmax(0,1fr); padding:7px 10px; gap:3px }
+#mn-economic .bc-groups .econ-plot { height:40px }
+@media(max-width:1180px) {
+  #mn-economic .bc-groups { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:850px) {
+  #mn-economic #mn-focus { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:540px) {
+  #mn-economic #mn-focus,#mn-economic #mn-sgs { grid-template-columns:minmax(0,1fr) }
 }
 #mn-economic .econ-window { overflow:hidden; min-width:0; container-type:inline-size }
 #mn-economic .econ-track { display:flex; width:max-content; animation:econ-slide 180s linear infinite }
@@ -42,11 +59,15 @@
 <div class="econ-window"><div class="econ-track">
 <ul></ul><ul aria-hidden="true"></ul>
 </div></div></div>
-<h2>Banco Central do Brasil</h2>
+<section class="econ-band bc-band" aria-labelledby="bc-title">
+<h2 id="bc-title">Banco Central do Brasil</h2>
+<div class="bc-groups"><section aria-labelledby="mn-focus-title">
 <h3 id="mn-focus-title">Projeções do Focus</h3>
 <ul id="mn-focus" aria-labelledby="mn-focus-title"></ul>
+</section><section aria-labelledby="mn-sgs-title">
 <h3 id="mn-sgs-title">Indicadores observados</h3>
 <ul id="mn-sgs" aria-labelledby="mn-sgs-title"></ul>
+</section></div></section>
 <p role="status">Carregando indicadores…</p>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" defer></script>
