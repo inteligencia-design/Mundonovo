@@ -809,7 +809,7 @@ for(const spec of [{name:'Óleo de palma · FCPO',file:'cpo-history.json',unit:'
 </script><section id="usda-physical-oil" style="margin:16px 0;padding:18px;border:1px solid #D4AF37;border-radius:14px;background:#080808;color:#fff"><div style="color:#B6FF00;font-weight:800;font-size:12px;letter-spacing:.08em">USDA · MERCADO FÍSICO SEMANAL</div><h3 style="color:#fff;margin:8px 0">Óleo de soja — Illinois, EUA</h3><div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><strong id="usda-oil-price" style="font-size:30px;color:#fff">—</strong><span>US¢/lb</span><strong id="usda-oil-change">—</strong></div><p id="usda-oil-date" style="font-size:12px;color:#ccc">Aguardando primeira coleta.</p><p style="font-size:11px;color:#bbb">Variação semanal calculada pela Mundo Novo Trade. Não representa futuros CBOT. <a href="https://mymarketnews.ams.usda.gov/" target="_blank" rel="noopener noreferrer" style="color:#D4AF37">Fonte: USDA AMS Market News · relatório 3618</a></p></section><script>(async()=>{try{const res=await fetch('data/usda-soybean-oil.json',{cache:'no-store'});if(!res.ok)return;const d=await res.json();const h=d.history;if(!Array.isArray(h)||!h.length)return;const q=h[h.length-1],prev=h[h.length-2];const fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});if(!Number.isFinite(q.price)||q.price<=0)return;document.getElementById('usda-oil-price').textContent=fmt.format(q.price);document.getElementById('usda-oil-date').textContent='Semana encerrada em '+q.period_end.split('-').reverse().join('/')+' · Atualização semanal';if(prev&&Number.isFinite(prev.price)&&prev.price>0&&Math.round((Date.parse(q.period_end)-Date.parse(prev.period_end))/86400000)===7){const p=(q.price/prev.price-1)*100;const n=document.getElementById('usda-oil-change');n.textContent=(p>0?'+':'')+fmt.format(p)+'% vs. semana anterior';n.style.color=p>0?'#B6FF00':p<0?'#FF4545':'#ccc';}}catch(e){}})();</script><div id="tg15" class="tg15" aria-label="Terminal executivo de cotações">
 <div class="tg15-grid" id="tg15-grid" aria-live="polite"></div>
 <section class="tg15-panel" aria-label="Gráfico histórico"><h3 class="tg15-heading">EVOLUÇÃO HISTÓRICA</h3>
-<div class="tg15-controls"><label for="tg15-asset" class="tg15-caption">ATIVO</label><select id="tg15-asset"></select><button type="button" data-days="7" aria-pressed="false">7 DIAS</button><button type="button" data-days="30" aria-pressed="true">30 DIAS</button><button type="button" data-days="90" aria-pressed="false">90 DIAS</button></div>
+<div class="tg15-controls"><label for="tg15-asset" class="tg15-caption">ATIVO</label><select id="tg15-asset"></select><button type="button" data-days="7" aria-pressed="false">7 DIAS</button><button type="button" data-days="30" aria-pressed="true">30 DIAS</button><button type="button" data-days="90" aria-pressed="false">90 DIAS</button><button type="button" data-days="365" aria-pressed="false">12 MESES</button></div>
 <svg id="tg15-chart" class="tg15-chart" viewBox="0 0 800 260" role="img" aria-label="Gráfico histórico de preços"></svg><div class="tg15-caption" id="tg15-chart-caption">CARREGANDO HISTÓRICOS VERIFICADOS...</div></section>
 <section class="tg15-panel" aria-label="Tabela executiva" hidden style="display:none!important"><h3 class="tg15-heading">COMPARATIVO DE COTAÇÕES</h3><div class="tg15-table-wrap"><table class="tg15-table"><thead><tr><th>ATIVO</th><th>ÚLTIMO PREÇO</th><th>ANTERIOR</th><th>VARIAÇÃO</th><th>DATA</th><th>FONTE</th><th>STATUS</th></tr></thead><tbody id="tg15-table-body"></tbody></table></div><button class="tg15-export" type="button" id="tg15-export">EXPORTAR CSV PARA EXCEL / POWER BI</button><p class="tg15-caption">ÚLTIMAS OBSERVAÇÕES DAS MESMAS FONTES DOS GRÁFICOS. TRADINGVIEW EXIBIDO VIA WIDGET; VALORES DO WIDGET NÃO INCLUÍDOS NO CSV. VARIAÇÕES APENAS ENTRE OBSERVAÇÕES COMPARÁVEIS.</p></section></div><section id="palm-oil-market-intelligence" aria-labelledby="palm-intel-title"><style>
 #palm-oil-market-intelligence{margin:24px 0;padding:clamp(16px,3vw,32px);border:1px solid #D4AF37;border-radius:14px;background:#080808;color:#fff}
@@ -1750,12 +1750,17 @@ observer.observe(source,{childList:true,subtree:true,characterData:true});render
 {id:"usdbrl",label:"USD/BRL",source:"TRADINGVIEW",unit:"BRL/USD",tv:"FX_IDC:USDBRL"},
 {id:"usdmyr",label:"USD/MYR",source:"BANK NEGARA MALAYSIA",unit:"MYR/USD"},
 {id:"wti",label:"PETRÓLEO WTI · EUA",source:"EIA/FRED · SPOT",unit:"USD/barril"},
-{id:"soyb",label:"SOJA · ETF SOYB",source:"TRADINGVIEW",unit:"USD/cota",tv:"AMEX:SOYB"}];
+{id:"soyb",label:"SOJA · ETF SOYB",source:"TRADINGVIEW",unit:"USD/cota",tv:"AMEX:SOYB"},
+{id:"peanutoil",label:"ÓLEO DE AMENDOIM",source:"BANCO MUNDIAL · MENSAL",unit:"USD/t"},
+{id:"peanut",label:"AMENDOIM EM GRÃO · CHINA",source:"TRADINGVIEW · ZCE",unit:"CNY/t",tv:"ZCE:PK1!"},
+{id:"soybr",label:"SOJA BRASILEIRA · MARINGÁ/PR",source:"DERAL · HISTÓRICO PARCIAL",unit:"R$/saca 60 kg"},
+{id:"ipca",label:"INFLAÇÃO BRASILEIRA · IPCA 12M",source:"BCB/IBGE · MENSAL",unit:"%"},
+{id:"brent",label:"PETRÓLEO BRENT · SPOT",source:"EIA/FRED",unit:"USD/barril"}];
  const state={series:{},days:30,selected:"cpo"};
  const grid=document.getElementById("tg15-grid"),body=document.getElementById("tg15-table-body"),select=document.getElementById("tg15-asset");
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const num=v=>Number.isFinite(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:4}):"—";
- const valid=v=>Number.isFinite(Number(v))&&Number(v)>0;
+ const valid=v=>v!==null&&v!==""&&Number.isFinite(Number(v))&&Number(v)>0;
  const dateBR=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d))?String(d).slice(8,10)+"/"+String(d).slice(5,7)+"/"+String(d).slice(0,4):"—";
  const textOf=(el,selector)=>el.querySelector(selector)?.textContent?.trim()||"";
  function sourceRows(){return [...document.querySelectorAll("#quotes .item")]}
@@ -1792,7 +1797,7 @@ observer.observe(source,{childList:true,subtree:true,characterData:true});render
    svg.style.display="none";
    if(!tv){tv=document.createElement("div");tv.id="tg15-history-tv";svg.after(tv)}
    tv.style.display="block";
-   const range={7:"1w",30:"1m",90:"3m"}[state.days]||"3m";
+   const range={7:"1w",30:"1m",90:"3m",365:"12m"}[state.days]||"3m";
    const key=def.tv+"|"+range;
    if(tv.dataset.key!==key){
     tv.dataset.key=key;tv.replaceChildren();
@@ -1804,7 +1809,7 @@ observer.observe(source,{childList:true,subtree:true,characterData:true});render
     script.textContent=JSON.stringify({symbols:[[def.label,def.tv]],dateRanges:[range+"|"+(state.days===7?"60":"1D")],width:"100%",height:"100%",autosize:true,locale:"br",colorTheme:"dark",backgroundColor:"#121212",isTransparent:false,chartType:"line",lineColor:"#D4AF37",showVolume:false,showMA:false,hideDateRanges:true,scalePosition:"right",scaleMode:"Normal"});
     w.append(inner,credit,script);tv.append(w);
    }
-   caption.textContent="TRADINGVIEW · "+(state.days===7?"1 SEMANA":state.days===30?"1 MÊS":"3 MESES")+" · HISTÓRICO EXIBIDO PELO FORNECEDOR · REGRESSÃO INDISPONÍVEL NO WIDGET";return;
+   caption.textContent="TRADINGVIEW · "+(state.days===7?"1 SEMANA":state.days===30?"1 MÊS":state.days===365?"12 MESES":"3 MESES")+" · HISTÓRICO EXIBIDO PELO FORNECEDOR · REGRESSÃO INDISPONÍVEL NO WIDGET";return;
   }
   if(tv)tv.style.display="none";svg.style.display="";host.style.display="none";
   if(window.echarts&&a.length){
@@ -1831,13 +1836,13 @@ observer.observe(source,{childList:true,subtree:true,characterData:true});render
   caption.textContent=def.source+" · "+a.length+" OBSERVAÇÕES · INICIAL "+num(a[0].value)+" · FINAL "+num(a.at(-1).value)+" "+def.unit+" · VARIAÇÃO "+(c>0?"+":"")+num(c)+"%"+trendNote;
  }
  select.innerHTML=defs.map(d=>'<option value="'+d.id+'">'+esc(d.label)+'</option>').join("");
- select.addEventListener("change",()=>{state.selected=select.value;renderChart()});
+ select.addEventListener("change",()=>{state.selected=select.value;if(["ipca","peanutoil"].includes(state.selected)){state.days=365;document.querySelectorAll("#tg15 .tg15-controls button[data-days]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.days==="365")))}renderChart()});
  document.querySelectorAll("#tg15 .tg15-controls button[data-days]").forEach(btn=>btn.addEventListener("click",()=>{
   state.days=Number(btn.dataset.days);document.querySelectorAll("#tg15 .tg15-controls button[data-days]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));renderChart();
  }));
  async function load(path,id,extract){
   try{const response=await fetch(path,{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();
-   state.series[id]=extract(data).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&valid(p.value)).sort((a,b)=>a.date.localeCompare(b.date)).filter((p,i,a)=>i===0||p.date!==a[i-1].date);
+   state.series[id]=extract(data).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&(id==="ipca"?Number.isFinite(p.value):valid(p.value))).sort((a,b)=>a.date.localeCompare(b.date)).filter((p,i,a)=>i===0||p.date!==a[i-1].date);
   }catch(e){state.series[id]=[];}draw();
  }
  const observe=new MutationObserver(()=>draw());const quotes=document.getElementById("quotes");observe.observe(quotes,{subtree:true,childList:true,characterData:true});
@@ -1856,6 +1861,10 @@ observer.observe(source,{childList:true,subtree:true,characterData:true});render
  load("data/usd-brl-open-history.json","usdbrl",d=>d.history);
  load("data/usd-myr-open-history.json","usdmyr",d=>d.history);
  load("data/wti-open-history.json","wti",d=>d.history);
+ load("data/peanut-oil-history.json","peanutoil",d=>d.history);
+ load("data/brent-history.json","brent",d=>(d.history||d.observations||d.last_three||[]).map(x=>({date:x.date,value:Number(x.value??x.price??x.close)})));
+ state.series.soybr=[{date:"2026-11-26",value:144},{date:"2026-11-27",value:140}];draw();
+ load("https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/12?formato=json","ipca",d=>d.map(x=>({date:x.data.split("/").reverse().join("-"),value:Number(x.valor)})));
 })();
 </script><script>
 (()=>{const nodes=document.querySelectorAll('.market-directory .market-quote-change');if(!nodes.length)return;const fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});async function refresh(){try{const res=await fetch('data/global-market-ticker.json',{cache:'no-store'});if(!res.ok)return;const data=await res.json();for(const node of nodes){const q=data.quotes?.find(x=>x.id===node.dataset.market);if(!q||!Number.isFinite(q.price)||q.price<=0||!Number.isFinite(q.previous_close)||q.previous_close<=0||!q.source||!q.as_of||!Number.isFinite(Date.parse(q.as_of)))continue;const p=(q.price/q.previous_close-1)*100;node.textContent=(p>0?'+':'')+fmt.format(p)+'%';node.classList.toggle('up',p>0);node.classList.toggle('down',p<0);node.closest('a').querySelector('.market-quote-value').textContent=fmt.format(q.price);node.closest('a').title=q.source+' | Referência: '+q.as_of+' | Atualização em tempo real não confirmada';}}catch(e){}}refresh();setInterval(refresh,300000)})();
