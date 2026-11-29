@@ -23,12 +23,12 @@ function dollarSlot(now) {
 export function startAlerts() {
   const box = document.createElement('aside');
   box.setAttribute('aria-live', 'polite');
-  box.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:1000;max-width:min(380px,90vw);max-height:35vh;overflow:auto';
+  box.style.cssText = 'position:fixed;top:0;right:0;z-index:2147483000;width:min(273px,70vw);max-height:100dvh;overflow:auto;display:grid;align-content:start';
   document.body.append(box);
   function announce(type, detail, message) {
     window.dispatchEvent(new CustomEvent('mundonovo:' + type, {detail}));
     const card = document.createElement('div');
-    card.style.cssText = 'background:#111;color:#fff;border:1px solid #d4af37;border-radius:6px;padding:10px;margin:4px;font:14px system-ui';
+    card.style.cssText = 'background:#111;color:#fff;border:1px solid #d4af37;border-radius:6px;padding:10px;margin:0;font:14px system-ui;zoom:.9;overflow-wrap:anywhere';
     card.textContent = message;
     box.append(card);
     setTimeout(() => card.remove(), 30000);
@@ -61,7 +61,7 @@ export function startAlerts() {
     document.querySelector('[data-mn-dollar-widget]')?.remove();
     const card = document.createElement('div');
     card.dataset.mnDollarWidget = 'true';
-    card.style.cssText = 'position:fixed;top:0;right:0;z-index:2147483000;width:min(390px,100vw);box-sizing:border-box;background:#050505;border:1px solid #51452e;border-radius:0 0 0 6px;padding:6px;margin:0;min-height:78px;overflow:hidden';
+    card.style.cssText = 'zoom:.9;min-width:0;box-sizing:border-box;background:#050505;border:1px solid #51452e;border-radius:0 0 0 6px;padding:6px;margin:0;min-height:78px;overflow:hidden';
     const container = document.createElement('div');
     container.className = 'tradingview-widget-container';
     container.style.cssText = 'width:100%;height:auto';
@@ -87,7 +87,7 @@ export function startAlerts() {
     });
     container.append(script);
     card.append(container);
-    document.body.append(card);
+    box.prepend(card);
     window.dispatchEvent(new CustomEvent('mundonovo:dolar', {
       detail:{pair:'FX_IDC:USDBRL',scheduledSlot:slot,source:'TradingView Single Ticker'}
     }));
@@ -107,6 +107,9 @@ export function startAlerts() {
     dollarWidget('teste-manual');
   }
 
+  if (new URLSearchParams(location.search).get('testeNoticia') === '1') {
+    announce('previa-noticia', {}, 'Prévia · Notícia de alta prioridade');
+  }
   news(); quote();
   setInterval(news, minute);
   setInterval(quote, 10000);
