@@ -23,7 +23,7 @@ document.querySelector('#logout').onclick=async()=>{try{const r=await api('logou
  document.querySelector('nav').hidden=false;
  if(response.status===403){notice.textContent='Sua conta não tem acesso a este módulo.';return}
  if(!response.ok)throw Error();
- import('./assets/js/portal-alertas-v1.js?v=d4c3024').then(({startAlerts}) => startAlerts()).catch(() => {});
+ import('./assets/js/portal-alertas-v1.js?v=983359b').then(({startAlerts}) => startAlerts()).catch(() => {});
  let {html}=await response.json();
  if(screen==='refineries'){
   const catalog=await api('refinery-catalog');if(!catalog.ok)throw Error();
@@ -36,6 +36,38 @@ document.querySelector('#logout').onclick=async()=>{try{const r=await api('logou
  const frame=document.createElement('iframe');frame.title='Portal Mundo Novo';
  const operational=['contracts','curve','calculator'].includes(screen);
  frame.setAttribute('sandbox','allow-scripts allow-forms allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin');
+ const articleId = q.get('noticia');
+ if (screen === 'news' && articleId) {
+   frame.addEventListener('load', async () => {
+     const page = frame.contentDocument;
+     if (!page?.body) return;
+     const article = page.createElement('article');
+     article.style.cssText = 'background:#15120b;color:#fff;border:1px solid #806a32;padding:16px;margin:12px;font:16px/1.4 system-ui';
+     article.tabIndex = -1;
+     page.body.prepend(article);
+     try {
+       const result = await fetch('./data/market-news.json', {cache:'no-cache'});
+       if (!result.ok) throw Error();
+       const item = (await result.json()).news.find(n => String(n.id) === articleId);
+       if (!item) { article.textContent = 'Esta notícia já saiu da coleta atual do Radar.'; return; }
+       const heading = page.createElement('h2');
+       heading.textContent = item.title_pt || item.title_original;
+       article.append(heading);
+       if (item.summary_pt || item.summary_original) {
+         const summary = page.createElement('p');
+         summary.textContent = item.summary_pt || item.summary_original;
+         article.append(summary);
+       }
+       if (item.url?.startsWith('https://') || item.url?.startsWith('http://')) {
+         const source = page.createElement('a');
+         source.href = item.url; source.target = '_blank'; source.rel = 'noopener noreferrer';
+         source.textContent = 'Ler na fonte · ' + (item.source || 'Publicação original');
+         article.append(source);
+       }
+       article.focus(); article.scrollIntoView({block:'start'});
+     } catch { article.textContent = 'Não foi possível carregar esta notícia. Atualize para tentar novamente.'; }
+   }, {once:true});
+ }
  const bridge=doc.createElement('script');
  bridge.textContent=(screen==='home'?'document.addEventListener(\"click\",e=>{if(e.target.closest(\"#mn-logout\"))parent.postMessage({mnLogout:true},'+JSON.stringify(location.origin)+')},true);':'')+'const mnPageSearch='+JSON.stringify(location.search)+';document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;const raw=a.getAttribute("href");if(raw.startsWith("#"))return;const u=new URL(raw,document.baseURI);if(!u.href.startsWith('+JSON.stringify(base)+'))return;const file=u.pathname.split("/").pop();const routes='+JSON.stringify(paths)+';const p=routes[file]||((!file||file==="index.html")?(u.searchParams.get("page")||"home"):null);if(p){e.preventDefault();parent.postMessage({mnNavigate:p},'+JSON.stringify(location.origin)+')}},true);';
  doc.head.insertBefore(bridge,baseTag.nextSibling);
