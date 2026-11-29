@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://hdsjwbgnlfqgnlidthrc.supabase.co; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Mundo Novo Global Intelligence | Homologação V7</title>
+  <style>
+    body { background: #08090d; color: #fff; font: 1rem system-ui, sans-serif; margin: 0; }
+    main { width: min(24rem, calc(100% - 2rem)); margin: 10vh auto 2rem; }
+    h1, a { color: #D4AF37; }
+    fieldset { border: 0; margin: 0; padding: 0; }
+    label, input { display: block; }
+    label { margin: .8rem 0 .35rem; }
+    input, button { font: inherit; color: inherit; background: transparent; border: 1px solid #95A2AA; padding: .65rem; }
+    input { width: 100%; box-sizing: border-box; }
+    button { margin: .75rem 0; cursor: pointer; }
+    button:hover, button:focus-visible { background: #D4AF37; color: #08090d; }
+  </style>
+  <script type="module" src="./assets/js/homologacao-login-v7.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Mundo Novo Global Intelligence</h1>
+    <p>Homologação de acesso com uma conta de Contratos que já usa Google Authenticator.</p>
+    <form id="sign-in" method="post">
+      <fieldset data-login-credentials>
+        <label for="login">E-mail ou nome de usuário</label>
+        <input id="login" name="login" autocomplete="username" maxlength="254" required>
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="1024" required>
+      </fieldset>
+      <fieldset data-login-verification hidden disabled>
+        <label for="authenticator-code">Código do Google Authenticator</label>
+        <input id="authenticator-code" name="authenticatorCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        <button type="button" data-login-back>Voltar</button>
+      </fieldset>
+      <button type="submit">CONTINUAR</button>
+      <p data-login-status role="status"></p>
+    </form>
+    <section id="signed-in" hidden>
+      <p><a href="./refinarias.html">Abrir Refinarias</a></p>
+      <button id="sign-out" type="button">Sair</button>
+    </section>
+    <p id="session-status" role="status"></p>
+  </main>
+</body>
+</html>
