@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-29T02:18:27.446620+00:00",
+  "checked_at": "2026-11-29T02:24:25.192534+00:00",
   "series": {
     "rate_BR": {
       "label": "Taxa básica · Brasil",
@@ -4507,6 +4507,500 @@
           "value": 5.65126348016491
         }
       ]
+    },
+    "focus_Câmbio_2027": {
+      "label": "Focus · Câmbio 2027",
+      "source": "BCB · expectativas de mercado",
+      "source_url": "https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado",
+      "unit": "BRL/USD",
+      "frequency": "mensal",
+      "history": [
+        {
+          "date": "2025-09",
+          "value": 5.58
+        },
+        {
+          "date": "2025-10",
+          "value": 5.5
+        },
+        {
+          "date": "2025-11",
+          "value": 5.5
+        },
+        {
+          "date": "2025-12",
+          "value": 5.5
+        },
+        {
+          "date": "2026-01",
+          "value": 5.5
+        },
+        {
+          "date": "2026-02",
+          "value": 5.5
+        },
+        {
+          "date": "2026-03",
+          "value": 5.45
+        },
+        {
+          "date": "2026-04",
+          "value": 5.3
+        },
+        {
+          "date": "2026-05",
+          "value": 5.25
+        },
+        {
+          "date": "2026-06",
+          "value": 5.3
+        },
+        {
+          "date": "2026-07",
+          "value": 5.28
+        },
+        {
+          "date": "2026-08",
+          "value": 5.3
+        },
+        {
+          "date": "2026-09",
+          "value": 5.28
+        },
+        {
+          "date": "2026-10",
+          "value": 5.4
+        },
+        {
+          "date": "2026-11",
+          "value": 5.5
+        }
+      ],
+      "note": "Mediana das expectativas para 2027 na última coleta disponível do mês. Projeção, não valor observado.",
+      "license": "ODbL"
+    },
+    "focus_Selic_2027": {
+      "label": "Focus · Selic 2027",
+      "source": "BCB · expectativas de mercado",
+      "source_url": "https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado",
+      "unit": "% a.a.",
+      "frequency": "mensal",
+      "history": [
+        {
+          "date": "2025-09",
+          "value": 10.5
+        },
+        {
+          "date": "2025-10",
+          "value": 10.5
+        },
+        {
+          "date": "2025-11",
+          "value": 10.5
+        },
+        {
+          "date": "2025-12",
+          "value": 10.5
+        },
+        {
+          "date": "2026-01",
+          "value": 10.5
+        },
+        {
+          "date": "2026-02",
+          "value": 10.5
+        },
+        {
+          "date": "2026-03",
+          "value": 10.5
+        },
+        {
+          "date": "2026-04",
+          "value": 11.0
+        },
+        {
+          "date": "2026-05",
+          "value": 11.25
+        },
+        {
+          "date": "2026-06",
+          "value": 12.0
+        },
+        {
+          "date": "2026-07",
+          "value": 12.0
+        },
+        {
+          "date": "2026-08",
+          "value": 12.0
+        },
+        {
+          "date": "2026-09",
+          "value": 12.0
+        },
+        {
+          "date": "2026-10",
+          "value": 12.5
+        },
+        {
+          "date": "2026-11",
+          "value": 13.0
+        }
+      ],
+      "note": "Mediana das expectativas para 2027 na última coleta disponível do mês. Projeção, não valor observado.",
+      "license": "ODbL"
+    },
+    "focus_PIB Total_2027": {
+      "label": "Focus · PIB Total 2027",
+      "source": "BCB · expectativas de mercado",
+      "source_url": "https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado",
+      "unit": "%",
+      "frequency": "mensal",
+      "history": [
+        {
+          "date": "2025-09",
+          "value": 1.9
+        },
+        {
+          "date": "2025-10",
+          "value": 1.9
+        },
+        {
+          "date": "2025-11",
+          "value": 1.83
+        },
+        {
+          "date": "2025-12",
+          "value": 1.8
+        },
+        {
+          "date": "2026-01",
+          "value": 1.8
+        },
+        {
+          "date": "2026-02",
+          "value": 1.8
+        },
+        {
+          "date": "2026-03",
+          "value": 1.8
+        },
+        {
+          "date": "2026-04",
+          "value": 1.7487
+        },
+        {
+          "date": "2026-05",
+          "value": 1.7
+        },
+        {
+          "date": "2026-06",
+          "value": 1.6895
+        },
+        {
+          "date": "2026-07",
+          "value": 1.5741
+        },
+        {
+          "date": "2026-08",
+          "value": 1.5
+        },
+        {
+          "date": "2026-09",
+          "value": 1.4233
+        },
+        {
+          "date": "2026-10",
+          "value": 1.198
+        },
+        {
+          "date": "2026-11",
+          "value": 0.9995
+        }
+      ],
+      "note": "Mediana das expectativas para 2027 na última coleta disponível do mês. Projeção, não valor observado.",
+      "license": "ODbL"
+    },
+    "focus_IPCA_2027": {
+      "label": "Focus · IPCA 2027",
+      "source": "BCB · expectativas de mercado",
+      "source_url": "https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado",
+      "unit": "%",
+      "frequency": "mensal",
+      "history": [
+        {
+          "date": "2025-09",
+          "value": 3.9
+        },
+        {
+          "date": "2025-10",
+          "value": 3.8
+        },
+        {
+          "date": "2025-11",
+          "value": 3.8
+        },
+        {
+          "date": "2025-12",
+          "value": 3.8
+        },
+        {
+          "date": "2026-01",
+          "value": 3.8
+        },
+        {
+          "date": "2026-02",
+          "value": 3.7863
+        },
+        {
+          "date": "2026-03",
+          "value": 3.8464
+        },
+        {
+          "date": "2026-04",
+          "value": 4.0
+        },
+        {
+          "date": "2026-05",
+          "value": 4.0197
+        },
+        {
+          "date": "2026-06",
+          "value": 4.1714
+        },
+        {
+          "date": "2026-07",
+          "value": 4.2194
+        },
+        {
+          "date": "2026-08",
+          "value": 4.2799
+        },
+        {
+          "date": "2026-09",
+          "value": 4.3007
+        },
+        {
+          "date": "2026-10",
+          "value": 4.7646
+        },
+        {
+          "date": "2026-11",
+          "value": 5.1214
+        }
+      ],
+      "note": "Mediana das expectativas para 2027 na última coleta disponível do mês. Projeção, não valor observado.",
+      "license": "ODbL"
+    },
+    "bcb_4189": {
+      "label": "Selic acumulada no mês anualizada",
+      "source": "BCB · SGS",
+      "source_url": "https://dadosabertos.bcb.gov.br/dataset/4189",
+      "unit": "% a.a.",
+      "frequency": "mensal",
+      "history": [
+        {
+          "date": "2024-12",
+          "value": 11.77
+        },
+        {
+          "date": "2025-01",
+          "value": 12.24
+        },
+        {
+          "date": "2025-02",
+          "value": 13.15
+        },
+        {
+          "date": "2025-03",
+          "value": 13.57
+        },
+        {
+          "date": "2025-04",
+          "value": 14.15
+        },
+        {
+          "date": "2025-05",
+          "value": 14.55
+        },
+        {
+          "date": "2025-06",
+          "value": 14.74
+        },
+        {
+          "date": "2025-07",
+          "value": 14.9
+        },
+        {
+          "date": "2025-08",
+          "value": 14.9
+        },
+        {
+          "date": "2025-09",
+          "value": 14.9
+        },
+        {
+          "date": "2025-10",
+          "value": 14.9
+        },
+        {
+          "date": "2025-11",
+          "value": 14.9
+        },
+        {
+          "date": "2025-12",
+          "value": 14.9
+        },
+        {
+          "date": "2026-01",
+          "value": 14.9
+        },
+        {
+          "date": "2026-02",
+          "value": 14.9
+        },
+        {
+          "date": "2026-03",
+          "value": 14.8
+        },
+        {
+          "date": "2026-04",
+          "value": 14.64
+        },
+        {
+          "date": "2026-05",
+          "value": 14.4
+        },
+        {
+          "date": "2026-06",
+          "value": 14.29
+        },
+        {
+          "date": "2026-07",
+          "value": 14.15
+        },
+        {
+          "date": "2026-08",
+          "value": 13.94
+        },
+        {
+          "date": "2026-09",
+          "value": 13.78
+        },
+        {
+          "date": "2026-10",
+          "value": 13.65
+        },
+        {
+          "date": "2026-11",
+          "value": 13.65
+        }
+      ]
+    },
+    "bcb_24364": {
+      "label": "IBC-Br com ajuste sazonal",
+      "source": "BCB · SGS",
+      "source_url": "https://dadosabertos.bcb.gov.br/dataset/24364",
+      "unit": "índice",
+      "frequency": "mensal",
+      "history": [
+        {
+          "date": "2024-10",
+          "value": 108.31094
+        },
+        {
+          "date": "2024-11",
+          "value": 108.0559
+        },
+        {
+          "date": "2024-12",
+          "value": 107.39754
+        },
+        {
+          "date": "2025-01",
+          "value": 108.05569
+        },
+        {
+          "date": "2025-02",
+          "value": 108.549
+        },
+        {
+          "date": "2025-03",
+          "value": 109.98458
+        },
+        {
+          "date": "2025-04",
+          "value": 109.47447
+        },
+        {
+          "date": "2025-05",
+          "value": 108.84792
+        },
+        {
+          "date": "2025-06",
+          "value": 108.73331
+        },
+        {
+          "date": "2025-07",
+          "value": 108.50375
+        },
+        {
+          "date": "2025-08",
+          "value": 108.79715
+        },
+        {
+          "date": "2025-09",
+          "value": 108.83935
+        },
+        {
+          "date": "2025-10",
+          "value": 108.80648
+        },
+        {
+          "date": "2025-11",
+          "value": 109.30706
+        },
+        {
+          "date": "2025-12",
+          "value": 109.5148
+        },
+        {
+          "date": "2026-01",
+          "value": 110.205
+        },
+        {
+          "date": "2026-02",
+          "value": 110.85559
+        },
+        {
+          "date": "2026-03",
+          "value": 110.64977
+        },
+        {
+          "date": "2026-04",
+          "value": 111.01392
+        },
+        {
+          "date": "2026-05",
+          "value": 111.27562
+        },
+        {
+          "date": "2026-06",
+          "value": 110.31795
+        },
+        {
+          "date": "2026-07",
+          "value": 109.91887
+        },
+        {
+          "date": "2026-08",
+          "value": 110.04903
+        },
+        {
+          "date": "2026-09",
+          "value": 109.77734
+        }
+      ]
     }
   },
   "collectors": {
@@ -4531,28 +5025,28 @@
       "series": 5
     },
     "Focus câmbio": {
-      "state": "error",
-      "detail": "HTTP Error 400: Bad Request"
+      "state": "ok",
+      "series": 1
     },
     "Focus Selic": {
-      "state": "error",
-      "detail": "HTTP Error 400: Bad Request"
+      "state": "ok",
+      "series": 1
     },
     "Focus PIB": {
-      "state": "error",
-      "detail": "HTTP Error 400: Bad Request"
+      "state": "ok",
+      "series": 1
     },
     "Focus IPCA": {
-      "state": "error",
-      "detail": "HTTP Error 400: Bad Request"
+      "state": "ok",
+      "series": 1
     },
     "BCB Selic": {
-      "state": "error",
-      "detail": "HTTP Error 400: Bad Request"
+      "state": "ok",
+      "series": 1
     },
     "BCB IBC-Br": {
-      "state": "error",
-      "detail": "HTTP Error 400: Bad Request"
+      "state": "ok",
+      "series": 1
     }
   },
   "attribution": "Fontes originais por série; rótulos e análises próprias, sem endosso institucional."
