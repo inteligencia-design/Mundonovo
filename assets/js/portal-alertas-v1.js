@@ -100,6 +100,13 @@ export function startAlerts() {
     sessionStorage.setItem('mn.alerts.usd.slot', slot);
     dollarWidget(slot);
   }
+  const testDollarWidget = new URLSearchParams(location.search).get('testeDolar') === '1';
+  if (testDollarWidget && !document.hidden) {
+    const currentSlot = dollarSlot(new Date());
+    if (currentSlot) sessionStorage.setItem('mn.alerts.usd.slot', currentSlot);
+    dollarWidget('teste-manual');
+  }
+
   news(); quote();
   setInterval(news, minute);
   setInterval(quote, 10000);
