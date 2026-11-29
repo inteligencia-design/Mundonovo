@@ -17,7 +17,10 @@ function issuerClient(issuer: "contracts" | "pricing") {
   const key = Deno.env.get(issuer === "contracts"
     ? "SUPABASE_SERVICE_ROLE_KEY"
     : "PORTAL_V7_PRICING_SERVICE_KEY");
-  if (!url || !key) throw new Error("Issuer configuration missing");
+  if (!url || !key) {
+    console.error("portal-v7 issuer configuration missing", issuer);
+    throw new Error("Issuer configuration missing");
+  }
   return createClient(url, key, options);
 }
 
