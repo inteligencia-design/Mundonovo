@@ -57,12 +57,12 @@
     ['rate_US', 'Juros básicos dos EUA', 'Referência para financiamentos em dólar.'],
     ['oecd_LI_CHN', 'Indicador antecedente da China', 'Sinal do ciclo econômico de um comprador de óleos vegetais.'],
     ['oecd_LI_IND', 'Indicador antecedente da Índia', 'Sinal de atividade em um mercado importador de óleo de palma.'],
-    ['wb_NE.IMP.GNFS.KD.ZG_IND', 'Importações da Índia', 'Variação real das compras externas de bens e serviços.'],
-    ['wb_NV.IND.MANF.KD.ZG_MYS', 'Indústria da Malásia', 'Crescimento real da manufatura em uma origem de óleo de palma.'],
-    ['wb_NV.IND.MANF.KD.ZG_IDN', 'Indústria da Indonésia', 'Crescimento real da manufatura em outro grande país produtor.'],
+    ['oecd_CCICP_IND', 'Confiança do consumidor na Índia', 'Indicador de confiança em um mercado importador de óleo de palma.'],
+    ['rate_MY', 'Juros básicos da Malásia', 'Referência de financiamento em ringgits em uma origem do óleo de palma.'],
+    ['rate_ID', 'Juros básicos da Indonésia', 'Referência de financiamento em rupias em uma origem do óleo de palma.'],
     ['oecd_BCICP_BRA', 'Confiança empresarial no Brasil', 'Expectativas das empresas no mercado doméstico.'],
-    ['wb_NE.IMP.GNFS.KD.ZG_BRA', 'Importações do Brasil', 'Contexto para a demanda brasileira por bens e serviços externos.'],
-    ['wb_NY.GDP.MKTP.KD.ZG_WLD', 'PIB mundial', 'Ritmo anual de crescimento real da economia global.']
+    ['oecd_LI_BRA', 'Indicador antecedente do Brasil', 'Sinal do ciclo de atividade no mercado doméstico.'],
+    ['oecd_BCICP_OECD', 'Confiança empresarial na OCDE', 'Expectativas empresariais no conjunto de economias da OCDE.']
   ];
   const section = document.querySelector('#mn-economic');
   const list = section.querySelector('ul');
@@ -72,6 +72,10 @@
     const response = await fetch('data/global-economic-indicators.json', {cache:'no-store'});
     if (!response.ok) throw Error(response.status);
     const data = await response.json();
+    const eligibleIndicators = selection.filter(([key]) => {
+      const latest = data.series[key]?.history?.at(-1);
+      return Number.isFinite(latest?.value) && /^\d{4}-\d{2}$/.test(latest.date) && latest.date >= '2026-09';
+    });
     const year = new Date(data.checked_at).getUTCFullYear() + 1;
     document.querySelector('#mn-focus-title').textContent = 'Projeções do Focus para ' + year;
     const focus = ['Câmbio', 'Selic', 'PIB Total', 'IPCA'].map(name => [
@@ -143,14 +147,14 @@
       }
       list.append(item);
     }
-    for (const [target, rows] of [[list, selection], [document.querySelector('#mn-focus'), focus],
+    for (const [target, rows] of [[list, eligibleIndicators], [document.querySelector('#mn-focus'), focus],
                                  [document.querySelector('#mn-sgs'), observed]]) {
       rows.forEach(row => renderItem(target, row));
     }
     const viewport = section.querySelector('.econ-window');
     const track = viewport.querySelector('.econ-track');
     const copy = track.querySelector('[aria-hidden]');
-    for (const row of selection) renderItem(copy, row);
+    for (const row of eligibleIndicators) renderItem(copy, row);
     copy.querySelectorAll('a').forEach(link => link.tabIndex = -1);
     function sizeTicker() {
       const width = section.clientWidth;
@@ -160,7 +164,7 @@
     }
     sizeTicker();
     new ResizeObserver(sizeTicker).observe(viewport);
-    status.textContent = '';
+    status.textContent = eligibleIndicators.length ? '' : 'Aguardando indicadores com referência a partir de setembro de 2026.';
     if (document.readyState === 'loading' || !window.echarts) document.addEventListener('DOMContentLoaded', drawPlots, {once:true});
     else drawPlots();
   } catch {
