@@ -378,7 +378,7 @@ def main():
  image_dir=ROOT/"data"/"news-images"
  image_dir.mkdir(parents=True,exist_ok=True)
  base="./data/news-images/"
- legacy_bases=("https://antoniosilvagc9-design.github.io/Mundonovo-global-oils/data/news-images/","https://inteligencia-design.github.io/Mundonovo-global-oils/data/news-images/")
+ legacy_bases=("https://antoniosilvagc9-design.github.io/Mundonovo-global-oils/data/news-images/","https://inteligencia-design.github.io/Mundonovo/data/news-images/")
  previous={}
  try:
   previous={n["id"]:n.get("image") for n in json.loads(OUT.read_text(encoding="utf-8"))["news"]}
