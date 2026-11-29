@@ -1,3 +1,53 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs');
-(async()=>{const browser=await chromium.launch();const results=[];fs.mkdirSync('layout-report',{recursive:true});try{for(const [width,height] of [[1920,1080],[1366,768],[1280,800],[390,844]]){for(const route of ['home','quotes','supply','news','intelligence']){const page=await browser.newPage({viewport:{width,height}});const errors=[];page.on('pageerror',e=>errors.push(e.message));try{await page.goto('http://127.0.0.1:8000/index.html'+(route==='home'?'':'?page='+route),{waitUntil:'domcontentloaded',timeout:45000});await page.waitForTimeout(2000);const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,route:document.body.dataset.portalPage,echarts:!!window.echarts,charts:[...document.querySelectorAll('#verified-chart-grid .mn-echart')].filter(e=>e.getClientRects().length).map(e=>({width:e.clientWidth,height:e.clientHeight,ready:!!window.echarts?.getInstanceByDom(e)})),overflow:[...document.querySelectorAll('#verified-chart-grid>div,.pi-panel,.exec18-hero')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+3).map(e=>e.id||e.className)}));await page.screenshot({path:'layout-report/'+route+'-'+width+'.png',fullPage:true,timeout:30000});results.push({route,width,height,metrics,errors,failed:metrics.documentWidth>width+3||metrics.overflow.length>0||errors.length>0||(route==='quotes'&&(!metrics.echarts||!metrics.charts.length||metrics.charts.some(c=>!c.ready||!c.width)))})}catch(e){results.push({route,width,height,failed:true,error:e.message})}finally{await page.close()}}}}finally{await browser.close();fs.writeFileSync('layout-report/results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));if(results.some(r=>r.failed))process.exitCode=1}})().catch(e=>{console.error(e);process.exitCode=1});
+const routes=[
+  ['login','index.html'],
+  ['quotes-direct','calculadora.html?direct=1'],
+  ['stocks-direct','teste-bolsas.html'],
+  ['shipping-direct','logistica.html'],
+  ['refineries-direct','refinarias.html'],
+  ['contracts-direct','contratos.html'],
+  ['products-direct','outros-produtos.html'],
+  ['curve-direct','curva-mensal.html']
+];
+(async()=>{
+  const browser=await chromium.launch();
+  const results=[];
+  fs.mkdirSync('layout-report',{recursive:true});
+  try {
+    for(const [width,height] of [[1920,1080],[1366,768],[1280,800],[390,844]]) {
+      for(const [route,path] of routes) {
+        const page=await browser.newPage({viewport:{width,height}});
+        const errors=[];
+        page.on('pageerror',e=>errors.push(e.message));
+        try {
+          await page.goto('http://127.0.0.1:8000/'+path,{waitUntil:'domcontentloaded',timeout:45000});
+          await page.waitForSelector('#login #submit',{timeout:10000});
+          await page.waitForTimeout(400);
+          const metrics=await page.evaluate(()=>({
+            width:innerWidth,
+            documentWidth:document.documentElement.scrollWidth,
+            loginVisible:!!document.querySelector('#login'),
+            logoLoaded:(document.querySelector('.brand-logo')?.naturalWidth||0)>0,
+            videoConfigured:!!document.querySelector('video[autoplay][muted][loop][playsinline]'),
+            inputs:[...document.querySelectorAll('#login input')].length,
+            url:location.href
+          }));
+          await page.screenshot({path:'layout-report/'+route+'-'+width+'.png',fullPage:true,timeout:30000});
+          const direct=route!=='login';
+          const redirected=!direct||metrics.url.includes('/index.html?next=portal-v7.html');
+          results.push({route,width,height,metrics,errors,failed:metrics.documentWidth>width+3||!metrics.loginVisible||!metrics.logoLoaded||!metrics.videoConfigured||metrics.inputs<2||!redirected||errors.length>0});
+        } catch(e) {
+          results.push({route,width,height,failed:true,error:e.message});
+        } finally {
+          await page.close();
+        }
+      }
+    }
+  } finally {
+    await browser.close();
+    fs.writeFileSync('layout-report/results.json',JSON.stringify(results,null,2));
+    console.log(JSON.stringify(results,null,2));
+    if(results.some(r=>r.failed))process.exitCode=1;
+  }
+})().catch(e=>{console.error(e);process.exitCode=1});
