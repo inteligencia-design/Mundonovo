@@ -1,0 +1,1001 @@
+{
+  "assets": [
+    {
+      "id": "cpo",
+      "label": "ÓLEO DE PALMA · FCPO",
+      "source": "BURSA MALAYSIA",
+      "unit": "MYR/t",
+      "category": "Commodities agrícolas",
+      "path": "data/cpo-history.json"
+    },
+    {
+      "id": "mpob",
+      "label": "ÓLEO DE PALMA · MPOB FÍSICO",
+      "source": "MPOB · SEMANAL · MALÁSIA",
+      "unit": "MYR/t",
+      "category": "Commodities agrícolas",
+      "path": "data/mpob-weekly-prices.json"
+    },
+    {
+      "id": "meal",
+      "label": "FARELO DE SOJA · ILLINOIS",
+      "source": "USDA 3668 · MENSAL",
+      "unit": "USD/ton (EUA)",
+      "category": "Commodities agrícolas",
+      "path": "data/usda-soybean-meal.json"
+    },
+    {
+      "id": "soy",
+      "label": "SOJA FÍSICA · DAKOTA DO NORTE",
+      "source": "USDA 3878 · DIÁRIO",
+      "unit": "USD/bushel",
+      "category": "Commodities agrícolas",
+      "path": "data/usda-soybeans.json"
+    },
+    {
+      "id": "soyoil",
+      "label": "ÓLEO DE SOJA · ILLINOIS",
+      "source": "USDA · SEMANAL",
+      "unit": "US¢/lb",
+      "category": "Commodities agrícolas",
+      "path": "data/usda-soybean-oil.json"
+    },
+    {
+      "id": "usdbrl",
+      "label": "USD/BRL",
+      "source": "TRADINGVIEW",
+      "unit": "BRL/USD",
+      "tv": "FX_IDC:USDBRL",
+      "category": "Economia e câmbio",
+      "path": "data/usd-brl-open-history.json"
+    },
+    {
+      "id": "usdmyr",
+      "label": "USD/MYR",
+      "source": "BANK NEGARA MALAYSIA",
+      "unit": "MYR/USD",
+      "category": "Economia e câmbio",
+      "path": "data/usd-myr-open-history.json"
+    },
+    {
+      "id": "wti",
+      "label": "PETRÓLEO WTI · EUA",
+      "source": "EIA/FRED · SPOT",
+      "unit": "USD/barril",
+      "category": "Petróleo e energia",
+      "path": "data/wti-open-history.json"
+    },
+    {
+      "id": "soyb",
+      "label": "SOJA · ETF SOYB",
+      "source": "TRADINGVIEW",
+      "unit": "USD/cota",
+      "tv": "AMEX:SOYB",
+      "category": "Commodities agrícolas",
+      "path": null
+    },
+    {
+      "id": "peanutoil",
+      "label": "ÓLEO DE AMENDOIM",
+      "source": "BANCO MUNDIAL · MENSAL",
+      "unit": "USD/t",
+      "category": "Commodities agrícolas",
+      "path": "data/peanut-oil-history.json"
+    },
+    {
+      "id": "peanut",
+      "label": "AMENDOIM EM GRÃO · CHINA",
+      "source": "TRADINGVIEW · ZCE",
+      "unit": "CNY/t",
+      "tv": "ZCE:PK1!",
+      "category": "Commodities agrícolas",
+      "path": null
+    },
+    {
+      "id": "soybr",
+      "label": "SOJA BRASILEIRA · MARINGÁ/PR",
+      "source": "DERAL · HISTÓRICO PARCIAL",
+      "unit": "R$/saca 60 kg",
+      "category": "Commodities agrícolas",
+      "path": null
+    },
+    {
+      "id": "ipca",
+      "label": "INFLAÇÃO BRASILEIRA · IPCA 12M",
+      "source": "BCB/IBGE · MENSAL",
+      "unit": "%",
+      "category": "Economia e câmbio",
+      "path": null
+    },
+    {
+      "id": "brent",
+      "label": "PETRÓLEO BRENT · SPOT",
+      "source": "EIA/FRED",
+      "unit": "USD/barril",
+      "category": "Petróleo e energia",
+      "path": "data/brent-history.json"
+    },
+    {
+      "id": "market_0_0",
+      "label": "IBOVESPA",
+      "tv": "BMFBOVESPA:IBOV",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_1",
+      "label": "ITAÚ",
+      "tv": "BMFBOVESPA:ITUB4",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_2",
+      "label": "WEG",
+      "tv": "BMFBOVESPA:WEGE3",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_3",
+      "label": "AMBEV",
+      "tv": "BMFBOVESPA:ABEV3",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_4",
+      "label": "BTG PACTUAL",
+      "tv": "BMFBOVESPA:BPAC11",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_5",
+      "label": "BANCO DO BRASIL",
+      "tv": "BMFBOVESPA:BBAS3",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_6",
+      "label": "BRADESCO",
+      "tv": "BMFBOVESPA:BBDC4",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_7",
+      "label": "SANTANDER",
+      "tv": "BMFBOVESPA:SANB11",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_8",
+      "label": "EMBRAER",
+      "tv": "BMFBOVESPA:EMBJ3",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_9",
+      "label": "LOCALIZA",
+      "tv": "BMFBOVESPA:RENT3",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_0_10",
+      "label": "B3",
+      "tv": "BMFBOVESPA:B3SA3",
+      "category": "Bolsa brasileira",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_0",
+      "label": "S&P 500",
+      "tv": "SP:SPX",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_1",
+      "label": "NASDAQ 100",
+      "tv": "NASDAQ:NDX",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_2",
+      "label": "NVIDIA",
+      "tv": "NASDAQ:NVDA",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_3",
+      "label": "MICROSOFT",
+      "tv": "NASDAQ:MSFT",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_4",
+      "label": "APPLE",
+      "tv": "NASDAQ:AAPL",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_5",
+      "label": "ALPHABET",
+      "tv": "NASDAQ:GOOGL",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_6",
+      "label": "AMAZON",
+      "tv": "NASDAQ:AMZN",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_7",
+      "label": "META",
+      "tv": "NASDAQ:META",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_8",
+      "label": "BROADCOM",
+      "tv": "NASDAQ:AVGO",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_9",
+      "label": "TESLA",
+      "tv": "NASDAQ:TSLA",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_10",
+      "label": "BERKSHIRE HATHAWAY",
+      "tv": "NYSE:BRK.B",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_1_11",
+      "label": "JPMORGAN",
+      "tv": "NYSE:JPM",
+      "category": "Bolsa americana",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_0",
+      "label": "SHANGHAI COMPOSITE",
+      "tv": "SSE:000001",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_1",
+      "label": "CSI 300",
+      "tv": "SSE:000300",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_2",
+      "label": "HANG SENG",
+      "tv": "HSI:HSI",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_3",
+      "label": "TENCENT",
+      "tv": "HKEX:700",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_4",
+      "label": "ALIBABA",
+      "tv": "HKEX:9988",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_5",
+      "label": "ICBC",
+      "tv": "HKEX:1398",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_6",
+      "label": "CHINA CONSTRUCTION BANK",
+      "tv": "HKEX:939",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_7",
+      "label": "BYD · HONG KONG (HKD)",
+      "tv": "HKEX:1211",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_8",
+      "label": "BYD · ADR EUA (USD)",
+      "tv": "OTC:BYDDY",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_9",
+      "label": "CATL",
+      "tv": "SZSE:300750",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_10",
+      "label": "CHINA MOBILE",
+      "tv": "HKEX:941",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_11",
+      "label": "BANK OF CHINA",
+      "tv": "HKEX:3988",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_12",
+      "label": "PING AN",
+      "tv": "HKEX:2318",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_2_13",
+      "label": "MEITUAN",
+      "tv": "HKEX:3690",
+      "category": "Bolsa chinesa",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_3_0",
+      "label": "MALÁSIA · ÍNDICE KLCI",
+      "tv": "FTSEMYX:FBMKLCI",
+      "category": "Bolsas internacionais",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_3_1",
+      "label": "MALÁSIA · ETF EWM (REFERÊNCIA ALTERNATIVA)",
+      "tv": "AMEX:EWM",
+      "category": "Bolsas internacionais",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_3_2",
+      "label": "INDONÉSIA",
+      "tv": "IDX:COMPOSITE",
+      "category": "Bolsas internacionais",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_3_3",
+      "label": "JAPÃO",
+      "tv": "TVC:NI225",
+      "category": "Bolsas internacionais",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_3_4",
+      "label": "EUROPA",
+      "tv": "EURONEXT:N100",
+      "category": "Bolsas internacionais",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_3_5",
+      "label": "ÍNDIA",
+      "tv": "NSE:NIFTY",
+      "category": "Bolsas internacionais",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_4_0",
+      "label": "NESTLÉ",
+      "tv": "SIX:NESN",
+      "category": "Alimentos e bebidas",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_4_1",
+      "label": "PEPSICO",
+      "tv": "NASDAQ:PEP",
+      "category": "Alimentos e bebidas",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_4_2",
+      "label": "COCA-COLA",
+      "tv": "NYSE:KO",
+      "category": "Alimentos e bebidas",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_4_3",
+      "label": "MONDELEZ",
+      "tv": "NASDAQ:MDLZ",
+      "category": "Alimentos e bebidas",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_4_4",
+      "label": "DANONE",
+      "tv": "EURONEXT:BN",
+      "category": "Alimentos e bebidas",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_5_0",
+      "label": "UNILEVER",
+      "tv": "NYSE:UL",
+      "category": "Higiene e beleza",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_5_1",
+      "label": "P&G",
+      "tv": "NYSE:PG",
+      "category": "Higiene e beleza",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_5_2",
+      "label": "L’ORÉAL",
+      "tv": "EURONEXT:OR",
+      "category": "Higiene e beleza",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_5_3",
+      "label": "COLGATE",
+      "tv": "NYSE:CL",
+      "category": "Higiene e beleza",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_5_4",
+      "label": "NATURA",
+      "tv": "BMFBOVESPA:NATU3",
+      "category": "Higiene e beleza",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_6_0",
+      "label": "EMBRAER · B3",
+      "tv": "BMFBOVESPA:EMBJ3",
+      "category": "Aviação",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_6_1",
+      "label": "EMBRAER · NYSE (ADR)",
+      "tv": "NYSE:EMBJ",
+      "category": "Aviação",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_6_2",
+      "label": "BOEING",
+      "tv": "NYSE:BA",
+      "category": "Aviação",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_6_3",
+      "label": "AIRBUS",
+      "tv": "EURONEXT:AIR",
+      "category": "Aviação",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_6_4",
+      "label": "DELTA",
+      "tv": "NYSE:DAL",
+      "category": "Aviação",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_6_5",
+      "label": "UNITED",
+      "tv": "NASDAQ:UAL",
+      "category": "Aviação",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_7_0",
+      "label": "MAERSK",
+      "tv": "OMXCOP:MAERSK_B",
+      "category": "Logística marítima",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_7_1",
+      "label": "COSCO",
+      "tv": "HKEX:1919",
+      "category": "Logística marítima",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_7_2",
+      "label": "HAPAG-LLOYD",
+      "tv": "XETR:HLAG",
+      "category": "Logística marítima",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_7_3",
+      "label": "ZIM",
+      "tv": "NYSE:ZIM",
+      "category": "Logística marítima",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_8_0",
+      "label": "MICHELIN",
+      "tv": "EURONEXT:ML",
+      "category": "Pneus e borracha",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_8_1",
+      "label": "BRIDGESTONE · JAPÃO (JPY)",
+      "tv": "TSE:5108",
+      "category": "Pneus e borracha",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_8_2",
+      "label": "BRIDGESTONE · ADR EUA (USD)",
+      "tv": "OTC:BRDCY",
+      "category": "Pneus e borracha",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_8_3",
+      "label": "GOODYEAR",
+      "tv": "NASDAQ:GT",
+      "category": "Pneus e borracha",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_8_4",
+      "label": "SAILUN",
+      "tv": "SSE:601058",
+      "category": "Pneus e borracha",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_8_5",
+      "label": "LINGLONG",
+      "tv": "SSE:601966",
+      "category": "Pneus e borracha",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_9_0",
+      "label": "CATERPILLAR",
+      "tv": "NYSE:CAT",
+      "category": "Indústria e automóveis",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_9_1",
+      "label": "BYD · HONG KONG (HKD)",
+      "tv": "HKEX:1211",
+      "category": "Indústria e automóveis",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_9_2",
+      "label": "BYD · ADR EUA (USD)",
+      "tv": "OTC:BYDDY",
+      "category": "Indústria e automóveis",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_9_3",
+      "label": "TOYOTA",
+      "tv": "NYSE:TM",
+      "category": "Indústria e automóveis",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_9_4",
+      "label": "VOLKSWAGEN",
+      "tv": "XETR:VOW3",
+      "category": "Indústria e automóveis",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_9_5",
+      "label": "TESLA",
+      "tv": "NASDAQ:TSLA",
+      "category": "Indústria e automóveis",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_0",
+      "label": "TECNOLOGIA",
+      "tv": "AMEX:XLK",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_1",
+      "label": "FINANCEIRO",
+      "tv": "AMEX:XLF",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_2",
+      "label": "ENERGIA",
+      "tv": "AMEX:XLE",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_3",
+      "label": "INDÚSTRIA",
+      "tv": "AMEX:XLI",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_4",
+      "label": "CONSUMO ESSENCIAL",
+      "tv": "AMEX:XLP",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_5",
+      "label": "CONSUMO DISCRICIONÁRIO",
+      "tv": "AMEX:XLY",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_6",
+      "label": "SAÚDE",
+      "tv": "AMEX:XLV",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_7",
+      "label": "MATERIAIS",
+      "tv": "AMEX:XLB",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_8",
+      "label": "SERVIÇOS PÚBLICOS",
+      "tv": "AMEX:XLU",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_10_9",
+      "label": "COMUNICAÇÃO",
+      "tv": "AMEX:XLC",
+      "category": "ETFs setoriais EUA",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_11_0",
+      "label": "MILHO",
+      "tv": "CBOT:ZC1!",
+      "category": "Commodities agrícolas",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_11_1",
+      "label": "TRIGO",
+      "tv": "CBOT:ZW1!",
+      "category": "Commodities agrícolas",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_11_2",
+      "label": "AÇÚCAR",
+      "tv": "ICEUS:SB1!",
+      "category": "Commodities agrícolas",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_12_0",
+      "label": "GÁS NATURAL · HENRY HUB (SPOT)",
+      "tv": "",
+      "category": "Petróleo e energia",
+      "source": "EIA/FRED · HENRY HUB SPOT",
+      "unit": "USD/MMBtu",
+      "path": "data/natural-gas-history.json"
+    },
+    {
+      "id": "market_13_0",
+      "label": "NVIDIA",
+      "tv": "NASDAQ:NVDA",
+      "category": "Tecnologia",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_13_1",
+      "label": "MICROSOFT",
+      "tv": "NASDAQ:MSFT",
+      "category": "Tecnologia",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_13_2",
+      "label": "APPLE",
+      "tv": "NASDAQ:AAPL",
+      "category": "Tecnologia",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_13_3",
+      "label": "ALPHABET",
+      "tv": "NASDAQ:GOOGL",
+      "category": "Tecnologia",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_13_4",
+      "label": "AMAZON",
+      "tv": "NASDAQ:AMZN",
+      "category": "Tecnologia",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_14_0",
+      "label": "ITAÚ",
+      "tv": "BMFBOVESPA:ITUB4",
+      "category": "Bancos e finanças",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_14_1",
+      "label": "BRADESCO",
+      "tv": "BMFBOVESPA:BBDC4",
+      "category": "Bancos e finanças",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_14_2",
+      "label": "JPMORGAN",
+      "tv": "NYSE:JPM",
+      "category": "Bancos e finanças",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    },
+    {
+      "id": "market_14_3",
+      "label": "GOLDMAN SACHS",
+      "tv": "NYSE:GS",
+      "category": "Bancos e finanças",
+      "source": "TRADINGVIEW · HISTÓRICO SOB DEMANDA",
+      "unit": "moeda do mercado",
+      "path": null
+    }
+  ]
+}
