@@ -25,15 +25,35 @@ export function startAlerts() {
   box.setAttribute('aria-live', 'polite');
   box.style.cssText = 'position:fixed;top:0;right:0;z-index:2147483000;width:min(273px,70vw);max-height:100dvh;overflow:auto;display:grid;align-content:start';
   document.body.append(box);
-  function announce(type, detail, message) {
-    window.dispatchEvent(new CustomEvent('mundonovo:' + type, {detail}));
-    const card = document.createElement('div');
-    card.style.cssText = 'background:#111;color:#fff;border:1px solid #d4af37;border-radius:6px;padding:10px;margin:0;font:14px system-ui;zoom:.9;overflow-wrap:anywhere';
-    card.textContent = message;
+  const queue = [];
+  const cardStyle = 'zoom:.9;width:100%;height:112px;min-width:0;box-sizing:border-box;background:#080808;color:white;border:1px solid #806a32;border-radius:0 0 0 6px;padding:6px;margin:0;overflow:hidden;';
+  function showNext() {
+    if (box.firstChild || !queue.length || document.hidden) return;
+    const {card, duration} = queue.shift();
     box.append(card);
-    setTimeout(() => card.remove(), 30000);
+    setTimeout(() => { card.remove(); showNext(); }, duration);
   }
-
+  function enqueue(card, duration, priority = false) {
+    const entry = {card, duration};
+    if (priority) queue.unshift(entry);
+    else queue.push(entry);
+    showNext();
+  }
+  function announce(item, preview = false) {
+    const title = (item.title_pt || item.title_original || '').trim();
+    if (!title) return;
+    const card = document.createElement('a');
+    card.style.cssText = cardStyle + 'display:flex;align-items:center;padding:10px;font:600 15px/1.3 system-ui;text-decoration:none;';
+    card.href = '?page=news&noticia=' + encodeURIComponent(item.id);
+    const headline = document.createElement('span');
+    headline.textContent = title;
+    headline.style.cssText = 'display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;';
+    card.title = title;
+    card.append(headline);
+    window.dispatchEvent(new CustomEvent(preview ? 'mundonovo:previa-noticia' : 'mundonovo:noticia-alta', {detail:{id:item.id,title,category:item.category,publishedAt:item.published_at,source:item.source,url:item.url}}));
+    enqueue(card, Math.min(16000, Math.max(8000, title.split(/\s+/).length * 450 + 2500)));
+  }
+  let previewNews = new URLSearchParams(location.search).get('testeNoticia') === '1';
   let newsBusy = false;
   async function news() {
     if (newsBusy || document.hidden) return;
@@ -44,24 +64,23 @@ export function startAlerts() {
       const {news: items} = await response.json();
       if (!Array.isArray(items) || !items.length) return;
       const high = items.filter(n => n.id && n.impact === 'Alto');
+      if (previewNews && high.length) { previewNews = false; announce(high[0], true); }
       const key = 'mn.alerts.news.v1';
       const previous = sessionStorage.getItem(key);
       const known = new Set(JSON.parse(previous || '[]'));
       for (const n of high.slice().reverse()) {
         if (known.has(n.id)) continue;
         known.add(n.id);
-        if (previous) announce('noticia-alta', {id:n.id, title:n.title_pt || n.title_original, category:n.category,
-          publishedAt:n.published_at, source:n.source, url:n.url}, n.category + ' · ' + (n.title_pt || n.title_original));
+        if (previous) announce(n);
       }
       sessionStorage.setItem(key, JSON.stringify([...known].slice(-4000)));
     } catch { /* Retry on next poll. */ } finally { newsBusy = false; }
   }
 
   function dollarWidget(slot) {
-    document.querySelector('[data-mn-dollar-widget]')?.remove();
     const card = document.createElement('div');
     card.dataset.mnDollarWidget = 'true';
-    card.style.cssText = 'zoom:.9;min-width:0;box-sizing:border-box;background:#050505;border:1px solid #51452e;border-radius:0 0 0 6px;padding:6px;margin:0;min-height:78px;overflow:hidden';
+    card.style.cssText = cardStyle;
     const container = document.createElement('div');
     container.className = 'tradingview-widget-container';
     container.style.cssText = 'width:100%;height:auto';
@@ -87,11 +106,11 @@ export function startAlerts() {
     });
     container.append(script);
     card.append(container);
-    box.prepend(card);
+    enqueue(card, 30000, true);
     window.dispatchEvent(new CustomEvent('mundonovo:dolar', {
       detail:{pair:'FX_IDC:USDBRL',scheduledSlot:slot,source:'TradingView Single Ticker'}
     }));
-    setTimeout(() => card.remove(), 30000);
+
   }
 
   function quote() {
@@ -107,11 +126,8 @@ export function startAlerts() {
     dollarWidget('teste-manual');
   }
 
-  if (new URLSearchParams(location.search).get('testeNoticia') === '1') {
-    announce('previa-noticia', {}, 'Prévia · Notícia de alta prioridade');
-  }
   news(); quote();
   setInterval(news, minute);
   setInterval(quote, 10000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { news(); quote(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { showNext(); news(); quote(); } });
 }
