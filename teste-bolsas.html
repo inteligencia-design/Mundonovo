@@ -12,11 +12,29 @@
 #mn-economic strong { align-self:center; color:#d4af37; font-size:17px; line-height:1.1 }
 #mn-economic small { color:#ccc; font-size:11px; line-height:1.2 }
 #mn-economic .econ-plot { width:100%; height:32px; min-width:0 }
+#mn-economic .econ-window { overflow:hidden; min-width:0; container-type:inline-size }
+#mn-economic .econ-track { display:flex; width:max-content; animation:econ-slide 180s linear infinite }
+#mn-economic .econ-track ul { display:flex; flex:none; gap:12px; padding-right:12px }
+#mn-economic .econ-track li { box-sizing:border-box; width:min(var(--econ-width,460px),96cqw); min-height:176px; align-content:center; padding:14px 18px; gap:6px 8px }
+#mn-economic .econ-track b { font-size:clamp(18px,2vw,24px) }
+#mn-economic .econ-track strong { font-size:clamp(24px,2.3vw,32px) }
+#mn-economic .econ-track small { font-size:clamp(14px,1.3vw,18px) }
+#mn-economic .econ-track .econ-plot { height:64px }
+@keyframes econ-slide { to { transform:translateX(-50%) } }
+#mn-economic .econ-window:hover .econ-track,#mn-economic .econ-window:focus-within .econ-track,
+#mn-tapes.paused ~ #mn-economic .econ-track { animation-play-state:paused }
+@media(prefers-reduced-motion:reduce) {
+  #mn-economic .econ-window { overflow-x:auto }
+  #mn-economic .econ-track { animation:none }
+  #mn-economic .econ-track [aria-hidden] { display:none }
+}
 #mn-economic [role="status"]:empty { display:none }
 </style>
 <section id="mn-economic" aria-labelledby="economic-title">
 <h2 id="economic-title">10 indicadores para o mercado de óleos vegetais</h2>
-<ul></ul>
+<div class="econ-window"><div class="econ-track">
+<ul></ul><ul aria-hidden="true"></ul>
+</div></div>
 <h2>Banco Central do Brasil</h2>
 <h3 id="mn-focus-title">Projeções do Focus</h3>
 <ul id="mn-focus" aria-labelledby="mn-focus-title"></ul>
@@ -122,6 +140,19 @@
                                  [document.querySelector('#mn-sgs'), observed]]) {
       rows.forEach(row => renderItem(target, row));
     }
+    const viewport = section.querySelector('.econ-window');
+    const track = viewport.querySelector('.econ-track');
+    const copy = track.querySelector('[aria-hidden]');
+    for (const row of selection) renderItem(copy, row);
+    copy.querySelectorAll('a').forEach(link => link.tabIndex = -1);
+    function sizeTicker() {
+      const width = viewport.clientWidth;
+      const columns = Math.max(1, Math.floor((width + 6) / 236));
+      track.style.setProperty('--econ-width', (2 * (width - 6 * (columns - 1)) / columns) + 'px');
+      track.style.animationDuration = (list.offsetWidth / 20) + 's';
+    }
+    sizeTicker();
+    new ResizeObserver(sizeTicker).observe(viewport);
     status.textContent = '';
     if (document.readyState === 'loading' || !window.echarts) document.addEventListener('DOMContentLoaded', drawPlots, {once:true});
     else drawPlots();
