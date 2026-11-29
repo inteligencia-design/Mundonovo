@@ -25,7 +25,7 @@
 #mn-economic #mn-focus { grid-template-columns:repeat(4,minmax(0,1fr)) }
 #mn-economic #mn-sgs { grid-template-columns:repeat(2,minmax(0,1fr)) }
 #mn-economic .bc-groups li { grid-template-columns:minmax(0,1fr); padding:7px 10px; gap:3px }
-#mn-economic .bc-groups .econ-plot { height:40px }
+#mn-economic .bc-groups .econ-plot { height:34px; width:85% }
 @media(max-width:1180px) {
   #mn-economic .bc-groups { grid-template-columns:minmax(0,1fr) }
 }
@@ -42,7 +42,7 @@
 #mn-economic .econ-track b { font-size:clamp(13px,1.4vw,16.8px) }
 #mn-economic .econ-track strong { font-size:clamp(17px,1.61vw,22.4px) }
 #mn-economic .econ-track small { font-size:clamp(11px,.91vw,12.6px) }
-#mn-economic .econ-track .econ-plot { height:44.8px }
+#mn-economic .econ-track .econ-plot { height:38.08px; width:85%; justify-self:end }
 @keyframes econ-slide { to { transform:translateX(-50%) } }
 #mn-economic .econ-window:hover .econ-track,#mn-economic .econ-window:focus-within .econ-track { animation-play-state:paused }
 @media(prefers-reduced-motion:reduce) {
@@ -189,6 +189,58 @@
     else drawPlots();
   } catch {
     status.textContent = 'Não foi possível carregar os indicadores econômicos.';
+  }
+})();
+</script>
+<style>
+#mn-news { display:grid;grid-template-columns:clamp(90px,12vw,148px) minmax(0,1fr);gap:12px;border:1px solid #66532a;border-radius:12px;padding:3px 12px;background:#000 }
+#mn-news h2 { display:grid;place-items:center;margin:0;border-right:1px solid #66532a;color:white;text-transform:uppercase;font-size:12px;letter-spacing:.04em }
+#mn-news .news-window { overflow:hidden;min-width:0;padding:8px 0 }
+#mn-news .news-track,#mn-news .news-group { display:flex;align-items:center;width:max-content }
+#mn-news .news-track.running { animation:news-slide var(--duration) linear infinite }
+#mn-news .news-window:hover .news-track,#mn-news .news-window:focus-within .news-track { animation-play-state:paused }
+#mn-news a { display:inline-block;margin-right:24px;border-left:2px solid #d4af37;padding-left:12px;color:white;font-size:14px;text-decoration:none }
+#mn-news a:hover,#mn-news a:focus-visible { color:#d4af37;text-decoration:underline }
+@keyframes news-slide { to { transform:translateX(-50%) } }
+@media(max-width:600px) { #mn-news { grid-template-columns:82px minmax(0,1fr);gap:6px;padding:3px 6px } #mn-news h2 { font-size:10px } }
+@media(prefers-reduced-motion:reduce) { #mn-news .news-track.running { animation:none } #mn-news .news-window { overflow-x:auto } #mn-news [aria-hidden] { display:none } }
+</style>
+<section id="mn-news" aria-labelledby="news-label">
+<h2 id="news-label">Notícias</h2>
+<div class="news-window"><div class="news-track"><span>Carregando notícias…</span></div></div>
+</section>
+<script>
+(async function loadNewsTape() {
+  const track = document.querySelector('#mn-news .news-track');
+  try {
+    const response = await fetch('data/market-news.json', {cache:'no-store'});
+    if (!response.ok) throw Error(response.status);
+    const {news} = await response.json();
+    const group = document.createElement('div');
+    group.className = 'news-group';
+    for (const story of news) {
+      const title = story.title_pt || story.title_original;
+      if (!title || !/^https?:\/\//i.test(story.url)) continue;
+      const link = document.createElement('a');
+      link.href = story.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = title;
+      group.append(link);
+    }
+    if (!group.childElementCount) throw Error('Sem manchetes');
+    const copy = group.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    for (const link of copy.children) link.tabIndex = -1;
+    track.replaceChildren(group,copy);
+    function setSpeed() {
+      track.style.setProperty('--duration', group.getBoundingClientRect().width / 55 + 's');
+    }
+    setSpeed();
+    track.classList.add('running');
+    new ResizeObserver(setSpeed).observe(group);
+  } catch {
+    track.textContent = 'Notícias indisponíveis no momento.';
   }
 })();
 </script>
