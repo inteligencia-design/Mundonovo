@@ -7,7 +7,7 @@ on:
       - 'scripts/update_market_news.py'
       - '.github/workflows/update-market-news.yml'
   schedule:
-    - cron: '23 */3 * * *'
+    - cron: '23 * * * *'
 
 permissions:
   contents: write
