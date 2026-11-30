@@ -1,0 +1,24 @@
+name: Validar Mundo Comex homologação
+on:
+  push:
+    branches: ['homologacao/mundo-comex-card11']
+    paths: ['homologacao/**','.github/workflows/mundo-comex-homologacao.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/homologacao/mundo-comex-card11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Testar MDIC e Classif e coletar amostras reais
+        run: python3 homologacao/collect_advanced.py
+      - name: Disponibilizar resultado da validação
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mundo-comex-homologacao-dados
+          path: homologacao/data/
+          if-no-files-found: warn
