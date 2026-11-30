@@ -1,0 +1,18 @@
+{
+  "auth": {
+    "status": "ok",
+    "http": {
+      "missing": 401,
+      "invalid": 401
+    },
+    "validSession": "requires real user test"
+  },
+  "anp": {
+    "status": "failed",
+    "error": "<urlopen error [Errno 104] Connection reset by peer>"
+  },
+  "package": {
+    "status": "ok",
+    "note": "Package generated only; no deployment"
+  }
+}
