@@ -148,30 +148,45 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  }
 
  const baseTag=doc.createElement('base');baseTag.href=base;doc.head.prepend(baseTag);
- // Somente na página principal: o fundo do iframe se torna transparente para
- // mostrar a Terra do login atrás, sem modificar cards, ticker, gráficos ou layout.
+ // Somente na página inicial. A Terra fica dentro do mesmo documento
+ // dos cards, evitando o fundo opaco nativo do iframe que ocultava o vídeo anterior.
  if(screen==='home'){
-   const transparent=doc.createElement('style');
-   transparent.id='mn-earth-home-transparent-v1';
-   transparent.textContent=':root,html,body,body[data-portal-page="home"]{background:transparent!important;background-color:transparent!important;background-image:none!important;}';
-   doc.head.append(transparent);
-   const backgroundCss=document.createElement('style');
-   backgroundCss.id='mn-earth-home-css-v1';
-   backgroundCss.textContent='#mn-home-login-earth{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#050505}#mn-home-login-earth video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.23;filter:saturate(.95)}#mn-home-login-earth:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.23),rgba(0,0,0,.36));pointer-events:none}body>iframe{position:relative;z-index:1;background:transparent!important}body>nav,body>#notice{position:relative;z-index:2}';
-   document.head.append(backgroundCss);
-   const backdrop=document.createElement('div');
-   backdrop.id='mn-home-login-earth';
-   backdrop.setAttribute('aria-hidden','true');
-   const earthVideo=document.createElement('video');
-   earthVideo.src='https://inteligencia-design.github.io/mundonovo-v7-homologacao/mundo-novo-loop-v3.mp4';
-   earthVideo.muted=true;earthVideo.autoplay=true;earthVideo.playsInline=true;
-   earthVideo.preload='auto';earthVideo.loop=false;
-   // Congelar a imagem no vídeo institucional usado no login para manter o fundo estático.
-   earthVideo.addEventListener('loadedmetadata',()=>{try{if(Number.isFinite(earthVideo.duration)&&earthVideo.duration>4)earthVideo.currentTime=3;}catch{}},{once:true});
-   earthVideo.addEventListener('seeked',()=>earthVideo.pause(),{once:true});
-   earthVideo.addEventListener('timeupdate',()=>{if(earthVideo.currentTime>=3)earthVideo.pause();});
-   backdrop.append(earthVideo);
-   document.body.prepend(backdrop);
+  const css=doc.createElement('style');
+  css.id='mn-home-earth-visible-v2';
+  css.textContent=[
+   ':root,html,body,body[data-portal-page="home"]{background:transparent!important;background-color:transparent!important;background-image:none!important}',
+   '#mn-home-earth-backdrop{position:fixed!important;inset:0!important;z-index:0!important;width:100%;height:100%;overflow:hidden;pointer-events:none;background:#030509 center center/cover no-repeat}',
+   '#mn-home-earth-backdrop>video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.31;filter:saturate(.93)}',
+   '#mn-home-earth-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.58),rgba(0,0,0,.48));pointer-events:none}',
+   'body[data-portal-page="home"]>:not(#mn-home-earth-backdrop):not(script){position:relative;z-index:1}',
+   'body[data-portal-page="home"] .portal-card{isolation:isolate}'
+  ].join('');
+  doc.head.append(css);
+  const backdrop=doc.createElement('div');
+  backdrop.id='mn-home-earth-backdrop';
+  backdrop.setAttribute('aria-hidden','true');
+  const video=doc.createElement('video');
+  video.src='https://inteligencia-design.github.io/mundonovo-v7-homologacao/mundo-novo-loop-v3.mp4';
+  video.muted=true;video.autoplay=true;video.loop=true;video.playsInline=true;video.preload='auto';
+  video.addEventListener('loadeddata',()=>{
+   // Captura o primeiro quadro real da Terra do login. Depois disso é uma imagem
+   // estática, sem reproduzir o vídeo continuamente nos aparelhos.
+   try{
+    const canvas=doc.createElement('canvas');
+    if(!video.videoWidth||!video.videoHeight)return;
+    canvas.width=Math.min(1280,video.videoWidth);
+    canvas.height=Math.round(canvas.width*video.videoHeight/video.videoWidth);
+    const ctx=canvas.getContext('2d',{alpha:false});
+    if(!ctx)return;
+    ctx.drawImage(video,0,0,canvas.width,canvas.height);
+    const picture=canvas.toDataURL('image/jpeg',.80);
+    if(picture.length<1000)return;
+    backdrop.style.backgroundImage='linear-gradient(rgba(2,3,6,.12),rgba(2,3,6,.12)),url('+JSON.stringify(picture)+')';
+    video.pause();video.hidden=true;video.style.display='none';
+   }catch{ /* Se o navegador não permitir canvas, mantém vídeo de fundo. */ }
+  },{once:true});
+  backdrop.append(video);
+  doc.body.prepend(backdrop);
  }
  if(screen==='products'){
    const tireStyle=doc.createElement('style');
