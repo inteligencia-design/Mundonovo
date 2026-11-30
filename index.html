@@ -55,7 +55,7 @@ form.elements.addDevice.addEventListener('change',updateBio);
 const bioDec=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
 const bioEnc=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function bioCall(action,native,credential){
-  const r=await call('mn-biometric-login',action,{credential},native.access_token);
+  const r=await call('mn-biometric-login',action,{credential,...(action==='verify-prepared'?{refresh_token:native.refresh_token}:{})},native.access_token);
   if(!r.ok)throw Error(r.status===429?'Limite de tentativas atingido. Aguarde 15 minutos.':'Não foi possível confirmar a biometria. Utilize o Google Authenticator ou tente novamente.');
   return r.json();
 }
@@ -66,9 +66,9 @@ byId('biometric-login').onclick=async()=>{
     const native=pending.native;const {options:o}=await bioCall('options',native);o.challenge=bioDec(o.challenge);o.allowCredentials=o.allowCredentials.map(x=>({...x,id:bioDec(x.id)}));
     const c=await navigator.credentials.get({publicKey:o});if(!c)throw Error('Autenticação cancelada.');
     const r=c.response,credential={id:c.id,rawId:bioEnc(c.rawId),type:c.type,response:{clientDataJSON:bioEnc(r.clientDataJSON),authenticatorData:bioEnc(r.authenticatorData),signature:bioEnc(r.signature),userHandle:r.userHandle?bioEnc(r.userHandle):null},clientExtensionResults:c.getClientExtensionResults(),authenticatorAttachment:c.authenticatorAttachment||undefined};
-    const result=await bioCall('verify',native,credential);if(typeof result.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(result.token))throw Error('Sessão inválida.');
+    const result=await bioCall('verify-prepared',native,credential);if(typeof result.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(result.token))throw Error('Sessão inválida.');
     const confirmed=await call('portal-v7','validate',{},result.token);if(!confirmed.ok)throw Error('Sessão biométrica não confirmada.');
-    await prepareContracts(result.token,native);localStorage.setItem(storageKey,result.token);pending=undefined;showSession(true);
+    if(result.prepared!==true)throw Error('Não foi possível preparar a sessão de Contratos.');localStorage.setItem(storageKey,result.token);pending=undefined;showSession(true);
   }catch(e){status.textContent=e.name==='NotAllowedError'?'Biometria cancelada ou indisponível. Você pode usar o Google Authenticator.':e.message;}
   finally{busy=false;submit.disabled=false;byId('biometric-login').disabled=false;}
 };
@@ -84,7 +84,7 @@ async function finish(native){
 }
 byId('copy-key').onclick=async()=>{try{await navigator.clipboard.writeText(byId('device-key').value);status.textContent='Chave copiada. Cole somente no Google Authenticator.';}catch{byId('device-key').select();status.textContent='Selecione e copie a chave.';}};
 byId('cancel-device').onclick=()=>{if(busy)return;enrollment=undefined;pending=undefined;clearDevice();stage(false);status.textContent='Cadastro não concluído. Entre novamente para reiniciar.';};
-function showSession(active){if(active){const params=new URLSearchParams(location.search);const next=params.get('next');const allowed=new Set(['portal-v7.html','push-test.html','passkey-pilot.html','biometria.html']);const pages=new Set(['home','quotes','supply','news','intelligence','calculator','stocks','shipping','refineries','contracts','products','curve']);const requested=params.get('page');if(pages.has(requested))sessionStorage.setItem('mn.v7.return',requested);location.replace(allowed.has(next)?'./'+next:'./portal-v7.html');}}
+function showSession(active){if(active){const params=new URLSearchParams(location.search);const next=params.get('next');const allowed=new Set(['portal-v7.html','push-test.html','passkey-pilot.html','biometria.html']);const pages=new Set(['home','quotes','supply','news','intelligence','calculator','stocks','shipping','refineries','contracts','products','curve']);const requested=params.get('page');if(pages.has(requested))sessionStorage.setItem('mn.v7.return',requested);const target=allowed.has(next)?next:'portal-v7.html';location.replace('./'+target+(target==='portal-v7.html'?'?v=contracts-stepup-v3':''));}}
 function forget(token){if(localStorage.getItem(storageKey)===token)localStorage.removeItem(storageKey);}
 byId('back').onclick=()=>{if(busy)return;pending=undefined;form.elements.code.value='';stage(false);};
 form.onsubmit=async event=>{
