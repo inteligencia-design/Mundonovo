@@ -148,6 +148,31 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  }
 
  const baseTag=doc.createElement('base');baseTag.href=base;doc.head.prepend(baseTag);
+ // Somente na página principal: o fundo do iframe se torna transparente para
+ // mostrar a Terra do login atrás, sem modificar cards, ticker, gráficos ou layout.
+ if(screen==='home'){
+   const transparent=doc.createElement('style');
+   transparent.id='mn-earth-home-transparent-v1';
+   transparent.textContent=':root,html,body,body[data-portal-page="home"]{background:transparent!important;background-color:transparent!important;background-image:none!important;}';
+   doc.head.append(transparent);
+   const backgroundCss=document.createElement('style');
+   backgroundCss.id='mn-earth-home-css-v1';
+   backgroundCss.textContent='#mn-home-login-earth{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#050505}#mn-home-login-earth video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.23;filter:saturate(.95)}#mn-home-login-earth:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.23),rgba(0,0,0,.36));pointer-events:none}body>iframe{position:relative;z-index:1;background:transparent!important}body>nav,body>#notice{position:relative;z-index:2}';
+   document.head.append(backgroundCss);
+   const backdrop=document.createElement('div');
+   backdrop.id='mn-home-login-earth';
+   backdrop.setAttribute('aria-hidden','true');
+   const earthVideo=document.createElement('video');
+   earthVideo.src='https://inteligencia-design.github.io/mundonovo-v7-homologacao/mundo-novo-loop-v3.mp4';
+   earthVideo.muted=true;earthVideo.autoplay=true;earthVideo.playsInline=true;
+   earthVideo.preload='auto';earthVideo.loop=false;
+   // Congelar a imagem no vídeo institucional usado no login para manter o fundo estático.
+   earthVideo.addEventListener('loadedmetadata',()=>{try{if(Number.isFinite(earthVideo.duration)&&earthVideo.duration>4)earthVideo.currentTime=3;}catch{}},{once:true});
+   earthVideo.addEventListener('seeked',()=>earthVideo.pause(),{once:true});
+   earthVideo.addEventListener('timeupdate',()=>{if(earthVideo.currentTime>=3)earthVideo.pause();});
+   backdrop.append(earthVideo);
+   document.body.prepend(backdrop);
+ }
  if(screen==='products'){
    const tireStyle=doc.createElement('style');
    tireStyle.textContent='#mn-tire-catalogs{width:100%;margin:12px 0 16px;padding:12px 0 0;border:0;border-top:1px solid #806a32;border-radius:0;box-sizing:border-box;background:transparent;color:#fff;box-shadow:none;font:14px/1.5 system-ui,sans-serif}#mn-tire-catalogs[hidden]{display:none!important}#mn-tire-catalogs h2{margin:0 0 7px;color:#D4AF37;font-size:16px;font-weight:800}#mn-tire-catalogs .mn-tire-intro{color:#bec3c9;margin:0 0 14px}#mn-tire-catalogs .mn-tire-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#mn-tire-catalogs .mn-tire-brand{background:linear-gradient(145deg,#171717,#080808);border:1px solid #806a32;border-radius:12px;padding:16px;min-width:0;transition:box-shadow 250ms,border-color 250ms}#mn-tire-catalogs .mn-tire-brand:hover{border-color:#D4AF37;box-shadow:inset 0 0 16px rgba(212,175,55,.45),0 0 12px rgba(212,175,55,.27)}#mn-tire-catalogs .mn-tire-brand h3{color:#E7C65C;margin:0 0 5px;font-size:18px}#mn-tire-catalogs .mn-tire-brand p{color:#c4c8cc;margin:0 0 13px}#mn-tire-catalogs .mn-tire-links{display:flex;flex-wrap:wrap;gap:9px}#mn-tire-catalogs a.mn-tire-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#080808!important;background:linear-gradient(110deg,#A38227,#E7C65C);border:1px solid #D4AF37;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:800;line-height:1.35;min-height:18px}#mn-tire-catalogs a.mn-tire-link.secondary{background:#171717;color:#E7C65C!important}#mn-tire-catalogs a.mn-tire-link:hover,#mn-tire-catalogs a.mn-tire-link:focus-visible{outline:2px solid #E7C65C;outline-offset:2px}#mn-tire-catalogs .mn-tire-note{color:#94999d;font-size:12px;margin:13px 0 0}@media(max-width:740px){#mn-tire-catalogs{padding:12px 0 0;width:100%;margin:10px 0 16px}#mn-tire-catalogs .mn-tire-grid{grid-template-columns:1fr}#mn-tire-catalogs a.mn-tire-link{flex:1 1 145px}}';
