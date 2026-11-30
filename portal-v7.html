@@ -150,16 +150,57 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  const baseTag=doc.createElement('base');baseTag.href=base;doc.head.prepend(baseTag);
  if(screen==='products'){
    const tireStyle=doc.createElement('style');
-   tireStyle.textContent='#mn-tire-catalogs{width:min(1220px,calc(100% - 24px));margin:18px auto 26px;padding:18px;border:1px solid #D4AF37;border-radius:14px;box-sizing:border-box;background:#080808;color:#fff;box-shadow:inset 0 0 16px rgba(212,175,55,.13);font:14px/1.5 system-ui,sans-serif}#mn-tire-catalogs h2{margin:0 0 7px;color:#fff;font-size:20px;font-weight:800}#mn-tire-catalogs .mn-tire-intro{color:#bec3c9;margin:0 0 14px}#mn-tire-catalogs .mn-tire-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#mn-tire-catalogs .mn-tire-brand{background:linear-gradient(145deg,#171717,#080808);border:1px solid #806a32;border-radius:12px;padding:16px;min-width:0;transition:box-shadow 250ms,border-color 250ms}#mn-tire-catalogs .mn-tire-brand:hover{border-color:#D4AF37;box-shadow:inset 0 0 16px rgba(212,175,55,.45),0 0 12px rgba(212,175,55,.27)}#mn-tire-catalogs .mn-tire-brand h3{color:#E7C65C;margin:0 0 5px;font-size:18px}#mn-tire-catalogs .mn-tire-brand p{color:#c4c8cc;margin:0 0 13px}#mn-tire-catalogs .mn-tire-links{display:flex;flex-wrap:wrap;gap:9px}#mn-tire-catalogs a.mn-tire-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#080808!important;background:linear-gradient(110deg,#A38227,#E7C65C);border:1px solid #D4AF37;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:800;line-height:1.35;min-height:18px}#mn-tire-catalogs a.mn-tire-link.secondary{background:#171717;color:#E7C65C!important}#mn-tire-catalogs a.mn-tire-link:hover,#mn-tire-catalogs a.mn-tire-link:focus-visible{outline:2px solid #E7C65C;outline-offset:2px}#mn-tire-catalogs .mn-tire-note{color:#94999d;font-size:12px;margin:13px 0 0}@media(max-width:740px){#mn-tire-catalogs{padding:13px;width:calc(100% - 16px);margin:12px auto 20px}#mn-tire-catalogs .mn-tire-grid{grid-template-columns:1fr}#mn-tire-catalogs a.mn-tire-link{flex:1 1 145px}}';
+   tireStyle.textContent='#mn-tire-catalogs{width:100%;margin:12px 0 16px;padding:12px 0 0;border:0;border-top:1px solid #806a32;border-radius:0;box-sizing:border-box;background:transparent;color:#fff;box-shadow:none;font:14px/1.5 system-ui,sans-serif}#mn-tire-catalogs[hidden]{display:none!important}#mn-tire-catalogs h2{margin:0 0 7px;color:#D4AF37;font-size:16px;font-weight:800}#mn-tire-catalogs .mn-tire-intro{color:#bec3c9;margin:0 0 14px}#mn-tire-catalogs .mn-tire-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#mn-tire-catalogs .mn-tire-brand{background:linear-gradient(145deg,#171717,#080808);border:1px solid #806a32;border-radius:12px;padding:16px;min-width:0;transition:box-shadow 250ms,border-color 250ms}#mn-tire-catalogs .mn-tire-brand:hover{border-color:#D4AF37;box-shadow:inset 0 0 16px rgba(212,175,55,.45),0 0 12px rgba(212,175,55,.27)}#mn-tire-catalogs .mn-tire-brand h3{color:#E7C65C;margin:0 0 5px;font-size:18px}#mn-tire-catalogs .mn-tire-brand p{color:#c4c8cc;margin:0 0 13px}#mn-tire-catalogs .mn-tire-links{display:flex;flex-wrap:wrap;gap:9px}#mn-tire-catalogs a.mn-tire-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#080808!important;background:linear-gradient(110deg,#A38227,#E7C65C);border:1px solid #D4AF37;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:800;line-height:1.35;min-height:18px}#mn-tire-catalogs a.mn-tire-link.secondary{background:#171717;color:#E7C65C!important}#mn-tire-catalogs a.mn-tire-link:hover,#mn-tire-catalogs a.mn-tire-link:focus-visible{outline:2px solid #E7C65C;outline-offset:2px}#mn-tire-catalogs .mn-tire-note{color:#94999d;font-size:12px;margin:13px 0 0}@media(max-width:740px){#mn-tire-catalogs{padding:12px 0 0;width:100%;margin:10px 0 16px}#mn-tire-catalogs .mn-tire-grid{grid-template-columns:1fr}#mn-tire-catalogs a.mn-tire-link{flex:1 1 145px}}';
    doc.head.append(tireStyle);
    const catalogs=doc.createElement('section');
    catalogs.id='mn-tire-catalogs';
    catalogs.setAttribute('aria-label','Catálogos de pneus JK Tyre e Lanvigator');
    catalogs.innerHTML='<h2>CATÁLOGOS DE PNEUS</h2><p class="mn-tire-intro">Materiais técnicos dos fabricantes para consulta comercial, medidas e aplicações.</p><div class="mn-tire-grid"><article class="mn-tire-brand"><h3>JK Tyre · OTR</h3><p>Pneus fora de estrada para mineração, carregadeiras, terraplenagem e construção.</p><div class="mn-tire-links"><a class="mn-tire-link" href="https://valiantpacific.com/wp-content/uploads/2024/07/JK-Tyre-Export-OTR-Catalogue-2024.pdf" target="_blank" rel="noopener noreferrer">Abrir catálogo OTR (PDF)</a><a class="mn-tire-link secondary" href="https://international.jktyre.com/international/otr/products" target="_blank" rel="noopener noreferrer">Consultar linha oficial</a></div></article><article class="mn-tire-brand"><h3>LANVIGATOR</h3><p>Catálogos de pneus para caminhões e ônibus (TBR), passeio e comerciais leves.</p><div class="mn-tire-links"><a class="mn-tire-link" href="https://lanvigatortires.com/web-files/Lanvigator-TBR-Catalog.pdf" target="_blank" rel="noopener noreferrer">Caminhões e ônibus (PDF)</a><a class="mn-tire-link secondary" href="https://lanvigatortires.com/web-files/Lanvigator-Passenger-LT-Catalog.pdf" target="_blank" rel="noopener noreferrer">Passeio e leves (PDF)</a></div></article></div><p class="mn-tire-note">Os catálogos são documentos externos. Confirme medidas, índice de carga e disponibilidade na fonte do fabricante antes de apresentar uma proposta.</p>';
-   (doc.querySelector('main')||doc.body).prepend(catalogs);
+   // Guardar o bloco até encontrar a biblioteca; não renderizar fora dela.
+   catalogs.hidden=true;
+   doc.body.append(catalogs);
  }
  if(screen==='home'){const style=doc.createElement('style');style.textContent='#mn-logout-footer{display:flex;justify-content:center;padding:8px 12px 10px;margin-top:4px;border-top:1px solid #51452e;transition:border-color .2s,box-shadow .2s}#mn-logout-footer:hover{border-top-color:#d4af37;box-shadow:inset 0 1px 0 #d4af37,0 -3px 14px #d4af3726}#mn-logout{background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer}#mn-logout:hover{box-shadow:0 0 10px #d4af3766}';doc.head.append(style);const footer=doc.createElement('footer');footer.id='mn-logout-footer';const button=doc.createElement('button');button.type='button';button.id='mn-logout';button.textContent='Sair';const pushLink=doc.createElement('button');pushLink.type='button';pushLink.id='mn-push-settings';pushLink.textContent='Ativar notificações';pushLink.style.cssText='background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer;margin-right:12px';footer.append(pushLink,button);doc.body.append(footer);}
  const frame=document.createElement('iframe');frame.title='Portal Mundo Novo';
+ if(screen==='products'){
+  // Posicionar os dois fabricantes como primeiro conteúdo da Biblioteca de Catálogos.
+  // A página de Produtos vem de um HTML externo e pode construir a biblioteca depois do load.
+  frame.addEventListener('load',()=>{
+   const page=frame.contentDocument;
+   const catalogs=page?.getElementById('mn-tire-catalogs');
+   if(!page?.body||!catalogs)return;
+   const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+   let observer;
+   const relocate=()=>{
+    if(catalogs.dataset.mounted==='true'&&catalogs.isConnected)return true;
+    const selectors='h1,h2,h3,h4,h5,h6,[class*="title"],[class*="heading"],[class*="header"],strong';
+    const titles=[...page.querySelectorAll(selectors)].filter(el=>
+      !catalogs.contains(el) &&
+      normalize(el.textContent).includes('biblioteca de catalogos') &&
+      normalize(el.textContent).length<110
+    ).sort((a,b)=>a.textContent.length-b.textContent.length);
+    if(!titles.length)return false;
+    const heading=titles[0];
+    // Só acrescentar dentro do painel que contém o título da biblioteca.
+    let header=heading.closest('header,[class*="section-header"],[class*="card-header"],[class*="panel-header"]')||heading;
+    if(!header.parentElement||header.parentElement===page.body){
+      const inside=heading.closest('section,article,[class*="library"],[class*="biblioteca"]');
+      if(!inside||inside===page.body)return false;
+      inside.insertBefore(catalogs,inside.firstChild===heading?heading.nextSibling:inside.firstChild);
+    }else{
+      header.insertAdjacentElement('afterend',catalogs);
+    }
+    catalogs.hidden=false;
+    catalogs.dataset.mounted='true';
+    return true;
+   };
+   if(relocate())return;
+   observer=new MutationObserver(()=>{if(relocate())observer.disconnect()});
+   observer.observe(page.body,{childList:true,subtree:true});
+   // Evitar observação indefinida em caso de HTML incompatível.
+   setTimeout(()=>observer.disconnect(),20000);
+  },{once:true});
+ }
  const operational=['contracts','curve','calculator'].includes(screen);
  frame.setAttribute('sandbox','allow-scripts allow-forms allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin');
  const articleId = q.get('noticia');
