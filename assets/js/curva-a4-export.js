@@ -101,10 +101,5 @@ export async function exportMonthlyA4({payment,year,months:monthKeys,products}){
   paintText(ctx,'COTAÇÃO EMITIDA EM '+brDate.format(new Date())+' (BRASÍLIA) · FOB PARANAGUÁ',W/2,footerY+20,W-240,31,{color:INK,align:'center'});
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw Error('Não foi possível gerar o arquivo PNG.');
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement('a');link.href=url;
-  link.download='MundoNovo_PropostaComercial_A4_Paisagem_'+dateForFile.format(new Date())+'.png';
-  document.body.append(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),30000);
-  return {width:W,height:H,bytes:blob.size};
+  return {blob,filename:'MundoNovo_PropostaComercial_A4_Paisagem_'+dateForFile.format(new Date())+'.png',width:W,height:H};
 }
