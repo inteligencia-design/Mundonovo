@@ -134,8 +134,11 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    );
    html=html.replace(oldModels,newModels);
    html=html.replace(netField,
-     " const [netLabel,net]=inputControl('Preço NET por kg (opcional)','number');net.min='0';net.step='0.00001';form.insertBefore(netLabel,dl);"+netField
+     " const [netLabel,net]=inputControl('Preço NET por kg','number');net.min='0';net.step='0.01';net.readOnly=true;net.title='Cálculo automático: preço por kg × 0,96';form.insertBefore(netLabel,dl);"+netField
    );
+   const refreshAnchor=" function refresh(){const q=Number(qty.value),u=Number(unit.value);";
+   if(!html.includes(refreshAnchor))throw Error('Cálculo da tela de Contratos incompatível');
+   html=html.replace(refreshAnchor," function refresh(){const gross=Number(unit.value);net.value=unit.value.trim()!==''&&Number.isFinite(gross)&&gross>0?(Math.round((gross*0.96+Number.EPSILON)*100)/100).toFixed(2):'';const q=Number(qty.value),u=Number(unit.value);");
    html=html.replace(buttonAnchor,buttonSource+buttonAnchor);
  }
 
