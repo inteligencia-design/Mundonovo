@@ -9,14 +9,70 @@ const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logis
 const sections=['home','quotes','supply','news','intelligence'];
 const all=[...sections,...Object.values(paths)];
 const q=new URLSearchParams(location.search), screen=q.get('page')||'home';
-const token=localStorage.getItem(key), notice=document.querySelector('#notice');
+const mainToken=localStorage.getItem(key);
+const linkedTokenKey='mn.v7.contracts.sso.token', linkedOwnerKey='mn.v7.contracts.sso.owner';
+const linkedToken=()=>sessionStorage.getItem(linkedOwnerKey)===mainToken?sessionStorage.getItem(linkedTokenKey):null;
+const clearLinked=()=>{sessionStorage.removeItem(linkedTokenKey);sessionStorage.removeItem(linkedOwnerKey)};
+let token=screen==='contracts'?(linkedToken()||mainToken):mainToken;
+const notice=document.querySelector('#notice');
 const contractProofKey='mn.contracts.biometric-proof.v1';
 const contractProof=()=>sessionStorage.getItem(contractProofKey)||'';
 const bioDecode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
 const bioEncode=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 
 function login(){sessionStorage.setItem('mn.v7.return',all.includes(screen)?screen:'home');location.replace('index.html?next=portal-v7.html')}
-function offerContractsLogin(){notice.replaceChildren();const text=document.createElement('p');text.textContent='Sua sessão atual não pertence ao projeto Contratos. Entre com a conta de Contratos para acessar o módulo, sem alterar as demais permissões.';const link=document.createElement('a');link.href='index.html?issuer=contracts&switch=1&next=portal-v7.html&page=contracts';link.textContent='Entrar com a conta de Contratos';link.style.cssText='display:inline-block;border:1px solid #D4AF37;color:#D4AF37;padding:12px 16px;margin-top:10px;text-decoration:none;border-radius:8px;font-weight:700';notice.append(text,link);}
+async function offerContractsLogin(){
+ notice.textContent='';
+ if(document.getElementById('mn-contracts-sso-dialog'))return;
+ const overlay=document.createElement('div');
+ overlay.id='mn-contracts-sso-dialog';
+ overlay.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#000b;display:grid;place-items:center;padding:16px;box-sizing:border-box';
+ const panel=document.createElement('section');
+ panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
+ panel.setAttribute('aria-label','Confirmar Google Authenticator de Contratos');
+ panel.style.cssText='max-width:420px;width:100%;background:#111318;color:white;border:1px solid #D4AF37;border-radius:14px;padding:24px;box-sizing:border-box;box-shadow:0 0 25px #d4af3730';
+ panel.innerHTML='<h2 style="color:#D4AF37;margin:0 0 12px">09 · CONTRATOS</h2><p>Confirme o Google Authenticator para abrir Contratos. Sua sessão do Portal continua ativa.</p><p id="sso-factor" style="color:#d4af37;font-size:13px"></p><form hidden><label for="sso-code">Código de 6 dígitos</label><input id="sso-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required style="display:block;width:100%;box-sizing:border-box;padding:14px;margin:10px 0;background:#080808;color:white;border:1px solid #806a32;border-radius:7px;font-size:22px;letter-spacing:5px;text-align:center"><button type="submit" style="display:block;width:100%;padding:14px;background:#D4AF37;color:#080808;border:0;border-radius:7px;font-weight:700">Confirmar e abrir Contratos</button></form><p id="sso-status" role="status" style="font-size:13px;color:#ddd">Preparando acesso seguro…</p><button id="sso-cancel" type="button" style="display:block;width:100%;margin-top:12px;padding:12px;background:#080808;color:white;border:1px solid #666;border-radius:7px">Voltar ao Portal</button>';
+ overlay.append(panel);document.body.append(overlay);
+ const form=panel.querySelector('form'),code=panel.querySelector('#sso-code'),status=panel.querySelector('#sso-status'),label=panel.querySelector('#sso-factor'),submit=form.querySelector('button');
+ panel.querySelector('#sso-cancel').onclick=()=>{overlay.remove();if(screen==='contracts')location.replace(route('home'))};
+ async function sso(action,payload={}){
+   const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-sso'),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+mainToken},body:JSON.stringify({action,...payload})});
+   const j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(j.error||'Não foi possível confirmar o Google Authenticator');e.status=r.status;throw e}return j;
+ }
+ let challenge;
+ try{
+   const started=await sso('start');
+   if(typeof started.challenge!=='string')throw Error('A confirmação não foi iniciada');
+   challenge=started.challenge;
+   label.textContent='Google Authenticator: '+(started.factor_label||'Mundo Novo Contratos');
+   form.hidden=false;status.textContent='Digite o código mostrado no autenticador de Contratos.';
+   code.focus();
+ }catch(e){status.textContent=e.message||'Falha ao preparar Contratos';}
+ form.onsubmit=async event=>{
+   event.preventDefault();if(submit.disabled)return;submit.disabled=true;
+   status.textContent='Confirmando código…';
+   try{
+     const verified=await sso('verify',{challenge,code:code.value});
+     if(!verified.verified||!verified.session?.access_token||!verified.session?.refresh_token)throw Error('Código não confirmado');
+     const native=verified.session;
+     const exchange=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+native.access_token,'Content-Type':'application/json'},body:JSON.stringify({action:'exchange-mfa',issuer:'contracts'})});
+     if(!exchange.ok)throw Error('Não foi possível autorizar a sessão de Contratos');
+     const result=await exchange.json();
+     if(!/^[A-Za-z0-9_-]{43}$/.test(result.token||''))throw Error('Sessão de Contratos inválida');
+     const newToken=result.token;
+     const prepared=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+newToken,'Content-Type':'application/json'},body:JSON.stringify({action:'prepare',access_token:native.access_token,refresh_token:native.refresh_token})});
+     if(!prepared.ok){await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+newToken,'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})}).catch(()=>{});throw Error('Não foi possível preparar os dados protegidos de Contratos');}
+     sessionStorage.setItem(linkedOwnerKey,mainToken);
+     sessionStorage.setItem(linkedTokenKey,newToken);
+     sessionStorage.removeItem(contractProofKey);
+     location.replace(route('contracts'));
+   }catch(e){
+     status.textContent=e.message||'Erro na confirmação';
+     if(e.status===401||e.status===429){status.textContent=e.message+' Se necessário, feche e reabra Contratos para iniciar uma nova confirmação.';}
+     code.value='';submit.disabled=false;
+   }
+ };
+}
 function route(page){return 'portal-v7.html?v=contracts-stepup-v4'+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
@@ -43,17 +99,23 @@ async function showContractStepup(){
  catch(e){failure(e);}
  form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;bio.disabled=true;err.textContent='Verificando…';try{const result=await stepup('verify',{factor_id:sel.value,code:code.value});if(!result.verified)throw Error('Código não confirmado.');sessionStorage.removeItem(contractProofKey);location.replace(route('contracts'))}catch(e){failure(e)}finally{code.value='';submit.disabled=false;bio.disabled=false}};
 }
-document.querySelector('#logout').onclick=async()=>{try{const r=await api('logout');if(!r.ok&&r.status!==401)throw Error();localStorage.removeItem(key);sessionStorage.removeItem(contractProofKey);sessionStorage.removeItem('mn.v7.return');location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}};
+async function logoutAll(){
+ const revoke=[...new Set([token,mainToken,linkedToken()].filter(Boolean))];
+ for(const v of revoke){const r=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+v,'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});if(!r.ok&&r.status!==401)throw Error('Falha ao encerrar a sessão');}
+ localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);sessionStorage.removeItem('mn.v7.return');
+}
+document.querySelector('#logout').onclick=async()=>{try{await logoutAll();location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}};
 (async()=>{
  if(!token){login();return}
  const returning=sessionStorage.getItem('mn.v7.return');sessionStorage.removeItem('mn.v7.return');
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
- const response=await api('screen');
- if(response.status===401){localStorage.removeItem(key);sessionStorage.removeItem(contractProofKey);login();return}
+ let response=await api('screen');
+ if(screen==='contracts'&&response.status===401&&token!==mainToken){clearLinked();token=mainToken;response=await api('screen');}
+ if(response.status===401){localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);login();return}
  document.querySelector('#logout').hidden = screen !== 'home';
  document.querySelector('nav').hidden=false;
  if(response.status===428&&screen==='contracts'){await showContractStepup();return}
- if(response.status===403){if(screen==='contracts')offerContractsLogin();else notice.textContent='Sua conta não tem acesso a este módulo.';return}
+ if(response.status===403){if(screen==='contracts')await offerContractsLogin();else notice.textContent='Sua conta não tem acesso a este módulo.';return}
  if(!response.ok)throw Error();
  import('./assets/js/portal-alertas-plantao-v3.js').then(({startAlerts}) => startAlerts()).catch(() => {});
  let {html,integratedContracts}=await response.json();
@@ -124,7 +186,7 @@ document.querySelector('#logout').onclick=async()=>{try{const r=await api('logou
  doc.head.insertBefore(bridge,baseTag.nextSibling);
  doc.querySelectorAll('script:not([src])').forEach(el=>{if(el!==bridge)el.textContent=el.textContent.replace(/\b(?:window\.)?location\.search\b/g,'mnPageSearch')});
  doc.querySelectorAll('script[src$="tv-auto-update.js"]').forEach(el=>el.remove());
- window.addEventListener('message',async event=>{if(event.source!==frame.contentWindow)return;if(event.data?.mnPushSettings===true){location.assign('push-test.html');return;}if(event.data?.mnLogout===true){try{const result=await api('logout');if(!result.ok&&result.status!==401)throw Error();localStorage.removeItem(key);sessionStorage.removeItem(contractProofKey);sessionStorage.removeItem('mn.v7.return');location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}return}if(event.data?.mnNavigate==='contracts'&&screen==='home'){try{const check=await api('screen','contracts');if(check.status===428){await showContractStepup();return;}if(check.status===403){offerContractsLogin();return;}location.assign(route('contracts'));}catch{notice.textContent='Não foi possível confirmar o acesso a Contratos.';}return;}if(all.includes(event.data?.mnNavigate))location.assign(route(event.data.mnNavigate))});
+ window.addEventListener('message',async event=>{if(event.source!==frame.contentWindow)return;if(event.data?.mnPushSettings===true){location.assign('push-test.html');return;}if(event.data?.mnLogout===true){try{await logoutAll();location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}return}if(event.data?.mnNavigate==='contracts'&&screen==='home'){try{if(linkedToken()){location.assign(route('contracts'));return;}const check=await api('screen','contracts');if(check.status===428){await showContractStepup();return;}if(check.status===403){await offerContractsLogin();return;}location.assign(route('contracts'));}catch{notice.textContent='Não foi possível confirmar o acesso a Contratos.';}return;}if(all.includes(event.data?.mnNavigate))location.assign(route(event.data.mnNavigate))});
  frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
 })().catch(()=>notice.textContent='Não foi possível carregar a página. Atualize para tentar novamente.');
 </script></html>
