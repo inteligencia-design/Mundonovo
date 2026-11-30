@@ -16,6 +16,7 @@ const bioDecode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').pa
 const bioEncode=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 
 function login(){sessionStorage.setItem('mn.v7.return',all.includes(screen)?screen:'home');location.replace('index.html?next=portal-v7.html')}
+function offerContractsLogin(){notice.replaceChildren();const text=document.createElement('p');text.textContent='Sua sessão atual não pertence ao projeto Contratos. Entre com a conta de Contratos para acessar o módulo, sem alterar as demais permissões.';const link=document.createElement('a');link.href='index.html?issuer=contracts&switch=1&next=portal-v7.html&page=contracts';link.textContent='Entrar com a conta de Contratos';link.style.cssText='display:inline-block;border:1px solid #D4AF37;color:#D4AF37;padding:12px 16px;margin-top:10px;text-decoration:none;border-radius:8px;font-weight:700';notice.append(text,link);}
 function route(page){return 'portal-v7.html?v=contracts-stepup-v4'+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
@@ -52,7 +53,7 @@ document.querySelector('#logout').onclick=async()=>{try{const r=await api('logou
  document.querySelector('#logout').hidden = screen !== 'home';
  document.querySelector('nav').hidden=false;
  if(response.status===428&&screen==='contracts'){await showContractStepup();return}
- if(response.status===403){notice.textContent='Sua conta não tem acesso a este módulo.';return}
+ if(response.status===403){if(screen==='contracts')offerContractsLogin();else notice.textContent='Sua conta não tem acesso a este módulo.';return}
  if(!response.ok)throw Error();
  import('./assets/js/portal-alertas-plantao-v3.js').then(({startAlerts}) => startAlerts()).catch(() => {});
  let {html,integratedContracts}=await response.json();
@@ -123,7 +124,7 @@ document.querySelector('#logout').onclick=async()=>{try{const r=await api('logou
  doc.head.insertBefore(bridge,baseTag.nextSibling);
  doc.querySelectorAll('script:not([src])').forEach(el=>{if(el!==bridge)el.textContent=el.textContent.replace(/\b(?:window\.)?location\.search\b/g,'mnPageSearch')});
  doc.querySelectorAll('script[src$="tv-auto-update.js"]').forEach(el=>el.remove());
- window.addEventListener('message',async event=>{if(event.source!==frame.contentWindow)return;if(event.data?.mnPushSettings===true){location.assign('push-test.html');return;}if(event.data?.mnLogout===true){try{const result=await api('logout');if(!result.ok&&result.status!==401)throw Error();localStorage.removeItem(key);sessionStorage.removeItem(contractProofKey);sessionStorage.removeItem('mn.v7.return');location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}return}if(event.data?.mnNavigate==='contracts'&&screen==='home'){try{const check=await api('screen','contracts');if(check.status===428){await showContractStepup();return;}if(check.status===403){notice.textContent='Sua conta não tem acesso a Contratos.';return;}location.assign(route('contracts'));}catch{notice.textContent='Não foi possível confirmar o acesso a Contratos.';}return;}if(all.includes(event.data?.mnNavigate))location.assign(route(event.data.mnNavigate))});
+ window.addEventListener('message',async event=>{if(event.source!==frame.contentWindow)return;if(event.data?.mnPushSettings===true){location.assign('push-test.html');return;}if(event.data?.mnLogout===true){try{const result=await api('logout');if(!result.ok&&result.status!==401)throw Error();localStorage.removeItem(key);sessionStorage.removeItem(contractProofKey);sessionStorage.removeItem('mn.v7.return');location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}return}if(event.data?.mnNavigate==='contracts'&&screen==='home'){try{const check=await api('screen','contracts');if(check.status===428){await showContractStepup();return;}if(check.status===403){offerContractsLogin();return;}location.assign(route('contracts'));}catch{notice.textContent='Não foi possível confirmar o acesso a Contratos.';}return;}if(all.includes(event.data?.mnNavigate))location.assign(route(event.data.mnNavigate))});
  frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
 })().catch(()=>notice.textContent='Não foi possível carregar a página. Atualize para tentar novamente.');
 </script></html>
