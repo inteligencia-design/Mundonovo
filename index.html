@@ -48,13 +48,14 @@ async function pricing(action,payload={},native){
   return data;
 }
 let firstEnrollment;
-async function firstPricingAuthenticator(native){
-  const e=await pricing('enroll',{},native);
-  if(!e.factor_id||!e.secret)throw Error('Não foi possível iniciar o cadastro do autenticador.');
-  firstEnrollment={native,factor_id:e.factor_id};
-  byId('first-key').value=e.secret;
+async function firstAuthenticator(native,issuer){
+  const e=issuer==='pricing'?await pricing('enroll',{},native):await contract('enroll',{},native);
+  const factor_id=e.factor_id||e.id,secret=e.secret||e.totp?.secret,qr_code=e.qr_code||e.totp?.qr_code;
+  if(typeof factor_id!=='string'||typeof secret!=='string'||!secret)throw Error('Não foi possível iniciar o cadastro do autenticador.');
+  firstEnrollment={native,issuer,factor_id};
+  byId('first-key').value=secret;
   const qr=byId('first-qr');
-  if(typeof e.qr_code==='string'&&e.qr_code.startsWith('data:image/')){qr.src=e.qr_code;qr.hidden=false;}else{qr.removeAttribute('src');qr.hidden=true;}
+  if(typeof qr_code==='string'&&qr_code.startsWith('data:image/')){qr.src=qr_code;qr.hidden=false;}else{qr.removeAttribute('src');qr.hidden=true;}
   stage(false,false,true);
   status.textContent='Cadastre o código no Google Authenticator antes de continuar.';
 }
@@ -114,10 +115,11 @@ form.onsubmit=async event=>{
   event.preventDefault(); if(busy)return; busy=true; submit.disabled=true; setPasswordVisible(false); status.textContent='';
   try{
     if(firstEnrollment){
-      const result=await pricing('verify',{factor_id:firstEnrollment.factor_id,code:form.elements.firstCode.value},firstEnrollment.native);
+      const issuer=firstEnrollment.issuer;
+      const result=issuer==='pricing'?await pricing('verify',{factor_id:firstEnrollment.factor_id,code:form.elements.firstCode.value},firstEnrollment.native):await contract('verify',{factor_id:firstEnrollment.factor_id,code:form.elements.firstCode.value},firstEnrollment.native);
       if(!result.verified)throw Error('Código não confirmado.');
       firstEnrollment=undefined;byId('first-key').value='';byId('first-qr').hidden=true;stage(false);
-      await finish(result.session,'pricing');
+      await finish(result.session,issuer);
     }else if(enrollment){
       const result=await contract('verify-device',{code:form.elements.newCode.value,confirm_session_notice:form.elements.sessionNotice.checked},enrollment);
       if(!result.verified)throw Error('O novo dispositivo não foi confirmado.');
@@ -133,8 +135,8 @@ form.onsubmit=async event=>{
       const factors=issuer==='pricing'?await pricing('factors',{},native):await contract('factors',{},native);
       const available=(factors.totp||[]).filter(item=>item.status==='verified');
       if(!available.length){
-        if(issuer==='pricing'){await firstPricingAuthenticator(native);return;}
-        throw Error('Esta conta precisa configurar o Google Authenticator com o administrador.');
+        await firstAuthenticator(native,issuer);
+        return;
       }
       const select=byId('factor');select.replaceChildren();available.forEach((item,i)=>{const option=document.createElement('option');option.value=item.id;option.textContent=item.friendly_name||('Autenticador '+(i+1));select.append(option);});
       byId('factor-label').hidden=available.length<2;form.elements.addDevice.checked=deviceMode&&issuer==='contracts';form.elements.addDevice.closest('label').hidden=issuer!=='contracts';pending={native,issuer,biometric:false}; stage(true);
@@ -153,7 +155,7 @@ form.onsubmit=async event=>{
         stage(false,true);status.textContent='Configure a nova chave e confirme o código gerado em até 5 minutos.';
       }else{stage(false);await finish(verified,issuer);}
     }
-  }catch(error){if(!pending&&!enrollment)stage(false);status.textContent=error.message;}finally{form.elements.password.value='';form.elements.code.value='';form.elements.newCode.value='';form.elements.firstCode.value='';submit.disabled=false;busy=false;}
+  }catch(error){if(!pending&&!enrollment&&!firstEnrollment)stage(false);status.textContent=error.message;}finally{form.elements.password.value='';form.elements.code.value='';form.elements.newCode.value='';form.elements.firstCode.value='';submit.disabled=false;busy=false;}
 };
 (async()=>{if(deviceMode||biometricMode||totpMode||new URLSearchParams(location.search).get('reconnect')==='1')return;const token=localStorage.getItem(storageKey);if(!token)return;try{const response=await call('portal-v7','validate',{},token);if(localStorage.getItem(storageKey)!==token)return;if(response.ok)showSession(true);else if(response.status===401)forget(token);else throw Error();}catch{status.textContent='Não foi possível verificar a sessão. Atualize para tentar novamente.';}})();
 </script></html>
