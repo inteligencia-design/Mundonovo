@@ -8,9 +8,9 @@
   .brand-mark{transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease}.brand-mark:hover{border-color:#d4af37;box-shadow:0 0 22px #d4af37a6,0 0 44px #d4af3755,0 12px 30px #0008;transform:translateY(-1px)}
   #back[hidden]{display:none!important}
 .password-wrap{position:relative}.password-wrap input{padding-right:54px}.password-wrap input::-ms-reveal,.password-wrap input::-ms-clear{display:none}#toggle-password{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;background:transparent;border:0;border-radius:5px;color:#ddd;box-shadow:none}#toggle-password:hover,#toggle-password:focus-visible{color:#D4AF37;background:#ffffff0d;outline:1px solid #D4AF37}#password-slash[hidden]{display:none}
-</style>
+#biometric-login[hidden],#bio-divider[hidden]{display:none!important}</style>
 <div class="earth" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" src="https://inteligencia-design.github.io/mundonovo-v7-homologacao/mundo-novo-loop-v3.mp4"></video></div><div class="shade" aria-hidden="true"></div><main><div class="brand-mark"><img class="brand-logo" src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade"></div>
-<form method="post" id="login"><fieldset id="credentials"><label>E-mail ou nome de usuário<input name="identifier" autocomplete="username" required maxlength="254"></label><label for="login-password">Senha</label><div class="password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="1024"><button type="button" id="toggle-password" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path id="password-slash" d="M3 3l18 18" hidden/></svg></button></div></fieldset><fieldset id="mfa" hidden disabled><label id="factor-label" hidden>Autenticador cadastrado<select name="factor" id="factor" style="width:100%;padding:12px;background:#05080d;color:#fff;border:1px solid #ffffff65;border-radius:5px"></select></label><label>Código do Google Authenticator<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><label style="display:flex;align-items:center;gap:10px"><input name="addDevice" type="checkbox" style="width:auto"> Cadastrar novo dispositivo após confirmar o código</label></fieldset><fieldset id="new-device" hidden disabled><h2 style="font-size:18px;color:#D4AF37">Cadastrar novo dispositivo</h2><p>Abra o Google Authenticator e adicione uma conta por chave de configuração (baseada em tempo). Se estiver em outro aparelho, escaneie o QR Code.</p><img id="device-qr" hidden alt="QR Code do novo autenticador" style="width:min(100%,220px);background:white;padding:8px;margin:auto"><label>Chave de configuração<input id="device-key" readonly autocomplete="off" spellcheck="false"></label><button type="button" id="copy-key" style="margin-top:8px">Copiar chave</button><label>Código do novo autenticador<input name="newCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><label style="display:flex;align-items:flex-start;gap:10px"><input name="sessionNotice" type="checkbox" required style="width:auto;margin-top:2px"> Entendo que as outras sessões podem ser encerradas por segurança. Os autenticadores existentes não serão removidos.</label><button type="button" id="cancel-device">Cancelar e voltar ao login</button></fieldset><button id="submit" type="submit">Continuar</button><button type="button" id="back" hidden>Voltar</button></form>
+<form method="post" id="login"><fieldset id="credentials"><label>E-mail ou nome de usuário<input name="identifier" autocomplete="username" required maxlength="254"></label><label for="login-password">Senha</label><div class="password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="1024"><button type="button" id="toggle-password" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path id="password-slash" d="M3 3l18 18" hidden/></svg></button></div></fieldset><fieldset id="mfa" hidden disabled><button type="button" id="biometric-login" hidden style="border:1px solid #D4AF37;color:#D4AF37;margin:0 0 16px;display:flex;justify-content:center;align-items:center;gap:9px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 18 0M6 15v-3a6 6 0 0 1 12 0v4M9 20c1-2 1-5 1-8a2 2 0 0 1 4 0c0 4-.4 7-2 10M17 19l-1 3M3 16l1 3"/></svg>Autenticar com biometria</button><p id="bio-divider" hidden style="font-size:12px;text-align:center;color:#ddd">ou utilize o Google Authenticator</p><label id="factor-label" hidden>Autenticador cadastrado<select name="factor" id="factor" style="width:100%;padding:12px;background:#05080d;color:#fff;border:1px solid #ffffff65;border-radius:5px"></select></label><label>Código do Google Authenticator<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><label style="display:flex;align-items:center;gap:10px"><input name="addDevice" type="checkbox" style="width:auto"> Cadastrar novo dispositivo após confirmar o código</label></fieldset><fieldset id="new-device" hidden disabled><h2 style="font-size:18px;color:#D4AF37">Cadastrar novo dispositivo</h2><p>Abra o Google Authenticator e adicione uma conta por chave de configuração (baseada em tempo). Se estiver em outro aparelho, escaneie o QR Code.</p><img id="device-qr" hidden alt="QR Code do novo autenticador" style="width:min(100%,220px);background:white;padding:8px;margin:auto"><label>Chave de configuração<input id="device-key" readonly autocomplete="off" spellcheck="false"></label><button type="button" id="copy-key" style="margin-top:8px">Copiar chave</button><label>Código do novo autenticador<input name="newCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><label style="display:flex;align-items:flex-start;gap:10px"><input name="sessionNotice" type="checkbox" required style="width:auto;margin-top:2px"> Entendo que as outras sessões podem ser encerradas por segurança. Os autenticadores existentes não serão removidos.</label><button type="button" id="cancel-device">Cancelar e voltar ao login</button></fieldset><button id="submit" type="submit">Continuar</button><button type="button" id="back" hidden>Voltar</button></form>
 <p id="status" role="status"></p></main>
 <script>
 const root='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/';
@@ -26,7 +26,7 @@ function setPasswordVisible(visible){
 }
 passwordToggle.addEventListener('click',()=>setPasswordVisible(passwordInput.type==='password'));
 
-let pending, enrollment, busy=false; const deviceMode=new URLSearchParams(location.search).get("device")==="1"; const biometricMode=new URLSearchParams(location.search).get('biometria')==='1';
+let pending, enrollment, busy=false; const deviceMode=new URLSearchParams(location.search).get("device")==="1"; const biometricMode=new URLSearchParams(location.search).get('biometria')==='1'; const totpMode=new URLSearchParams(location.search).get('totp')==='1';
 async function call(fn, action, payload={}, token){
   const headers={'Content-Type':'application/json'};
   if(token)headers.Authorization='Bearer '+token;
@@ -44,8 +44,34 @@ function stage(mfa,add=false){
   byId('new-device').hidden=!add;byId('new-device').disabled=!add;
   submit.textContent=add?'Confirmar novo dispositivo':mfa?'Verificar código':'Continuar';
   byId('back').hidden=!mfa||add;
+  updateBio();
 }
 function clearDevice(){byId('device-key').value='';byId('device-qr').removeAttribute('src');byId('device-qr').hidden=true;form.elements.newCode.value='';form.elements.sessionNotice.checked=false;}
+function updateBio(){
+  const show=!!pending?.biometric && !deviceMode && !biometricMode && !totpMode && !form.elements.addDevice.checked && !byId('mfa').hidden;
+  byId('biometric-login').hidden=!show;byId('bio-divider').hidden=!show;
+}
+form.elements.addDevice.addEventListener('change',updateBio);
+const bioDec=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
+const bioEnc=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function bioCall(action,native,credential){
+  const r=await call('mn-biometric-login',action,{credential},native.access_token);
+  if(!r.ok)throw Error(r.status===429?'Limite de tentativas atingido. Aguarde 15 minutos.':'Não foi possível confirmar a biometria. Utilize o Google Authenticator ou tente novamente.');
+  return r.json();
+}
+byId('biometric-login').onclick=async()=>{
+  if(busy||!pending?.biometric||byId('biometric-login').hidden)return;
+  busy=true;submit.disabled=true;byId('biometric-login').disabled=true;status.textContent='Confirme a biometria ou o desbloqueio do aparelho.';
+  try{
+    const native=pending.native;const {options:o}=await bioCall('options',native);o.challenge=bioDec(o.challenge);o.allowCredentials=o.allowCredentials.map(x=>({...x,id:bioDec(x.id)}));
+    const c=await navigator.credentials.get({publicKey:o});if(!c)throw Error('Autenticação cancelada.');
+    const r=c.response,credential={id:c.id,rawId:bioEnc(c.rawId),type:c.type,response:{clientDataJSON:bioEnc(r.clientDataJSON),authenticatorData:bioEnc(r.authenticatorData),signature:bioEnc(r.signature),userHandle:r.userHandle?bioEnc(r.userHandle):null},clientExtensionResults:c.getClientExtensionResults(),authenticatorAttachment:c.authenticatorAttachment||undefined};
+    const result=await bioCall('verify',native,credential);if(typeof result.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(result.token))throw Error('Sessão inválida.');
+    const confirmed=await call('portal-v7','validate',{},result.token);if(!confirmed.ok)throw Error('Sessão biométrica não confirmada.');
+    localStorage.setItem(storageKey,result.token);pending=undefined;showSession(true);
+  }catch(e){status.textContent=e.name==='NotAllowedError'?'Biometria cancelada ou indisponível. Você pode usar o Google Authenticator.':e.message;}
+  finally{busy=false;submit.disabled=false;byId('biometric-login').disabled=false;}
+};
 async function finish(native){
   const response=await call('portal-v7','exchange-mfa',{issuer:'contracts'},native.access_token);
   if(!response.ok)throw Error('O MFA foi confirmado, mas a sessão do portal não foi emitida.');
@@ -71,7 +97,9 @@ form.onsubmit=async event=>{
       const available=(factors.totp||[]).filter(item=>item.status==='verified');
       if(!available.length)throw Error('Esta conta precisa configurar o Google Authenticator com o administrador.');
       const select=byId('factor');select.replaceChildren();available.forEach((item,i)=>{const option=document.createElement('option');option.value=item.id;option.textContent=item.friendly_name||('Autenticador '+(i+1));select.append(option);});
-      byId('factor-label').hidden=available.length<2;form.elements.addDevice.checked=deviceMode;pending={native}; stage(true);form.elements.code.focus();
+      byId('factor-label').hidden=available.length<2;form.elements.addDevice.checked=deviceMode;pending={native,biometric:false}; stage(true);
+      if(!deviceMode&&!biometricMode&&!totpMode&&window.PublicKeyCredential&&navigator.credentials){try{const result=await bioCall('status',native);pending.biometric=result.available===true;updateBio();}catch{}}
+      if(!pending.biometric)form.elements.code.focus();
     }else{
       const add=form.elements.addDevice.checked;
       const {session:verified}=await contract('verify',{factor_id:form.elements.factor.value,code:form.elements.code.value},pending.native);
@@ -86,5 +114,5 @@ form.onsubmit=async event=>{
     }
   }catch(error){if(!pending&&!enrollment)stage(false);status.textContent=error.message;}finally{form.elements.password.value='';form.elements.code.value='';form.elements.newCode.value='';submit.disabled=false;busy=false;}
 };
-(async()=>{if(deviceMode||biometricMode)return;const token=localStorage.getItem(storageKey);if(!token)return;try{const response=await call('portal-v7','validate',{},token);if(localStorage.getItem(storageKey)!==token)return;if(response.ok)showSession(true);else if(response.status===401)forget(token);else throw Error();}catch{status.textContent='Não foi possível verificar a sessão. Atualize para tentar novamente.';}})();
+(async()=>{if(deviceMode||biometricMode||totpMode)return;const token=localStorage.getItem(storageKey);if(!token)return;try{const response=await call('portal-v7','validate',{},token);if(localStorage.getItem(storageKey)!==token)return;if(response.ok)showSession(true);else if(response.status===401)forget(token);else throw Error();}catch{status.textContent='Não foi possível verificar a sessão. Atualize para tentar novamente.';}})();
 </script></html>
