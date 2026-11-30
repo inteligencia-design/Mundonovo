@@ -21,6 +21,7 @@ document.querySelector('#logout').onclick=async()=>{try{const r=await api('logou
  if(response.status===401){localStorage.removeItem(key);login();return}
  document.querySelector('#logout').hidden = screen !== 'home';
  document.querySelector('nav').hidden=false;
+ if(response.status===428){location.replace('index.html?next=portal-v7.html&page=contracts&totp=1');return}
  if(response.status===403){notice.textContent='Sua conta não tem acesso a este módulo.';return}
  if(!response.ok)throw Error();
  import('./assets/js/portal-alertas-plantao-v3.js').then(({startAlerts}) => startAlerts()).catch(() => {});
