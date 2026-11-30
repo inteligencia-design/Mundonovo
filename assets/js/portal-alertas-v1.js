@@ -10,13 +10,13 @@ const closed = new Set((
   '2027-09-07 2027-10-12 2027-11-02 2027-11-15 2027-12-24 2027-12-31'
 ).split(' '));
 
-// Dispatch at :01 each hour from 09:01 through 18:01, São Paulo time.
+// Dispatch at :01 each hour from 08:01 through 18:01, São Paulo time.
 function dollarSlot(now) {
   const [date, time] = clock.format(now).split(' ');
   const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
   if (!weekday || weekday === 6 || closed.has(date)) return null;
   const [hour, minutes] = time.split(':').map(Number);
-  if (hour < 9 || hour > 18 || minutes !== 1) return null;
+  if (hour < 8 || hour > 18 || minutes !== 1) return null;
   return date + '/' + hour;
 }
 
