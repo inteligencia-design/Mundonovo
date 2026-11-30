@@ -167,24 +167,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
   backdrop.setAttribute('aria-hidden','true');
   const video=doc.createElement('video');
   video.src='https://inteligencia-design.github.io/mundonovo-v7-homologacao/mundo-novo-loop-v3.mp4';
-  video.muted=true;video.autoplay=true;video.loop=true;video.playsInline=true;video.preload='auto';
-  video.addEventListener('loadeddata',()=>{
-   // Captura o primeiro quadro real da Terra do login. Depois disso é uma imagem
-   // estática, sem reproduzir o vídeo continuamente nos aparelhos.
-   try{
-    const canvas=doc.createElement('canvas');
-    if(!video.videoWidth||!video.videoHeight)return;
-    canvas.width=Math.min(1280,video.videoWidth);
-    canvas.height=Math.round(canvas.width*video.videoHeight/video.videoWidth);
-    const ctx=canvas.getContext('2d',{alpha:false});
-    if(!ctx)return;
-    ctx.drawImage(video,0,0,canvas.width,canvas.height);
-    const picture=canvas.toDataURL('image/jpeg',.80);
-    if(picture.length<1000)return;
-    backdrop.style.backgroundImage='linear-gradient(rgba(2,3,6,.12),rgba(2,3,6,.12)),url('+JSON.stringify(picture)+')';
-    video.pause();video.hidden=true;video.style.display='none';
-   }catch{ /* Se o navegador não permitir canvas, mantém vídeo de fundo. */ }
-  },{once:true});
+  video.setAttribute('muted','');video.setAttribute('autoplay','');video.setAttribute('playsinline','');video.setAttribute('loop','');video.setAttribute('preload','auto');video.id='mn-home-earth-video';
   backdrop.append(video);
   doc.body.prepend(backdrop);
  }
@@ -281,6 +264,34 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  doc.querySelectorAll('script:not([src])').forEach(el=>{if(el!==bridge)el.textContent=el.textContent.replace(/\b(?:window\.)?location\.search\b/g,'mnPageSearch')});
  doc.querySelectorAll('script[src$="tv-auto-update.js"]').forEach(el=>el.remove());
  window.addEventListener('message',async event=>{if(event.source!==frame.contentWindow)return;if(event.data?.mnPushSettings===true){location.assign('push-test.html');return;}if(event.data?.mnLogout===true){try{await logoutAll();location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}return}if(event.data?.mnNavigate==='contracts'&&screen==='home'){try{if(linkedToken()){location.assign(route('contracts'));return;}const check=await api('screen','contracts');if(check.status===428){await showContractStepup();return;}if(check.status===403){await offerContractsLogin();return;}location.assign(route('contracts'));}catch{notice.textContent='Não foi possível confirmar o acesso a Contratos.';}return;}if(all.includes(event.data?.mnNavigate))location.assign(route(event.data.mnNavigate))});
+ if(screen==='home'){
+  // Conecta eventos depois que srcdoc existe. Listeners no DOMParser não
+  // sobreviveriam à serialização, por isso o código opera no iframe já carregado.
+  frame.addEventListener('load',()=>{
+   const inner=frame.contentDocument;
+   const earth=inner?.getElementById('mn-home-earth-video');
+   const layer=inner?.getElementById('mn-home-earth-backdrop');
+   if(!earth||!layer)return;
+   const snapshot=()=>{
+    if(!earth.videoWidth||!earth.videoHeight)return;
+    try{
+     const canvas=inner.createElement('canvas');
+     canvas.width=Math.min(1280,earth.videoWidth);
+     canvas.height=Math.round(canvas.width*earth.videoHeight/earth.videoWidth);
+     const context=canvas.getContext('2d',{alpha:false});
+     if(!context)return;
+     context.drawImage(earth,0,0,canvas.width,canvas.height);
+     const picture=canvas.toDataURL('image/jpeg',.80);
+     if(picture.length<1000)return;
+     layer.style.backgroundImage='linear-gradient(rgba(2,3,6,.55),rgba(2,3,6,.55)),url('+JSON.stringify(picture)+')';
+     earth.pause();earth.hidden=true;earth.style.display='none';
+    }catch{/* Mantém o vídeo como fundo, se a captura estiver indisponível. */}
+   };
+   if(earth.readyState>=2)snapshot();
+   else earth.addEventListener('loadeddata',snapshot,{once:true});
+   earth.play().catch(()=>{});
+  },{once:true});
+ }
  frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
 })().catch(()=>notice.textContent='Não foi possível carregar a página. Atualize para tentar novamente.');
 </script></html>
