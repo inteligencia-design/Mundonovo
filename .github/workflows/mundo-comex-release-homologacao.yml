@@ -1,0 +1,38 @@
+name: Validar pacote de navegação Mundo Comex
+on:
+  push:
+    branches: ['homologacao/mundo-comex-card11']
+    paths: ['.github/workflows/mundo-comex-release-homologacao.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/homologacao/mundo-comex-card11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validar fontes, autenticação sem sessão e gerar pacote
+        run: python3 homologacao/validate_release.py
+      - name: Gravar relatório e fonte ANP na homologação
+        if: always()
+        run: |
+          test "$GITHUB_REF" = "refs/heads/homologacao/mundo-comex-card11"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add homologacao/data/release-report.json
+          if test -f homologacao/data/biodiesel-anp.json; then git add homologacao/data/biodiesel-anp.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Validação do pacote e dados ANP em homologação'
+          git pull --rebase origin homologacao/mundo-comex-card11
+          git push origin HEAD:refs/heads/homologacao/mundo-comex-card11
+      - name: Disponibilizar pacote
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mundo-comex-pacote-navegacao
+          path: |
+            homologacao/package/
+            homologacao/data/release-report.json
+          if-no-files-found: warn
