@@ -133,6 +133,11 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
      " const draftModels=(await request('mn-contract-word',{action:'list'},session.access_token)).models||[];"+draftModelsAnchor
    );
    html=html.replace(oldModels,newModels);
+   // Esclarecer a diferença entre minuta de conferência e contrato homologado.
+   const previousCatalogNotice='Catálogo de modelos conforme a permissão do usuário. Somente versões homologadas poderão ser usadas para emissão comercial.';
+   const currentCatalogNotice='Modelos em revisão podem ser usados para criar e baixar minutas em Word para conferência. Para emissão comercial e envio à assinatura, o modelo precisa estar homologado. O acesso respeita as permissões de cada usuário.';
+   if(!html.includes(previousCatalogNotice))throw Error('Aviso de modelos não encontrado');
+   html=html.replace(previousCatalogNotice,currentCatalogNotice);
    // A antiga entrada de entrega passa a ser prazo de pagamento.
    // A ficha e o Word devem usar esse prazo apenas nas condições de pagamento.
    const deliveryField="inputControl('Prazo de entrega','text')";
