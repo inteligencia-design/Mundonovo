@@ -26,7 +26,7 @@ function setPasswordVisible(visible){
 }
 passwordToggle.addEventListener('click',()=>setPasswordVisible(passwordInput.type==='password'));
 
-let pending, enrollment, busy=false; const deviceMode=new URLSearchParams(location.search).get("device")==="1";
+let pending, enrollment, busy=false; const deviceMode=new URLSearchParams(location.search).get("device")==="1"; const biometricMode=new URLSearchParams(location.search).get('biometria')==='1';
 async function call(fn, action, payload={}, token){
   const headers={'Content-Type':'application/json'};
   if(token)headers.Authorization='Bearer '+token;
@@ -55,7 +55,7 @@ async function finish(native){
 }
 byId('copy-key').onclick=async()=>{try{await navigator.clipboard.writeText(byId('device-key').value);status.textContent='Chave copiada. Cole somente no Google Authenticator.';}catch{byId('device-key').select();status.textContent='Selecione e copie a chave.';}};
 byId('cancel-device').onclick=()=>{if(busy)return;enrollment=undefined;pending=undefined;clearDevice();stage(false);status.textContent='Cadastro não concluído. Entre novamente para reiniciar.';};
-function showSession(active){if(active){const params=new URLSearchParams(location.search);const next=params.get('next');const allowed=new Set(['portal-v7.html','push-test.html','passkey-pilot.html']);const pages=new Set(['home','quotes','supply','news','intelligence','calculator','stocks','shipping','refineries','contracts','products','curve']);const requested=params.get('page');if(pages.has(requested))sessionStorage.setItem('mn.v7.return',requested);location.replace(allowed.has(next)?'./'+next:'./portal-v7.html');}}
+function showSession(active){if(active){const params=new URLSearchParams(location.search);const next=params.get('next');const allowed=new Set(['portal-v7.html','push-test.html','passkey-pilot.html','biometria.html']);const pages=new Set(['home','quotes','supply','news','intelligence','calculator','stocks','shipping','refineries','contracts','products','curve']);const requested=params.get('page');if(pages.has(requested))sessionStorage.setItem('mn.v7.return',requested);location.replace(allowed.has(next)?'./'+next:'./portal-v7.html');}}
 function forget(token){if(localStorage.getItem(storageKey)===token)localStorage.removeItem(storageKey);}
 byId('back').onclick=()=>{if(busy)return;pending=undefined;form.elements.code.value='';stage(false);};
 form.onsubmit=async event=>{
@@ -86,5 +86,5 @@ form.onsubmit=async event=>{
     }
   }catch(error){if(!pending&&!enrollment)stage(false);status.textContent=error.message;}finally{form.elements.password.value='';form.elements.code.value='';form.elements.newCode.value='';submit.disabled=false;busy=false;}
 };
-(async()=>{if(deviceMode)return;const token=localStorage.getItem(storageKey);if(!token)return;try{const response=await call('portal-v7','validate',{},token);if(localStorage.getItem(storageKey)!==token)return;if(response.ok)showSession(true);else if(response.status===401)forget(token);else throw Error();}catch{status.textContent='Não foi possível verificar a sessão. Atualize para tentar novamente.';}})();
+(async()=>{if(deviceMode||biometricMode)return;const token=localStorage.getItem(storageKey);if(!token)return;try{const response=await call('portal-v7','validate',{},token);if(localStorage.getItem(storageKey)!==token)return;if(response.ok)showSession(true);else if(response.status===401)forget(token);else throw Error();}catch{status.textContent='Não foi possível verificar a sessão. Atualize para tentar novamente.';}})();
 </script></html>
