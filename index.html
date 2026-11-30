@@ -68,16 +68,19 @@ byId('biometric-login').onclick=async()=>{
     const r=c.response,credential={id:c.id,rawId:bioEnc(c.rawId),type:c.type,response:{clientDataJSON:bioEnc(r.clientDataJSON),authenticatorData:bioEnc(r.authenticatorData),signature:bioEnc(r.signature),userHandle:r.userHandle?bioEnc(r.userHandle):null},clientExtensionResults:c.getClientExtensionResults(),authenticatorAttachment:c.authenticatorAttachment||undefined};
     const result=await bioCall('verify',native,credential);if(typeof result.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(result.token))throw Error('Sessão inválida.');
     const confirmed=await call('portal-v7','validate',{},result.token);if(!confirmed.ok)throw Error('Sessão biométrica não confirmada.');
-    localStorage.setItem(storageKey,result.token);pending=undefined;showSession(true);
+    await prepareContracts(result.token,native);localStorage.setItem(storageKey,result.token);pending=undefined;showSession(true);
   }catch(e){status.textContent=e.name==='NotAllowedError'?'Biometria cancelada ou indisponível. Você pode usar o Google Authenticator.':e.message;}
   finally{busy=false;submit.disabled=false;byId('biometric-login').disabled=false;}
 };
+async function prepareContracts(token,native){
+  try{const r=await call('mn-contract-stepup','prepare',{access_token:native.access_token,refresh_token:native.refresh_token},token);return r.ok;}catch{return false;}
+}
 async function finish(native){
   const response=await call('portal-v7','exchange-mfa',{issuer:'contracts'},native.access_token);
   if(!response.ok)throw Error('O MFA foi confirmado, mas a sessão do portal não foi emitida.');
   const {token}=await response.json();
   if(typeof token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(token))throw Error('Sessão inválida.');
-  localStorage.setItem(storageKey,token);showSession(true);
+  await prepareContracts(token,native);localStorage.setItem(storageKey,token);showSession(true);
 }
 byId('copy-key').onclick=async()=>{try{await navigator.clipboard.writeText(byId('device-key').value);status.textContent='Chave copiada. Cole somente no Google Authenticator.';}catch{byId('device-key').select();status.textContent='Selecione e copie a chave.';}};
 byId('cancel-device').onclick=()=>{if(busy)return;enrollment=undefined;pending=undefined;clearDevice();stage(false);status.textContent='Cadastro não concluído. Entre novamente para reiniciar.';};
@@ -114,5 +117,5 @@ form.onsubmit=async event=>{
     }
   }catch(error){if(!pending&&!enrollment)stage(false);status.textContent=error.message;}finally{form.elements.password.value='';form.elements.code.value='';form.elements.newCode.value='';submit.disabled=false;busy=false;}
 };
-(async()=>{if(deviceMode||biometricMode||totpMode)return;const token=localStorage.getItem(storageKey);if(!token)return;try{const response=await call('portal-v7','validate',{},token);if(localStorage.getItem(storageKey)!==token)return;if(response.ok)showSession(true);else if(response.status===401)forget(token);else throw Error();}catch{status.textContent='Não foi possível verificar a sessão. Atualize para tentar novamente.';}})();
+(async()=>{if(deviceMode||biometricMode||totpMode||new URLSearchParams(location.search).get('reconnect')==='1')return;const token=localStorage.getItem(storageKey);if(!token)return;try{const response=await call('portal-v7','validate',{},token);if(localStorage.getItem(storageKey)!==token)return;if(response.ok)showSession(true);else if(response.status===401)forget(token);else throw Error();}catch{status.textContent='Não foi possível verificar a sessão. Atualize para tentar novamente.';}})();
 </script></html>
