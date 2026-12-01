@@ -273,6 +273,25 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  }
 
  const baseTag=doc.createElement('base');baseTag.href=base;doc.head.prepend(baseTag);
+ if(screen==='stocks'){
+ const heroStyle=doc.createElement('style');
+ heroStyle.textContent='.mn-transparent-stocks-hero{background:transparent!important}.mn-transparent-stocks-hero::before,.mn-transparent-stocks-hero::after{background:transparent!important;background-image:none!important}';
+ doc.head.append(heroStyle);
+ const heroScript=doc.createElement('script');
+ heroScript.textContent="(function(){\nfunction clearHero(){\n var nodes=document.querySelectorAll('h1,h2,h3,[role=\"heading\"]');\n var heading=null;\n for(var i=0;i<nodes.length;i++){if(nodes[i].textContent.trim().toUpperCase()==='BOLSAS DE VALORES'){heading=nodes[i];break;}}\n if(!heading)return;\n var node=heading;\n while(node&&node!==document.body&&node!==document.documentElement){\n var style=getComputedStyle(node);\n var before=getComputedStyle(node,'::before'),after=getComputedStyle(node,'::after');\n if(style.backgroundImage!=='none'||before.backgroundImage!=='none'||after.backgroundImage!=='none'){\n node.classList.add('mn-transparent-stocks-hero');return;\n }\n node=node.parentElement;\n }\n}\ndocument.addEventListener('DOMContentLoaded',clearHero);\nwindow.addEventListener('load',clearHero);\n})();";
+ doc.head.append(heroScript);
+ }
+ if(screen==='stocks'){
+ const dataLoader=doc.createElement('script');
+ dataLoader.textContent="(function(){\nvar originalFetch=window.fetch.bind(window);\nvar names=['world-inflation.json','global-economic-indicators.json','market-news.json'];\nwindow.fetch=async function(input,options){\nvar address=typeof input==='string'?input:(input&&input.url)||String(input);\nvar parsed;try{parsed=new URL(address,document.baseURI);}catch(e){return originalFetch(input,options);}\nvar name=parsed.pathname.split('/').pop();\nif(names.indexOf(name)===-1||parsed.pathname.indexOf('/data/')===-1||(options&&options.method&&options.method.toUpperCase()!=='GET'))return originalFetch(input,options);\nvar roots=['https://inteligencia-design.github.io/Mundonovo/data/','https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/'];\nfor(var i=0;i<roots.length;i++){try{\nvar response=await originalFetch(roots[i]+name,{cache:'no-cache',credentials:'omit'});\nif(!response.ok)continue;\nvar data=await response.clone().json();\nif(!data||typeof data!=='object'||!Object.keys(data).length)continue;\nif(name==='market-news.json'&&(!Array.isArray(data.news)||!data.news.length))continue;\nif(name==='global-economic-indicators.json'&&(!data.series||!Object.keys(data.series).length))continue;\nreturn response;\n}catch(e){}}\nreturn originalFetch(input,options);\n};\n})();";
+ doc.head.insertBefore(dataLoader,baseTag.nextSibling);
+ }
+ if(screen==='stocks'){
+ const photoLoader=doc.createElement('script');
+ photoLoader.textContent="(function(){\nvar root='https://inteligencia-design.github.io/Mundonovo/data/news-images/';\nvar backup='https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/news-images/';\nfunction fix(img){\nvar src=img.getAttribute('src')||img.getAttribute('data-src')||'';\nvar match=src.match(/(?:^|\\/)news-images\\/([a-f0-9]{24}\\.jpg)(?:[?#].*)?$/i);\nif(!match)return;\nvar name=match[1];\nif(img.getAttribute('data-mn-photo')===name)return;\nimg.setAttribute('data-mn-photo',name);\nimg.addEventListener('error',function(){if(img.src!==backup+name)img.src=backup+name;});\nimg.src=root+name;\n}\nfunction scan(){var imgs=document.querySelectorAll('img');for(var i=0;i<imgs.length;i++)fix(imgs[i]);}\ndocument.addEventListener('DOMContentLoaded',scan);\nnew MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','data-src']});\n})();";
+ doc.head.insertBefore(photoLoader,baseTag.nextSibling);
+ }
+
  // Somente na página inicial. A Terra fica dentro do mesmo documento
  // dos cards, evitando o fundo opaco nativo do iframe que ocultava o vídeo anterior.
  if(screen==='home'){
@@ -417,6 +436,62 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    earth.play().catch(()=>{});
   },{once:true});
  }
+ if(screen==='stocks'){
+ for(const script of doc.querySelectorAll('script[src*="embed-widget-ticker"],script[src*="embed-widget-single-quote"]')){
+ try{const config=JSON.parse(script.textContent);config.isTransparent=true;config.colorTheme='dark';script.textContent=JSON.stringify(config);const host=script.parentElement;if(host){host.style.setProperty('background','#000','important');host.style.setProperty('background-image','none','important');}}catch(e){}
+ }
+ const blackStyle=doc.createElement('style');blackStyle.textContent='.mn-value-black{background:#000!important}';doc.head.append(blackStyle);
+ }
  frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
+ if(screen==='stocks'){
+  const controls=document.createElement('section');
+  controls.setAttribute('aria-label','Modo TV CNN Money');
+  controls.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;background:#111;border-top:1px solid #806a32';
+  const toggle=document.createElement('button');toggle.type='button';toggle.textContent='CNN Money | abrir player';toggle.setAttribute('aria-expanded','false');
+  const status=document.createElement('span');status.setAttribute('role','status');status.style.cssText='font-size:13px;color:#ddd';
+  const official=document.createElement('a');official.href='https://www.cnnbrasil.com.br/ao-vivo/cnn-money/';official.target='_blank';official.rel='noopener noreferrer';official.textContent='Transmissão oficial';
+  const player=document.createElement('iframe');player.title='CNN Money — player YouTube';player.hidden=true;player.style.cssText='flex:none;width:300px;height:180px;border:0;max-width:100%';player.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');player.setAttribute('allow','autoplay; encrypted-media; fullscreen');player.referrerPolicy='strict-origin-when-cross-origin';
+  const field=document.createElement('input');field.type='text';field.placeholder='ID do vídeo ao vivo';field.setAttribute('aria-label','ID do vídeo ao vivo do canal oficial CNN Money');field.maxLength=11;field.value='ul-j8axlRMM';field.style.cssText='width:180px;padding:8px';field.hidden=true;
+  const link=document.createElement('a');link.href='https://www.youtube.com/live/ul-j8axlRMM';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Transmissão configurada no YouTube';link.hidden=true;
+  const play=document.createElement('button');play.type='button';play.textContent='Reproduzir CNN Money';play.hidden=true;
+  toggle.onclick=function(){const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.textContent=open?'CNN Money | abrir player':'CNN Money | fechar player';field.hidden=link.hidden=play.hidden=open;if(open){player.hidden=true;player.removeAttribute('src');status.textContent='';}else{status.textContent='Transmissão configurada. Selecione Reproduzir CNN Money. Se a live tiver terminado, consulte o canal oficial.';}};
+  play.onclick=function(){const id=field.value.trim();if(!/^[A-Za-z0-9_-]{11}$/.test(id)){status.textContent='Informe o ID de 11 caracteres da live oficial.';return;}player.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1';player.hidden=false;status.textContent='Use os controles do player para iniciar o som. Se a incorporação for bloqueada, abra a transmissão oficial.';};
+  controls.append(toggle,official,link,field,play,status,player);document.body.append(controls);
+  const fullStyle=document.createElement('style');
+  fullStyle.textContent='body.mn-fullscreen{overflow:hidden;width:100%;height:100%}body.mn-fullscreen>iframe{min-height:0;flex:1 1 0}body.mn-fullscreen>section{position:fixed;bottom:0;right:0;z-index:9999;max-width:95vw}body.mn-fullscreen>section.mn-tv-compact>*:not(.mn-full-exit):not(.mn-full-audio):not(iframe){display:none!important}body.mn-fullscreen>section.mn-tv-compact>iframe:not([hidden]){width:240px!important;height:135px!important}body.mn-fullscreen>section.mn-tv-compact>iframe[hidden]{display:none!important}';
+  document.head.append(fullStyle);
+  const full=document.createElement('button');full.type='button';full.className='mn-full-exit';full.textContent='Tela cheia';
+  const audio=document.createElement('button');audio.type='button';audio.className='mn-full-audio';audio.textContent='CNN Money';audio.hidden=true;
+  let active=false;
+  function layout(on){active=on;document.body.classList.toggle('mn-fullscreen',on);controls.classList.toggle('mn-tv-compact',on);full.textContent=on?'Sair da tela cheia':'Tela cheia';audio.hidden=!on;
+   try{const d=frame.contentDocument;let css=d.getElementById('mn-full-layout');if(on&&!css){css=d.createElement('style');css.id='mn-full-layout';css.textContent='footer,[role="contentinfo"]{display:none!important}html,body{min-height:100%!important}html.mn-earth-page{background-image:linear-gradient(rgba(8,8,8,.32),rgba(8,8,8,.32)),url("https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/card11-earth.webp")!important}html.mn-earth-page>body{background:transparent!important}.mn-transparent-stocks-hero,.mn-transparent-stocks-hero::before,.mn-transparent-stocks-hero::after{background:transparent!important;box-shadow:none!important} .mn-transparent-stocks-hero{border-color:rgba(212,175,55,.24)!important} .mn-glass-indicator{background:rgba(8,12,18,.18)!important;border-color:rgba(212,175,55,.24)!important;box-shadow:none!important}.mn-glass-track{background:transparent!important;box-shadow:none!important}.mn-value-black{background:#000!important}';d.head.append(css);const labels=['INFLAÇÃO MUNDIAL','INDICADORES PARA O MERCADO','BANCO CENTRAL DO BRASIL','BOLSAS DE VALORES','ATIVOS E COTAÇÕES','NOTÍCIAS'];function applyGlass(){for(const el of d.querySelectorAll('body *')){if(el.children.length!==0||!labels.includes(el.textContent.trim().replace(/\s+/g,' ').toUpperCase()))continue;const news=el.textContent.trim().toUpperCase()==='NOTÍCIAS';const row=el.closest('tr,[class*="row"],[class*="strip"],[class*="band"]')||(news?el.closest('[class*="news"]'):null);if(!row)continue;let label=el;while(label.parentElement&&label.parentElement!==row)label=label.parentElement;if(label===row)continue;label.classList.add('mn-glass-indicator');if(news){label.classList.add('mn-glass-track');row.classList.add('mn-glass-track');for(const child of row.children){if(child===label)continue;child.classList.add('mn-glass-track');for(const track of child.querySelectorAll('[class*="track"],[class*="viewport"],[class*="carousel"],[class*="rail"],[class*="marquee"]')){if(!track.closest('[class*="card"],[class*="item"]'))track.classList.add('mn-glass-track');}}}else{for(const child of row.children){if(child!==label)child.classList.add('mn-value-black');}}}}applyGlass();const glassObserver=new MutationObserver(function(){applyGlass();});glassObserver.observe(d.body,{childList:true,subtree:true});d.mnGlassObserver=glassObserver;}else if(!on&&css){if(d.mnGlassObserver){d.mnGlassObserver.disconnect();d.mnGlassObserver=null;}css.remove();for(const el of d.querySelectorAll('.mn-glass-indicator,.mn-glass-track,.mn-value-black'))el.classList.remove('mn-glass-indicator','mn-glass-track','mn-value-black');}}catch(e){}
+  }
+  function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement;}
+  function switchFull(){if(active){const exit=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen;if(fullscreenElement()&&exit){try{exit.call(document);}catch(e){}}layout(false);return;}
+   layout(true);const root=document.documentElement;const request=root.requestFullscreen||root.webkitRequestFullscreen||root.webkitRequestFullScreen;
+   if(request){try{const result=request.call(root);if(result&&result.catch)result.catch(function(){controls.classList.remove('mn-tv-compact');status.textContent='Tela ampliada: o navegador não permitiu ocultar suas barras.';});}catch(e){controls.classList.remove('mn-tv-compact');status.textContent='Tela ampliada: navegador sem permissão de tela cheia.';}}
+   else{controls.classList.remove('mn-tv-compact');status.textContent='Tela ampliada: navegador sem suporte à tela cheia.';}
+  }
+  full.onclick=switchFull;audio.onclick=function(){controls.classList.toggle('mn-tv-compact');};
+  let wasNative=false;function syncFull(){if(fullscreenElement()){wasNative=true;}else if(wasNative){wasNative=false;layout(false);}}
+  document.addEventListener('fullscreenchange',syncFull);document.addEventListener('webkitfullscreenchange',syncFull);
+  frame.addEventListener('load',function(){try{const d=frame.contentDocument;const buttons=d.querySelectorAll('button');for(let i=0;i<buttons.length;i++){const b=buttons[i];if(b.textContent.trim().toUpperCase()==='ATIVAR MODO TV'){b.textContent='ATIVAR TELA CHEIA';b.addEventListener('click',function(){if(!active)switchFull();});break;}}}catch(e){}});
+  controls.append(full,audio);
+  const videoMode=document.createElement('button');videoMode.type='button';videoMode.textContent='Vídeo + áudio (canto direito)';videoMode.hidden=true;
+  const audioMode=document.createElement('button');audioMode.type='button';audioMode.textContent='Somente áudio';audioMode.hidden=true;
+  const audioInfo=document.createElement('span');audioInfo.hidden=true;audioInfo.style.cssText='font-size:13px;color:#d4af37';audioInfo.textContent='Áudio exclusivo indisponível: aguardando fonte oficial de áudio da CNN Money. O YouTube exige player visível.';
+  const oldToggle=toggle.onclick;
+  toggle.onclick=function(){oldToggle();const open=toggle.getAttribute('aria-expanded')==='true';videoMode.hidden=audioMode.hidden=!open;audioInfo.hidden=true;};
+  const oldPlay=play.onclick;
+  function dockVideo(){player.style.cssText='position:fixed;right:12px;bottom:58px;width:360px;height:203px;min-width:200px;min-height:200px;border:1px solid #806a32;z-index:10000;background:#111;max-width:90vw';}
+  play.onclick=function(){dockVideo();oldPlay();};
+  videoMode.onclick=function(){audioInfo.hidden=true;dockVideo();if(player.hidden||!player.getAttribute('src'))oldPlay();};
+  audioMode.onclick=function(){audioInfo.hidden=false;status.textContent='Modo somente áudio depende de uma transmissão oficial independente.';};
+  controls.insertBefore(videoMode,play);controls.insertBefore(audioMode,play);controls.insertBefore(audioInfo,status);
+
+
+ }
+
+
 })().catch(()=>notice.textContent='Não foi possível carregar a página. Atualize para tentar novamente.');
 </script></html>
