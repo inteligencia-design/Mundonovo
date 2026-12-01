@@ -272,7 +272,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 `+source.slice(end);
  }
 
- const baseTag=doc.createElement('base');baseTag.href=base;doc.head.prepend(baseTag);
+ const baseTag=doc.createElement('base');baseTag.href=screen==='stocks'?'https://inteligencia-design.github.io/Mundonovo-global-oils/':base;doc.head.prepend(baseTag);
+ if(screen==='stocks'){
+ doc.documentElement.classList.add('mn-earth-page');
+ const earthStyle=doc.createElement('link');earthStyle.rel='stylesheet';earthStyle.href='https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/css/mn-earth-background.css?v=20261130-2';doc.head.append(earthStyle);
+ }
  if(screen==='stocks'){
  const heroStyle=doc.createElement('style');
  heroStyle.textContent='.mn-transparent-stocks-hero{background:transparent!important}.mn-transparent-stocks-hero::before,.mn-transparent-stocks-hero::after{background:transparent!important;background-image:none!important}';
