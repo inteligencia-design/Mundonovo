@@ -276,6 +276,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  if(screen==='stocks'){
  doc.documentElement.classList.add('mn-earth-page');
  const earthStyle=doc.createElement('link');earthStyle.rel='stylesheet';earthStyle.href='https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/css/mn-earth-background.css?v=20261130-2';doc.head.append(earthStyle);
+ const earthInline=doc.createElement('style');
+ earthInline.textContent='html.mn-earth-page{background:#080808 url("https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/card11-earth.webp") center center/cover no-repeat fixed!important;background-image:linear-gradient(rgba(8,8,8,.32),rgba(8,8,8,.32)),url("https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/card11-earth.webp")!important;min-height:100%!important}html.mn-earth-page body{background:transparent!important}';
+ doc.head.append(earthInline);
+ doc.documentElement.style.setProperty('background-image','linear-gradient(rgba(8,8,8,.32),rgba(8,8,8,.32)),url("https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/card11-earth.webp")','important');
+ doc.documentElement.style.setProperty('background-size','cover','important');
+ doc.documentElement.style.setProperty('background-position','center','important');
+ doc.documentElement.style.setProperty('background-attachment','fixed','important');
+ doc.body.style.setProperty('background','transparent','important');
  }
  if(screen==='stocks'){
  const heroStyle=doc.createElement('style');
