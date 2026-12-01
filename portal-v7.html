@@ -7,7 +7,7 @@ const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/portal-v7'
 const key='mundonovo.v7.homologacao.session';
 const base=new URL('./',location.href).href;
 const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logistica.html':'shipping','refinarias.html':'refineries','contratos.html':'contracts','outros-produtos.html':'products','curva-mensal.html':'curve'};
-const sections=['home','quotes','supply','news','intelligence'];
+const sections=['home','quotes','supply','news','intelligence','comex'];
 const all=[...sections,...Object.values(paths)];
 const q=new URLSearchParams(location.search), screen=q.get('page')||'home';
 const mainToken=localStorage.getItem(key);
@@ -110,6 +110,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  if(!token){login();return}
  const returning=sessionStorage.getItem('mn.v7.return');sessionStorage.removeItem('mn.v7.return');
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
+ if(screen==='comex'){location.replace('mundo-comex.html');return}
  let response=await api('screen');
  if(screen==='contracts'&&response.status===401&&token!==mainToken){clearLinked();token=mainToken;response=await api('screen');}
  if(response.status===401){localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);login();return}
@@ -340,6 +341,19 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    doc.body.append(catalogs);
  }
  if(screen==='home'){const style=doc.createElement('style');style.textContent='#mn-logout-footer{display:flex;justify-content:center;padding:8px 12px 10px;margin-top:4px;border-top:1px solid #51452e;transition:border-color .2s,box-shadow .2s}#mn-logout-footer:hover{border-top-color:#d4af37;box-shadow:inset 0 1px 0 #d4af37,0 -3px 14px #d4af3726}#mn-logout{background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer}#mn-logout:hover{box-shadow:0 0 10px #d4af3766}';doc.head.append(style);const footer=doc.createElement('footer');footer.id='mn-logout-footer';const button=doc.createElement('button');button.type='button';button.id='mn-logout';button.textContent='Sair';const pushLink=doc.createElement('button');pushLink.type='button';pushLink.id='mn-push-settings';pushLink.textContent='Ativar notificações';pushLink.style.cssText='background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer;margin-right:12px';footer.append(pushLink,button);doc.body.append(footer);}
+ if(screen==='home'){
+  const grid=doc.querySelector('.portal-card-grid');
+  if(grid&&!grid.querySelector('#mn-comex-card11')){
+   const card=doc.createElement('a');
+   card.id='mn-comex-card11';card.className='portal-card';card.href=route('comex');
+   card.style.cssText='grid-column:1/-1;border:1px solid #806a32;background:#101211 url("./assets/card11-earth.webp") center/cover;color:#F4F4F4';
+   for(const [className,label] of [['portal-card-title','11 | MUNDO COMEX'],['portal-card-description','Inteligência global de comércio exterior e commodities'],['portal-card-action','ACESSAR MUNDO COMEX →']]){
+    const span=doc.createElement('span');span.className=className;span.textContent=label;card.append(span);
+   }
+   const credits=grid.querySelector(':scope > .liquid-image-credits');
+   grid.insertBefore(card,credits);
+  }
+ }
  const frame=document.createElement('iframe');frame.title='Portal Mundo Novo';
  if(screen==='products'){
   // Posicionar os dois fabricantes como primeiro conteúdo da Biblioteca de Catálogos.
