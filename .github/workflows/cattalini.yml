@@ -7,8 +7,7 @@ on:
       - 'scripts/update_cattalini.py'
       - '.github/workflows/cattalini.yml'
   schedule:
-    - cron: '7 * * * *'
-    - cron: '37 * * * *'
+    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -33,11 +32,11 @@ jobs:
           from datetime import datetime,timezone
           from pathlib import Path
           needed=True
-          if os.environ.get('EVENT')=='schedule' and os.environ.get('CRON')=='37 * * * *':
+          if os.environ.get('EVENT')=='schedule':
               try:
                   last=datetime.fromisoformat(json.loads(Path('data/cattalini/current.json').read_text())['updated_at'])
                   age=(datetime.now(timezone.utc)-last).total_seconds()
-                  needed=not (0 <= age < 3600)
+                  needed=not (0 <= age < 600)
               except (ValueError,KeyError,OSError,TypeError):
                   pass
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
