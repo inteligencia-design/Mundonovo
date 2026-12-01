@@ -476,15 +476,89 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   const toggle=document.createElement('button');toggle.type='button';toggle.textContent='CNN Money | abrir player';toggle.setAttribute('aria-expanded','false');
   const status=document.createElement('span');status.setAttribute('role','status');status.style.cssText='font-size:13px;color:#ddd';
   const official=document.createElement('a');official.href='https://www.cnnbrasil.com.br/ao-vivo/cnn-money/';official.target='_blank';official.rel='noopener noreferrer';official.textContent='Transmissão oficial';
-  const player=document.createElement('iframe');player.title='CNN Money — player YouTube';player.hidden=true;player.style.cssText='flex:none;width:300px;height:180px;border:0;max-width:100%';player.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');player.setAttribute('allow','autoplay; encrypted-media; fullscreen');player.referrerPolicy='strict-origin-when-cross-origin';
-  const field=document.createElement('input');field.type='text';field.placeholder='ID do vídeo ao vivo';field.setAttribute('aria-label','ID do vídeo ao vivo do canal oficial CNN Money');field.maxLength=11;field.value='v8GLh6OXEv8';field.style.cssText='width:180px;padding:8px';field.hidden=true;
-  const link=document.createElement('a');link.href='https://www.youtube.com/watch?v=v8GLh6OXEv8';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Transmissão configurada no YouTube';link.hidden=true;
-  const play=document.createElement('button');play.type='button';play.textContent='Reproduzir CNN Money';play.hidden=true;
-  toggle.onclick=function(){const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.textContent=open?'CNN Money | abrir player':'CNN Money | fechar player';field.hidden=link.hidden=play.hidden=open;if(open){player.hidden=true;player.removeAttribute('src');status.textContent='';}else{status.textContent='Transmissão configurada. Selecione Reproduzir CNN Money. Se a live tiver terminado, consulte o canal oficial.';}};
-  play.onclick=function(){const id=field.value.trim();if(!/^[A-Za-z0-9_-]{11}$/.test(id)){status.textContent='Informe o ID de 11 caracteres da live oficial.';return;}player.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1';player.hidden=false;status.textContent='Use os controles do player para iniciar o som. Se a incorporação for bloqueada, abra a transmissão oficial.';};
-  controls.append(toggle,official,link,field,play,status,player);document.body.append(controls);
+  const link=document.createElement('a');link.href='https://www.youtube.com/@cnnbrmoney/live';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ao vivo no YouTube';
+  const retry=document.createElement('button');retry.type='button';retry.textContent='Reconectar';retry.hidden=true;
+  const sound=document.createElement('button');sound.type='button';sound.textContent='Ativar som';sound.hidden=true;
+  const source='https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/cnn-money-live.json';
+  let player=null,playerFrame=null,apiPromise=null,opened=false,epoch=0,querying=false,videoId='',timer=null,stalledAt=0,nextRetry=0,muted=true,paused=false;
+  const rejected=new Set();
+  function loadYT(){
+   if(window.YT&&typeof YT.Player==='function')return Promise.resolve();
+   if(apiPromise)return apiPromise;
+   apiPromise=new Promise(function(resolve,reject){
+    const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
+    const previous=window.onYouTubeIframeAPIReady;
+    let timeout=setTimeout(function(){script.remove();reject(new Error('Tempo esgotado'));},20000);
+    window.onYouTubeIframeAPIReady=function(){clearTimeout(timeout);try{if(typeof previous==='function')previous();}finally{resolve();}};
+    script.onerror=function(){clearTimeout(timeout);script.remove();reject(new Error('Player indisponível'));};
+    document.head.append(script);
+   }).catch(function(e){apiPromise=null;throw e;});
+   return apiPromise;
+  }
+  function stopPlayer(){
+   if(player){try{player.destroy();}catch(e){}}
+   if(playerFrame)playerFrame.remove();
+   player=null;playerFrame=null;videoId='';stalledAt=0;sound.hidden=true;paused=false;
+  }
+  async function playLive(id,run){
+   stopPlayer();videoId=id;status.textContent='Conectando à CNN Money…';
+   try{await loadYT();}catch(e){if(opened&&run===epoch){videoId='';nextRetry=Date.now()+30000;status.textContent='Player indisponível. Nova tentativa automática.';}return;}
+   if(!opened||run!==epoch||videoId!==id)return;
+   const el=document.createElement('iframe');playerFrame=el;
+   el.title='CNN Money — player oficial do YouTube';el.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin';
+   el.style.cssText='position:fixed;right:12px;bottom:58px;width:356px;height:200px;min-width:200px;min-height:200px;border:1px solid #806a32;z-index:10000;background:#111;max-width:90vw';
+   el.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&autoplay=0&origin='+encodeURIComponent(location.origin);
+   controls.append(el);stalledAt=Date.now();
+   function isCurrent(){return opened&&run===epoch&&playerFrame===el;}
+   player=new YT.Player(el,{events:{
+    onReady:function(e){if(!isCurrent())return;try{if(muted)e.target.mute();else e.target.unMute();sound.hidden=false;e.target.playVideo();}catch(err){}},
+    onStateChange:function(e){if(!isCurrent())return;
+     if(e.data===1){stalledAt=0;paused=false;status.textContent='CNN Money ao vivo';}
+     else if(e.data===2){paused=true;stalledAt=0;status.textContent='CNN Money pausada';}
+     else if(e.data===3){if(!stalledAt)stalledAt=Date.now();status.textContent='Carregando transmissão…';}
+     else if(e.data===0){rejected.add(id);stopPlayer();status.textContent='Transmissão encerrada. Buscando outra live…';refreshLive();}
+    },
+    onError:function(e){if(!isCurrent())return;if([2,100,101,150].includes(e.data))rejected.add(id);stopPlayer();nextRetry=Date.now()+15000;status.textContent='Sinal indisponível. Reconexão automática; link oficial disponível.';},
+    onAutoplayBlocked:function(){if(!isCurrent())return;stalledAt=0;paused=true;status.textContent='Pressione play no vídeo para iniciar a transmissão.';}
+   }});
+  }
+  async function refreshLive(){
+   if(!opened||querying)return;
+   if(!navigator.onLine){status.textContent='Sem internet. Aguardando reconexão…';return;}
+   if(Date.now()<nextRetry)return;
+   const run=epoch;querying=true;
+   try{
+    const response=await fetch(source+'?t='+Math.floor(Date.now()/30000),{cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
+    if(!response.ok)throw new Error('Dados indisponíveis');
+    const data=await response.json();
+    if(!opened||run!==epoch)return;
+    const age=Date.now()-Date.parse(data.checked_at);
+    if(!Number.isFinite(age)||age< -300000||age>45*60000){if(!player)status.textContent='Busca de lives sem atualização recente. Abra o canal oficial enquanto aguarda.';return;}
+    const ids=(Array.isArray(data.videos)?data.videos:[]).map(v=>v.id).filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)&&!rejected.has(id));
+    if(videoId&&ids.includes(videoId)){
+     if(stalledAt&&Date.now()-stalledAt>45000&&!paused){stopPlayer();await playLive(ids[0],run);}
+     return;
+    }
+    if(!ids.length){stopPlayer();status.textContent='Nenhuma live incorporável disponível. Verificação automática ativa.';return;}
+    await playLive(ids[0],run);
+   }catch(e){if(opened&&run===epoch&&!player)status.textContent='Busca automática indisponível ou não configurada. Consulte o canal oficial.';}
+   finally{querying=false;}
+  }
+  function setOpen(on){
+   opened=on;epoch++;toggle.setAttribute('aria-expanded',String(on));toggle.textContent=on?'CNN Money | fechar player':'CNN Money | abrir player';retry.hidden=!on;
+   if(timer)clearInterval(timer);timer=null;
+   if(!on){stopPlayer();status.textContent='';return;}
+   muted=true;sound.textContent='Ativar som';nextRetry=0;status.textContent='Buscando transmissão oficial…';refreshLive();timer=setInterval(refreshLive,30000);
+  }
+  toggle.onclick=function(){setOpen(!opened);};
+  retry.onclick=function(){if(!opened)return;rejected.clear();stopPlayer();nextRetry=0;refreshLive();};
+  sound.onclick=function(){if(!player)return;try{muted=!muted;if(muted)player.mute();else player.unMute();sound.textContent=muted?'Ativar som':'Silenciar';}catch(e){}};
+  window.addEventListener('offline',function(){if(opened)status.textContent='Sem internet. Aguardando reconexão…';});
+  window.addEventListener('online',function(){if(opened){if(!paused)stopPlayer();nextRetry=0;refreshLive();}});
+  window.addEventListener('pagehide',function(){if(timer)clearInterval(timer);});
+  controls.append(toggle,official,link,retry,sound,status);document.body.append(controls);
   const fullStyle=document.createElement('style');
-  fullStyle.textContent='body.mn-fullscreen{overflow:hidden;width:100%;height:100%}body.mn-fullscreen>iframe{min-height:0;flex:1 1 0}body.mn-fullscreen>section{position:fixed;bottom:0;right:0;z-index:9999;max-width:95vw}body.mn-fullscreen>section.mn-tv-compact>*:not(.mn-full-exit):not(.mn-full-audio):not(iframe){display:none!important}body.mn-fullscreen>section.mn-tv-compact>iframe:not([hidden]){width:240px!important;height:135px!important}body.mn-fullscreen>section.mn-tv-compact>iframe[hidden]{display:none!important}';
+  fullStyle.textContent='body.mn-fullscreen{overflow:hidden;width:100%;height:100%}body.mn-fullscreen>iframe{min-height:0;flex:1 1 0}body.mn-fullscreen>section{position:fixed;bottom:0;right:0;z-index:9999;max-width:95vw}body.mn-fullscreen>section.mn-tv-compact>*:not(.mn-full-exit):not(.mn-full-audio):not(iframe){display:none!important}body.mn-fullscreen>section.mn-tv-compact>iframe:not([hidden]){width:356px!important;height:200px!important}body.mn-fullscreen>section.mn-tv-compact>iframe[hidden]{display:none!important}';
   document.head.append(fullStyle);
   const full=document.createElement('button');full.type='button';full.className='mn-full-exit';full.textContent='Tela cheia';
   const audio=document.createElement('button');audio.type='button';audio.className='mn-full-audio';audio.textContent='CNN Money';audio.hidden=true;
@@ -503,17 +577,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   document.addEventListener('fullscreenchange',syncFull);document.addEventListener('webkitfullscreenchange',syncFull);
   frame.addEventListener('load',function(){try{const d=frame.contentDocument;const buttons=d.querySelectorAll('button');for(let i=0;i<buttons.length;i++){const b=buttons[i];if(b.textContent.trim().toUpperCase()==='ATIVAR MODO TV'){b.textContent='ATIVAR TELA CHEIA';b.addEventListener('click',function(){if(!active)switchFull();});break;}}}catch(e){}});
   controls.append(full,audio);
-  const videoMode=document.createElement('button');videoMode.type='button';videoMode.textContent='Vídeo + áudio (canto direito)';videoMode.hidden=true;
-  const audioMode=document.createElement('button');audioMode.type='button';audioMode.textContent='Somente áudio';audioMode.hidden=true;
-  const audioInfo=document.createElement('span');audioInfo.hidden=true;audioInfo.style.cssText='font-size:13px;color:#d4af37';audioInfo.textContent='Áudio exclusivo indisponível: aguardando fonte oficial de áudio da CNN Money. O YouTube exige player visível.';
-  const oldToggle=toggle.onclick;
-  toggle.onclick=function(){oldToggle();const open=toggle.getAttribute('aria-expanded')==='true';videoMode.hidden=audioMode.hidden=!open;audioInfo.hidden=true;};
-  const oldPlay=play.onclick;
-  function dockVideo(){player.style.cssText='position:fixed;right:12px;bottom:58px;width:360px;height:203px;min-width:200px;min-height:200px;border:1px solid #806a32;z-index:10000;background:#111;max-width:90vw';}
-  play.onclick=function(){dockVideo();oldPlay();};
-  videoMode.onclick=function(){audioInfo.hidden=true;dockVideo();if(player.hidden||!player.getAttribute('src'))oldPlay();};
-  audioMode.onclick=function(){audioInfo.hidden=false;status.textContent='Modo somente áudio depende de uma transmissão oficial independente.';};
-  controls.insertBefore(videoMode,play);controls.insertBefore(audioMode,play);controls.insertBefore(audioInfo,status);
+
 
 
  }
