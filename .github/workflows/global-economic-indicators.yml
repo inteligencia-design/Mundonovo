@@ -2,7 +2,7 @@ name: Inteligência econômica global
 on:
   workflow_dispatch:
   schedule:
-    - cron: '35 10 * * *'
+    - cron: '35 4,10,16,22 * * *'
   push:
     paths:
       - scripts/update_global_economic_indicators.py
