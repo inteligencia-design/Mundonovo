@@ -185,6 +185,93 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    if(loginPanel&&form){form.hidden=true;form.style.display='none';const h=loginPanel.querySelector('h2');if(h)h.textContent='Confirmação de acesso';const p=loginPanel.querySelector('p');if(p)p.textContent='Sua sessão no portal continua ativa. Volte ao card 09 para confirmar seu acesso.';const b=doc.createElement('button');b.type='button';b.textContent='Voltar ao portal';b.addEventListener('click',()=>{});b.setAttribute('onclick',"parent.postMessage({mnNavigate:'home'},'https://inteligencia-design.github.io')");loginPanel.append(b);}
  }
 
+ if(screen==='shipping'){
+  const script=[...doc.querySelectorAll('script:not([src])')].find(el=>el.textContent.includes("fetch('data/cattalini/current.json'"));
+  if(!script)throw Error('Painel marítimo incompatível');
+  const source=script.textContent;
+  const start=source.indexOf('async function load(){');
+  const end=source.indexOf("$('unit').onchange=render;",start);
+  if(start<0||end<0)throw Error('Carregador marítimo incompatível');
+  script.textContent=source.slice(0,start)+`
+let collectionTime=0, collectionDay='', checkingCollection=false;
+const brazilTime=new Intl.DateTimeFormat('pt-BR',{
+ timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'
+});
+function showCollectionAge(){
+ if(!collectionTime)return;
+ const minutes=Math.max(0,Math.floor((Date.now()-collectionTime)/60000));
+ const age=Date.now()-collectionTime;
+ const state=age<=3600000?'Atualizado':age<=5400000?'Atenção':'Atualização atrasada';
+ const message=state+' · Última coleta Cattalini: '+brazilTime.format(collectionTime)
+  +' (Brasília) · há '+minutes+' min · '+all.length+' registros';
+ if($('stamp').textContent!==message)$('stamp').textContent=message;
+}
+function refreshShippingFilters(){
+ keys.forEach((key,index)=>{
+  let select=$('f'+index);
+  if(!select){
+   const label=document.createElement('label');
+   select=document.createElement('select');
+   select.id='f'+index;
+   label.textContent=key;
+   label.append(select);
+   $('filters').append(label);
+   select.onchange=()=>{
+    if(select.value)active.set(key,new Set([select.value]));
+    else active.delete(key);
+    render();
+   };
+  }
+  const values=new Set(all.map(row=>row[key]).filter(Boolean));
+  for(const value of active.get(key)||[])values.add(value);
+  select.replaceChildren(new Option('Todos',''),...[...values].sort().map(value=>new Option(value,value)));
+ });
+ sync();
+}
+async function load(){
+ if(checkingCollection)return;
+ checkingCollection=true;
+ try{
+  const response=await fetch('data/cattalini/current.json',{
+   cache:'no-cache',signal:AbortSignal.timeout(15000)
+  });
+  if(!response.ok)throw Error('Base marítima indisponível');
+  const snapshot=await response.json();
+  const version=Date.parse(snapshot.updated_at);
+  if(!Number.isFinite(version)||!Array.isArray(snapshot.rows)||!snapshot.rows.length||
+     snapshot.rows.some(row=>!row||typeof row.Produto!=='string'||typeof row.Navio!=='string'||
+      !row['ID escala']||!Number.isFinite(row.Quantidade)))throw Error('Base marítima inválida');
+  const currentDay=today();
+  if(version<collectionTime||(version===collectionTime&&currentDay===collectionDay))return;
+  const scrolls=[...document.querySelectorAll('.scroll')].map(el=>[el,el.scrollLeft,el.scrollTop]);
+  all=snapshot.rows.map(row=>({...row,'PRÓXIMO CHEGADA':status(row)}));
+  refreshShippingFilters();
+  if(!collectionTime){
+   const header=document.createElement('tr');
+   for(const column of cols){
+    const cell=document.createElement('th');
+    cell.textContent=column;
+    header.append(cell);
+   }
+   $('head').replaceChildren(header);
+  }
+  render();
+  for(const [el,left,top] of scrolls)el.scrollTo(left,top);
+  collectionTime=version;
+  collectionDay=currentDay;
+ }catch{
+  if(!collectionTime)$('stamp').textContent='Base marítima indisponível. Nova consulta em até cinco minutos.';
+ }finally{
+  checkingCollection=false;
+  showCollectionAge();
+ }
+}
+setInterval(load,300000);
+setInterval(showCollectionAge,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+`+source.slice(end);
+ }
+
  const baseTag=doc.createElement('base');baseTag.href=base;doc.head.prepend(baseTag);
  // Somente na página inicial. A Terra fica dentro do mesmo documento
  // dos cards, evitando o fundo opaco nativo do iframe que ocultava o vídeo anterior.
