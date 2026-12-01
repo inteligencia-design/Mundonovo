@@ -1,75 +1,97 @@
 {
-  "updated_at": "2026-11-28T17:52:03.024030+00:00",
+  "updated_at": "2026-12-01T05:50:01.406565+00:00",
   "source": "Finnhub / TradingView (gráficos)",
-  "coverage": "164 ações com cotação válida; últimos preços disponíveis, não ranking mundial",
-  "commodity-down": [],
-  "commodity-up": [
+  "coverage": "163 ações com cotação válida; últimos preços disponíveis, não ranking mundial",
+  "commodity-down": [
+    {
+      "name": "BG",
+      "tv": "NYSE:BG",
+      "price": 89.43,
+      "change": -2.1553610503282306,
+      "timestamp": 1796072400
+    },
+    {
+      "name": "CTVA",
+      "tv": "NYSE:CTVA",
+      "price": 8.12,
+      "change": -1.6949152542372947,
+      "timestamp": 1796072400
+    },
     {
       "name": "NEM",
       "tv": "NYSE:NEM",
-      "price": 106.87,
-      "change": 5.352917981072558,
-      "timestamp": 1795813200
+      "price": 105.56,
+      "change": -1.2257883409750203,
+      "timestamp": 1796072400
+    }
+  ],
+  "commodity-up": [
+    {
+      "name": "MPC",
+      "tv": "NYSE:MPC",
+      "price": 371.64,
+      "change": 3.2907170650361195,
+      "timestamp": 1796072400
     },
     {
-      "name": "VALE",
-      "tv": "NYSE:VALE",
-      "price": 10.27,
-      "change": 4.689092762487257,
-      "timestamp": 1795813200
+      "name": "VLO",
+      "tv": "NYSE:VLO",
+      "price": 339.65,
+      "change": 3.1148486596435765,
+      "timestamp": 1796072400
     },
     {
-      "name": "FCX",
-      "tv": "NYSE:FCX",
-      "price": 50.77,
-      "change": 4.572605561277054,
-      "timestamp": 1795813200
+      "name": "PSX",
+      "tv": "NYSE:PSX",
+      "price": 245.92,
+      "change": 1.5694696844539724,
+      "timestamp": 1796072400
     }
   ],
   "general-down": [
     {
-      "name": "VRTX",
-      "tv": "NASDAQ:VRTX",
-      "price": 534.57,
-      "change": -5.238247181450751,
-      "timestamp": 1795813200
+      "name": "QCOM",
+      "tv": "NASDAQ:QCOM",
+      "price": 170.73,
+      "change": -4.763764154627115,
+      "timestamp": 1796072400
     },
     {
-      "name": "BAX",
-      "tv": "NYSE:BAX",
-      "price": 26.79,
-      "change": -1.7241379310344862,
-      "timestamp": 1795813200
+      "name": "ADBE",
+      "tv": "NASDAQ:ADBE",
+      "price": 226.43,
+      "change": -3.5606286468759296,
+      "timestamp": 1796072400
     },
     {
       "name": "TJX",
       "tv": "NYSE:TJX",
-      "price": 143.77,
-      "change": -1.5880621534670403,
-      "timestamp": 1795813200
+      "price": 138.75,
+      "change": -3.4916881129582023,
+      "timestamp": 1796072400
     }
   ],
   "general-up": [
     {
-      "name": "MU",
-      "tv": "NASDAQ:MU",
-      "price": 646.95,
-      "change": 7.6008316008316035,
-      "timestamp": 1795813200
+      "name": "PANW",
+      "tv": "NASDAQ:PANW",
+      "price": 403.96,
+      "change": 10.142872723306784,
+      "timestamp": 1796072400
     },
     {
-      "name": "MRVL",
-      "tv": "NASDAQ:MRVL",
-      "price": 140.54,
-      "change": 7.339799893072629,
-      "timestamp": 1795813200
+      "name": "ZS",
+      "tv": "NASDAQ:ZS",
+      "price": 260.46,
+      "change": 8.756106726794432,
+      "timestamp": 1796072400
     },
     {
-      "name": "QCOM",
-      "tv": "NASDAQ:QCOM",
-      "price": 179.27,
-      "change": 6.290762480730483,
-      "timestamp": 1795813200
+      "name": "GOOGL",
+      "tv": "NASDAQ:GOOGL",
+      "price": 295.16,
+      "change": 7.346523130637195,
+      "timestamp": 1796072400
     }
   ]
 }
