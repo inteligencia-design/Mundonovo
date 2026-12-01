@@ -2,7 +2,7 @@ name: Atualizar inflação mundial
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 10,16,22 * * *'
+    - cron: '15 4,10,16,22 * * *'
   push:
     paths:
       - scripts/update_world_inflation.py
