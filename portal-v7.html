@@ -776,7 +776,10 @@ if(screen==='quotes'){
  const cardLighting='linear-gradient(90deg,rgba(8,8,8,.82) 0%,rgba(8,8,8,.66) 42%,rgba(8,8,8,.30) 74%,rgba(8,8,8,.17) 100%)';
  if(screen==='intelligence'){
   const hero=doc.querySelector('#executive-section-4 > .exec18-hero');
-  hero?.style.setProperty('background',cardLighting+','+marketImage+' center / cover no-repeat','important');
+  if(hero){
+   hero.style.setProperty('background',cardLighting+','+marketImage+' center / cover no-repeat','important');
+   hero.style.setProperty('min-height','clamp(100px, 12.5vw, 170px)','important');
+  }
  }
  const bannerScreen=commercialMode?'commercial':screen;
  if(window.mnPortalBannerCopy[bannerScreen]?.[2]){
