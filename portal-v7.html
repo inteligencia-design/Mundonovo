@@ -740,7 +740,21 @@ if(screen==='quotes'){
    doc.head.append(bannerStyles,bannerScript);
   }
  }
-// Resolve também os links copiados ou abertos em outra aba, fora do clique interceptado.
+if(screen==='home'){
+  // Os seletores das imagens usam o destino original, mesmo após a normalização dos links.
+  for(const card of doc.querySelectorAll('.portal-card[href]')){
+   card.dataset.cardSource=card.getAttribute('href');
+  }
+  for(const style of doc.querySelectorAll('style')){
+   const original=style.textContent;
+   const updated=original.replace(/\.portal-card\[href=(["'])(.*?)\1\]/g,'.portal-card[data-card-source=$1$2$1]');
+   if(updated!==original)style.textContent=updated;
+  }
+  const light=doc.createElement('style');
+  light.textContent='body[data-portal-page="home"] .portal-card[data-card-source]::after{background-image:linear-gradient(90deg,rgba(8,8,8,.82) 0%,rgba(8,8,8,.66) 42%,rgba(8,8,8,.30) 74%,rgba(8,8,8,.17) 100%),var(--banner)!important}';
+  doc.head.append(light);
+ }
+ // Resolve também os links copiados ou abertos em outra aba, fora do clique interceptado.
  for(const anchor of doc.querySelectorAll('a[href]')){
   const raw=anchor.getAttribute('href');
   if(!raw || raw.startsWith('#'))continue;
