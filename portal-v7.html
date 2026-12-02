@@ -9,7 +9,7 @@ const key='mundonovo.v7.homologacao.session';
 const base=new URL('./',location.href).href;
 const publishedAssets=base;
 const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logistica.html':'shipping','refinarias.html':'refineries','contratos.html':'contracts','outros-produtos.html':'products','curva-mensal.html':'curve'};
-const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio'];
+const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users'];
 const all=[...sections,...Object.values(paths)];
 const q=new URLSearchParams(location.search), requestedScreen=q.get('page')||'home', commercialMode=requestedScreen==='commercial', screen=commercialMode?'contracts':requestedScreen;
 const mainToken=localStorage.getItem(key);
@@ -87,6 +87,79 @@ async function openPortalFullscreen(trigger){
   if(currentFullscreen()===shell)opened=true;
  }catch{/* A área expandida continua disponível no navegador. */}
 }
+function showUserPreview(){
+ document.documentElement.classList.add('mn-earth-wallpaper');
+ notice.remove();
+ const main=document.createElement('main');
+ main.id='mn-user-settings';
+ main.innerHTML=`
+  <header class="users-hero">
+   <div><a href="portal-v7.html">← CENTRAL DE INTELIGÊNCIA</a>
+   <h1>Configuração de usuários</h1>
+   <p>Ambiente de demonstração. Use dados fictícios.</p></div>
+  </header>
+  <section class="users-grid">
+   <form class="users-card" id="mn-preview-user">
+    <h2>Cadastro e acesso aos banners</h2>
+    <label>Nome fictício <input name="displayName" required maxlength="80" placeholder="Ex.: Conta de demonstração"></label>
+    <fieldset><legend>Banners disponíveis</legend><div id="mn-user-banners"></div></fieldset>
+    <button type="submit">Simular cadastro</button>
+    <p role="status" id="mn-user-result"></p>
+   </form>
+   <section class="users-card">
+    <h2>Segurança da conta</h2>
+    <p>Conheça os controles previstos para o administrador.</p>
+    <button type="button" data-preview="Solicitação de redefinição de senha simulada.">Simular redefinição de senha</button>
+    <button type="button" data-preview="Solicitação de recuperação do autenticador simulada.">Simular recuperação do autenticador</button>
+    <p>O portal utiliza Google Authenticator para a segunda etapa de login.</p>
+    <p role="status" id="mn-security-result"></p>
+   </section>
+  </section>
+  <p class="users-credit"><a href="https://pixabay.com/photos/padlock-lock-security-protection-7471151/" target="_blank" rel="noopener noreferrer">Foto de Ray_Shrewsberry · Pixabay</a></p>`;
+ const css=document.createElement('style');
+ css.textContent=`
+  #mn-user-settings{width:min(1200px,calc(100% - 32px));margin:24px auto;box-sizing:border-box;color:#fff}
+  #mn-user-settings .users-hero,#mn-user-settings .users-card{border:1px solid #594a2c;border-radius:16px;padding:clamp(16px,3vw,34px);background:#080808ec}
+  #mn-user-settings .users-hero{background:linear-gradient(90deg,#080808f2,#08080891 54%,#08080850),url('https://cdn.pixabay.com/photo/2022/09/21/20/27/padlock-7471151_640.jpg') center 53%/cover}
+  #mn-user-settings h1{margin:16px 0 8px;font-size:clamp(24px,4vw,40px)}
+  #mn-user-settings h2{margin-top:0;font-size:20px}
+  #mn-user-settings a{color:#e8c665;background:transparent;border:0;padding:0}
+  #mn-user-settings .users-grid{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-top:14px}
+  #mn-user-settings label{display:flex;gap:8px;align-items:center}
+  #mn-user-settings form>label{align-items:stretch;flex-direction:column}
+  #mn-user-settings input[name=displayName]{padding:9px;color:#fff;background:#191919;border:1px solid #806a32;border-radius:5px;font:inherit}
+  #mn-user-settings fieldset{margin:16px 0;border:1px solid #594a2c;border-radius:8px}
+  #mn-user-banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px}
+  #mn-user-settings button{cursor:pointer;margin:4px 0}
+  #mn-user-settings [role=status]{color:#e8c665}
+  #mn-user-settings .users-credit{font-size:12px}
+  @media(max-width:720px){#mn-user-settings .users-grid{grid-template-columns:1fr}}
+ `;
+ document.head.append(css);
+ document.body.append(main);
+ const banners=main.querySelector('#mn-user-banners');
+ for(const [id,[title]] of Object.entries(window.mnPortalBannerCopy)){
+  const checkbox=document.createElement('input');
+  checkbox.type='checkbox';
+  checkbox.name='banner';
+  checkbox.value=id;
+  const label=document.createElement('label');
+  label.append(checkbox,title);
+  banners.append(label);
+ }
+ main.querySelector('form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const data=new FormData(event.currentTarget);
+  const count=data.getAll('banner').length;
+  main.querySelector('#mn-user-result').textContent='Cadastro simulado com '+count+(count===1?' banner selecionado.':' banners selecionados.');
+ });
+ main.querySelectorAll('[data-preview]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   main.querySelector('#mn-security-result').textContent=button.dataset.preview;
+  });
+ });
+}
+
 function login(){sessionStorage.setItem('mn.v7.return',all.includes(requestedScreen)?requestedScreen:'home');location.replace('index.html?next=portal-v7.html')}
 async function offerContractsLogin(){
  notice.textContent='';
@@ -176,10 +249,11 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  if(!token){login();return}
  const returning=sessionStorage.getItem('mn.v7.return');sessionStorage.removeItem('mn.v7.return');
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
- if(screen==='portfolio'||screen==='comex'){
+ if(screen==='users'||screen==='portfolio'||screen==='comex'){
   const validation=await api('validate');
   if(validation.status===401){localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);login();return}
   if(validation.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
+  if(screen==='users'){showUserPreview();return;}
   location.replace(screen==='portfolio'?'portfolio-intelligence.html?v=terra-20261202':'mundo-comex.html?v=terra-20261202');return;
  }
  let response=await api('screen');
@@ -406,7 +480,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    catalogs.hidden=true;
    doc.body.append(catalogs);
  }
- if(screen==='home'){const style=doc.createElement('style');style.textContent='#mn-logout-footer{display:flex;justify-content:center;padding:8px 12px 10px;margin-top:4px;border-top:1px solid #51452e;transition:border-color .2s,box-shadow .2s}#mn-logout-footer:hover{border-top-color:#d4af37;box-shadow:inset 0 1px 0 #d4af37,0 -3px 14px #d4af3726}#mn-logout{background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer}#mn-logout:hover{box-shadow:0 0 10px #d4af3766}';doc.head.append(style);const footer=doc.createElement('footer');footer.id='mn-logout-footer';const button=doc.createElement('button');button.type='button';button.id='mn-logout';button.textContent='Sair';const pushLink=doc.createElement('button');pushLink.type='button';pushLink.id='mn-push-settings';pushLink.textContent='Ativar notificações';pushLink.style.cssText='background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer;margin-right:12px';footer.append(pushLink,button);doc.body.append(footer);}
+ if(screen==='home'){const style=doc.createElement('style');style.textContent='#mn-logout-footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px 10px;margin-top:4px;border-top:1px solid #51452e;transition:border-color .2s,box-shadow .2s}#mn-logout-footer:hover{border-top-color:#d4af37;box-shadow:inset 0 1px 0 #d4af37,0 -3px 14px #d4af3726}#mn-logout{background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer}#mn-logout-footer a{background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;text-decoration:none}#mn-logout-footer a:hover,#mn-logout:hover{box-shadow:0 0 10px #d4af3766}';doc.head.append(style);const footer=doc.createElement('footer');footer.id='mn-logout-footer';const button=doc.createElement('button');button.type='button';button.id='mn-logout';button.textContent='Sair';const pushLink=doc.createElement('button');pushLink.type='button';pushLink.id='mn-push-settings';pushLink.textContent='Ativar notificações';pushLink.style.cssText='background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer;margin-right:12px';const users=doc.createElement('a');users.href=route('users');users.textContent='Configuração de usuários';footer.append(pushLink,button,users);doc.body.append(footer);}
  if(screen==='home'){
  const cardGrid=doc.querySelector('.portal-card-grid');
  const credits=cardGrid?.querySelector('.liquid-image-credits');
