@@ -513,8 +513,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    'body[data-portal-page="home"] .mn-header-copy{display:flex;flex-direction:column;gap:3px;min-width:0;}',
    'body[data-portal-page="home"] .header-brand .brand{display:none!important;}',
    'body[data-portal-page="home"] .header-brand h1{color:#fff!important;text-wrap:balance;}',
-   '.portal-card{position:relative!important;}.portal-card .mn-home-card-copy{position:absolute!important;left:30%!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important;pointer-events:none!important;z-index:2!important;}',
+   '.portal-card{position:relative!important;}.portal-card .mn-home-card-copy{position:absolute!important;left:30%!important;right:12px!important;top:7px!important;bottom:28px!important;transform:none!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;min-width:0!important;overflow:hidden!important;pointer-events:none!important;z-index:2!important;}',
    '.portal-card .mn-home-card-copy :is(.portal-card-title,.portal-card-description){position:static!important;display:block!important;transform:none!important;margin:0!important;max-width:100%;white-space:normal;}',
+   '.portal-card .mn-home-card-copy .portal-card-description{line-height:1.35!important;text-wrap:pretty;}',
    '.portal-card .portal-card-action{position:absolute!important;left:30%!important;right:12px!important;bottom:8px!important;margin:0!important;}',
    'body[data-portal-page="home"] .portal-card-num{display:none!important;}',
    '@media(max-width:700px){body[data-portal-page="home"] .mn-header-logo-link{flex-basis:112px;width:112px;height:67px;}body[data-portal-page="home"] .header-brand{gap:12px!important;}body[data-portal-page="home"]>header.quotes-header{padding:12px!important;}}',
@@ -581,6 +582,22 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    if(label.includes('INTELIGENCIA')&&label.includes('PNEUS')){card.remove();return;}
    const change=cardTitleChanges.find(([from])=>label.startsWith(from));
    if(change)title.textContent=change[1];
+   const finalLabel=normalizeCardLabel(title.textContent);
+   const description=card.querySelector('.portal-card-description');
+   const subtitleChanges=[
+    ['MERCADO DE COMMODITIES','Preços e históricos de commodities, câmbio e petróleo.'],
+    ['NOTÍCIAS E ACONTECIMENTOS','Notícias globais e atualizações do setor.'],
+    ['DINÂMICA DE MERCADO','Câmbio, oferta asiática e custos de importação.'],
+    ['COTAÇÕES','Simulação de preços, custos e margens.'],
+    ['OVERVIEW','Índices e desempenho dos mercados globais.'],
+    ['LINE UP','Navios, cargas e atracações na Cattalini.'],
+    ['REFINÁRIAS','Plantas, certificados e logística marítima.'],
+    ['CENTRAL DE CONTRATOS','Assinaturas eletrônicas e documentos.'],
+    ['MUNDO COMEX','Comércio exterior e commodities.'],
+    ['PORTFÓLIO DOS CLIENTES','Portfólio e oportunidades comerciais.']
+   ];
+   const subtitle=subtitleChanges.find(([forTitle])=>finalLabel===normalizeCardLabel(forTitle));
+   if(description&&subtitle)description.textContent=subtitle[1];
   });
   const fullscreenHeader=doc.querySelector('.quotes-header')||doc.querySelector('header')||doc.body;
   if(!doc.querySelector('#mn-fullscreen-button')){
