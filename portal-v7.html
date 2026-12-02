@@ -635,30 +635,32 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  });
 if(screen==='quotes'){
  const style=doc.createElement('style');
- style.textContent=['header.quotes-header .header-brand{display:flex!important;align-items:center!important;gap:clamp(12px,1.4vw,20px)!important;max-width:none!important;min-width:0!important;border-left:0!important;padding-left:0!important;}',
-   'header.quotes-header .header-brand .brand{display:none!important;}',
-   'header.quotes-header .header-brand h1{color:#fff!important;text-wrap:balance;}',
-   'header.quotes-header .header-brand .muted{color:#D4AF37!important;font-weight:700!important;}',
-   'header.quotes-header .mn-header-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;}',
-   'header.quotes-header .mn-header-divider{display:block!important;flex:0 0 1px!important;width:1px!important;height:clamp(42px,4vw,58px)!important;background:rgba(212,175,55,.52)!important;box-shadow:none!important;border-radius:0!important;}',
-   'header.quotes-header .mn-header-logo-link{display:flex!important;flex:0 0 clamp(110px,11vw,160px)!important;width:clamp(110px,11vw,160px)!important;height:82px!important;align-items:center!important;justify-content:center!important;background:#F4F5F2!important;border:1px solid #D8DCDA!important;border-radius:9px!important;padding:5px!important;box-shadow:0 3px 14px #0005!important;transition:transform .22s ease,box-shadow .2s,border-color .2s!important;transform-origin:center;}',
-   'header.quotes-header .mn-header-logo-link:hover,header.quotes-header .mn-header-logo-link:focus-visible{border-color:#D4AF37!important;box-shadow:0 0 12px #D4AF3780,0 0 24px #D4AF3733!important;outline:2px solid #D4AF37!important;outline-offset:2px;}',
-   'header.quotes-header .mn-header-logo-link.mn-title-hover{transform:scale(1.05)!important;}',
-   'header.quotes-header .mn-header-logo{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;}',
-   '@media(max-width:700px){header.quotes-header .mn-header-logo-link{flex-basis:112px!important;width:112px!important;height:67px!important;}header.quotes-header .header-brand{gap:12px!important;}header.quotes-header .mn-header-divider{flex-basis:1px!important;width:1px!important;height:42px!important;}header.quotes-header{padding:12px!important;}}',
-   '@media(max-width:430px){header.quotes-header .mn-header-logo-link{flex-basis:88px!important;width:88px!important;height:60px!important;padding:4px!important;}header.quotes-header .header-brand h1{font-size:19px!important;}header.quotes-header .header-brand .muted{font-size:11px!important;}header.quotes-header .mn-header-divider{height:38px!important;}}','header.quotes-header .mn-header-logo-link:hover,header.quotes-header .mn-header-logo-link:focus-visible{transform:scale(1.05)!important}'].join('');
+ style.textContent=['.mn-commodity-brand{display:flex!important;align-items:center!important;gap:clamp(12px,1.4vw,20px)!important;max-width:none!important;min-width:0!important;border-left:0!important;padding-left:0!important;}',
+   '.mn-commodity-brand .brand{display:none!important;}',
+   '.mn-commodity-brand h1{color:#fff!important;text-wrap:balance;}',
+   '.mn-commodity-brand .muted{color:#D4AF37!important;font-weight:700!important;}',
+   '.mn-commodity-brand .mn-header-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;}',
+   '.mn-commodity-brand .mn-header-divider{display:block!important;flex:0 0 1px!important;width:1px!important;height:clamp(42px,4vw,58px)!important;background:rgba(212,175,55,.52)!important;box-shadow:none!important;border-radius:0!important;}',
+   '.mn-commodity-brand .mn-header-logo-link{display:flex!important;flex:0 0 clamp(110px,11vw,160px)!important;width:clamp(110px,11vw,160px)!important;height:82px!important;align-items:center!important;justify-content:center!important;background:#F4F5F2!important;border:1px solid #D8DCDA!important;border-radius:9px!important;padding:5px!important;box-shadow:0 3px 14px #0005!important;transition:transform .22s ease,box-shadow .2s,border-color .2s!important;transform-origin:center;}',
+   '.mn-commodity-brand .mn-header-logo-link:hover,.mn-commodity-brand .mn-header-logo-link:focus-visible{border-color:#D4AF37!important;box-shadow:0 0 12px #D4AF3780,0 0 24px #D4AF3733!important;outline:2px solid #D4AF37!important;outline-offset:2px;}',
+   '.mn-commodity-brand .mn-header-logo-link.mn-title-hover{transform:scale(1.05)!important;}',
+   '.mn-commodity-brand .mn-header-logo{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;}',
+   '@media(max-width:700px){.mn-commodity-brand .mn-header-logo-link{flex-basis:112px!important;width:112px!important;height:67px!important;}.mn-commodity-brand{gap:12px!important;}.mn-commodity-brand .mn-header-divider{flex-basis:1px!important;width:1px!important;height:42px!important;}}',
+   '@media(max-width:430px){.mn-commodity-brand .mn-header-logo-link{flex-basis:88px!important;width:88px!important;height:60px!important;padding:4px!important;}.mn-commodity-brand h1{font-size:19px!important;}.mn-commodity-brand .muted{font-size:11px!important;}.mn-commodity-brand .mn-header-divider{height:38px!important;}}','.mn-commodity-brand .mn-header-logo-link:hover,.mn-commodity-brand .mn-header-logo-link:focus-visible{transform:scale(1.05)!important}'].join('');
  doc.head.append(style);
- const brand=doc.querySelector('header.quotes-header .header-brand');
- if(brand){
- const title=brand.querySelector('h1')||doc.createElement('h1');
- const subtitle=brand.querySelector('.muted')||doc.createElement('p');
- title.textContent='MERCADO DE COMMODITIES';
- subtitle.classList.add('muted');subtitle.textContent='Preços e históricos de commodities, câmbio e petróleo.';
- const logo=doc.createElement('img');logo.className='mn-header-logo';logo.src=new URL('./assets/mundonovo-trade-logo-oficial.svg?v=20261202-header-v1',base).href;logo.alt='Mundo Novo Trade';logo.width=160;logo.height=82;
+ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+ const title=[...doc.querySelectorAll('h1,h2,[role="heading"]')].find(n=>normalize(n.textContent)==='COTACOES INTERNACIONAIS');
+ if(title){
+ const parent=title.parentElement;
+ const kicker=[...parent.children].find(n=>normalize(n.textContent).includes('GLOBAL MARKET QUOTES'));
+ if(kicker&&kicker!==title)kicker.remove();
+ const brand=doc.createElement('div');brand.className='mn-commodity-brand';
+ const logo=doc.createElement('img');logo.className='mn-header-logo';logo.src=new URL('./assets/mundonovo-trade-logo-oficial.svg?v=20261202-header-v1',base).href;logo.alt='Mundo Novo Trade';
  const link=doc.createElement('a');link.className='mn-header-logo-link';link.href=new URL(route('home'),base).href;link.setAttribute('aria-label','Voltar à página inicial');link.append(logo);
  const divider=doc.createElement('span');divider.className='mn-header-divider';divider.setAttribute('aria-hidden','true');
- const copy=doc.createElement('div');copy.className='mn-header-copy';copy.append(title,subtitle);
- brand.querySelector('.brand')?.remove();brand.prepend(link,divider,copy);
+ const copy=doc.createElement('div');copy.className='mn-header-copy';
+ const subtitle=doc.createElement('p');subtitle.className='muted';subtitle.style.margin='0';subtitle.textContent='Preços e históricos de commodities, câmbio e petróleo.';
+ title.textContent='MERCADO DE COMMODITIES';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);
  }
  doc.title='Mercado de Commodities | Mundo Novo Trade';
  }
