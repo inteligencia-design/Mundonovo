@@ -87,6 +87,48 @@ async function openPortalFullscreen(trigger){
   if(currentFullscreen()===shell)opened=true;
  }catch{/* A área expandida continua disponível no navegador. */}
 }
+function showInvitePreview(){
+ document.documentElement.classList.add('mn-earth-wallpaper');
+ notice.remove();
+ const panel=document.createElement('main');
+ panel.className='mn-invite-preview';
+ panel.innerHTML=`
+  <img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade" width="156" height="86">
+  <h1>Bem-vindo ao Mundo Novo</h1>
+  <p>Crie sua senha de acesso</p>
+  <p class="preview-note">Demonstração · use uma senha fictícia</p>
+  <form>
+   <label for="mn-invite-password">Senha de 6 caracteres</label>
+   <input id="mn-invite-password" type="password" required minlength="6" maxlength="6" autocomplete="off" aria-describedby="mn-invite-next">
+   <button type="submit">Continuar</button>
+  </form>
+  <p id="mn-invite-next" role="status">Próxima etapa: configurar o Google Authenticator.</p>
+  <a href="?page=users">← Configuração de usuários</a>
+ `;
+ const css=document.createElement('style');
+ css.textContent=`
+  .mn-invite-preview{box-sizing:border-box;width:min(460px,calc(100% - 32px));margin:auto;padding:clamp(20px,4vw,36px);border:1px solid #806a32;border-radius:20px;background:#080808ec;text-align:center;box-shadow:0 12px 48px #000a;animation:mn-invite-enter .55s ease-out both}
+  .mn-invite-preview img{object-fit:contain;max-width:100%;padding:6px;background:#fff;border-radius:8px}
+  .mn-invite-preview h1{margin:18px 0 8px;font-size:clamp(25px,5vw,36px);line-height:1.12}
+  .mn-invite-preview .preview-note{color:#e8c665;font-size:13px}
+  .mn-invite-preview form{display:grid;gap:9px;margin:22px 0;text-align:left}
+  .mn-invite-preview input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #806a32;border-radius:6px;background:#161616;color:white;font:inherit}
+  .mn-invite-preview button{background:#d4af37;color:#080808;font-weight:750;cursor:pointer}
+  .mn-invite-preview a{border:0;background:none;color:#e8c665}
+  .mn-invite-preview #mn-invite-next{min-height:2.8em;font-size:14px}
+  @keyframes mn-invite-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.mn-invite-preview{animation:none}}
+ `;
+ document.head.append(css);
+ document.body.append(panel);
+ const form=panel.querySelector('form');
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  form.reset();
+  panel.querySelector('#mn-invite-next').textContent='Etapa simulada. Em um convite real, o portal abrirá a configuração do Google Authenticator.';
+ });
+}
+
 function showUserPreview(){
  document.documentElement.classList.add('mn-earth-wallpaper');
  notice.remove();
@@ -104,6 +146,7 @@ function showUserPreview(){
     <label>Nome fictício <input name="displayName" required maxlength="80" placeholder="Ex.: Conta de demonstração"></label>
     <fieldset><legend>Banners disponíveis</legend><div id="mn-user-banners" tabindex="0" role="region" aria-label="Seleção de banners"></div></fieldset>
     <button type="submit">Simular cadastro</button>
+    <a class="users-invite-link" href="?page=users&amp;preview=invite">Visualizar tela de convite →</a>
     <p role="status" id="mn-user-result"></p>
    </form>
    <section class="users-card">
@@ -275,7 +318,11 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
   const validation=await api('validate');
   if(validation.status===401){localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);login();return}
   if(validation.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
-  if(screen==='users'){showUserPreview();return;}
+  if(screen==='users'){
+   if(q.get('preview')==='invite')showInvitePreview();
+   else showUserPreview();
+   return;
+  }
   location.replace(screen==='portfolio'?'portfolio-intelligence.html?v=terra-20261202':'mundo-comex.html?v=terra-20261202');return;
  }
  let response=await api('screen');
