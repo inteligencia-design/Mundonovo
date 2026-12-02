@@ -674,9 +674,17 @@ if(screen==='quotes'){
  const copy=brand.querySelector('.mn-header-copy');if(!copy)return;
  const parent=brand.parentElement;
  if(parent){parent.style.setProperty('border-left','0','important');parent.style.setProperty('padding-left','0','important');parent.classList.add('mn-commodity-outer');}
- const scope=brand.closest('header')||parent;
- const back=[...(scope?.querySelectorAll('a,button')||[])].find(n=>/CENTRAL DE INTELIGÊNCIA/i.test(n.textContent));
- if(back&&back.parentElement!==copy){copy.append(back);back.style.setProperty('align-self','flex-start','important');back.style.setProperty('margin','3px 0 0','important');}
+ const normText=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+ const back=[...d.querySelectorAll('a,button,[role="button"],span,div')].find(n=>!brand.contains(n)&&n.children.length===0&&normText(n.textContent).includes('CENTRAL DE INTELIGENCIA'));
+ let ancestor=parent;
+ for(let i=0;ancestor&&ancestor!==d.body&&i<4;i++,ancestor=ancestor.parentElement){
+ if(!ancestor.contains(brand))break;
+ ancestor.classList.add('mn-commodity-outer');
+ ancestor.style.setProperty('border-left-width','0','important');
+ }
+ if(!d.getElementById('mn-commodity-final-style')){const st=d.createElement('style');st.id='mn-commodity-final-style';st.textContent='.mn-commodity-outer::before,.mn-commodity-outer::after{display:none!important}.mn-commodity-brand .mn-header-copy .mn-commodity-return{display:block!important;position:static!important;align-self:flex-start!important;margin:3px 0 0!important;float:none!important}';d.head.append(st);}
+ if(back)back.classList.add('mn-commodity-return');
+ if(back&&back.parentElement!==copy){const control=back.closest('a,button,[role="button"]')||back;control.classList.add('mn-commodity-return');copy.append(control);back.style.setProperty('align-self','flex-start','important');back.style.setProperty('margin','3px 0 0','important');}
  };
  if(existing){finish(existing);return;}
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
