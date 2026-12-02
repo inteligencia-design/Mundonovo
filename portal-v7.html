@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mundo Novo</title>
 <link rel="icon" type="image/png" sizes="64x64" href="./assets/mundonovo-favicon.png">
-<style>html,body{margin:0;height:100%;background:#080808;color:white;font:16px system-ui}body{display:flex;flex-direction:column}nav{display:none!important;padding:6px 16px;display:flex;gap:18px;align-items:center;justify-content:flex-end}a,button{color:white;background:#191919;border:1px solid #806a32;border-radius:5px;padding:6px 12px;font:inherit;text-decoration:none}iframe{width:100%;flex:1;border:0}#notice{margin:1rem}#notice:empty{display:none}</style>
+<style>html,body{margin:0;height:100%;background:#080808;color:white;font:16px system-ui}body{display:flex;flex-direction:column}nav{display:none!important;padding:6px 16px;display:flex;gap:18px;align-items:center;justify-content:flex-end}a,button{color:white;background:#191919;border:1px solid #806a32;border-radius:5px;padding:6px 12px;font:inherit;text-decoration:none}iframe{width:100%;flex:1;border:0}#notice{margin:1rem}#notice:empty{display:none}html.mn-earth-wallpaper{background:#080808 linear-gradient(#08080852,#08080852) center/cover fixed;background-image:linear-gradient(#08080852,#08080852),url('./assets/card11-earth.webp');min-height:100%}html.mn-earth-wallpaper>body{background:transparent!important}</style>
 <script src="./assets/js/portal-banner.js?v=20261202-banners-v5"></script>
 <nav hidden><a href="portal-v7.html">Central de Inteligência</a><button id="logout" hidden>Sair</button></nav><p id="notice" role="status">Verificando acesso…</p>
 <script>
@@ -291,17 +291,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  }
 
  const baseTag=doc.createElement('base');baseTag.href=screen==='stocks'?'https://inteligencia-design.github.io/Mundonovo-global-oils/':publishedAssets;doc.head.prepend(baseTag);
- if(screen==='stocks'){
- doc.documentElement.classList.add('mn-earth-page');
- const earthStyle=doc.createElement('link');earthStyle.rel='stylesheet';earthStyle.href='https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/css/mn-earth-background.css?v=20261130-2';doc.head.append(earthStyle);
- const earthInline=doc.createElement('style');
- earthInline.textContent='html.mn-earth-page{background:#080808 url("https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/card11-earth.webp") center center/cover no-repeat fixed!important;background-image:linear-gradient(rgba(8,8,8,.32),rgba(8,8,8,.32)),url("https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/card11-earth.webp")!important;min-height:100%!important}html.mn-earth-page body{background:transparent!important}';
- doc.head.append(earthInline);
- doc.documentElement.style.setProperty('background-image','linear-gradient(rgba(8,8,8,.32),rgba(8,8,8,.32)),url("https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/card11-earth.webp")','important');
- doc.documentElement.style.setProperty('background-size','cover','important');
- doc.documentElement.style.setProperty('background-position','center','important');
- doc.documentElement.style.setProperty('background-attachment','fixed','important');
- doc.body.style.setProperty('background','transparent','important');
+ if(screen!=='home'){
+  document.documentElement.classList.add('mn-earth-wallpaper');
+  doc.documentElement.style.setProperty('background','transparent','important');
+  doc.body.style.setProperty('background','transparent','important');
  }
  if(screen==='stocks'){
  const dataLoader=doc.createElement('script');
