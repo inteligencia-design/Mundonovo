@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Find official embeddable live
+      - name: Find official live or public feed candidates
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
@@ -27,7 +27,52 @@ jobs:
           import json, os, urllib.request, urllib.parse, pathlib, datetime
           key = os.environ.get("YOUTUBE_API_KEY")
           if not key:
-              raise SystemExit("Configure the repository Actions secret YOUTUBE_API_KEY.")
+              import re, xml.etree.ElementTree as ET
+              channel = "UCqfm5IQhpMlfeAWMmVL_uNg"
+              now = datetime.datetime.now(datetime.timezone.utc)
+              ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+              root = None
+              for endpoint in ("https://www.youtube.com/xml/feeds/videos.xml", "https://www.youtube.com/feeds/videos.xml"):
+                  try:
+                      url = endpoint + "?" + urllib.parse.urlencode({"channel_id": channel})
+                      with urllib.request.urlopen(url, timeout=20) as response:
+                          raw = response.read(2_000_001)
+                      if len(raw) > 2_000_000:
+                          raise ValueError("Feed too large")
+                      candidate = ET.fromstring(raw)
+                      if candidate.tag != "{http://www.w3.org/2005/Atom}feed":
+                          raise ValueError("Not an Atom feed")
+                      root = candidate
+                      break
+                  except (OSError, ValueError, ET.ParseError) as exc:
+                      print("Official feed unavailable:", type(exc).__name__, getattr(exc, "code", ""))
+              if root is None:
+                  raise SystemExit("No official feed available; existing data left unchanged.")
+              candidates = []
+              for entry in root.findall("a:entry", ns):
+                  if entry.findtext("yt:channelId", "", ns) != channel:
+                      continue
+                  vid = entry.findtext("yt:videoId", "", ns)
+                  title = entry.findtext("a:title", "", ns).strip()
+                  published = entry.findtext("a:published", "", ns)
+                  if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+                      continue
+                  if not re.search(r"^\s*(?:🔴\s*)?AO VIVO\b", title, re.I) or not re.search(r"\bCNN\s+(?:BRASIL\s+)?MONEY\b", title, re.I):
+                      continue
+                  try:
+                      timestamp = datetime.datetime.fromisoformat(published.replace("Z", "+00:00"))
+                      age = (now - timestamp).total_seconds()
+                  except (ValueError, TypeError):
+                      continue
+                  if not -300 <= age <= 16 * 3600:
+                      continue
+                  candidates.append({"id": vid, "title": title, "published_at": timestamp.isoformat()})
+              candidates.sort(key=lambda v: v["published_at"], reverse=True)
+              path = pathlib.Path("data/cnn-money-live.json")
+              path.parent.mkdir(exist_ok=True)
+              path.write_text(json.dumps({"channel": channel, "checked_at": now.isoformat(), "source": "atom_candidates", "videos": candidates[:5]}, ensure_ascii=False, indent=2) + "\n")
+              print("Recent broadcast-title candidates (not verified live):", len(candidates))
+              raise SystemExit(0)
           def api(endpoint, **params):
               params["key"] = key
               url = "https://www.googleapis.com/youtube/v3/" + endpoint + "?" + urllib.parse.urlencode(params)
@@ -52,7 +97,7 @@ jobs:
           live.sort(key=lambda v: v["started_at"], reverse=True)
           path = pathlib.Path("data/cnn-money-live.json")
           path.parent.mkdir(exist_ok=True)
-          path.write_text(json.dumps({"channel": channel, "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "videos": live}, ensure_ascii=False, indent=2) + "\n")
+          path.write_text(json.dumps({"channel": channel, "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "source": "youtube_api", "videos": live}, ensure_ascii=False, indent=2) + "\n")
           print("Active embeddable broadcasts:", len(live))
           PY
       - name: Publish discovery
