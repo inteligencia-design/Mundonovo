@@ -664,7 +664,28 @@ if(screen==='quotes'){
  }
  doc.title='Mercado de Commodities | Mundo Novo Trade';
  }
- frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
+ if(screen==='quotes'){
+ frame.addEventListener('load',()=>{
+ const d=frame.contentDocument;if(!d)return;
+ const apply=()=>{
+ if(d.querySelector('.mn-commodity-brand'))return;
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+ const title=[...d.querySelectorAll('h1,h2,h3,[role="heading"],div,span')].find(n=>n.children.length===0&&norm(n.textContent)==='COTACOES INTERNACIONAIS');
+ if(!title)return;
+ const parent=title.parentElement;
+ const brand=d.createElement('div');brand.className='mn-commodity-brand';
+ const link=d.createElement('a');link.className='mn-header-logo-link';link.href=new URL(route('home'),base).href;link.target='_top';
+ const logo=d.createElement('img');logo.className='mn-header-logo';logo.src=new URL('./assets/mundonovo-trade-logo-oficial.svg',base).href;logo.alt='Mundo Novo Trade';link.append(logo);
+ const divider=d.createElement('span');divider.className='mn-header-divider';
+ const copy=d.createElement('div');copy.className='mn-header-copy';
+ const subtitle=d.createElement('p');subtitle.className='muted';subtitle.style.cssText='margin:0;color:#D4AF37;font-size:14px';subtitle.textContent='Preços e históricos de commodities, câmbio e petróleo.';
+ for(const n of [...parent.children])if(n!==title&&norm(n.textContent).includes('GLOBAL MARKET QUOTES'))n.hidden=true;
+ title.textContent='MERCADO DE COMMODITIES';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);
+ };
+ apply();new MutationObserver(apply).observe(d.body,{childList:true,subtree:true,characterData:true});
+ });
+}
+frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
  if(screen==='stocks'){
   const controls=document.createElement('section');
   controls.setAttribute('aria-label','Modo TV CNN Money');
