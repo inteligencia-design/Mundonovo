@@ -691,7 +691,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   const fullButton=frame.contentDocument?.getElementById('mn-fullscreen-button');
   if(!fullButton)return;
   if(window.name==='mn-fullscreen-portal'&&window.parent!==window){
-   fullButton.hidden=true;
+   fullButton.remove();
    return;
   }
   fullButton.addEventListener('click',()=>openPortalFullscreen(fullButton));
@@ -947,7 +947,7 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
   let wasNative=false;function syncFull(){if(fullscreenElement()){wasNative=true;}else if(wasNative){wasNative=false;layout(false);}}
   document.addEventListener('fullscreenchange',syncFull);document.addEventListener('webkitfullscreenchange',syncFull);
   frame.addEventListener('load',function(){try{const d=frame.contentDocument;const buttons=d.querySelectorAll('button');for(let i=0;i<buttons.length;i++){const b=buttons[i];if(b.textContent.trim().toUpperCase()==='ATIVAR MODO TV'){b.textContent='ATIVAR TELA CHEIA';b.addEventListener('click',function(){if(!active)switchFull();});break;}}}catch(e){}});
-  controls.append(full,audio);
+  if(window.name!=='mn-fullscreen-portal'||window.parent===window)controls.append(full,audio);
 
 
 
