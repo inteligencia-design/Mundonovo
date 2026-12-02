@@ -90,7 +90,7 @@ function captureVisible(){
   [...el('curveTables').querySelectorAll('article')].forEach((article,i)=>{
     [...article.querySelectorAll('tbody tr')].forEach((tr,j)=>{
       const inputs=[...tr.querySelectorAll('input')];
-      monthlyArchive[i][keys[j]]=inputs.slice(0,6).map(field=>field.value);
+      monthlyArchive[i][keys[j]]=inputs.slice(0,6).map((field,k)=>k===4&&field.dataset.effective==='true'?'':field.value);
       const sale=inputs[6].value;
       if(sale==='')delete manualSales[i][keys[j]];
       else manualSales[i][keys[j]]=sale;
@@ -105,6 +105,7 @@ function paintPeriod(){
       const key=keys[j],values=monthlyArchive[i][key]||[];
       tr.cells[0].textContent=monthLabel(key);
       [...tr.querySelectorAll('input')].forEach((input,k)=>{
+        if(k===4)delete input.dataset.effective;
         input.value=(k===6?manualSales[i][key]:values[k])??'';
         input.setAttribute('aria-label',products[i]+' '+monthLabel(key)+' '+fields[k]);
       });
@@ -113,7 +114,7 @@ function paintPeriod(){
 }
 function ensureCurrentPeriod(){const actual=currentMonthKey();if(actual===curveStart)return;captureVisible();curveStart=actual;paintPeriod();recalc();if(!el('workspace').hidden)markDirty();}
 
-function buildTables(){el('curveYear').value=Number(curveStart.slice(0,4));el('curveTables').replaceChildren();for(const product of products){const a=document.createElement('article');a.className='curve-product';const h=document.createElement('h3');h.textContent=product;a.append(h);const wrap=document.createElement('div');wrap.className='curve-scroll';const table=document.createElement('table');table.className='curve-table';const head=table.createTHead().insertRow();for(const label of ['Mês',...fields,'NET R$/kg']){const th=document.createElement('th');th.textContent=label;head.append(th);}const body=table.createTBody();for(const month of monthRange(curveStart)){const tr=body.insertRow();tr.insertCell().textContent=monthLabel(month);for(const field of fields){const input=document.createElement('input');input.type='number';input.step='any';input.min='0';input.setAttribute('aria-label',product+' '+monthLabel(month)+' '+field);if(field==='Margem %'){input.inputMode='decimal';input.className='monthly-margin-input';input.hidden=false;input.disabled=false;input.readOnly=false;}
+function buildTables(){el('curveYear').value=Number(curveStart.slice(0,4));el('curveTables').replaceChildren();for(const product of products){const a=document.createElement('article');a.className='curve-product';const h=document.createElement('h3');h.textContent=product;a.append(h);const wrap=document.createElement('div');wrap.className='curve-scroll';const table=document.createElement('table');table.className='curve-table';const head=table.createTHead().insertRow();for(const label of ['Mês',...fields,'NET R$/kg']){const th=document.createElement('th');th.textContent=label;head.append(th);}const body=table.createTBody();for(const month of monthRange(curveStart)){const tr=body.insertRow();tr.insertCell().textContent=monthLabel(month);for(const field of fields){const input=document.createElement('input');input.type='number';input.step='any';input.min='0';input.setAttribute('aria-label',product+' '+monthLabel(month)+' '+field);if(field==='Margem %'){input.inputMode='decimal';input.className='monthly-margin-input';input.removeAttribute('min');input.hidden=false;input.disabled=false;input.readOnly=false;}
 if(field==='Venda R$/kg'){input.inputMode='decimal';input.hidden=true;}
 const cell=tr.insertCell();cell.append(input);
 if(field==='Margem %'||field==='Venda R$/kg')cell.append(document.createElement('output'));
@@ -163,7 +164,7 @@ function recalc(){
       const inputs=[...row.querySelectorAll('input')];
       const selectedMargin=inputs[4].value!==''?inputs[4]:margin;
       inputs[4].placeholder=manual?'Margem alvo':margin.value;
-      const marginDriven=manual&&inputs[4].value!=='';
+      const marginDriven=manual&&inputs[4].value!==''&&inputs[4].dataset.effective!=='true';
       const price=inputs[6];
       inputs[4].hidden=false;
       inputs[4].disabled=false;
@@ -196,7 +197,8 @@ function recalc(){
         }
       }
       marginOutput.textContent=result?'Efetiva: '+marginFmt(result.margin)+'%':'';
-      marginOutput.hidden=!(manual&&result&&inputs[4].value==='');
+      marginOutput.hidden=true;
+      if(manual&&!marginDriven){inputs[4].dataset.effective='true';inputs[4].value=result?String(Number(result.margin.toFixed(4))):'';}
       marginOutput.classList.toggle('negative',Boolean(result&&result.margin<0));
       saleOutput.textContent=result?fmt(result.sale):message;
       row.cells[8].textContent=result?fmt(result.net):'—';
@@ -248,7 +250,7 @@ el('curveTables').addEventListener('keydown',event=>{
   nextInput.focus();
   nextInput.select();
 });
-el('curveTables').addEventListener('input',event=>{const row=event.target.closest('tbody tr');if(row&&el('curvePriceMode').value==='manual'){const inputs=[...row.querySelectorAll('input')];if(event.target===inputs[6])inputs[4].value='';}recalc();});el('workspace').addEventListener('change',recalc);async function loadConfig(){config=null;el('configStatus').textContent='Carregando parâmetros protegidos…';try{const data=await curvaPortal('config');if(!data||!configKeys.every(k=>typeof data[k]==='number'&&Number.isFinite(data[k])&&data[k]>=0))throw Error('Parâmetros ausentes ou incompletos');if(el('workspace').hidden)return;config=data;el('configStatus').textContent='Parâmetros carregados — cálculos em homologação.';}catch(e){el('configStatus').textContent='Configuração financeira indisponível: '+e.message;}recalc();}
+el('curveTables').addEventListener('input',event=>{const row=event.target.closest('tbody tr');if(row&&el('curvePriceMode').value==='manual'){const inputs=[...row.querySelectorAll('input')];if(event.target===inputs[6]){inputs[4].value='';inputs[4].dataset.effective='true';}if(event.target===inputs[4])inputs[4].dataset.effective='false';}recalc();});el('workspace').addEventListener('change',recalc);async function loadConfig(){config=null;el('configStatus').textContent='Carregando parâmetros protegidos…';try{const data=await curvaPortal('config');if(!data||!configKeys.every(k=>typeof data[k]==='number'&&Number.isFinite(data[k])&&data[k]>=0))throw Error('Parâmetros ausentes ou incompletos');if(el('workspace').hidden)return;config=data;el('configStatus').textContent='Parâmetros carregados — cálculos em homologação.';}catch(e){el('configStatus').textContent='Configuração financeira indisponível: '+e.message;}recalc();}
 el('curveConfig').onclick=loadConfig;
 el('curveExport').onclick=async()=>{try{await acessoLiberado();}catch(e){status(e.message);return;}ensureCurrentPeriod();const rows=[['Produto','Mês','Venda R$/kg','NET R$/kg']];for(const a of el('curveTables').querySelectorAll('article'))for(const tr of a.querySelectorAll('tbody tr'))if(/^\d/.test(displayedPrices(tr)[0]))rows.push([a.querySelector('h3').textContent,tr.cells[0].textContent,...displayedPrices(tr)]);if(rows.length===1){status('Nenhum preço calculado para exportar.');return;}const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Curva_Mensal_Comercial.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 
