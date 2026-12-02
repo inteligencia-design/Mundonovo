@@ -709,6 +709,82 @@ if(screen==='quotes'){
  apply();new MutationObserver(apply).observe(d.body,{childList:true,subtree:true,characterData:true});
  });
 }
+if(screen==='news'){
+ const style=doc.createElement('style');
+ style.textContent=['.mn-news-branding-brand{display:flex!important;align-items:center!important;gap:clamp(12px,1.4vw,20px)!important;max-width:none!important;min-width:0!important;border-left:0!important;padding-left:0!important;}',
+   '.mn-news-branding-brand .brand{display:none!important;}',
+   '.mn-news-branding-brand h1{color:#fff!important;text-wrap:balance;}',
+   '.mn-news-branding-brand .muted{color:#D4AF37!important;font-weight:700!important;}',
+   '.mn-news-branding-brand .mn-header-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;}',
+   '.mn-news-branding-brand .mn-header-divider{display:block!important;flex:0 0 1px!important;width:1px!important;height:clamp(42px,4vw,58px)!important;background:rgba(212,175,55,.52)!important;box-shadow:none!important;border-radius:0!important;}',
+   '.mn-news-branding-brand .mn-header-logo-link{display:flex!important;flex:0 0 clamp(110px,11vw,160px)!important;width:clamp(110px,11vw,160px)!important;height:82px!important;align-items:center!important;justify-content:center!important;background:#F4F5F2!important;border:1px solid #D8DCDA!important;border-radius:9px!important;padding:5px!important;box-shadow:0 3px 14px #0005!important;transition:transform .22s ease,box-shadow .2s,border-color .2s!important;transform-origin:center;}',
+   '.mn-news-branding-brand .mn-header-logo-link:hover,.mn-news-branding-brand .mn-header-logo-link:focus-visible{border-color:#D4AF37!important;box-shadow:0 0 12px #D4AF3780,0 0 24px #D4AF3733!important;outline:2px solid #D4AF37!important;outline-offset:2px;}',
+   '.mn-news-branding-brand .mn-header-logo-link.mn-title-hover{transform:scale(1.05)!important;}',
+   '.mn-news-branding-brand .mn-header-logo{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;}',
+   '@media(max-width:700px){.mn-news-branding-brand .mn-header-logo-link{flex-basis:112px!important;width:112px!important;height:67px!important;}.mn-news-branding-brand{gap:12px!important;}.mn-news-branding-brand .mn-header-divider{flex-basis:1px!important;width:1px!important;height:42px!important;}}',
+   '@media(max-width:430px){.mn-news-branding-brand .mn-header-logo-link{flex-basis:88px!important;width:88px!important;height:60px!important;padding:4px!important;}.mn-news-branding-brand h1{font-size:19px!important;}.mn-news-branding-brand .muted{font-size:11px!important;}.mn-news-branding-brand .mn-header-divider{height:38px!important;}}','.mn-news-branding-brand .mn-header-logo-link:hover,.mn-news-branding-brand .mn-header-logo-link:focus-visible{transform:scale(1.05)!important}'].join('');
+ style.textContent+='.mn-news-branding-outer::before{display:none!important}.mn-news-branding-outer{border-left:0!important}.mn-news-branding-brand .mn-header-copy>a,.mn-news-branding-brand .mn-header-copy>button{align-self:flex-start!important;margin:3px 0 0!important}';
+ doc.head.append(style);
+ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+ const title=[...doc.querySelectorAll('h1,h2,[role="heading"]')].find(n=>normalize(n.textContent)==='NOTICIAS E ACONTECIMENTOS');
+ if(title){
+ const parent=title.parentElement;
+ const kicker=[...parent.children].find(n=>normalize(n.textContent).includes('GLOBAL NEWS INTELLIGENCE'));
+ if(kicker&&kicker!==title)kicker.remove();
+ const brand=doc.createElement('div');brand.className='mn-news-branding-brand';
+ const logo=doc.createElement('img');logo.className='mn-header-logo';logo.src=new URL('./assets/mundonovo-trade-logo-oficial.svg?v=20261202-header-v1',base).href;logo.alt='Mundo Novo Trade';
+ const link=doc.createElement('a');link.className='mn-header-logo-link';link.href=new URL(route('home'),base).href;link.setAttribute('aria-label','Voltar à página inicial');link.append(logo);
+ const divider=doc.createElement('span');divider.className='mn-header-divider';divider.setAttribute('aria-hidden','true');
+ const copy=doc.createElement('div');copy.className='mn-header-copy';
+ const subtitle=doc.createElement('p');subtitle.className='muted';subtitle.style.margin='0';subtitle.textContent='Notícias globais e atualizações do setor.';
+ title.textContent='NOTÍCIAS E ACONTECIMENTOS';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);
+ }
+ doc.title='Notícias e Acontecimentos | Mundo Novo Trade';
+ }
+ if(screen==='news'){
+ frame.addEventListener('load',()=>{
+ const d=frame.contentDocument;if(!d)return;
+ const apply=()=>{
+ const existing=d.querySelector('.mn-news-branding-brand');
+ const finish=brand=>{
+ const copy=brand.querySelector('.mn-header-copy');if(!copy)return;
+ const parent=brand.parentElement;
+ if(parent){parent.style.setProperty('border-left','0','important');parent.style.setProperty('padding-left','0','important');parent.classList.add('mn-news-branding-outer');}
+ const normText=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+ let ancestor=parent;
+ for(let i=0;ancestor&&ancestor!==d.body&&i<4;i++,ancestor=ancestor.parentElement){
+ if(!ancestor.contains(brand))break;
+ ancestor.classList.add('mn-news-branding-outer');
+ ancestor.style.setProperty('border-left-width','0','important');
+ }
+ if(!d.getElementById('mn-news-branding-final-style')){const st=d.createElement('style');st.id='mn-news-branding-final-style';st.textContent='.mn-news-branding-outer::before,.mn-news-branding-outer::after{display:none!important}.mn-news-branding-brand .mn-header-copy .mn-news-branding-return{display:block!important;position:static!important;align-self:flex-start!important;margin:3px 0 0!important;float:none!important}';d.head.append(st);}
+ const canonical=copy.querySelector('a[data-mn-return="canonical"]');
+ for(const n of [...d.querySelectorAll('a,button,[role="button"],span,div')]){
+ if(n===canonical||n.contains(brand)||n.contains(copy)||n.children.length!==0)continue;
+ if(!/^(?:←\s*)?(?:VOLTAR (?:A|À) )?CENTRAL DE INTELIGENCIA$/.test(normText(n.textContent).trim()))continue;
+ const control=n.closest('a,button,[role="button"]')||n;
+ if(control!==canonical&&!control.contains(brand)&&!control.contains(copy))control.remove();
+ }
+ if(!canonical){const back=d.createElement('a');back.dataset.mnReturn='canonical';back.className='mn-news-branding-return';back.href=new URL(route('home'),base).href;back.target='_top';back.textContent='← CENTRAL DE INTELIGÊNCIA';back.style.cssText='color:#D4AF37;font-size:11px;font-weight:700;text-decoration:none';copy.append(back);}
+
+ };
+ if(existing){finish(existing);return;}
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+ const title=[...d.querySelectorAll('h1,h2,h3,[role="heading"],div,span')].find(n=>n.children.length===0&&norm(n.textContent)==='NOTICIAS E ACONTECIMENTOS');
+ if(!title)return;
+ const parent=title.parentElement;
+ const brand=d.createElement('div');brand.className='mn-news-branding-brand';
+ const link=d.createElement('a');link.className='mn-header-logo-link';link.href=new URL(route('home'),base).href;link.target='_top';
+ const logo=d.createElement('img');logo.className='mn-header-logo';logo.src=new URL('./assets/mundonovo-trade-logo-oficial.svg',base).href;logo.alt='Mundo Novo Trade';link.append(logo);
+ const divider=d.createElement('span');divider.className='mn-header-divider';
+ const copy=d.createElement('div');copy.className='mn-header-copy';
+ const subtitle=d.createElement('p');subtitle.className='muted';subtitle.style.cssText='margin:0;color:#D4AF37;font-size:14px';subtitle.textContent='Notícias globais e atualizações do setor.';
+ for(const n of [...parent.children])if(n!==title&&norm(n.textContent).includes('GLOBAL NEWS INTELLIGENCE'))n.hidden=true;
+ title.textContent='NOTÍCIAS E ACONTECIMENTOS';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);finish(brand);
+ };
+ apply();new MutationObserver(apply).observe(d.body,{childList:true,subtree:true,characterData:true});
+ });
+}
 frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
  if(screen==='stocks'){
   const controls=document.createElement('section');
