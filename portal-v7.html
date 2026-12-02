@@ -675,7 +675,6 @@ if(screen==='quotes'){
  const parent=brand.parentElement;
  if(parent){parent.style.setProperty('border-left','0','important');parent.style.setProperty('padding-left','0','important');parent.classList.add('mn-commodity-outer');}
  const normText=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
- const back=[...d.querySelectorAll('a,button,[role="button"],span,div')].find(n=>!brand.contains(n)&&n.children.length===0&&normText(n.textContent).includes('CENTRAL DE INTELIGENCIA'));
  let ancestor=parent;
  for(let i=0;ancestor&&ancestor!==d.body&&i<4;i++,ancestor=ancestor.parentElement){
  if(!ancestor.contains(brand))break;
@@ -683,8 +682,15 @@ if(screen==='quotes'){
  ancestor.style.setProperty('border-left-width','0','important');
  }
  if(!d.getElementById('mn-commodity-final-style')){const st=d.createElement('style');st.id='mn-commodity-final-style';st.textContent='.mn-commodity-outer::before,.mn-commodity-outer::after{display:none!important}.mn-commodity-brand .mn-header-copy .mn-commodity-return{display:block!important;position:static!important;align-self:flex-start!important;margin:3px 0 0!important;float:none!important}';d.head.append(st);}
- if(back)back.classList.add('mn-commodity-return');
- if(back&&back.parentElement!==copy){const control=back.closest('a,button,[role="button"]')||back;control.classList.add('mn-commodity-return');copy.append(control);back.style.setProperty('align-self','flex-start','important');back.style.setProperty('margin','3px 0 0','important');}
+ const canonical=copy.querySelector('a[data-mn-return="canonical"]');
+ for(const n of [...d.querySelectorAll('a,button,[role="button"],span,div')]){
+ if(n===canonical||n.contains(brand)||n.contains(copy)||n.children.length!==0)continue;
+ if(!/^(?:←\s*)?(?:VOLTAR (?:A|À) )?CENTRAL DE INTELIGENCIA$/.test(normText(n.textContent).trim()))continue;
+ const control=n.closest('a,button,[role="button"]')||n;
+ if(control!==canonical&&!control.contains(brand)&&!control.contains(copy))control.remove();
+ }
+ if(!canonical){const back=d.createElement('a');back.dataset.mnReturn='canonical';back.className='mn-commodity-return';back.href=new URL(route('home'),base).href;back.target='_top';back.textContent='← CENTRAL DE INTELIGÊNCIA';back.style.cssText='color:#D4AF37;font-size:11px;font-weight:700;text-decoration:none';copy.append(back);}
+
  };
  if(existing){finish(existing);return;}
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
