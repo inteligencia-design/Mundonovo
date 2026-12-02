@@ -10,6 +10,8 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/"data"/"market-news.json"
 NOW=dt.datetime.now(dt.timezone.utc)
 TOPICS=[
+ ("Mercado Financeiro Global","(stock markets OR Wall Street OR investors OR Berkshire Hathaway OR Federal Reserve OR financial markets) (site:reuters.com OR site:apnews.com OR site:cnbc.com OR site:berkshirehathaway.com)","en"),
+ ("Mercado Financeiro Global","(mercado financeiro OR bolsas mundiais OR Wall Street OR investidores OR Berkshire Hathaway) (site:cnnbrasil.com.br OR site:valor.globo.com OR site:infomoney.com.br OR site:agenciabrasil.ebc.com.br)","pt"),
  ("Aviação","(aviação OR companhias aéreas OR aeroportos OR QAV) (combustível OR preço OR investimento OR demanda OR carga OR regulação) (site:gov.br OR site:agenciabrasil.ebc.com.br OR site:panrotas.com.br OR site:valor.globo.com)","pt"),
  ("Aviação","(sustainable aviation fuel OR SAF OR jet fuel) (price OR supply OR feedstock OR mandate OR production) (site:iata.org OR site:icao.int OR site:reuters.com OR site:eia.gov)","en"),
  ("Aviação","(airline OR aviation OR air cargo) (fuel costs OR freight OR demand OR capacity OR investment) (site:reuters.com OR site:iata.org OR site:icao.int)","en"),
@@ -49,6 +51,7 @@ MED += ["jet fuel","sustainable aviation fuel","air cargo","querosene","combust�
 LOCALES={"en":"hl=en-US&gl=US&ceid=US:en","es":"hl=es-419&gl=AR&ceid=AR:es-419","pt":"hl=pt-BR&gl=BR&ceid=BR:pt-419"}
 
 MARKET_TERMS={
+ "Mercado Financeiro Global":r"buffett|berkshire|wall street|stock market|financial market|investor|investidor|mercado financeiro|bolsas?|federal reserve|ações|a[cç][õo]es|s&p 500|nasdaq|dow jones",
  "Aviação":r"avia[cç][aã]o|a[eé]re[ao]s?|aeroport|airline|aviation|air cargo|air freight|jet fuel|\\bqav\\b|\\bsaf\\b|probioqav|querosene|aircraft",
  "Conflitos Internacionais":r"\bwar\b|\bguerra\b|conflict|conflit|ceasefire|cessar.fogo|alto el fuego|geopol[ií]tic|sanction|san[cç][õo]|sancion|blockade|bloqueio|tensions|tens[õo]|hostilities|hostilidades|peace talks",
  "Economia Brasileira":r"fazenda|copom|selic|ipca|\\bpib\\b|infla[cç][aã]o|fiscal|d[ií]vida p[uú]blica|d[oó]lar|c[aâ]mbio|juros|banco central|balan[cç]a comercial|reforma tribut[aá]ria|finance minister|central bank|inflation|interest rates|brazilian real",
@@ -81,6 +84,7 @@ def parse_date(raw):
  except (TypeError,ValueError,OverflowError):return None
 # Pixabay: busca imagens temáticas; a chave fica apenas no GitHub Actions.
 PIXABAY_TERMS={
+ "Mercado Financeiro Global":"stock exchange financial market",
  "Aviação":"commercial airplane airport",
  "Conflitos Internacionais":"world map diplomacy",
  "Economia Brasileira":"Brazil finance economy currency",
