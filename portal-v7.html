@@ -534,7 +534,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    if(playerFrame)playerFrame.remove();
    player=null;playerFrame=null;videoId='';stalledAt=0;sound.hidden=true;paused=false;
   }
-  async function playLive(id,run){
+  async function playLive(id,run,unverified=false){
    stopPlayer();videoId=id;status.textContent=testId?'Teste de vídeo direto: conectando…':'Conectando à CNN Money…';
    try{await loadYT();}catch(e){if(opened&&run===epoch){videoId='';nextRetry=Date.now()+30000;status.textContent='Player indisponível. Nova tentativa automática.';}return;}
    if(!opened||run!==epoch||videoId!==id)return;
@@ -548,7 +548,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    player=new YT.Player(el,{events:{
     onReady:function(e){if(!isCurrent())return;try{if(muted)e.target.mute();else e.target.unMute();sound.hidden=false;e.target.playVideo();}catch(err){}},
     onStateChange:function(e){if(!isCurrent())return;
-     if(e.data===1){stalledAt=0;paused=false;status.textContent=testId?'Teste de vídeo direto: reprodução confirmada.':id===channelMode?'CNN Money — reprodução pelo canal':'CNN Money ao vivo';}
+     if(e.data===1){stalledAt=0;paused=false;status.textContent=testId?'Teste de vídeo direto: reprodução confirmada.':unverified?'CNN Money — vídeo recente; ao vivo não confirmado':'CNN Money ao vivo';}
      else if(e.data===2){paused=true;stalledAt=0;status.textContent='CNN Money pausada';}
      else if(e.data===3){if(!stalledAt)stalledAt=Date.now();status.textContent='Carregando transmissão…';}
      else if(e.data===0){if(testId){stalledAt=0;status.textContent='Teste: transmissão encerrada.';return;}if(id!==channelMode)rejected.add(id);stopPlayer();nextRetry=Date.now()+5000;status.textContent='Transmissão encerrada. Buscando outra live…';setTimeout(refreshLive,5500);}
@@ -557,12 +557,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
     onAutoplayBlocked:function(){if(!isCurrent())return;stalledAt=0;paused=true;status.textContent='Pressione play no vídeo para iniciar a transmissão.';}
    }});
   }
-  async function tryChannel(run){
-   if(!opened||run!==epoch||Date.now()<nextRetry)return;
-   if(player&&(!stalledAt||paused||Date.now()-stalledAt<45000))return;
-   if(videoId&&!player&&videoId!==channelMode)return;
-   await playLive(channelMode,run);
-  }
+  function discoveryWaiting(message){if(!player)status.textContent=message;}
   async function refreshLive(){
    if(!opened||querying||testId)return;
    if(!navigator.onLine){status.textContent='Sem internet. Aguardando reconexão…';return;}
@@ -574,15 +569,16 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
     const data=await response.json();
     if(!opened||run!==epoch)return;
     const age=Date.now()-Date.parse(data.checked_at);
-    if(!Number.isFinite(age)||age< -300000||age>45*60000){await tryChannel(run);return;}
+    if(data.channel!==channelId||!Number.isFinite(age)||age< -300000||age>45*60000){discoveryWaiting('Busca sem dados recentes. Aguardando atualização automática; canal oficial disponível.');return;}
+    const unverified=data.source==='atom_candidates';
     const ids=(Array.isArray(data.videos)?data.videos:[]).map(v=>v.id).filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)&&!rejected.has(id));
     if(videoId&&ids.includes(videoId)){
-     if(stalledAt&&Date.now()-stalledAt>45000&&!paused){stopPlayer();await playLive(ids[0],run);}
+     if(stalledAt&&Date.now()-stalledAt>45000&&!paused){stopPlayer();await playLive(ids[0],run,unverified);}
      return;
     }
-    if(!ids.length){if(videoId!==channelMode)stopPlayer();await tryChannel(run);return;}
-    await playLive(ids[0],run);
-   }catch(e){if(opened&&run===epoch){try{await tryChannel(run);}catch(err){if(opened&&run===epoch){stopPlayer();nextRetry=Date.now()+90000;status.textContent='Player do canal indisponível. Use Ao vivo no YouTube; novas tentativas automáticas.';}}}}
+    if(!ids.length){if(player)stopPlayer();discoveryWaiting('Nenhuma transmissão candidata disponível. Busca automática ativa.');return;}
+    await playLive(ids[0],run,unverified);
+   }catch(e){if(opened&&run===epoch)discoveryWaiting('Fonte automática ainda indisponível. Nova consulta em 30 segundos; use Ao vivo no YouTube se necessário.');}
    finally{querying=false;}
   }
   function setOpen(on){
