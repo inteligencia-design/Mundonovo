@@ -114,7 +114,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
   const validation=await api('validate');
   if(validation.status===401){localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);login();return}
   if(validation.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
-  location.replace(screen==='portfolio'?'portfolio-intelligence.html?v=20261201-sem-descricao-acervo':'mundo-comex.html?v=20261201-banner-interno');return;
+  location.replace(screen==='portfolio'?'portfolio-intelligence.html?v=20261201-filtros-abaixo':'mundo-comex.html?v=20261201-banner-interno');return;
  }
  let response=await api('screen');
  if(screen==='contracts'&&response.status===401&&token!==mainToken){clearLinked();token=mainToken;response=await api('screen');}
