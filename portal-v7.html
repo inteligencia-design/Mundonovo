@@ -647,6 +647,7 @@ if(screen==='quotes'){
    '.mn-commodity-brand .mn-header-logo{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;}',
    '@media(max-width:700px){.mn-commodity-brand .mn-header-logo-link{flex-basis:112px!important;width:112px!important;height:67px!important;}.mn-commodity-brand{gap:12px!important;}.mn-commodity-brand .mn-header-divider{flex-basis:1px!important;width:1px!important;height:42px!important;}}',
    '@media(max-width:430px){.mn-commodity-brand .mn-header-logo-link{flex-basis:88px!important;width:88px!important;height:60px!important;padding:4px!important;}.mn-commodity-brand h1{font-size:19px!important;}.mn-commodity-brand .muted{font-size:11px!important;}.mn-commodity-brand .mn-header-divider{height:38px!important;}}','.mn-commodity-brand .mn-header-logo-link:hover,.mn-commodity-brand .mn-header-logo-link:focus-visible{transform:scale(1.05)!important}'].join('');
+ style.textContent+='.mn-commodity-outer::before{display:none!important}.mn-commodity-outer{border-left:0!important}.mn-commodity-brand .mn-header-copy>a,.mn-commodity-brand .mn-header-copy>button{align-self:flex-start!important;margin:3px 0 0!important}';
  doc.head.append(style);
  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
  const title=[...doc.querySelectorAll('h1,h2,[role="heading"]')].find(n=>normalize(n.textContent)==='COTACOES INTERNACIONAIS');
@@ -668,7 +669,16 @@ if(screen==='quotes'){
  frame.addEventListener('load',()=>{
  const d=frame.contentDocument;if(!d)return;
  const apply=()=>{
- if(d.querySelector('.mn-commodity-brand'))return;
+ const existing=d.querySelector('.mn-commodity-brand');
+ const finish=brand=>{
+ const copy=brand.querySelector('.mn-header-copy');if(!copy)return;
+ const parent=brand.parentElement;
+ if(parent){parent.style.setProperty('border-left','0','important');parent.style.setProperty('padding-left','0','important');parent.classList.add('mn-commodity-outer');}
+ const scope=brand.closest('header')||parent;
+ const back=[...(scope?.querySelectorAll('a,button')||[])].find(n=>/CENTRAL DE INTELIGÊNCIA/i.test(n.textContent));
+ if(back&&back.parentElement!==copy){copy.append(back);back.style.setProperty('align-self','flex-start','important');back.style.setProperty('margin','3px 0 0','important');}
+ };
+ if(existing){finish(existing);return;}
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
  const title=[...d.querySelectorAll('h1,h2,h3,[role="heading"],div,span')].find(n=>n.children.length===0&&norm(n.textContent)==='COTACOES INTERNACIONAIS');
  if(!title)return;
@@ -680,7 +690,7 @@ if(screen==='quotes'){
  const copy=d.createElement('div');copy.className='mn-header-copy';
  const subtitle=d.createElement('p');subtitle.className='muted';subtitle.style.cssText='margin:0;color:#D4AF37;font-size:14px';subtitle.textContent='Preços e históricos de commodities, câmbio e petróleo.';
  for(const n of [...parent.children])if(n!==title&&norm(n.textContent).includes('GLOBAL MARKET QUOTES'))n.hidden=true;
- title.textContent='MERCADO DE COMMODITIES';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);
+ title.textContent='MERCADO DE COMMODITIES';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);finish(brand);
  };
  apply();new MutationObserver(apply).observe(d.body,{childList:true,subtree:true,characterData:true});
  });
