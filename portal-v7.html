@@ -1,11 +1,13 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mundo Novo</title>
 <link rel="icon" type="image/png" sizes="64x64" href="./assets/mundonovo-favicon.png">
 <style>html,body{margin:0;height:100%;background:#080808;color:white;font:16px system-ui}body{display:flex;flex-direction:column}nav{display:none!important;padding:6px 16px;display:flex;gap:18px;align-items:center;justify-content:flex-end}a,button{color:white;background:#191919;border:1px solid #806a32;border-radius:5px;padding:6px 12px;font:inherit;text-decoration:none}iframe{width:100%;flex:1;border:0}#notice{margin:1rem}#notice:empty{display:none}</style>
+<script src="./assets/js/portal-banner.js?v=20261202-banners-v5"></script>
 <nav hidden><a href="portal-v7.html">Central de Inteligência</a><button id="logout" hidden>Sair</button></nav><p id="notice" role="status">Verificando acesso…</p>
 <script>
 const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/portal-v7';
 const key='mundonovo.v7.homologacao.session';
 const base=new URL('./',location.href).href;
+const publishedAssets=base;
 const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logistica.html':'shipping','refinarias.html':'refineries','contratos.html':'contracts','outros-produtos.html':'products','curva-mensal.html':'curve'};
 const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio'];
 const all=[...sections,...Object.values(paths)];
@@ -74,7 +76,7 @@ async function offerContractsLogin(){
    }
  };
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';return 'portal-v7.html?v='+({news:'20261202-noticias04',supply:'20261202-oferta05'}[page]||'commercial-v1')+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';return 'portal-v7.html?v='+'20261202-banners-v5'+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -114,7 +116,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
   const validation=await api('validate');
   if(validation.status===401){localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);login();return}
   if(validation.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
-  location.replace(screen==='portfolio'?'portfolio-intelligence.html?v=20261201-matriz-compacta':'mundo-comex.html?v=20261201-banner-interno');return;
+  location.replace(screen==='portfolio'?'portfolio-intelligence.html?v=20261202-banners-v5':'mundo-comex.html?v=20261202-banners-v5');return;
  }
  let response=await api('screen');
  if(screen==='contracts'&&response.status===401&&token!==mainToken){clearLinked();token=mainToken;response=await api('screen');}
@@ -176,14 +178,20 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    let source=js.textContent;
    const replaceLine=(prefix,replacement)=>{const lines=source.split('\n');const found=lines.findIndex(l=>l.startsWith(prefix));if(found<0)throw Error('Integração incompatível: '+prefix);lines[found]=replacement;source=lines.join('\n');};
    replaceLine('function accept(s)',"function accept(s){if(!s?.access_token)throw Error('Sessão inválida.');session=s}");
+   if(source.split('\n').some(line=>line.startsWith('function workspaceRoute(id)'))){
+    replaceLine('function workspaceRoute(id)',"function workspaceRoute(id){parent.postMessage({mnWorkspace:id||null},parent.location.origin)}");
+   }else{
+    // Os modelos anteriores navegam pelos controles do módulo.
+    source+="\ndocument.addEventListener('click',e=>{const control=e.target.closest('#archive,#dashboard,#parties,#templates,#moduleBack');if(control)parent.postMessage({mnWorkspace:control.id==='moduleBack'?null:control.id},parent.location.origin)});";
+   }
    replaceLine('function remember()', 'function remember(){}');
    replaceLine('function stored()', 'function stored(){return null}');
    replaceLine('async function auth(action,body=',"async function auth(action,body={}){if(!['refresh','logout'].includes(action))throw Error('Acesse pelo portal.');return request('mn-contract-stepup',{action,...body,proof:sessionStorage.getItem('mn.contracts.biometric-proof.v1')||''},localStorage.getItem('mundonovo.v7.homologacao.session'))}");
    replaceLine('async function privateGet(path)',"async function privateGet(path){if(!session)throw Error('Faça login.');const proof=sessionStorage.getItem('mn.contracts.biometric-proof.v1')||'';const prefix='storage/v1/object/authenticated/contract-private/';let res;if(proof&&path.startsWith(prefix)){res=await fetch(root+'mn-contract-stepup',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage.getItem('mundonovo.v7.homologacao.session')},body:JSON.stringify({action:'download',proof,path:path.slice(prefix.length).split('/').map(decodeURIComponent).join('/')}),cache:'no-store',credentials:'omit'});}else{res=await fetch(db+path,{headers:{apikey:apiKey,Authorization:'Bearer '+session.access_token,...(proof?{'x-mn-contract-proof':proof}:{})},cache:'no-store',credentials:'omit',redirect:'error'});}if(!res.ok)throw Error('Consulta privada indisponível (HTTP '+res.status+').');return res}");
    replaceLine('async function addParty(values)',"async function addParty(values){await renew();const proof=sessionStorage.getItem('mn.contracts.biometric-proof.v1')||'';const res=await fetch(db+'rest/v1/contract_parties',{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=minimal',...(proof?{'x-mn-contract-proof':proof}:{})},body:JSON.stringify(values),cache:'no-store',credentials:'omit',redirect:'error'});if(!res.ok){if(res.status===409)throw Error('Documento fiscal já cadastrado. Consulte os parceiros existentes.');throw Error('Cadastro não concluído (HTTP '+res.status+'). Verifique os campos e permissões.')}}");
    replaceLine('async function completed(action)',"async function completed(action){await renew();const d=await request('contract-docusign-completed',{action,contract_proof:sessionStorage.getItem('mn.contracts.biometric-proof.v1')||''},session.access_token);if(d.environment!=='sandbox'||d.recipient_matches!==true)throw Error('Envelope inesperado.');return d}");
-   replaceLine('async function restore()', "async function restore(){show('panel');$('workspace').hidden=true;await run(async()=>{try{accept((await auth('refresh')).session);approved=true;show('panel')}catch{clear();throw Error('Confirme novamente o acesso a Contratos pelo portal.')}finally{$('workspace').hidden=false}});const id=new URLSearchParams(location.search).get('workspace');if(approved&&workspaceRoutes.includes(id))$(id).click()}");
-   if(commercialMode)replaceLine('async function restore()',"async function mnCommercialBI(){\n const d=document, e=(tag,txt,cls)=>{const n=d.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};\n const style=e('style');style.textContent='html,body{min-height:100%;margin:0;background:#080b10!important;color:#f3f4f6!important;font:14px/1.5 system-ui,sans-serif!important}body.mn-commercial> :not(#mn-commercial):not(script):not(style){display:none!important}#mn-commercial{max-width:1500px;margin:auto;padding:clamp(12px,3vw,36px);box-sizing:border-box}#mn-commercial *{box-sizing:border-box}#mn-commercial h1{font-size:clamp(24px,3vw,38px);margin:4px 0;color:#e7c65c}#mn-commercial h2{font-size:18px;color:#e7c65c;margin:0 0 10px}#mn-commercial p{margin:5px 0 12px;color:#c2c7ce}#mn-commercial .mn-panel{border:1px solid #55482b;background:#11151c;border-radius:12px;padding:16px;min-width:0}#mn-commercial .mn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}#mn-commercial .mn-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:16px 0}#mn-commercial .mn-kpi strong{display:block;font-size:30px;color:#e7c65c}#mn-commercial select,#mn-commercial input,#mn-commercial button{font:inherit;color:#fff;background:#181c24;border:1px solid #806a32;border-radius:8px;padding:10px;width:100%;min-height:42px}#mn-commercial label{display:block;color:#c9cbd1}#mn-commercial a{color:#e7c65c}#mn-commercial .mn-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}#mn-commercial .mn-top button{width:auto}#mn-commercial .mn-bar{display:grid;grid-template-columns:minmax(95px,1.2fr) minmax(60px,2fr) 34px;gap:8px;align-items:center;margin:8px 0}#mn-commercial .mn-track{background:#252b34;height:12px;border-radius:8px;overflow:hidden}#mn-commercial .mn-fill{height:100%;background:#d4af37;border-radius:8px}#mn-commercial .mn-record{margin:10px 0}#mn-commercial .mn-record h3{margin:0;font-size:18px}#mn-commercial .mn-muted{font-size:12px;color:#b0b6bf}#mn-commercial .mn-tag{display:inline-block;padding:4px 8px;margin:3px;border-radius:6px;background:#272d37;color:#f4f4f4;font-size:12px}#mn-commercial .mn-op{background:#40361e;color:#f5d983}#mn-commercial .mn-alert{border-left:3px solid #d4af37;padding:8px 12px;background:#1f1b12}';\n d.head.append(style);const root=e('main');root.id='mn-commercial';const top=e('div',undefined,'mn-top');const heading=e('div');heading.append(e('p','MUNDO NOVO · 12'),e('h1','Inteligência Comercial'),e('p','Portfólio, histórico de compras e oportunidades de novos produtos'));const back=e('button','← Central de Inteligência');back.onclick=()=>parent.postMessage({mnNavigate:'home'},'https://inteligencia-design.github.io');top.append(heading,back);root.append(top);d.body.append(root);d.body.classList.add('mn-commercial');d.title='12 | Inteligência Comercial';\n const status=e('p','Consultando a base protegida…','mn-alert');root.append(status);\n try{\n  await renew();\n  const [archiveResponse,researchResponse]=await Promise.all([privateGet('rest/v1/contract_archive?select=buyer_label,seller_label,product_family&limit=1000'),privateGet('rest/v1/mn_commercial_research?select=buyer_label,segment,portfolio,opportunities,source_url,evidence_status,researched_on&limit=1000')]);\n  const [archive,profiles]=await Promise.all([archiveResponse.json(),researchResponse.json()]);if(!Array.isArray(archive)||!Array.isArray(profiles))throw Error('Dados inválidos');\n  const records=new Map(), norm=x=>String(x||'').trim();\n  for(const row of archive){let name=norm(row.buyer_label);if(!name||!/^mundo novo$/i.test(norm(row.seller_label)))continue;if(!records.has(name))records.set(name,{name,files:0,products:new Map(),profile:null});const o=records.get(name);o.files++;const p=norm(row.product_family);if(p)o.products.set(p,(o.products.get(p)||0)+1)}\n  for(const profile of profiles){if(records.has(profile.buyer_label))records.get(profile.buyer_label).profile=profile}\n  const customers=[...records.values()].sort((a,b)=>b.files-a.files||a.name.localeCompare(b.name,'pt-BR'));const arr=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'):[];const unclassified=archive.filter(r=>!norm(r.buyer_label)||!norm(r.seller_label)).length;\n  status.textContent='Fonte: acervo interno de contratos e pesquisa pública. Arquivos podem conter versões repetidas; não equivalem a contratos únicos, volume ou vigência. O catálogo não comprova compras ou consumo. Sugestões exigem validação comercial.'+(archive.length>=1000?' Limite da consulta atingido; solicitar paginação.':'');\n  const filters=e('div',undefined,'mn-grid'),search=e('input');search.placeholder='Buscar empresa ou produto';search.setAttribute('aria-label','Buscar empresa ou produto');const company=e('select'),product=e('select'),segment=e('select');const option=(select,value,label)=>{const o=e('option',label);o.value=value;select.append(o)};option(company,'','Todas as empresas');customers.forEach(c=>option(company,c.name,c.name));option(product,'','Todos os produtos do acervo');[...new Set(customers.flatMap(c=>[...c.products.keys()]))].sort().forEach(p=>option(product,p,p));option(segment,'','Todos os segmentos');[...new Set(customers.map(c=>c.profile?.segment).filter(Boolean))].sort().forEach(p=>option(segment,p,p));for(const [name,control] of [['Empresa / produto',search],['Empresa',company],['Produto histórico',product],['Segmento',segment]]){let l=e('label',name);l.append(control);filters.append(l)}root.append(filters);\n  const output=e('div');root.append(output);\n  function bars(title,items){const box=e('section',undefined,'mn-panel');box.append(e('h2',title));const max=Math.max(1,...items.map(x=>x[1]));if(!items.length)box.append(e('p','Sem registros para este filtro.'));for(const [label,count] of items.slice(0,15)){const row=e('div',undefined,'mn-bar'),track=e('div',undefined,'mn-track'),fill=e('div',undefined,'mn-fill');fill.style.width=(count/max*100)+'%';track.append(fill);row.append(e('span',label),track,e('strong',String(count)));box.append(row)}return box}\n  function tag(parent,values,cl){for(const v of values)parent.append(e('span',v,'mn-tag '+(cl||'')))}\n  function render(){\n   const needle=search.value.trim().toLocaleLowerCase('pt-BR');const shown=customers.filter(c=>(!company.value||c.name===company.value)&&(!product.value||c.products.has(product.value))&&(!segment.value||c.profile?.segment===segment.value)&&(!needle||[c.name,c.profile?.segment,...c.products.keys(),...arr(c.profile?.portfolio),...arr(c.profile?.opportunities)].join(' ').toLocaleLowerCase('pt-BR').includes(needle)));\n   const kpis=e('div',undefined,'mn-grid');const unique=new Map();shown.forEach(c=>arr(c.profile?.opportunities).forEach(p=>unique.set(p,(unique.get(p)||0)+1)));\n   for(const [label,value] of [['Empresas no filtro',shown.length],['Arquivos associados',shown.reduce((a,c)=>a+(product.value?(c.products.get(product.value)||0):c.files),0)],['Perfis pesquisados',shown.filter(c=>c.profile).length],['Oportunidades distintas',unique.size],['Arquivos sem identificação (base)',unclassified]]){let k=e('section',undefined,'mn-panel mn-kpi');k.append(e('span',label),e('strong',String(value)));kpis.append(k)}\n   const charts=e('div',undefined,'mn-two');const hist=new Map();shown.forEach(c=>c.products.forEach((v,k)=>{if(!product.value||product.value===k)hist.set(k,(hist.get(k)||0)+v)}));const sort=m=>[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));charts.append(bars('Produtos no acervo · nº de arquivos',sort(hist)),bars('Oportunidades sugeridas · nº de empresas',sort(unique)));\n   const detail=e('section',undefined,'mn-panel');detail.append(e('h2','Mapa de empresas e produtos'));if(!shown.length)detail.append(e('p','Nenhuma empresa corresponde aos filtros.'));\n   for(const c of shown){const card=e('article',undefined,'mn-panel mn-record'),p=c.profile;card.append(e('h3',c.name+' · '+c.files+' arquivo(s)'),e('p',p?.segment||'Pesquisa pendente','mn-muted'),e('strong','Produtos registrados no acervo'));const actual=e('div');tag(actual,[...c.products].map(([k,v])=>k+' · '+v));card.append(actual,e('strong','Portfólio público (não comprova consumo)'));const catalog=e('div');tag(catalog,arr(p?.portfolio));if(!catalog.childNodes.length)catalog.append(e('p','Ainda não mapeado.'));card.append(catalog,e('strong','Oportunidades para validar com compras / comercial'));const ops=e('div');tag(ops,arr(p?.opportunities),'mn-op');if(!ops.childNodes.length)ops.append(e('p','Ainda não mapeadas.'));card.append(ops);if(p){card.append(e('p',p.evidence_status+' · pesquisa '+p.researched_on,'mn-muted'));if(/^https:\\/\\//i.test(p.source_url)){const a=e('a','Consultar fonte pública ↗');a.href=p.source_url;a.target='_blank';a.rel='noopener noreferrer';card.append(a)}}detail.append(card)}\n   output.replaceChildren(kpis,charts,detail)\n  }\n  for(const input of [search,company,product,segment])input.addEventListener(input===search?'input':'change',render);render()\n }catch(err){status.textContent='Não foi possível consultar a base protegida. Confirme o acesso ao módulo de Contratos e tente novamente.';const retry=e('button','Tentar novamente');retry.onclick=()=>location.reload();root.append(retry)}\n}\nasync function restore(){show('panel');$('workspace').hidden=true;await run(async()=>{try{accept((await auth('refresh')).session);approved=true;show('panel')}catch{clear();throw Error('Confirme novamente o acesso a Contratos pelo portal.')}finally{$('workspace').hidden=false}});if(approved)await mnCommercialBI()}");
+   replaceLine('async function restore()', "async function restore(){show('panel');$('workspace').hidden=true;await run(async()=>{try{accept((await auth('refresh')).session);approved=true;show('panel')}catch{clear();throw Error('Confirme novamente o acesso a Contratos pelo portal.')}finally{$('workspace').hidden=false}});const id=new URLSearchParams(location.search).get('workspace');if(approved&&['archive','dashboard','parties','templates'].includes(id))$(id).click()}");
+   if(commercialMode)replaceLine('async function restore()',"async function mnCommercialBI(){\n const d=document, e=(tag,txt,cls)=>{const n=d.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};\n const style=e('style');style.textContent='html,body{min-height:100%;margin:0;background:#080b10!important;color:#f3f4f6!important;font:14px/1.5 system-ui,sans-serif!important}body.mn-commercial> :not(#mn-commercial):not(script):not(style){display:none!important}#mn-commercial{max-width:1500px;margin:auto;padding:clamp(12px,3vw,36px);box-sizing:border-box}#mn-commercial *{box-sizing:border-box}#mn-commercial h1{font-size:clamp(24px,3vw,38px);margin:4px 0;color:#e7c65c}#mn-commercial h2{font-size:18px;color:#e7c65c;margin:0 0 10px}#mn-commercial p{margin:5px 0 12px;color:#c2c7ce}#mn-commercial .mn-panel{border:1px solid #55482b;background:#11151c;border-radius:12px;padding:16px;min-width:0}#mn-commercial .mn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}#mn-commercial .mn-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:16px 0}#mn-commercial .mn-kpi strong{display:block;font-size:30px;color:#e7c65c}#mn-commercial select,#mn-commercial input,#mn-commercial button{font:inherit;color:#fff;background:#181c24;border:1px solid #806a32;border-radius:8px;padding:10px;width:100%;min-height:42px}#mn-commercial label{display:block;color:#c9cbd1}#mn-commercial a{color:#e7c65c}#mn-commercial .mn-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}#mn-commercial .mn-top button{width:auto}#mn-commercial .mn-bar{display:grid;grid-template-columns:minmax(95px,1.2fr) minmax(60px,2fr) 34px;gap:8px;align-items:center;margin:8px 0}#mn-commercial .mn-track{background:#252b34;height:12px;border-radius:8px;overflow:hidden}#mn-commercial .mn-fill{height:100%;background:#d4af37;border-radius:8px}#mn-commercial .mn-record{margin:10px 0}#mn-commercial .mn-record h3{margin:0;font-size:18px}#mn-commercial .mn-muted{font-size:12px;color:#b0b6bf}#mn-commercial .mn-tag{display:inline-block;padding:4px 8px;margin:3px;border-radius:6px;background:#272d37;color:#f4f4f4;font-size:12px}#mn-commercial .mn-op{background:#40361e;color:#f5d983}#mn-commercial .mn-alert{border-left:3px solid #d4af37;padding:8px 12px;background:#1f1b12}';\n d.head.append(style);const root=e('main');root.id='mn-commercial';const top=e('div',undefined,'mn-top');top.append(e('h1','Inteligência Comercial'));root.append(top);d.body.append(root);d.body.classList.add('mn-commercial');d.dispatchEvent(new Event('mn:commercial-ready'));d.title='12 | Inteligência Comercial';\n const status=e('p','Consultando a base protegida…','mn-alert');root.append(status);\n try{\n  await renew();\n  const [archiveResponse,researchResponse]=await Promise.all([privateGet('rest/v1/contract_archive?select=buyer_label,seller_label,product_family&limit=1000'),privateGet('rest/v1/mn_commercial_research?select=buyer_label,segment,portfolio,opportunities,source_url,evidence_status,researched_on&limit=1000')]);\n  const [archive,profiles]=await Promise.all([archiveResponse.json(),researchResponse.json()]);if(!Array.isArray(archive)||!Array.isArray(profiles))throw Error('Dados inválidos');\n  const records=new Map(), norm=x=>String(x||'').trim();\n  for(const row of archive){let name=norm(row.buyer_label);if(!name||!/^mundo novo$/i.test(norm(row.seller_label)))continue;if(!records.has(name))records.set(name,{name,files:0,products:new Map(),profile:null});const o=records.get(name);o.files++;const p=norm(row.product_family);if(p)o.products.set(p,(o.products.get(p)||0)+1)}\n  for(const profile of profiles){if(records.has(profile.buyer_label))records.get(profile.buyer_label).profile=profile}\n  const customers=[...records.values()].sort((a,b)=>b.files-a.files||a.name.localeCompare(b.name,'pt-BR'));const arr=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'):[];const unclassified=archive.filter(r=>!norm(r.buyer_label)||!norm(r.seller_label)).length;\n  status.textContent='Fonte: acervo interno de contratos e pesquisa pública. Arquivos podem conter versões repetidas; não equivalem a contratos únicos, volume ou vigência. O catálogo não comprova compras ou consumo. Sugestões exigem validação comercial.'+(archive.length>=1000?' Limite da consulta atingido; solicitar paginação.':'');\n  const filters=e('div',undefined,'mn-grid'),search=e('input');search.placeholder='Buscar empresa ou produto';search.setAttribute('aria-label','Buscar empresa ou produto');const company=e('select'),product=e('select'),segment=e('select');const option=(select,value,label)=>{const o=e('option',label);o.value=value;select.append(o)};option(company,'','Todas as empresas');customers.forEach(c=>option(company,c.name,c.name));option(product,'','Todos os produtos do acervo');[...new Set(customers.flatMap(c=>[...c.products.keys()]))].sort().forEach(p=>option(product,p,p));option(segment,'','Todos os segmentos');[...new Set(customers.map(c=>c.profile?.segment).filter(Boolean))].sort().forEach(p=>option(segment,p,p));for(const [name,control] of [['Empresa / produto',search],['Empresa',company],['Produto histórico',product],['Segmento',segment]]){let l=e('label',name);l.append(control);filters.append(l)}root.append(filters);\n  const output=e('div');root.append(output);\n  function bars(title,items){const box=e('section',undefined,'mn-panel');box.append(e('h2',title));const max=Math.max(1,...items.map(x=>x[1]));if(!items.length)box.append(e('p','Sem registros para este filtro.'));for(const [label,count] of items.slice(0,15)){const row=e('div',undefined,'mn-bar'),track=e('div',undefined,'mn-track'),fill=e('div',undefined,'mn-fill');fill.style.width=(count/max*100)+'%';track.append(fill);row.append(e('span',label),track,e('strong',String(count)));box.append(row)}return box}\n  function tag(parent,values,cl){for(const v of values)parent.append(e('span',v,'mn-tag '+(cl||'')))}\n  function render(){\n   const needle=search.value.trim().toLocaleLowerCase('pt-BR');const shown=customers.filter(c=>(!company.value||c.name===company.value)&&(!product.value||c.products.has(product.value))&&(!segment.value||c.profile?.segment===segment.value)&&(!needle||[c.name,c.profile?.segment,...c.products.keys(),...arr(c.profile?.portfolio),...arr(c.profile?.opportunities)].join(' ').toLocaleLowerCase('pt-BR').includes(needle)));\n   const kpis=e('div',undefined,'mn-grid');const unique=new Map();shown.forEach(c=>arr(c.profile?.opportunities).forEach(p=>unique.set(p,(unique.get(p)||0)+1)));\n   for(const [label,value] of [['Empresas no filtro',shown.length],['Arquivos associados',shown.reduce((a,c)=>a+(product.value?(c.products.get(product.value)||0):c.files),0)],['Perfis pesquisados',shown.filter(c=>c.profile).length],['Oportunidades distintas',unique.size],['Arquivos sem identificação (base)',unclassified]]){let k=e('section',undefined,'mn-panel mn-kpi');k.append(e('span',label),e('strong',String(value)));kpis.append(k)}\n   const charts=e('div',undefined,'mn-two');const hist=new Map();shown.forEach(c=>c.products.forEach((v,k)=>{if(!product.value||product.value===k)hist.set(k,(hist.get(k)||0)+v)}));const sort=m=>[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));charts.append(bars('Produtos no acervo · nº de arquivos',sort(hist)),bars('Oportunidades sugeridas · nº de empresas',sort(unique)));\n   const detail=e('section',undefined,'mn-panel');detail.append(e('h2','Mapa de empresas e produtos'));if(!shown.length)detail.append(e('p','Nenhuma empresa corresponde aos filtros.'));\n   for(const c of shown){const card=e('article',undefined,'mn-panel mn-record'),p=c.profile;card.append(e('h3',c.name+' · '+c.files+' arquivo(s)'),e('p',p?.segment||'Pesquisa pendente','mn-muted'),e('strong','Produtos registrados no acervo'));const actual=e('div');tag(actual,[...c.products].map(([k,v])=>k+' · '+v));card.append(actual,e('strong','Portfólio público (não comprova consumo)'));const catalog=e('div');tag(catalog,arr(p?.portfolio));if(!catalog.childNodes.length)catalog.append(e('p','Ainda não mapeado.'));card.append(catalog,e('strong','Oportunidades para validar com compras / comercial'));const ops=e('div');tag(ops,arr(p?.opportunities),'mn-op');if(!ops.childNodes.length)ops.append(e('p','Ainda não mapeadas.'));card.append(ops);if(p){card.append(e('p',p.evidence_status+' · pesquisa '+p.researched_on,'mn-muted'));if(/^https:\\/\\//i.test(p.source_url)){const a=e('a','Consultar fonte pública ↗');a.href=p.source_url;a.target='_blank';a.rel='noopener noreferrer';card.append(a)}}detail.append(card)}\n   output.replaceChildren(kpis,charts,detail)\n  }\n  for(const input of [search,company,product,segment])input.addEventListener(input===search?'input':'change',render);render()\n }catch(err){status.textContent='Não foi possível consultar a base protegida. Confirme o acesso ao módulo de Contratos e tente novamente.';const retry=e('button','Tentar novamente');retry.onclick=()=>location.reload();root.append(retry)}\n}\nasync function restore(){show('panel');$('workspace').hidden=true;await run(async()=>{try{accept((await auth('refresh')).session);approved=true;show('panel')}catch{clear();throw Error('Confirme novamente o acesso a Contratos pelo portal.')}finally{$('workspace').hidden=false}});if(approved)await mnCommercialBI()}");
    replaceLine("$('logout').onclick=", "$('logout').onclick=()=>run(async()=>{await auth('logout');sessionStorage.removeItem('mn.contracts.biometric-proof.v1');clear();parent.postMessage({mnNavigate:'home'},'https://inteligencia-design.github.io')});");
    // Em sessão unificada, o Card 09 deve apresentar o token autenticado de
    // Contratos à função de step-up, nunca o token principal do Pricing.
@@ -282,7 +290,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 `+source.slice(end);
  }
 
- const baseTag=doc.createElement('base');baseTag.href=screen==='stocks'?'https://inteligencia-design.github.io/Mundonovo-global-oils/':base;doc.head.prepend(baseTag);
+ const baseTag=doc.createElement('base');baseTag.href=screen==='stocks'?'https://inteligencia-design.github.io/Mundonovo-global-oils/':publishedAssets;doc.head.prepend(baseTag);
  if(screen==='stocks'){
  doc.documentElement.classList.add('mn-earth-page');
  const earthStyle=doc.createElement('link');earthStyle.rel='stylesheet';earthStyle.href='https://inteligencia-design.github.io/mundonovo-v7-homologacao/assets/css/mn-earth-background.css?v=20261130-2';doc.head.append(earthStyle);
@@ -294,14 +302,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  doc.documentElement.style.setProperty('background-position','center','important');
  doc.documentElement.style.setProperty('background-attachment','fixed','important');
  doc.body.style.setProperty('background','transparent','important');
- }
- if(screen==='stocks'){
- const heroStyle=doc.createElement('style');
- heroStyle.textContent='.mn-transparent-stocks-hero{background:transparent!important}.mn-transparent-stocks-hero::before,.mn-transparent-stocks-hero::after{background:transparent!important;background-image:none!important}';
- doc.head.append(heroStyle);
- const heroScript=doc.createElement('script');
- heroScript.textContent="(function(){\nfunction clearHero(){\n var nodes=document.querySelectorAll('h1,h2,h3,[role=\"heading\"]');\n var heading=null;\n for(var i=0;i<nodes.length;i++){if(nodes[i].textContent.trim().toUpperCase()==='BOLSAS DE VALORES'){heading=nodes[i];break;}}\n if(!heading)return;\n var node=heading;\n while(node&&node!==document.body&&node!==document.documentElement){\n var style=getComputedStyle(node);\n var before=getComputedStyle(node,'::before'),after=getComputedStyle(node,'::after');\n if(style.backgroundImage!=='none'||before.backgroundImage!=='none'||after.backgroundImage!=='none'){\n node.classList.add('mn-transparent-stocks-hero');return;\n }\n node=node.parentElement;\n }\n}\ndocument.addEventListener('DOMContentLoaded',clearHero);\nwindow.addEventListener('load',clearHero);\n})();";
- doc.head.append(heroScript);
  }
  if(screen==='stocks'){
  const dataLoader=doc.createElement('script');
@@ -463,11 +463,30 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    }, {once:true});
  }
  const bridge=doc.createElement('script');
- bridge.textContent=(screen==='home'?'document.addEventListener(\"click\",e=>{if(e.target.closest(\"#mn-push-settings\")){e.preventDefault();parent.postMessage({mnPushSettings:true},'+JSON.stringify(location.origin)+');return;}if(e.target.closest(\"#mn-logout\"))parent.postMessage({mnLogout:true},'+JSON.stringify(location.origin)+')},true);':'')+'const mnPageSearch='+JSON.stringify(location.search)+';document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;const raw=a.getAttribute("href");if(raw.startsWith("#"))return;const u=new URL(raw,document.baseURI);if(!u.href.startsWith('+JSON.stringify(base)+')&&!('+JSON.stringify(screen==='stocks')+'&&u.href.startsWith("https://inteligencia-design.github.io/Mundonovo-global-oils/")))return;const file=u.pathname.split("/").pop();const routes='+JSON.stringify(paths)+';const p=routes[file]||((!file||file==="index.html"||file==="portal-v7.html")?(u.searchParams.get("page")||"home"):null);if(p){e.preventDefault();parent.postMessage({mnNavigate:p},'+JSON.stringify(location.origin)+')}},true);';
+ bridge.textContent=(screen==='home'?'document.addEventListener(\"click\",e=>{if(e.target.closest(\"#mn-push-settings\")){e.preventDefault();parent.postMessage({mnPushSettings:true},'+JSON.stringify(location.origin)+');return;}if(e.target.closest(\"#mn-logout\"))parent.postMessage({mnLogout:true},'+JSON.stringify(location.origin)+')},true);':'')+'const mnPageSearch='+JSON.stringify(location.search)+';document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;const raw=a.getAttribute("href");if(raw.startsWith("#"))return;const u=new URL(raw,document.baseURI);if(!u.href.startsWith('+JSON.stringify(base)+')&&!u.href.startsWith('+JSON.stringify(publishedAssets)+')&&!('+JSON.stringify(screen==='stocks')+'&&u.href.startsWith("https://inteligencia-design.github.io/Mundonovo-global-oils/")))return;const file=u.pathname.split("/").pop();const routes='+JSON.stringify(paths)+';const p=routes[file]||((!file||file==="index.html"||file==="portal-v7.html")?(u.searchParams.get("page")||"home"):null);if(p){e.preventDefault();parent.postMessage({mnNavigate:p,mnSearch:u.search,mnHash:u.hash},'+JSON.stringify(location.origin)+')}},true);';
  doc.head.insertBefore(bridge,baseTag.nextSibling);
  doc.querySelectorAll('script:not([src])').forEach(el=>{if(el!==bridge)el.textContent=el.textContent.replace(/\b(?:window\.)?location\.search\b/g,'mnPageSearch')});
  doc.querySelectorAll('script[src$="tv-auto-update.js"]').forEach(el=>el.remove());
- window.addEventListener('message',async event=>{if(event.source!==frame.contentWindow)return;if(event.data?.mnPushSettings===true){location.assign('push-test.html');return;}if(event.data?.mnLogout===true){try{await logoutAll();location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}return}if(event.data?.mnNavigate==='contracts'&&screen==='home'){try{if(linkedToken()){location.assign(route('contracts'));return;}const check=await api('screen','contracts');if(check.status===428){await showContractStepup();return;}if(check.status===403){await offerContractsLogin();return;}location.assign(route('contracts'));}catch{notice.textContent='Não foi possível confirmar o acesso a Contratos.';}return;}if(all.includes(event.data?.mnNavigate))location.assign(route(event.data.mnNavigate))});
+ window.addEventListener('message',async event=>{if(event.source!==frame.contentWindow)return;if(event.data?.mnPushSettings===true){location.assign('https://inteligencia-design.github.io/Mundonovo/push-test.html');return;}if(event.data?.mnLogout===true){try{await logoutAll();location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}return}if(event.data?.mnNavigate==='contracts'&&screen==='home'){try{if(linkedToken()){location.assign(route('contracts'));return;}const check=await api('screen','contracts');if(check.status===428){await showContractStepup();return;}if(check.status===403){await offerContractsLogin();return;}location.assign(route('contracts'));}catch{notice.textContent='Não foi possível confirmar o acesso a Contratos.';}return;}if(all.includes(event.data?.mnNavigate)){const target=new URL(route(event.data.mnNavigate),base);for(const [key,value] of new URLSearchParams(event.data.mnSearch)){if(key!=='page'&&key!=='v')target.searchParams.append(key,value)}if(typeof event.data.mnHash==='string')target.hash=event.data.mnHash;location.assign(target.href)}});
+ if(screen==='contracts'&&!commercialMode){
+  const workspaceIds=['archive','dashboard','parties','templates'];
+  window.addEventListener('message',event=>{
+   if(event.source!==frame.contentWindow||event.origin!==location.origin||!Object.hasOwn(event.data||{},'mnWorkspace'))return;
+   const id=event.data.mnWorkspace;
+   if(id!==null&&!workspaceIds.includes(id))return;
+   const url=new URL(location.href);
+   if(id===url.searchParams.get('workspace'))return;
+   if(id)url.searchParams.set('workspace',id);
+   else url.searchParams.delete('workspace');
+   history.pushState(history.state,'',url);
+  });
+  window.addEventListener('popstate',()=>{
+   const active=frame.contentDocument;
+   const id=new URL(location.href).searchParams.get('workspace');
+   if(workspaceIds.includes(id))active?.getElementById(id)?.click();
+   else if(active?.getElementById('moduleHeader')?.hidden===false)active.getElementById('moduleBack')?.click();
+  });
+ }
  if(screen==='home'){
   // Conecta eventos depois que srcdoc existe. Listeners no DOMParser não
   // sobreviveriam à serialização, por isso o código opera no iframe já carregado.
@@ -584,19 +603,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    if(change)title.textContent=change[1];
    const finalLabel=normalizeCardLabel(title.textContent);
    const description=card.querySelector('.portal-card-description');
-   const subtitleChanges=[
-    ['MERCADO DE COMMODITIES','Preços e históricos de commodities, câmbio e petróleo.'],
-    ['NOTÍCIAS E ACONTECIMENTOS','Notícias globais e atualizações do setor.'],
-    ['DINÂMICA DE MERCADO','Câmbio, oferta asiática e custos de importação.'],
-    ['COTAÇÕES','Simulação de preços, custos e margens.'],
-    ['OVERVIEW','Índices e desempenho dos mercados globais.'],
-    ['LINE UP','Navios, cargas e atracações na Cattalini.'],
-    ['REFINÁRIAS','Plantas, certificados e logística marítima.'],
-    ['CENTRAL DE CONTRATOS','Assinaturas eletrônicas e documentos.'],
-    ['MUNDO COMEX','Comércio exterior e commodities.'],
-    ['PORTFÓLIO DOS CLIENTES','Portfólio e oportunidades comerciais.']
-   ];
-   const subtitle=subtitleChanges.find(([forTitle])=>finalLabel===normalizeCardLabel(forTitle));
+   const subtitle=Object.values(window.mnPortalBannerCopy).find(([forTitle])=>finalLabel===normalizeCardLabel(forTitle));
    if(description&&subtitle)description.textContent=subtitle[1];
   });
   const fullscreenHeader=doc.querySelector('.quotes-header')||doc.querySelector('header')||doc.body;
@@ -709,166 +716,46 @@ if(screen==='quotes'){
  apply();new MutationObserver(apply).observe(d.body,{childList:true,subtree:true,characterData:true});
  });
 }
-if(screen==='news'){
- const style=doc.createElement('style');
- style.textContent=['.mn-news-branding-brand{display:flex!important;align-items:center!important;gap:clamp(12px,1.4vw,20px)!important;max-width:none!important;min-width:0!important;border-left:0!important;padding-left:0!important;}',
-   '.mn-news-branding-brand .brand{display:none!important;}',
-   '.mn-news-branding-brand h1{color:#fff!important;text-wrap:balance;}',
-   '.mn-news-branding-brand .muted{color:#D4AF37!important;font-weight:700!important;}',
-   '.mn-news-branding-brand .mn-header-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;}',
-   '.mn-news-branding-brand .mn-header-divider{display:block!important;flex:0 0 1px!important;width:1px!important;height:clamp(42px,4vw,58px)!important;background:rgba(212,175,55,.52)!important;box-shadow:none!important;border-radius:0!important;}',
-   '.mn-news-branding-brand .mn-header-logo-link{display:flex!important;flex:0 0 clamp(110px,11vw,160px)!important;width:clamp(110px,11vw,160px)!important;height:82px!important;align-items:center!important;justify-content:center!important;background:#F4F5F2!important;border:1px solid #D8DCDA!important;border-radius:9px!important;padding:5px!important;box-shadow:0 3px 14px #0005!important;transition:transform .22s ease,box-shadow .2s,border-color .2s!important;transform-origin:center;}',
-   '.mn-news-branding-brand .mn-header-logo-link:hover,.mn-news-branding-brand .mn-header-logo-link:focus-visible{border-color:#D4AF37!important;box-shadow:0 0 12px #D4AF3780,0 0 24px #D4AF3733!important;outline:2px solid #D4AF37!important;outline-offset:2px;}',
-   '.mn-news-branding-brand .mn-header-logo-link.mn-title-hover{transform:scale(1.05)!important;}',
-   '.mn-news-branding-brand .mn-header-logo{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;}',
-   '@media(max-width:700px){.mn-news-branding-brand .mn-header-logo-link{flex-basis:112px!important;width:112px!important;height:67px!important;}.mn-news-branding-brand{gap:12px!important;}.mn-news-branding-brand .mn-header-divider{flex-basis:1px!important;width:1px!important;height:42px!important;}}',
-   '@media(max-width:430px){.mn-news-branding-brand .mn-header-logo-link{flex-basis:88px!important;width:88px!important;height:60px!important;padding:4px!important;}.mn-news-branding-brand h1{font-size:19px!important;}.mn-news-branding-brand .muted{font-size:11px!important;}.mn-news-branding-brand .mn-header-divider{height:38px!important;}}','.mn-news-branding-brand .mn-header-logo-link:hover,.mn-news-branding-brand .mn-header-logo-link:focus-visible{transform:scale(1.05)!important}'].join('');
- style.textContent+='.mn-news-branding-outer::before{display:none!important}.mn-news-branding-outer{border-left:0!important}.mn-news-branding-brand .mn-header-copy>a,.mn-news-branding-brand .mn-header-copy>button{align-self:flex-start!important;margin:3px 0 0!important}';
- style.textContent+=':has(> .mn-news-branding-brand)::before,:has(> .mn-news-branding-brand)::after{display:none!important;content:none!important}:has(> .mn-news-branding-brand){border-left:0!important}.mn-news-branding-outer::after{display:none!important;content:none!important}';
- doc.head.append(style);
- const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
- const title=[...doc.querySelectorAll('h1,h2,[role="heading"]')].find(n=>normalize(n.textContent) .match(/^(?:NOTICIAS E ACONTECIMENTOS)$/));
- if(title){
- const parent=title.parentElement;
- const kicker=[...parent.children].find(n=>normalize(n.textContent).includes('GLOBAL NEWS INTELLIGENCE'));
- if(kicker&&kicker!==title)kicker.remove();
- const brand=doc.createElement('div');brand.className='mn-news-branding-brand';
- const logo=doc.createElement('img');logo.className='mn-header-logo';logo.src=new URL('./assets/mundonovo-trade-logo-oficial.svg?v=20261202-header-v1',base).href;logo.alt='Mundo Novo Trade';
- const link=doc.createElement('a');link.className='mn-header-logo-link';link.href=new URL(route('home'),base).href;link.setAttribute('aria-label','Voltar à página inicial');link.append(logo);
- const divider=doc.createElement('span');divider.className='mn-header-divider';divider.setAttribute('aria-hidden','true');
- const copy=doc.createElement('div');copy.className='mn-header-copy';
- const subtitle=doc.createElement('p');subtitle.className='muted';subtitle.style.margin='0';subtitle.textContent='Notícias globais e atualizações do setor.';
- title.textContent='NOTÍCIAS E ACONTECIMENTOS';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);
+ const bannerScreen=commercialMode?'commercial':screen;
+ if(window.mnPortalBannerCopy[bannerScreen]?.[2]){
+  const stylesheet=new URL('./assets/css/portal-banner.css?v=20261202-banners-v5',base);
+  const source=new URL('./assets/js/portal-banner.js?v=20261202-banners-v5',base);
+  const bannerScript=doc.createElement('script');
+  bannerScript.dataset.mnScreen=bannerScreen;
+  if(screen==='contracts'){
+   // Contratos autoriza somente scripts e estilos inline e imagens data:.
+   // Preserva a política do documento protegido e reutiliza os mesmos recursos.
+   try{
+    const read=async url=>{const response=await fetch(url);if(!response.ok)throw Error('Recurso visual indisponível');return response.text()};
+    const [css,js,logo]=await Promise.all([read(stylesheet),read(source),read(new URL('./assets/mundonovo-trade-logo-oficial.svg',base))]);
+    const style=doc.createElement('style');style.textContent=css;doc.head.append(style);
+    bannerScript.dataset.mnRoot=base;
+    bannerScript.dataset.mnLogo='data:image/svg+xml,'+encodeURIComponent(logo);
+    bannerScript.textContent=js;
+    doc.body.append(bannerScript);
+   }catch{/* O cabeçalho original continua disponível. */}
+  }else{
+   const bannerStyles=doc.createElement('link');bannerStyles.rel='stylesheet';bannerStyles.href=stylesheet.href;
+   bannerScript.defer=true;bannerScript.src=source.href;
+   doc.head.append(bannerStyles,bannerScript);
+  }
  }
- const runtime=doc.createElement('script');
- runtime.textContent='('+function(home,logoUrl){const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();function apply(){if(document.querySelector('.mn-news-branding-brand'))return;const t=[...document.querySelectorAll('h1,h2,h3,div,span')].find(n=>n.children.length===0&&norm(n.textContent)==='NOTICIAS E ACONTECIMENTOS');if(!t)return;const p=t.parentElement;const brand=document.createElement('div');brand.className='mn-news-branding-brand';const link=document.createElement('a');link.className='mn-header-logo-link';link.href=home;link.target='_top';const img=document.createElement('img');img.className='mn-header-logo';img.src=logoUrl;img.alt='Mundo Novo Trade';link.append(img);const divider=document.createElement('span');divider.className='mn-header-divider';const copy=document.createElement('div');copy.className='mn-header-copy';const sub=document.createElement('p');sub.className='muted';sub.textContent='Notícias globais e atualizações do setor.';const back=document.createElement('a');back.href=home;back.target='_top';back.dataset.mnReturn='canonical';back.textContent='← CENTRAL DE INTELIGÊNCIA';back.style.cssText='color:#D4AF37;font-size:11px';p.insertBefore(brand,t);copy.append(t,sub,back);brand.append(link,divider,copy);p.classList.add('mn-news-branding-outer');p.style.setProperty('border-left','0','important');for(const n of [...p.children])if(n!==brand&&/GLOBAL NEWS INTELLIGENCE|CENTRAL DE INTELIGENCIA/.test(norm(n.textContent)))n.hidden=true;}document.addEventListener('DOMContentLoaded',apply);new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}.toString()+')('+JSON.stringify(new URL(route('home'),base).href)+','+JSON.stringify(new URL('./assets/mundonovo-trade-logo-oficial.svg',base).href)+');';
- doc.head.append(runtime);
- doc.title='Notícias e Acontecimentos | Mundo Novo Trade';
+// Resolve também os links copiados ou abertos em outra aba, fora do clique interceptado.
+ for(const anchor of doc.querySelectorAll('a[href]')){
+  const raw=anchor.getAttribute('href');
+  if(!raw || raw.startsWith('#'))continue;
+  let url;
+  try{url=new URL(raw,baseTag.href)}catch{continue}
+  if(![base,publishedAssets,baseTag.href].some(root=>url.href.startsWith(root)))continue;
+  const file=url.pathname.split('/').pop();
+  const page=paths[file] || (['portal-v7.html','index.html',''].includes(file)?url.searchParams.get('page')||'home':null);
+  if(!all.includes(page))continue;
+  const destination=new URL(route(page),base);
+  for(const [key,value] of url.searchParams)if(key!=='page'&&key!=='v')destination.searchParams.append(key,value);
+  destination.hash=url.hash;
+  anchor.href=destination.href;
+  anchor.target='_top';
  }
- if(screen==='news'){
- frame.addEventListener('load',()=>{
- const d=frame.contentDocument;if(!d)return;
- const apply=()=>{
- const existing=d.querySelector('.mn-news-branding-brand');
- const finish=brand=>{
- const copy=brand.querySelector('.mn-header-copy');if(!copy)return;
- const parent=brand.parentElement;
- if(parent){parent.style.setProperty('border-left','0','important');parent.style.setProperty('padding-left','0','important');parent.classList.add('mn-news-branding-outer');}
- const normText=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
- let ancestor=parent;
- for(let i=0;ancestor&&ancestor!==d.body&&i<4;i++,ancestor=ancestor.parentElement){
- if(!ancestor.contains(brand))break;
- ancestor.classList.add('mn-news-branding-outer');
- ancestor.style.setProperty('border-left-width','0','important');
- }
- if(!d.getElementById('mn-news-branding-final-style')){const st=d.createElement('style');st.id='mn-news-branding-final-style';st.textContent='.mn-news-branding-outer::before,.mn-news-branding-outer::after{display:none!important}.mn-news-branding-brand .mn-header-copy .mn-news-branding-return{display:block!important;position:static!important;align-self:flex-start!important;margin:3px 0 0!important;float:none!important}';d.head.append(st);}
- const canonical=copy.querySelector('a[data-mn-return="canonical"]');
- for(const n of [...d.querySelectorAll('a,button,[role="button"],span,div')]){
- if(n===canonical||n.contains(brand)||n.contains(copy)||n.children.length!==0)continue;
- if(!/^(?:←\s*)?(?:VOLTAR (?:A|À) )?CENTRAL DE INTELIGENCIA$/.test(normText(n.textContent).trim()))continue;
- const control=n.closest('a,button,[role="button"]')||n;
- if(control!==canonical&&!control.contains(brand)&&!control.contains(copy))control.remove();
- }
- if(!canonical){const back=d.createElement('a');back.dataset.mnReturn='canonical';back.className='mn-news-branding-return';back.href=new URL(route('home'),base).href;back.target='_top';back.textContent='← CENTRAL DE INTELIGÊNCIA';back.style.cssText='color:#D4AF37;font-size:11px;font-weight:700;text-decoration:none';copy.append(back);}
-
- };
- if(existing){finish(existing);return;}
- const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
- const title=[...d.querySelectorAll('h1,h2,h3,[role="heading"],div,span')].find(n=>norm(n.textContent) .match(/^(?:NOTICIAS E ACONTECIMENTOS)$/));
- if(!title)return;
- const parent=title.parentElement;
- const brand=d.createElement('div');brand.className='mn-news-branding-brand';
- const link=d.createElement('a');link.className='mn-header-logo-link';link.href=new URL(route('home'),base).href;link.target='_top';
- const logo=d.createElement('img');logo.className='mn-header-logo';logo.src=new URL('./assets/mundonovo-trade-logo-oficial.svg',base).href;logo.alt='Mundo Novo Trade';link.append(logo);
- const divider=d.createElement('span');divider.className='mn-header-divider';
- const copy=d.createElement('div');copy.className='mn-header-copy';
- const subtitle=d.createElement('p');subtitle.className='muted';subtitle.style.cssText='margin:0;color:#D4AF37;font-size:14px';subtitle.textContent='Notícias globais e atualizações do setor.';
- for(const n of [...parent.children])if(n!==title&&norm(n.textContent).includes('GLOBAL NEWS INTELLIGENCE'))n.hidden=true;
- title.textContent='NOTÍCIAS E ACONTECIMENTOS';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);finish(brand);
- };
- apply();const observer=new MutationObserver(()=>{if(!d.querySelector('.mn-news-branding-brand'))apply();});observer.observe(d.documentElement,{childList:true,subtree:true,characterData:true});
- });
-}
-if(screen==='supply'){
- const style=doc.createElement('style');
- style.textContent=['.mn-supply-branding-brand{display:flex!important;align-items:center!important;gap:clamp(12px,1.4vw,20px)!important;max-width:none!important;min-width:0!important;border-left:0!important;padding-left:0!important;}',
-   '.mn-supply-branding-brand .brand{display:none!important;}',
-   '.mn-supply-branding-brand h1{color:#fff!important;text-wrap:balance;}',
-   '.mn-supply-branding-brand .muted{color:#D4AF37!important;font-weight:700!important;}',
-   '.mn-supply-branding-brand .mn-header-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;}',
-   '.mn-supply-branding-brand .mn-header-divider{display:block!important;flex:0 0 1px!important;width:1px!important;height:clamp(42px,4vw,58px)!important;background:rgba(212,175,55,.52)!important;box-shadow:none!important;border-radius:0!important;}',
-   '.mn-supply-branding-brand .mn-header-logo-link{display:flex!important;flex:0 0 clamp(110px,11vw,160px)!important;width:clamp(110px,11vw,160px)!important;height:82px!important;align-items:center!important;justify-content:center!important;background:#F4F5F2!important;border:1px solid #D8DCDA!important;border-radius:9px!important;padding:5px!important;box-shadow:0 3px 14px #0005!important;transition:transform .22s ease,box-shadow .2s,border-color .2s!important;transform-origin:center;}',
-   '.mn-supply-branding-brand .mn-header-logo-link:hover,.mn-supply-branding-brand .mn-header-logo-link:focus-visible{border-color:#D4AF37!important;box-shadow:0 0 12px #D4AF3780,0 0 24px #D4AF3733!important;outline:2px solid #D4AF37!important;outline-offset:2px;}',
-   '.mn-supply-branding-brand .mn-header-logo-link.mn-title-hover{transform:scale(1.05)!important;}',
-   '.mn-supply-branding-brand .mn-header-logo{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;}',
-   '@media(max-width:700px){.mn-supply-branding-brand .mn-header-logo-link{flex-basis:112px!important;width:112px!important;height:67px!important;}.mn-supply-branding-brand{gap:12px!important;}.mn-supply-branding-brand .mn-header-divider{flex-basis:1px!important;width:1px!important;height:42px!important;}}',
-   '@media(max-width:430px){.mn-supply-branding-brand .mn-header-logo-link{flex-basis:88px!important;width:88px!important;height:60px!important;padding:4px!important;}.mn-supply-branding-brand h1{font-size:19px!important;}.mn-supply-branding-brand .muted{font-size:11px!important;}.mn-supply-branding-brand .mn-header-divider{height:38px!important;}}','.mn-supply-branding-brand .mn-header-logo-link:hover,.mn-supply-branding-brand .mn-header-logo-link:focus-visible{transform:scale(1.05)!important}'].join('');
- style.textContent+='.mn-supply-branding-outer::before{display:none!important}.mn-supply-branding-outer{border-left:0!important}.mn-supply-branding-brand .mn-header-copy>a,.mn-supply-branding-brand .mn-header-copy>button{align-self:flex-start!important;margin:3px 0 0!important}';
- style.textContent+=':has(> .mn-supply-branding-brand)::before,:has(> .mn-supply-branding-brand)::after{display:none!important;content:none!important}:has(> .mn-supply-branding-brand){border-left:0!important}.mn-supply-branding-outer::after{display:none!important;content:none!important}';
- style.textContent+='.mn-supply-branding-outer::before,.mn-supply-branding-outer::after{display:none!important;content:none!important}.mn-supply-branding-outer{border-left-color:transparent!important}';doc.head.append(style);
- const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
- const title=[...doc.querySelectorAll('h1,h2,[role="heading"]')].find(n=>normalize(n.textContent) .match(/^(?:OFERTA E DEMANDA GLOBAL)$/));
- if(title){
- const parent=title.parentElement;
- const kicker=[...parent.children].find(n=>normalize(n.textContent).includes('GLOBAL SUPPLY & DEMAND INTELLIGENCE'));
- if(kicker&&kicker!==title)kicker.remove();
- const brand=doc.createElement('div');brand.className='mn-supply-branding-brand';
- const logo=doc.createElement('img');logo.className='mn-header-logo';logo.src=new URL('./assets/mundonovo-trade-logo-oficial.svg?v=20261202-header-v1',base).href;logo.alt='Mundo Novo Trade';
- const link=doc.createElement('a');link.className='mn-header-logo-link';link.href=new URL(route('home'),base).href;link.setAttribute('aria-label','Voltar à página inicial');link.append(logo);
- const divider=doc.createElement('span');divider.className='mn-header-divider';divider.setAttribute('aria-hidden','true');
- const copy=doc.createElement('div');copy.className='mn-header-copy';
- const subtitle=doc.createElement('p');subtitle.className='muted';subtitle.style.margin='0';subtitle.textContent='Produção, consumo, estoques e balanço global de oferta e demanda.';
- title.textContent='OFERTA E DEMANDA GLOBAL';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);
- }
- const runtime=doc.createElement('script');
- runtime.textContent='('+function(home,logoUrl){const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();function clean(brand){let p=brand.parentElement;for(let i=0;p&&p!==document.body&&i<5;i++,p=p.parentElement){if(p.getBoundingClientRect().height>350)break;p.classList.add('mn-supply-branding-outer');for(const n of p.children){if(n===brand||n.contains(brand))continue;const r=n.getBoundingClientRect(),q=brand.getBoundingClientRect();if(r.width<=5&&r.height>=25&&r.left<q.left&&r.bottom<=q.bottom+20)n.style.setProperty('display','none','important');}}}function apply(){const existing=document.querySelector('.mn-supply-branding-brand');if(existing){clean(existing);return;}const t=[...document.querySelectorAll('h1,h2,h3,div,span')].find(n=>n.children.length===0&&norm(n.textContent)==='OFERTA E DEMANDA GLOBAL');if(!t)return;const p=t.parentElement;const brand=document.createElement('div');brand.className='mn-supply-branding-brand';const link=document.createElement('a');link.className='mn-header-logo-link';link.href=home;link.target='_top';const img=document.createElement('img');img.className='mn-header-logo';img.src=logoUrl;img.alt='Mundo Novo Trade';link.append(img);const divider=document.createElement('span');divider.className='mn-header-divider';const copy=document.createElement('div');copy.className='mn-header-copy';const sub=document.createElement('p');sub.className='muted';sub.textContent='Produção, consumo, estoques e balanço global de oferta e demanda.';const back=document.createElement('a');back.href=home;back.target='_top';back.dataset.mnReturn='canonical';back.textContent='← CENTRAL DE INTELIGÊNCIA';back.style.cssText='color:#D4AF37;font-size:11px';p.insertBefore(brand,t);copy.append(t,sub,back);brand.append(link,divider,copy);clean(brand);p.classList.add('mn-supply-branding-outer');p.style.setProperty('border-left','0','important');for(const n of [...p.children])if(n!==brand&&/GLOBAL SUPPLY & DEMAND INTELLIGENCE|CENTRAL DE INTELIGENCIA/.test(norm(n.textContent)))n.hidden=true;}document.addEventListener('DOMContentLoaded',apply);new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}.toString()+')('+JSON.stringify(new URL(route('home'),base).href)+','+JSON.stringify(new URL('./assets/mundonovo-trade-logo-oficial.svg',base).href)+');';
- doc.head.append(runtime);
- doc.title='Oferta e Demanda Global | Mundo Novo Trade';
- }
- if(screen==='supply'){
- frame.addEventListener('load',()=>{
- const d=frame.contentDocument;if(!d)return;
- const apply=()=>{
- const existing=d.querySelector('.mn-supply-branding-brand');
- const finish=brand=>{
- const copy=brand.querySelector('.mn-header-copy');if(!copy)return;
- const parent=brand.parentElement;
- if(parent){parent.style.setProperty('border-left','0','important');parent.style.setProperty('padding-left','0','important');parent.classList.add('mn-supply-branding-outer');}
- const normText=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
- let ancestor=parent;
- for(let i=0;ancestor&&ancestor!==d.body&&i<4;i++,ancestor=ancestor.parentElement){
- if(!ancestor.contains(brand))break;
- ancestor.classList.add('mn-supply-branding-outer');
- ancestor.style.setProperty('border-left-width','0','important');
- }
- if(!d.getElementById('mn-supply-branding-final-style')){const st=d.createElement('style');st.id='mn-supply-branding-final-style';st.textContent='.mn-supply-branding-outer::before,.mn-supply-branding-outer::after{display:none!important}.mn-supply-branding-brand .mn-header-copy .mn-supply-branding-return{display:block!important;position:static!important;align-self:flex-start!important;margin:3px 0 0!important;float:none!important}';d.head.append(st);}
- const canonical=copy.querySelector('a[data-mn-return="canonical"]');
- for(const n of [...d.querySelectorAll('a,button,[role="button"],span,div')]){
- if(n===canonical||n.contains(brand)||n.contains(copy)||n.children.length!==0)continue;
- if(!/^(?:←\s*)?(?:VOLTAR (?:A|À) )?CENTRAL DE INTELIGENCIA$/.test(normText(n.textContent).trim()))continue;
- const control=n.closest('a,button,[role="button"]')||n;
- if(control!==canonical&&!control.contains(brand)&&!control.contains(copy))control.remove();
- }
- if(!canonical){const back=d.createElement('a');back.dataset.mnReturn='canonical';back.className='mn-supply-branding-return';back.href=new URL(route('home'),base).href;back.target='_top';back.textContent='← CENTRAL DE INTELIGÊNCIA';back.style.cssText='color:#D4AF37;font-size:11px;font-weight:700;text-decoration:none';copy.append(back);}
-
- };
- if(existing){finish(existing);return;}
- const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
- const title=[...d.querySelectorAll('h1,h2,h3,[role="heading"],div,span')].find(n=>norm(n.textContent) .match(/^(?:OFERTA E DEMANDA GLOBAL)$/));
- if(!title)return;
- const parent=title.parentElement;
- const brand=d.createElement('div');brand.className='mn-supply-branding-brand';
- const link=d.createElement('a');link.className='mn-header-logo-link';link.href=new URL(route('home'),base).href;link.target='_top';
- const logo=d.createElement('img');logo.className='mn-header-logo';logo.src=new URL('./assets/mundonovo-trade-logo-oficial.svg',base).href;logo.alt='Mundo Novo Trade';link.append(logo);
- const divider=d.createElement('span');divider.className='mn-header-divider';
- const copy=d.createElement('div');copy.className='mn-header-copy';
- const subtitle=d.createElement('p');subtitle.className='muted';subtitle.style.cssText='margin:0;color:#D4AF37;font-size:14px';subtitle.textContent='Produção, consumo, estoques e balanço global de oferta e demanda.';
- for(const n of [...parent.children])if(n!==title&&norm(n.textContent).includes('GLOBAL SUPPLY & DEMAND INTELLIGENCE'))n.hidden=true;
- title.textContent='OFERTA E DEMANDA GLOBAL';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);finish(brand);
- };
- apply();const observer=new MutationObserver(()=>{if(!d.querySelector('.mn-supply-branding-brand'))apply();});observer.observe(d.body,{childList:true,subtree:true});
- });
-}
 frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
  if(screen==='stocks'){
   const controls=document.createElement('section');
