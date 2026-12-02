@@ -726,7 +726,7 @@ if(screen==='news'){
  style.textContent+='.mn-news-branding-outer::before{display:none!important}.mn-news-branding-outer{border-left:0!important}.mn-news-branding-brand .mn-header-copy>a,.mn-news-branding-brand .mn-header-copy>button{align-self:flex-start!important;margin:3px 0 0!important}';
  doc.head.append(style);
  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
- const title=[...doc.querySelectorAll('h1,h2,[role="heading"]')].find(n=>normalize(n.textContent)==='NOTICIAS E ACONTECIMENTOS');
+ const title=[...doc.querySelectorAll('h1,h2,[role="heading"]')].find(n=>normalize(n.textContent) .match(/^(?:NOTICIAS E ACONTECIMENTOS|NOTICIAS(?: E MERCADO)?|GLOBAL NEWS INTELLIGENCE)$/));
  if(title){
  const parent=title.parentElement;
  const kicker=[...parent.children].find(n=>normalize(n.textContent).includes('GLOBAL NEWS INTELLIGENCE'));
@@ -770,7 +770,7 @@ if(screen==='news'){
  };
  if(existing){finish(existing);return;}
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
- const title=[...d.querySelectorAll('h1,h2,h3,[role="heading"],div,span')].find(n=>n.children.length===0&&norm(n.textContent)==='NOTICIAS E ACONTECIMENTOS');
+ const title=[...d.querySelectorAll('h1,h2,h3,[role="heading"],div,span')].find(n=>norm(n.textContent) .match(/^(?:NOTICIAS E ACONTECIMENTOS|NOTICIAS(?: E MERCADO)?|GLOBAL NEWS INTELLIGENCE)$/));
  if(!title)return;
  const parent=title.parentElement;
  const brand=d.createElement('div');brand.className='mn-news-branding-brand';
@@ -782,7 +782,7 @@ if(screen==='news'){
  for(const n of [...parent.children])if(n!==title&&norm(n.textContent).includes('GLOBAL NEWS INTELLIGENCE'))n.hidden=true;
  title.textContent='NOTÍCIAS E ACONTECIMENTOS';parent.insertBefore(brand,title);copy.append(title,subtitle);brand.append(link,divider,copy);finish(brand);
  };
- apply();new MutationObserver(apply).observe(d.body,{childList:true,subtree:true,characterData:true});
+ apply();const observer=new MutationObserver(()=>{if(!d.querySelector('.mn-news-branding-brand'))apply();});observer.observe(d.body,{childList:true,subtree:true});
  });
 }
 frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
