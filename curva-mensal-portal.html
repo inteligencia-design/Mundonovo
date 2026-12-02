@@ -6,7 +6,7 @@ main:has(#workspace:not([hidden])){max-width:1600px}.curve-controls{display:flex
 .curve-pricing h3{margin:0 0 10px;color:#d4af37;font-size:16px}
 .curve-pricing .curve-controls>label{min-width:0}
 .curve-pricing button{margin:0;min-height:46px}
-.curve-table output{font-variant-numeric:tabular-nums}
+.curve-table output{font-variant-numeric:tabular-nums}.curve-table td:nth-child(6){min-width:100px}.curve-table input.monthly-margin-input{display:block!important;width:100%;box-sizing:border-box;min-width:85px}.curve-table td:nth-child(6) output{display:block;font-size:11px;margin-top:3px;color:#aaa}.curve-table td:nth-child(6) output[hidden]{display:none!important}
 .curve-table output.negative{color:#ff9999}
 </style></head><body><main><header class="curve-hero"><a class="curve-back" href="./calculadora.html">← Cotação Definitiva</a><div class="curve-kicker">MUNDO NOVO · PLANEJAMENTO COMERCIAL</div><h1>CURVA MENSAL</h1><p>Planejamento comercial, projeção de preços e rentabilidade dos óleos vegetais.</p></header><p id="status" role="status" aria-live="polite">Carregando conexão…</p><section id="workspace" hidden><h2>Planejamento comercial</h2><p>Conexão autorizada. Motor de cálculo e edição ainda em homologação.</p><div class="curve-controls"><label>Ano inicial (automático)<input id="curveYear" type="number" min="2020" max="2100" readonly title="Ano atualizado com o mês atual em Brasília"></label><label>Cenário<select id="curveScenario"><option value="IMPORTACAO_PADRAO">Importação padrão</option><option value="SEM_IMPOSTOS">Sem PIS/COFINS</option><option value="PARANA_COMPETITIVO">Paraná competitivo</option><option value="COMPRA_NACIONAL">Compra nacional</option></select></label><label for="curvePayment">Condição de pagamento<input id="curvePayment" type="text" maxlength="80" placeholder="Ex.: 7 dias" autocomplete="off"></label><label><input type="checkbox" id="curveBroker"> Corretores</label><label><input type="checkbox" id="curveExtra"> II extra — PO e PS</label></div><div class="curve-pricing" role="group" aria-labelledby="curvePricingTitle">
 <h3 id="curvePricingTitle">Formação de preço</h3>
@@ -88,7 +88,7 @@ function paintPeriod(){
 }
 function ensureCurrentPeriod(){const actual=currentMonthKey();if(actual===curveStart)return;captureVisible();curveStart=actual;paintPeriod();recalc();if(!el('workspace').hidden)markDirty();}
 
-function buildTables(){el('curveYear').value=Number(curveStart.slice(0,4));el('curveTables').replaceChildren();for(const product of products){const a=document.createElement('article');a.className='curve-product';const h=document.createElement('h3');h.textContent=product;a.append(h);const wrap=document.createElement('div');wrap.className='curve-scroll';const table=document.createElement('table');table.className='curve-table';const head=table.createTHead().insertRow();for(const label of ['Mês',...fields,'NET R$/kg']){const th=document.createElement('th');th.textContent=label;head.append(th);}const body=table.createTBody();for(const month of monthRange(curveStart)){const tr=body.insertRow();tr.insertCell().textContent=monthLabel(month);for(const field of fields){const input=document.createElement('input');input.type='number';input.step='any';input.min='0';input.setAttribute('aria-label',product+' '+monthLabel(month)+' '+field);if(field==='Margem %')input.inputMode='decimal';
+function buildTables(){el('curveYear').value=Number(curveStart.slice(0,4));el('curveTables').replaceChildren();for(const product of products){const a=document.createElement('article');a.className='curve-product';const h=document.createElement('h3');h.textContent=product;a.append(h);const wrap=document.createElement('div');wrap.className='curve-scroll';const table=document.createElement('table');table.className='curve-table';const head=table.createTHead().insertRow();for(const label of ['Mês',...fields,'NET R$/kg']){const th=document.createElement('th');th.textContent=label;head.append(th);}const body=table.createTBody();for(const month of monthRange(curveStart)){const tr=body.insertRow();tr.insertCell().textContent=monthLabel(month);for(const field of fields){const input=document.createElement('input');input.type='number';input.step='any';input.min='0';input.setAttribute('aria-label',product+' '+monthLabel(month)+' '+field);if(field==='Margem %'){input.inputMode='decimal';input.className='monthly-margin-input';input.hidden=false;input.disabled=false;input.readOnly=false;}
 if(field==='Venda R$/kg'){input.inputMode='decimal';input.hidden=true;}
 const cell=tr.insertCell();cell.append(input);
 if(field==='Margem %'||field==='Venda R$/kg')cell.append(document.createElement('output'));
@@ -128,8 +128,8 @@ const validNumber=input=>input.value!==''&&input.validity.valid&&Number.isFinite
 function recalc(){
   const manual=el('curvePriceMode').value==='manual';
   const margin=el('curveMargin');
-  margin.disabled=manual;
-  el('curveMarginLabel').hidden=manual;
+  margin.disabled=false;
+  el('curveMarginLabel').hidden=false;
   const national=el('curveScenario').value==='COMPRA_NACIONAL';
   let volume=0,revenue=0,count=0;
   for(const article of el('curveTables').querySelectorAll('article')){
@@ -140,7 +140,11 @@ function recalc(){
       inputs[4].placeholder=manual?'Margem alvo':margin.value;
       const marginDriven=manual&&inputs[4].value!=='';
       const price=inputs[6];
+      inputs[4].hidden=false;
+      inputs[4].disabled=false;
+      inputs[4].readOnly=false;
       const marginOutput=row.cells[5].querySelector('output');
+      marginOutput.hidden=true;
       const saleOutput=row.cells[7].querySelector('output');
       price.hidden=!manual;
       price.disabled=!manual;
@@ -166,7 +170,8 @@ function recalc(){
           }
         }
       }
-      marginOutput.textContent=result?marginFmt(result.margin):!manual&&validNumber(selectedMargin)?selectedMargin.value:'—';
+      marginOutput.textContent=result?'Efetiva: '+marginFmt(result.margin)+'%':'';
+      marginOutput.hidden=!(manual&&result&&inputs[4].value==='');
       marginOutput.classList.toggle('negative',Boolean(result&&result.margin<0));
       saleOutput.textContent=result?fmt(result.sale):message;
       row.cells[8].textContent=result?fmt(result.net):'—';
