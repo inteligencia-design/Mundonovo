@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mundo Novo</title>
 <link rel="icon" type="image/png" sizes="64x64" href="./assets/mundonovo-favicon.png">
-<style>html,body{margin:0;height:100%;background:#080808;color:white;font:16px system-ui}body{display:flex;flex-direction:column}nav{display:none!important;padding:6px 16px;display:flex;gap:18px;align-items:center;justify-content:flex-end}a,button{color:white;background:#191919;border:1px solid #806a32;border-radius:5px;padding:6px 12px;font:inherit;text-decoration:none}iframe{width:100%;flex:1;border:0}#notice{margin:1rem}#notice:empty{display:none}html.mn-earth-wallpaper{background:#080808 linear-gradient(#08080852,#08080852) center/cover fixed;background-image:linear-gradient(#08080852,#08080852),url('./assets/card11-earth.webp');min-height:100%}html.mn-earth-wallpaper>body{background:transparent!important}#mn-portal-fullscreen{display:none;background:#080808}#mn-portal-fullscreen:fullscreen{display:flex;flex-direction:column;width:100%;height:100%}#mn-portal-fullscreen:-webkit-full-screen{display:flex;flex-direction:column;width:100%;height:100%}#mn-portal-fullscreen>iframe{min-height:0}#mn-portal-fullscreen>button{position:absolute;top:10px;right:12px;z-index:5;background:#d4af37;color:#080808;font-size:12px;font-weight:700;cursor:pointer}</style>
+<style>html,body{margin:0;height:100%;background:#080808;color:white;font:16px system-ui}body{display:flex;flex-direction:column}nav{display:none!important;padding:6px 16px;display:flex;gap:18px;align-items:center;justify-content:flex-end}a,button{color:white;background:#191919;border:1px solid #806a32;border-radius:5px;padding:6px 12px;font:inherit;text-decoration:none}iframe{width:100%;flex:1;border:0}#notice{margin:1rem}#notice:empty{display:none}html.mn-earth-wallpaper{background:#080808 linear-gradient(#08080852,#08080852) center/cover fixed;background-image:linear-gradient(#08080852,#08080852),url('./assets/card11-earth.webp');min-height:100%}html.mn-earth-wallpaper>body{background:transparent!important}#mn-portal-fullscreen{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;background:#080808}#mn-portal-fullscreen:fullscreen{display:flex;flex-direction:column;width:100%;height:100%}#mn-portal-fullscreen:-webkit-full-screen{display:flex;flex-direction:column;width:100%;height:100%}#mn-portal-fullscreen>iframe{min-height:0}#mn-portal-fullscreen>button{position:absolute;top:10px;right:12px;z-index:5;background:#d4af37;color:#080808;font-size:12px;font-weight:700;cursor:pointer}</style>
 <script src="./assets/js/portal-banner.js?v=20261202-banners-v5"></script>
 <nav hidden><a href="portal-v7.html">Central de Inteligência</a><button id="logout" hidden>Sair</button></nav><p id="notice" role="status">Verificando acesso…</p>
 <script>
@@ -29,7 +29,6 @@ async function openPortalFullscreen(trigger){
  const view=document.createElement('iframe');
  const exit=document.createElement('button');
  const enter=shell.requestFullscreen||shell.webkitRequestFullscreen;
- if(!enter){trigger.title='Tela cheia indisponível neste navegador.';return;}
  shell.id='mn-portal-fullscreen';
  view.name='mn-fullscreen-portal';
  view.title='Portal Mundo Novo em tela cheia';
@@ -48,13 +47,17 @@ async function openPortalFullscreen(trigger){
  function sync(){
   if(currentFullscreen()===shell){opened=true;return;}
   if(!opened)return;
+  finish();
+ }
+ function finish(){
   cleanup();
   if(restoreUrl!==location.href)location.replace(restoreUrl);
   else trigger.focus();
  }
  exit.onclick=()=>{
   const leave=document.exitFullscreen||document.webkitExitFullscreen;
-  leave?.call(document);
+  if(currentFullscreen()===shell&&leave)leave.call(document);
+  else finish();
  };
  view.addEventListener('load',()=>{
   const inner=view.contentDocument;
@@ -78,15 +81,11 @@ async function openPortalFullscreen(trigger){
  });
  document.addEventListener('fullscreenchange',sync);
  document.addEventListener('webkitfullscreenchange',sync);
+ view.src=location.href;
  try{
-  await enter.call(shell,{navigationUI:'hide'});
+  await enter?.call(shell,{navigationUI:'hide'});
   if(currentFullscreen()===shell)opened=true;
-  view.src=location.href;
-  exit.focus();
- }catch{
-  cleanup();
-  trigger.title='O navegador não permitiu abrir a tela cheia.';
- }
+ }catch{/* A área expandida continua disponível no navegador. */}
 }
 function login(){sessionStorage.setItem('mn.v7.return',all.includes(requestedScreen)?requestedScreen:'home');location.replace('index.html?next=portal-v7.html')}
 async function offerContractsLogin(){
