@@ -510,6 +510,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   const retry=document.createElement('button');retry.type='button';retry.textContent='Reconectar';retry.hidden=true;
   const sound=document.createElement('button');sound.type='button';sound.textContent='Ativar som';sound.hidden=true;
   const source='https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/cnn-money-live.json';
+  const channelId='UCqfm5IQhpMlfeAWMmVL_uNg',channelMode='@channel';
   let player=null,playerFrame=null,apiPromise=null,opened=false,epoch=0,querying=false,videoId='',timer=null,stalledAt=0,nextRetry=0,muted=true,paused=false;
   const rejected=new Set();
   function loadYT(){
@@ -537,20 +538,27 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    const el=document.createElement('iframe');playerFrame=el;
    el.title='CNN Money — player oficial do YouTube';el.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin';
    el.style.cssText='position:fixed;right:12px;bottom:58px;width:356px;height:200px;min-width:200px;min-height:200px;border:1px solid #806a32;z-index:10000;background:#111;max-width:90vw';
-   el.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&autoplay=0&origin='+encodeURIComponent(location.origin);
+   const embed=id===channelMode?'https://www.youtube.com/embed/live_stream?channel='+channelId+'&':'https://www.youtube.com/embed/'+id+'?';
+   el.src=embed+'enablejsapi=1&playsinline=1&autoplay=0&origin='+encodeURIComponent(location.origin);
    controls.append(el);stalledAt=Date.now();
    function isCurrent(){return opened&&run===epoch&&playerFrame===el;}
    player=new YT.Player(el,{events:{
     onReady:function(e){if(!isCurrent())return;try{if(muted)e.target.mute();else e.target.unMute();sound.hidden=false;e.target.playVideo();}catch(err){}},
     onStateChange:function(e){if(!isCurrent())return;
-     if(e.data===1){stalledAt=0;paused=false;status.textContent='CNN Money ao vivo';}
+     if(e.data===1){stalledAt=0;paused=false;status.textContent=id===channelMode?'CNN Money — reprodução pelo canal':'CNN Money ao vivo';}
      else if(e.data===2){paused=true;stalledAt=0;status.textContent='CNN Money pausada';}
      else if(e.data===3){if(!stalledAt)stalledAt=Date.now();status.textContent='Carregando transmissão…';}
-     else if(e.data===0){rejected.add(id);stopPlayer();status.textContent='Transmissão encerrada. Buscando outra live…';refreshLive();}
+     else if(e.data===0){if(id!==channelMode)rejected.add(id);stopPlayer();nextRetry=Date.now()+5000;status.textContent='Transmissão encerrada. Buscando outra live…';setTimeout(refreshLive,5500);}
     },
-    onError:function(e){if(!isCurrent())return;if([2,100,101,150].includes(e.data))rejected.add(id);stopPlayer();nextRetry=Date.now()+15000;status.textContent='Sinal indisponível. Reconexão automática; link oficial disponível.';},
+    onError:function(e){if(!isCurrent())return;if(id!==channelMode&&[2,100,101,150].includes(e.data))rejected.add(id);stopPlayer();nextRetry=Date.now()+(id===channelMode?90000:15000);status.textContent=id===channelMode?'O YouTube não disponibilizou o player do canal. Nova tentativa automática; use Ao vivo no YouTube.':'Sinal indisponível. Reconexão automática; link oficial disponível.';},
     onAutoplayBlocked:function(){if(!isCurrent())return;stalledAt=0;paused=true;status.textContent='Pressione play no vídeo para iniciar a transmissão.';}
    }});
+  }
+  async function tryChannel(run){
+   if(!opened||run!==epoch||Date.now()<nextRetry)return;
+   if(player&&(!stalledAt||paused||Date.now()-stalledAt<45000))return;
+   if(videoId&&!player&&videoId!==channelMode)return;
+   await playLive(channelMode,run);
   }
   async function refreshLive(){
    if(!opened||querying)return;
@@ -563,22 +571,22 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
     const data=await response.json();
     if(!opened||run!==epoch)return;
     const age=Date.now()-Date.parse(data.checked_at);
-    if(!Number.isFinite(age)||age< -300000||age>45*60000){if(!player)status.textContent='Busca de lives sem atualização recente. Abra o canal oficial enquanto aguarda.';return;}
+    if(!Number.isFinite(age)||age< -300000||age>45*60000){await tryChannel(run);return;}
     const ids=(Array.isArray(data.videos)?data.videos:[]).map(v=>v.id).filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)&&!rejected.has(id));
     if(videoId&&ids.includes(videoId)){
      if(stalledAt&&Date.now()-stalledAt>45000&&!paused){stopPlayer();await playLive(ids[0],run);}
      return;
     }
-    if(!ids.length){stopPlayer();status.textContent='Nenhuma live incorporável disponível. Verificação automática ativa.';return;}
+    if(!ids.length){if(videoId!==channelMode)stopPlayer();await tryChannel(run);return;}
     await playLive(ids[0],run);
-   }catch(e){if(opened&&run===epoch&&!player)status.textContent='Busca automática indisponível ou não configurada. Consulte o canal oficial.';}
+   }catch(e){if(opened&&run===epoch){try{await tryChannel(run);}catch(err){if(opened&&run===epoch){stopPlayer();nextRetry=Date.now()+90000;status.textContent='Player do canal indisponível. Use Ao vivo no YouTube; novas tentativas automáticas.';}}}}
    finally{querying=false;}
   }
   function setOpen(on){
    opened=on;epoch++;toggle.setAttribute('aria-expanded',String(on));toggle.textContent=on?'CNN Money | fechar player':'CNN Money | abrir player';retry.hidden=!on;
    if(timer)clearInterval(timer);timer=null;
    if(!on){stopPlayer();status.textContent='';return;}
-   muted=true;sound.textContent='Ativar som';nextRetry=0;status.textContent='Buscando transmissão oficial…';refreshLive();timer=setInterval(refreshLive,30000);
+   rejected.clear();muted=true;sound.textContent='Ativar som';nextRetry=0;status.textContent='Buscando transmissão oficial…';refreshLive();timer=setInterval(refreshLive,30000);
   }
   toggle.onclick=function(){setOpen(!opened);};
   retry.onclick=function(){if(!opened)return;rejected.clear();stopPlayer();nextRetry=0;refreshLive();};
