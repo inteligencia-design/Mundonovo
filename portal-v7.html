@@ -511,7 +511,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   const sound=document.createElement('button');sound.type='button';sound.textContent='Ativar som';sound.hidden=true;
   const source='https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/cnn-money-live.json';
   const channelId='UCqfm5IQhpMlfeAWMmVL_uNg',channelMode='@channel';
-  const testId=new URLSearchParams(location.search).get('cnn_test')==='gXDK4_Pw2AA'?'gXDK4_Pw2AA':'';
+  const diagnosticId='gXDK4_Pw2AA';
+  let testId=new URLSearchParams(location.search).get('cnn_test')===diagnosticId?diagnosticId:'';
+  const diagnostic=document.createElement('button');diagnostic.type='button';diagnostic.textContent='Testar vídeo direto';
   let player=null,playerFrame=null,apiPromise=null,opened=false,epoch=0,querying=false,videoId='',timer=null,stalledAt=0,nextRetry=0,muted=true,paused=false;
   const rejected=new Set();
   function loadYT(){
@@ -533,7 +535,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    player=null;playerFrame=null;videoId='';stalledAt=0;sound.hidden=true;paused=false;
   }
   async function playLive(id,run){
-   stopPlayer();videoId=id;status.textContent='Conectando à CNN Money…';
+   stopPlayer();videoId=id;status.textContent=testId?'Teste de vídeo direto: conectando…':'Conectando à CNN Money…';
    try{await loadYT();}catch(e){if(opened&&run===epoch){videoId='';nextRetry=Date.now()+30000;status.textContent='Player indisponível. Nova tentativa automática.';}return;}
    if(!opened||run!==epoch||videoId!==id)return;
    const el=document.createElement('iframe');playerFrame=el;
@@ -546,7 +548,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    player=new YT.Player(el,{events:{
     onReady:function(e){if(!isCurrent())return;try{if(muted)e.target.mute();else e.target.unMute();sound.hidden=false;e.target.playVideo();}catch(err){}},
     onStateChange:function(e){if(!isCurrent())return;
-     if(e.data===1){stalledAt=0;paused=false;status.textContent=id===channelMode?'CNN Money — reprodução pelo canal':'CNN Money ao vivo';}
+     if(e.data===1){stalledAt=0;paused=false;status.textContent=testId?'Teste de vídeo direto: reprodução confirmada.':id===channelMode?'CNN Money — reprodução pelo canal':'CNN Money ao vivo';}
      else if(e.data===2){paused=true;stalledAt=0;status.textContent='CNN Money pausada';}
      else if(e.data===3){if(!stalledAt)stalledAt=Date.now();status.textContent='Carregando transmissão…';}
      else if(e.data===0){if(testId){stalledAt=0;status.textContent='Teste: transmissão encerrada.';return;}if(id!==channelMode)rejected.add(id);stopPlayer();nextRetry=Date.now()+5000;status.textContent='Transmissão encerrada. Buscando outra live…';setTimeout(refreshLive,5500);}
@@ -589,13 +591,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    if(!on){stopPlayer();status.textContent='';return;}
    rejected.clear();muted=true;sound.textContent='Ativar som';nextRetry=0;status.textContent='Buscando transmissão oficial…';if(testId){playLive(testId,epoch);return;}refreshLive();timer=setInterval(refreshLive,30000);
   }
-  toggle.onclick=function(){setOpen(!opened);};
+  toggle.onclick=function(){if(opened)testId='';setOpen(!opened);};
+  diagnostic.onclick=function(){testId=diagnosticId;setOpen(true);};
   retry.onclick=function(){if(!opened)return;rejected.clear();stopPlayer();nextRetry=0;if(testId){playLive(testId,epoch);return;}refreshLive();};
   sound.onclick=function(){if(!player)return;try{muted=!muted;if(muted)player.mute();else player.unMute();sound.textContent=muted?'Ativar som':'Silenciar';}catch(e){}};
   window.addEventListener('offline',function(){if(opened)status.textContent='Sem internet. Aguardando reconexão…';});
   window.addEventListener('online',function(){if(opened){if(!paused)stopPlayer();nextRetry=0;if(testId){if(!paused)playLive(testId,epoch);return;}refreshLive();}});
   window.addEventListener('pagehide',function(){if(timer)clearInterval(timer);});
-  controls.append(toggle,official,link,retry,sound,status);document.body.append(controls);
+  controls.append(toggle,official,link,diagnostic,retry,sound,status);document.body.append(controls);
   const fullStyle=document.createElement('style');
   fullStyle.textContent='body.mn-fullscreen{overflow:hidden;width:100%;height:100%}body.mn-fullscreen>iframe{min-height:0;flex:1 1 0}body.mn-fullscreen>section{position:fixed;bottom:0;right:0;z-index:9999;max-width:95vw}body.mn-fullscreen>section.mn-tv-compact>*:not(.mn-full-exit):not(.mn-full-audio):not(iframe){display:none!important}body.mn-fullscreen>section.mn-tv-compact>iframe:not([hidden]){width:356px!important;height:200px!important}body.mn-fullscreen>section.mn-tv-compact>iframe[hidden]{display:none!important}';
   document.head.append(fullStyle);
