@@ -614,15 +614,20 @@ async function load(){
  if(checkingCollection)return;
  checkingCollection=true;
  try{
-  const response=await fetch('https://inteligencia-design.github.io/Mundonovo/data/cattalini/current.json?v='+Date.now(),{
-   cache:'no-store',signal:AbortSignal.timeout(15000)
-  });
-  if(!response.ok)throw Error('Base marítima indisponível');
-  const snapshot=await response.json();
-  const version=Date.parse(snapshot.updated_at);
-  if(!Number.isFinite(version)||!Array.isArray(snapshot.rows)||!snapshot.rows.length||
-     snapshot.rows.some(row=>!row||typeof row.Produto!=='string'||typeof row.Navio!=='string'||
-      !row['ID escala']||!Number.isFinite(row.Quantidade)))throw Error('Base marítima inválida');
+  const roots=['https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/cattalini/current.json','https://inteligencia-design.github.io/Mundonovo/data/cattalini/current.json'];
+  const candidates=await Promise.allSettled(roots.map(async root=>{
+   const response=await fetch(root+'?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15000)});
+   if(!response.ok)throw Error('Base marítima indisponível');
+   const snapshot=await response.json();
+   const version=Date.parse(snapshot.updated_at);
+   if(!Number.isFinite(version)||!Array.isArray(snapshot.rows)||!snapshot.rows.length||
+      snapshot.rows.some(row=>!row||typeof row.Produto!=='string'||typeof row.Navio!=='string'||
+       !row['ID escala']||!Number.isFinite(row.Quantidade)))throw Error('Base marítima inválida');
+   return {snapshot,version};
+  }));
+  const valid=candidates.filter(item=>item.status==='fulfilled').map(item=>item.value).sort((a,b)=>b.version-a.version);
+  if(!valid.length)throw Error('Base marítima indisponível');
+  const {snapshot,version}=valid[0];
   collectionError=false;
   const currentDay=today();
   if(version<collectionTime||(version===collectionTime&&currentDay===collectionDay))return;
