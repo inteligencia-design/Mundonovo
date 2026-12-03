@@ -358,6 +358,15 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
   if(validation.status===401){localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);login();return}
   if(validation.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
   if(screen==='users'){
+   const permission=await api('user-admin-status','users');
+   if(permission.status!==204){
+    notice.textContent=permission.status===403?'Configuração restrita à administração do portal.':'Não foi possível verificar a permissão administrativa.';
+    const back=document.createElement('a');
+    back.href=route('home');
+    back.textContent='Voltar à Central';
+    notice.after(back);
+    return;
+   }
    if(q.get('preview')==='invite')showInvitePreview();
    else showUserPreview();
    return;
@@ -588,7 +597,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    catalogs.hidden=true;
    doc.body.append(catalogs);
  }
- if(screen==='home'){const style=doc.createElement('style');style.textContent='#mn-logout-footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px 10px;margin-top:4px;border-top:1px solid #51452e;transition:border-color .2s,box-shadow .2s}#mn-logout-footer:hover{border-top-color:#d4af37;box-shadow:inset 0 1px 0 #d4af37,0 -3px 14px #d4af3726}#mn-logout{background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer}#mn-logout-footer a{background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;text-decoration:none}#mn-logout-footer a:hover,#mn-logout:hover{box-shadow:0 0 10px #d4af3766}';doc.head.append(style);const footer=doc.createElement('footer');footer.id='mn-logout-footer';const button=doc.createElement('button');button.type='button';button.id='mn-logout';button.textContent='Sair';const pushLink=doc.createElement('button');pushLink.type='button';pushLink.id='mn-push-settings';pushLink.textContent='Ativar notificações';pushLink.style.cssText='background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer;margin-right:12px';const users=doc.createElement('a');users.href=route('users');users.textContent='Configuração de usuários';footer.append(pushLink,button,users);doc.body.append(footer);}
+ const canManageUsers=screen==='home'&&(await api('user-admin-status','users').catch(()=>null))?.status===204;
+ if(screen==='home'){const style=doc.createElement('style');style.textContent='#mn-logout-footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px 10px;margin-top:4px;border-top:1px solid #51452e;transition:border-color .2s,box-shadow .2s}#mn-logout-footer:hover{border-top-color:#d4af37;box-shadow:inset 0 1px 0 #d4af37,0 -3px 14px #d4af3726}#mn-logout{background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer}#mn-logout-footer a{background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;text-decoration:none}#mn-logout-footer a:hover,#mn-logout:hover{box-shadow:0 0 10px #d4af3766}';doc.head.append(style);const footer=doc.createElement('footer');footer.id='mn-logout-footer';const button=doc.createElement('button');button.type='button';button.id='mn-logout';button.textContent='Sair';const pushLink=doc.createElement('button');pushLink.type='button';pushLink.id='mn-push-settings';pushLink.textContent='Ativar notificações';pushLink.style.cssText='background:#080808;color:#fff;border:1px solid #d4af37;border-radius:5px;padding:6px 18px;font:700 16px system-ui;cursor:pointer;margin-right:12px';const users=doc.createElement('a');users.href=route('users');users.textContent='Configuração de usuários';footer.append(pushLink,button);if(canManageUsers)footer.append(users);doc.body.append(footer);}
  if(screen==='home'){
  const cardGrid=doc.querySelector('.portal-card-grid');
  const credits=cardGrid?.querySelector('.liquid-image-credits');
