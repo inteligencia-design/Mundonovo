@@ -1078,6 +1078,18 @@ if(screen==='quotes'){
  const marketImage='url("https://cdn.pixabay.com/photo/2016/12/13/22/15/chart-1905225_960_720.jpg")';
  const cardLighting='linear-gradient(90deg,rgba(8,8,8,.82) 0%,rgba(8,8,8,.66) 42%,rgba(8,8,8,.30) 74%,rgba(8,8,8,.17) 100%)';
  if(screen==='intelligence'){
+  const terminal=doc.getElementById('tg15');
+  const panels=doc.querySelector('#mn-tv > .mt-four');
+  const history=terminal?.querySelector('.tg15-panel');
+  if(history&&panels){
+   // Mantém o terminal e seus controles para o carregador original de séries.
+   panels.before(terminal);
+   terminal.classList.add('mn-intelligence-history');
+   history.classList.add('mn-visible-history');
+   const layout=doc.createElement('style');
+   layout.textContent='#mn-tv>.mt-four,#mn-tv>.mt-progress,#mn-tv>.mt-foot,#tg15.mn-intelligence-history>:not(.mn-visible-history){display:none!important} #tg15.mn-intelligence-history{display:block!important;width:100%;margin:8px 0}';
+   doc.head.append(layout);
+  }
   const hero=doc.querySelector('#executive-section-4 > .exec18-hero');
   if(hero){
    hero.style.setProperty('background',cardLighting+','+marketImage+' center / cover no-repeat','important');
