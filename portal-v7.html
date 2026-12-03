@@ -94,7 +94,7 @@ function showInvitePreview(){
  panel.className='mn-invite-preview';
  panel.innerHTML=`
   <h1>BEM-VINDO AO MERCADO GLOBAL</h1>
-  <img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade" width="156" height="86">
+  <img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade" width="180" height="99">
   <p>Crie sua senha</p>
   <p class="preview-note">Demonstração · use uma senha fictícia</p>
   <form>
@@ -117,8 +117,9 @@ function showInvitePreview(){
   @media(hover:hover){.mn-invite-preview:hover{transform:scale(1.04);border-color:#ffe18a;box-shadow:0 0 0 2px #f4c753,0 0 16px #ffc94eb3,0 0 36px #d4af3780,inset 0 0 14px #ffd96b59}}
   @media(hover:hover) and (min-width:540px) and (min-height:600px){.mn-invite-preview:hover{transform:scale(1.12)}}
   @media(hover:hover) and (min-width:680px) and (min-height:700px){.mn-invite-preview:hover{transform:scale(1.25)}}
+  .mn-invite-preview img + p{margin:10px 0 6px}
   .mn-invite-preview .preview-note{color:#e8c665;font-size:13px}
-  .mn-invite-preview form{display:grid;gap:9px;margin:22px 0;text-align:left}
+  .mn-invite-preview form{display:grid;gap:9px;margin:16px 0;text-align:left}
   .mn-invite-preview input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #806a32;border-radius:6px;background:#161616;color:white;font:inherit}
   .mn-invite-preview button{background:#d4af37;color:#080808;font-weight:750;cursor:pointer}
   .mn-invite-preview a{border:0;background:none;color:#e8c665}
