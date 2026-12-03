@@ -114,7 +114,9 @@ function showInvitePreview(){
   .mn-invite-preview{box-sizing:border-box;width:min(460px,calc(100% - 32px));margin:auto;padding:clamp(20px,4vw,36px);border:1px solid #806a32;border-radius:20px;background:rgba(0,0,0,.6);text-align:center;text-shadow:0 1px 5px #000,0 0 10px #000;box-shadow:0 12px 48px #000a;animation:mn-invite-enter .55s ease-out;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
   .mn-invite-preview img{object-fit:contain;max-width:100%;padding:6px;background:#fff;border-radius:8px}
   .mn-invite-preview h1{margin:0 0 16px;white-space:nowrap;font:700 clamp(9px,3vw,15px)/1.2 Michroma,Arial,sans-serif}
-  @media(hover:hover) and (min-width:620px) and (min-height:750px){.mn-invite-preview{transform:scale(1)}.mn-invite-preview:hover{transform:scale(1.25);border-color:#ffe18a;box-shadow:0 0 0 2px #f4c753,0 0 16px #ffc94eb3,0 0 36px #d4af3780,inset 0 0 14px #ffd96b59}}
+  @media(hover:hover){.mn-invite-preview:hover{transform:scale(1.04);border-color:#ffe18a;box-shadow:0 0 0 2px #f4c753,0 0 16px #ffc94eb3,0 0 36px #d4af3780,inset 0 0 14px #ffd96b59}}
+  @media(hover:hover) and (min-width:540px) and (min-height:600px){.mn-invite-preview:hover{transform:scale(1.12)}}
+  @media(hover:hover) and (min-width:620px) and (min-height:700px){.mn-invite-preview:hover{transform:scale(1.25)}}
   .mn-invite-preview .preview-note{color:#e8c665;font-size:13px}
   .mn-invite-preview form{display:grid;gap:9px;margin:22px 0;text-align:left}
   .mn-invite-preview input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #806a32;border-radius:6px;background:#161616;color:white;font:inherit}
