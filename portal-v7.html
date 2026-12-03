@@ -662,13 +662,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   doc.documentElement.style.setProperty('background','transparent','important');
   doc.body.style.setProperty('background','transparent','important');
  }
- if(screen==='quotes'){
+ if(screen==='quotes'||screen==='news'){
   // O iframe cobre toda a tela, inclusive as margens laterais em zoom reduzido.
   const earth=new URL('./assets/card11-earth.webp',publishedAssets).href;
   doc.documentElement.style.setProperty('background',
     'linear-gradient(#08080852,#08080852),url('+JSON.stringify(earth)+') center/cover fixed no-repeat #080808','important');
   const wallpaper=doc.createElement('style');
-  wallpaper.textContent='@media screen { #executive-section-1, #verified-market-charts { background:transparent!important } }';
+  const backgroundContainers=screen==='news'?'body[data-portal-page="news"] #news-section':'#executive-section-1, #verified-market-charts';
+  wallpaper.textContent='@media screen { '+backgroundContainers+' { background:transparent!important } }';
   doc.head.append(wallpaper);
  }
  if(screen==='stocks'){
