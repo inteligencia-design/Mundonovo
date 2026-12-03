@@ -417,7 +417,7 @@ async function offerContractsLogin(){
    }
  };
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';return 'portal-v7.html?v='+'20261202-banners-v5'+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
