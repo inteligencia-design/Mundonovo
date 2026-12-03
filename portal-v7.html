@@ -87,7 +87,7 @@ async function openPortalFullscreen(trigger){
   if(currentFullscreen()===shell)opened=true;
  }catch{/* A área expandida continua disponível no navegador. */}
 }
-function showInvitePreview(){
+function showInvitePreview(reset=false){
  const guestName=(q.get('nome')||'').trim().slice(0,80);
  document.documentElement.classList.add('mn-earth-wallpaper');
  notice.remove();
@@ -95,16 +95,17 @@ function showInvitePreview(){
  panel.className='mn-invite-preview';
  panel.innerHTML=`
   <p class="mn-invite-greeting" hidden></p>
-  <h1>BEM-VINDO AO MERCADO GLOBAL</h1>
+  <h1>${reset?"REDEFINIR SENHA":"BEM-VINDO AO MERCADO GLOBAL"}</h1>
   <img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade" width="180" height="99">
-  <p>Crie sua senha</p>
+  <p>${reset?"Escolha uma nova senha":"Crie sua senha"}</p>
   <p class="preview-note">Demonstração · use uma senha fictícia</p>
   <form>
    <label for="mn-invite-password">Senha de 6 caracteres</label>
    <input id="mn-invite-password" type="password" required minlength="6" maxlength="6" autocomplete="off" aria-describedby="mn-invite-next">
-   <button type="submit">Continuar</button>
+   ${reset?'<label for="mn-reset-confirm">Confirme a nova senha</label><input id="mn-reset-confirm" type="password" required minlength="6" maxlength="6" autocomplete="off">':''}
+   <button type="submit">${reset?"Salvar nova senha":"Continuar"}</button>
   </form>
-  <p id="mn-invite-next" role="status">Próxima etapa: configurar o Google Authenticator.</p>
+  <p id="mn-invite-next" role="status">${reset?"Seu Google Authenticator continua vinculado à conta.":"Próxima etapa: configurar o Google Authenticator."}</p>
   <a href="?page=users">← Configuração de usuários</a>
  `;
  const font=document.createElement('link');
@@ -132,7 +133,7 @@ function showInvitePreview(){
  `;
  document.head.append(css);
  document.body.append(panel);
- if(guestName){
+ if(guestName&&!reset){
   const greeting=panel.querySelector('.mn-invite-greeting');
   const name=document.createElement('strong');
   name.textContent=guestName;
@@ -142,8 +143,18 @@ function showInvitePreview(){
  const form=panel.querySelector('form');
  form.addEventListener('submit',event=>{
   event.preventDefault();
+  const status=panel.querySelector('#mn-invite-next');
+  if(reset){
+   if(form.querySelector('#mn-invite-password').value!==form.querySelector('#mn-reset-confirm').value){
+    status.textContent='As senhas precisam ser iguais.';
+    return;
+   }
+   form.reset();
+   status.textContent='Redefinição simulada com sucesso.';
+   return;
+  }
   form.reset();
-  panel.querySelector('#mn-invite-next').textContent='Etapa simulada. Em um convite real, o portal abrirá a configuração do Google Authenticator.';
+  status.textContent='Etapa simulada. Em um convite real, o portal abrirá a configuração do Google Authenticator.';
  });
 }
 
@@ -177,6 +188,7 @@ function showUserPreview(){
     <h2>Redefinição de senha</h2>
     <label>E-mail do usuário <input type="email" name="resetEmail" required maxlength="254" placeholder="usuario@exemplo.com"></label>
     <button type="submit">Simular link de redefinição</button>
+    <a href="?page=users&amp;preview=reset">Visualizar tela de redefinição →</a>
     <p role="status" id="mn-password-result"></p>
    </form>
    <section class="users-card">
@@ -383,7 +395,8 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
     notice.after(back);
     return;
    }
-   if(q.get('preview')==='invite')showInvitePreview();
+   if(q.get('preview')==='reset')showInvitePreview(true);
+   else if(q.get('preview')==='invite')showInvitePreview();
    else showUserPreview();
    return;
   }
