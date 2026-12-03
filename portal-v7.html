@@ -161,7 +161,10 @@ function showUserPreview(){
   <section class="users-grid">
    <form class="users-card" id="mn-preview-user">
     <h2>Cadastro e acesso aos banners</h2>
-    <label>Nome fictício <input name="displayName" required maxlength="80" placeholder="Ex.: Conta de demonstração"></label>
+    <div class="users-identity">
+     <label>Nome fictício <input name="displayName" required maxlength="80" placeholder="Ex.: Conta de demonstração"></label>
+     <label>E-mail do usuário <input type="email" name="inviteEmail" required maxlength="254" placeholder="usuario@exemplo.com"></label>
+    </div>
     <fieldset><legend>Banners disponíveis</legend><div id="mn-user-banners" tabindex="0" role="region" aria-label="Seleção de banners"></div></fieldset>
     <button type="submit">Simular cadastro</button>
     <a class="users-invite-link" href="?page=users&amp;preview=invite">Visualizar tela de convite →</a>
@@ -197,9 +200,10 @@ function showUserPreview(){
   #mn-user-settings a{color:#e8c665;background:transparent;border:0;padding:0}
   #mn-user-settings .users-grid{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-top:14px}
   #mn-user-settings label{display:flex;gap:8px;align-items:center}
-  #mn-user-settings form>label{align-items:stretch;flex-direction:column}
+  #mn-user-settings form>label,#mn-user-settings .users-identity label{align-items:stretch;flex-direction:column}
+  #mn-user-settings .users-identity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
   #mn-user-settings .users-security{display:grid;gap:14px;align-content:start}
-  #mn-user-settings input:is([name=displayName],[name=resetEmail]){padding:9px;color:#fff;background:#191919;border:1px solid #806a32;border-radius:5px;font:inherit}
+  #mn-user-settings input:is([name=displayName],[name=inviteEmail],[name=resetEmail]){padding:9px;color:#fff;background:#191919;border:1px solid #806a32;border-radius:5px;font:inherit}
   #mn-user-settings fieldset{margin:16px 0;border:1px solid #594a2c;border-radius:8px}
   #mn-user-banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));grid-auto-rows:70px;gap:8px;max-height:148px;overflow-y:auto;scrollbar-color:#a38136 #151515;scrollbar-gutter:stable;padding-right:6px}
   #mn-user-banners .users-banner{box-sizing:border-box;min-width:0;border:1px solid #766036;border-radius:8px;padding:8px;background:linear-gradient(90deg,#080808dc,#08080870),var(--thumbnail) center/cover;font-size:12px;font-weight:750;line-height:1.2;cursor:pointer}
