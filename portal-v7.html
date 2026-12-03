@@ -87,7 +87,7 @@ async function openPortalFullscreen(trigger){
   if(currentFullscreen()===shell)opened=true;
  }catch{/* A área expandida continua disponível no navegador. */}
 }
-function showInvitePreview(reset=false){
+function showInvitePreview(reset=false,recovery=null){
  const guestName=(q.get('nome')||'').trim().slice(0,80);
  document.documentElement.classList.add('mn-earth-wallpaper');
  notice.remove();
@@ -98,7 +98,7 @@ function showInvitePreview(reset=false){
   <h1>${reset?"REDEFINIR SENHA":"BEM-VINDO AO MERCADO GLOBAL"}</h1>
   <img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade" width="180" height="99">
   <p>${reset?"Escolha uma nova senha":"Crie sua senha"}</p>
-  <p class="preview-note">Demonstração · use uma senha fictícia</p>
+  ${recovery?"":'<p class="preview-note">Demonstração · use uma senha fictícia</p>'}
   <form>
    <label for="mn-invite-password">Senha de 6 caracteres</label>
    <input id="mn-invite-password" type="password" required minlength="6" maxlength="6" autocomplete="off" aria-describedby="mn-invite-next">
@@ -106,7 +106,7 @@ function showInvitePreview(reset=false){
    <button type="submit">${reset?"Salvar nova senha":"Continuar"}</button>
   </form>
   <p id="mn-invite-next" role="status">${reset?"Seu Google Authenticator continua vinculado à conta.":"Próxima etapa: configurar o Google Authenticator."}</p>
-  <a href="?page=users">← Configuração de usuários</a>
+  <a href="${recovery?'./index.html':'?page=users'}">← ${recovery?"Voltar ao login":"Configuração de usuários"}</a>
  `;
  const font=document.createElement('link');
  font.rel='stylesheet';
@@ -141,12 +141,31 @@ function showInvitePreview(reset=false){
   greeting.hidden=false;
  }
  const form=panel.querySelector('form');
- form.addEventListener('submit',event=>{
+ form.addEventListener('submit',async event=>{
   event.preventDefault();
   const status=panel.querySelector('#mn-invite-next');
   if(reset){
    if(form.querySelector('#mn-invite-password').value!==form.querySelector('#mn-reset-confirm').value){
     status.textContent='As senhas precisam ser iguais.';
+    return;
+   }
+   if(recovery){
+    const submit=form.querySelector('button[type="submit"]');
+    submit.disabled=true;
+    status.textContent='Salvando nova senha…';
+    try{
+     const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'password-reset-complete',token_hash:recovery,password:form.querySelector('#mn-invite-password').value})});
+     if(response.status===204){
+      form.reset();
+      form.hidden=true;
+      form.style.display='none';
+      status.textContent='Senha redefinida. Volte ao login e use sua nova senha com o Google Authenticator.';
+      return;
+     }
+     status.textContent=response.status===410?'Este link expirou ou já foi usado. Solicite um novo link.':response.status===422?'O serviço não aceitou a senha. Solicite um novo link.':'Não foi possível redefinir a senha agora.';
+    }catch{
+     status.textContent='Não foi possível conectar. Confira a internet e tente novamente.';
+    }finally{submit.disabled=false;}
     return;
    }
    form.reset();
@@ -187,7 +206,11 @@ function showUserPreview(){
    <form class="users-card" id="mn-password-reset">
     <h2>Redefinição de senha</h2>
     <label>E-mail do usuário <input type="email" name="resetEmail" required maxlength="254" placeholder="usuario@exemplo.com"></label>
-    <button type="submit">Simular link de redefinição</button>
+    <button type="submit">Gerar link de redefinição</button>
+    <div id="mn-password-link" hidden>
+     <label>Link para encaminhar por e-mail <input name="resetLink" type="text" readonly></label>
+     <button type="button" id="mn-copy-reset">Copiar link</button>
+    </div>
     <a href="?page=users&amp;preview=reset">Visualizar tela de redefinição →</a>
     <p role="status" id="mn-password-result"></p>
    </form>
@@ -216,7 +239,7 @@ function showUserPreview(){
   #mn-user-settings form>label,#mn-user-settings .users-identity label{align-items:stretch;flex-direction:column}
   #mn-user-settings .users-identity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
   #mn-user-settings .users-security{display:grid;gap:14px;align-content:start}
-  #mn-user-settings input:is([name=displayName],[name=inviteEmail],[name=invitePhone],[name=resetEmail]){padding:9px;color:#fff;background:#191919;border:1px solid #806a32;border-radius:5px;font:inherit}
+  #mn-user-settings input:is([name=displayName],[name=inviteEmail],[name=invitePhone],[name=resetEmail],[name=resetLink]){padding:9px;color:#fff;background:#191919;border:1px solid #806a32;border-radius:5px;font:inherit}
   #mn-user-settings fieldset{margin:16px 0;border:1px solid #594a2c;border-radius:8px}
   #mn-user-banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));grid-auto-rows:70px;gap:8px;max-height:148px;overflow-y:auto;scrollbar-color:#a38136 #151515;scrollbar-gutter:stable;padding-right:6px}
   #mn-user-banners .users-banner{box-sizing:border-box;min-width:0;border:1px solid #766036;border-radius:8px;padding:8px;background:linear-gradient(90deg,#080808dc,#08080870),var(--thumbnail) center/cover;font-size:12px;font-weight:750;line-height:1.2;cursor:pointer}
@@ -281,9 +304,37 @@ function showUserPreview(){
   const count=data.getAll('banner').length;
   main.querySelector('#mn-user-result').textContent='Cadastro simulado com '+count+(count===1?' banner selecionado.':' banners selecionados.');
  });
- main.querySelector('#mn-password-reset').addEventListener('submit',event=>{
+ const resetForm=main.querySelector('#mn-password-reset');
+ const resetResult=main.querySelector('#mn-password-result');
+ const resetLink=resetForm.elements.resetLink;
+ resetForm.querySelector('#mn-copy-reset').addEventListener('click',async()=>{
+  try{
+   await navigator.clipboard.writeText(resetLink.value);
+   resetResult.textContent='Link copiado. Encaminhe somente ao titular da conta.';
+  }catch{
+   resetLink.select();
+   resetResult.textContent='Copie o endereço selecionado e encaminhe por e-mail ao titular.';
+  }
+ });
+ resetForm.addEventListener('submit',async event=>{
   event.preventDefault();
-  main.querySelector('#mn-password-result').textContent='Solicitação simulada. Nenhum link foi enviado.';
+  const button=resetForm.querySelector('button[type="submit"]');
+  const linkBox=resetForm.querySelector('#mn-password-link');
+  button.disabled=true;
+  linkBox.hidden=true;
+  resetLink.value='';
+  resetResult.textContent='Gerando link…';
+  try{
+   const response=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'password-reset-link',email:resetForm.elements.resetEmail.value.trim()})});
+   if(response.ok){
+    resetLink.value=(await response.json()).url;
+    linkBox.hidden=false;
+    resetResult.textContent='Link de uso único gerado. Copie e encaminhe ao titular por e-mail.';
+   }else{
+    resetResult.textContent=response.status===404?'E-mail não encontrado no projeto Portal.':response.status===429?'Muitas tentativas. Aguarde e tente novamente.':response.status===401||response.status===403?'Sessão sem autorização. Entre novamente com a conta administradora.':'Não foi possível gerar o link agora.';
+   }
+  }catch{resetResult.textContent='Não foi possível conectar ao portal.';}
+  finally{button.disabled=false;}
  });
  main.querySelectorAll('[data-preview]').forEach(button=>{
   button.addEventListener('click',()=>{
@@ -378,6 +429,16 @@ async function logoutAll(){
 }
 document.querySelector('#logout').onclick=async()=>{try{await logoutAll();location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}};
 (async()=>{
+ if(q.get('recuperar')==='1'){
+  const recovery=new URLSearchParams(location.hash.slice(1)).get('token_hash');
+  history.replaceState(null,'',location.pathname+location.search);
+  if(!recovery||!(/^[a-f0-9]{40,128}$/i.test(recovery))){
+   notice.textContent='Link de redefinição inválido. Solicite um novo link à administração.';
+   return;
+  }
+  showInvitePreview(true,recovery);
+  return;
+ }
  if(!token){login();return}
  const returning=sessionStorage.getItem('mn.v7.return');sessionStorage.removeItem('mn.v7.return');
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
