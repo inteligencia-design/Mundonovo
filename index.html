@@ -9,10 +9,28 @@
   .brand-mark{transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease}.brand-mark:hover{border-color:#d4af37;box-shadow:0 0 22px #d4af37a6,0 0 44px #d4af3755,0 12px 30px #0008;transform:translateY(-1px)}
   #back[hidden]{display:none!important}
 .password-wrap{position:relative}.password-wrap input{padding-right:54px}.password-wrap input::-ms-reveal,.password-wrap input::-ms-clear{display:none}#toggle-password{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;background:transparent;border:0;border-radius:5px;color:#ddd;box-shadow:none}#toggle-password:hover,#toggle-password:focus-visible{color:#D4AF37;background:#ffffff0d;outline:1px solid #D4AF37}#password-slash[hidden]{display:none}
-#biometric-login[hidden],#bio-divider[hidden]{display:none!important}</style>
+#biometric-login[hidden],#bio-divider[hidden]{display:none!important}
+#login[hidden],#recovery-form[hidden],#recovery-form [hidden],#forgot-password[hidden]{display:none!important}
+#forgot-password,#recovery-back{margin:12px 0 0;padding:8px 0;background:transparent;border:0;color:#D4AF37;font-size:13px;font-weight:normal;text-decoration:underline;text-underline-offset:3px}
+#forgot-password:hover,#forgot-password:focus-visible,#recovery-back:hover,#recovery-back:focus-visible{color:#fff;background:#05080dcc;outline:1px solid #D4AF37;box-shadow:0 0 18px #D4AF3755}
+#recovery-form h2{font-size:18px;color:#D4AF37;letter-spacing:.5px;margin:0 0 12px}#recovery-form p{font-size:13px;line-height:1.5;color:#eee}
+#recovery-form select{width:100%;padding:12px;background:#05080d;color:#fff;border:1px solid #ffffff65;border-radius:5px}
+#recovery-form button:disabled{opacity:.6;cursor:wait}</style>
 <div class="earth" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" src="https://inteligencia-design.github.io/mundonovo-v7-homologacao/mundo-novo-loop-v3.mp4"></video></div><div class="shade" aria-hidden="true"></div><main><div class="brand-mark"><img class="brand-logo" src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade"></div>
-<p id="mn-contracts-login-note" hidden style="border:1px solid #D4AF37;background:#080808;color:#fff;padding:12px;border-radius:8px;font-size:13px;line-height:1.4;margin:0 0 16px"><strong style="color:#D4AF37">ACESSO A CONTRATOS</strong><span style="display:block;margin-top:6px">Entre com o usuário e a senha cadastrados no projeto Contratos. A senha do Pricing pode ser diferente.</span></p><form method="post" id="login"><fieldset id="credentials"><label>E-mail ou nome de usuário<input name="identifier" autocomplete="username" required maxlength="254"></label><label for="login-password">Senha</label><div class="password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="1024"><button type="button" id="toggle-password" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path id="password-slash" d="M3 3l18 18" hidden/></svg></button></div></fieldset><fieldset id="mfa" hidden disabled><button type="button" id="biometric-login" hidden style="border:1px solid #D4AF37;color:#D4AF37;margin:0 0 16px;display:flex;justify-content:center;align-items:center;gap:9px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 18 0M6 15v-3a6 6 0 0 1 12 0v4M9 20c1-2 1-5 1-8a2 2 0 0 1 4 0c0 4-.4 7-2 10M17 19l-1 3M3 16l1 3"/></svg>Autenticar com biometria</button><p id="bio-divider" hidden style="font-size:12px;text-align:center;color:#ddd">ou utilize o Google Authenticator</p><label id="factor-label" hidden>Autenticador cadastrado<select name="factor" id="factor" style="width:100%;padding:12px;background:#05080d;color:#fff;border:1px solid #ffffff65;border-radius:5px"></select></label><label>Código do Google Authenticator<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><label style="display:flex;align-items:center;gap:10px"><input name="addDevice" type="checkbox" style="width:auto"> Cadastrar novo dispositivo após confirmar o código</label></fieldset><fieldset id="new-device" hidden disabled><h2 style="font-size:18px;color:#D4AF37">Cadastrar novo dispositivo</h2><p>Abra o Google Authenticator e adicione uma conta por chave de configuração (baseada em tempo). Se estiver em outro aparelho, escaneie o QR Code.</p><img id="device-qr" hidden alt="QR Code do novo autenticador" style="width:min(100%,220px);background:white;padding:8px;margin:auto"><label>Chave de configuração<input id="device-key" readonly autocomplete="off" spellcheck="false"></label><button type="button" id="copy-key" style="margin-top:8px">Copiar chave</button><label>Código do novo autenticador<input name="newCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><label style="display:flex;align-items:flex-start;gap:10px"><input name="sessionNotice" type="checkbox" required style="width:auto;margin-top:2px"> Entendo que as outras sessões podem ser encerradas por segurança. Os autenticadores existentes não serão removidos.</label><button type="button" id="cancel-device">Cancelar e voltar ao login</button></fieldset><fieldset id="first-mfa" hidden disabled><h2 style="font-size:18px;color:#D4AF37">Ativar Google Authenticator</h2><p>Primeiro acesso: adicione uma conta no Google Authenticator usando o QR Code ou a chave abaixo. Esse passo é obrigatório para proteger o acesso.</p><img id="first-qr" hidden alt="QR Code do Google Authenticator" style="width:min(100%,220px);background:#fff;padding:8px;display:block;margin:12px auto"><label>Chave do autenticador<input id="first-key" readonly autocomplete="off" spellcheck="false"></label><button type="button" id="first-copy" style="margin-top:8px">Copiar chave</button><label>Código de 6 dígitos<input name="firstCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button type="button" id="first-cancel">Cancelar cadastro</button></fieldset><button id="submit" type="submit">Continuar</button><button type="button" id="back" hidden>Voltar</button></form>
-<p id="status" role="status"></p></main>
+<p id="mn-contracts-login-note" hidden style="border:1px solid #D4AF37;background:#080808;color:#fff;padding:12px;border-radius:8px;font-size:13px;line-height:1.4;margin:0 0 16px"><strong style="color:#D4AF37">ACESSO A CONTRATOS</strong><span style="display:block;margin-top:6px">Entre com o usuário e a senha cadastrados no projeto Contratos. A senha do Pricing pode ser diferente.</span></p><form method="post" id="login"><fieldset id="credentials"><label>E-mail ou nome de usuário<input name="identifier" autocomplete="username" required maxlength="254"></label><label for="login-password">Senha</label><div class="password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="1024"><button type="button" id="toggle-password" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path id="password-slash" d="M3 3l18 18" hidden/></svg></button></div><button type="button" id="forgot-password">Esqueci minha senha</button></fieldset><fieldset id="mfa" hidden disabled><button type="button" id="biometric-login" hidden style="border:1px solid #D4AF37;color:#D4AF37;margin:0 0 16px;display:flex;justify-content:center;align-items:center;gap:9px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 18 0M6 15v-3a6 6 0 0 1 12 0v4M9 20c1-2 1-5 1-8a2 2 0 0 1 4 0c0 4-.4 7-2 10M17 19l-1 3M3 16l1 3"/></svg>Autenticar com biometria</button><p id="bio-divider" hidden style="font-size:12px;text-align:center;color:#ddd">ou utilize o Google Authenticator</p><label id="factor-label" hidden>Autenticador cadastrado<select name="factor" id="factor" style="width:100%;padding:12px;background:#05080d;color:#fff;border:1px solid #ffffff65;border-radius:5px"></select></label><label>Código do Google Authenticator<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><label style="display:flex;align-items:center;gap:10px"><input name="addDevice" type="checkbox" style="width:auto"> Cadastrar novo dispositivo após confirmar o código</label></fieldset><fieldset id="new-device" hidden disabled><h2 style="font-size:18px;color:#D4AF37">Cadastrar novo dispositivo</h2><p>Abra o Google Authenticator e adicione uma conta por chave de configuração (baseada em tempo). Se estiver em outro aparelho, escaneie o QR Code.</p><img id="device-qr" hidden alt="QR Code do novo autenticador" style="width:min(100%,220px);background:white;padding:8px;margin:auto"><label>Chave de configuração<input id="device-key" readonly autocomplete="off" spellcheck="false"></label><button type="button" id="copy-key" style="margin-top:8px">Copiar chave</button><label>Código do novo autenticador<input name="newCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><label style="display:flex;align-items:flex-start;gap:10px"><input name="sessionNotice" type="checkbox" required style="width:auto;margin-top:2px"> Entendo que as outras sessões podem ser encerradas por segurança. Os autenticadores existentes não serão removidos.</label><button type="button" id="cancel-device">Cancelar e voltar ao login</button></fieldset><fieldset id="first-mfa" hidden disabled><h2 style="font-size:18px;color:#D4AF37">Ativar Google Authenticator</h2><p>Primeiro acesso: adicione uma conta no Google Authenticator usando o QR Code ou a chave abaixo. Esse passo é obrigatório para proteger o acesso.</p><img id="first-qr" hidden alt="QR Code do Google Authenticator" style="width:min(100%,220px);background:#fff;padding:8px;display:block;margin:12px auto"><label>Chave do autenticador<input id="first-key" readonly autocomplete="off" spellcheck="false"></label><button type="button" id="first-copy" style="margin-top:8px">Copiar chave</button><label>Código de 6 dígitos<input name="firstCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button type="button" id="first-cancel">Cancelar cadastro</button></fieldset><button id="submit" type="submit">Continuar</button><button type="button" id="back" hidden>Voltar</button></form>
+<form method="post" id="recovery-form" hidden>
+<h2 id="recovery-title">Recuperar senha</h2>
+<p id="recovery-description">Informe seu e-mail cadastrado para receber o link de recuperação.</p>
+<fieldset id="recovery-request" disabled><label for="recovery-email">E-mail</label><input id="recovery-email" type="email" autocomplete="email" required maxlength="254"></fieldset>
+<fieldset id="recovery-reset" hidden disabled>
+<label for="recovery-password">Nova senha</label><input id="recovery-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+<label for="recovery-confirm">Confirmar nova senha</label><input id="recovery-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+<small style="text-align:left">Utilize pelo menos 12 caracteres. Não reutilize senhas de outros serviços.</small>
+<fieldset id="recovery-mfa" hidden disabled><label for="recovery-factor">Autenticador cadastrado</label><select id="recovery-factor"></select><label for="recovery-code">Código do Google Authenticator</label><input id="recovery-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></fieldset>
+</fieldset><button id="recovery-submit" type="submit">Enviar link de recuperação</button>
+<button id="recovery-back" type="button">Voltar ao login</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p></main>
 <script>
 const root='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/';
 const pricingRoot='https://hkalmvrygmkkxkuiplkz.supabase.co/functions/v1/';
@@ -22,6 +40,13 @@ const byId=id=>document.getElementById(id);
 const form=byId('login'), status=byId('status'), submit=byId('submit');
 const forceContracts=new URLSearchParams(location.search).get('issuer')==='contracts';
 byId('mn-contracts-login-note').hidden=!forceContracts;
+byId('forgot-password').hidden=forceContracts;
+// Recovery is isolated from the normal portal session and never persists auth tokens.
+const recoveryFragment=new URLSearchParams(location.hash.slice(1));
+const recoveryArrival=recoveryFragment.get('type')==='recovery'||recoveryFragment.has('error_code')||recoveryFragment.has('error_description');
+let recoveryNative=recoveryArrival&&recoveryFragment.get('type')==='recovery'?{access_token:recoveryFragment.get('access_token'),refresh_token:recoveryFragment.get('refresh_token')}:null;
+if(recoveryArrival)history.replaceState(null,'',location.pathname+location.search);
+recoveryFragment.forEach((_,key)=>{if(key==='access_token'||key==='refresh_token')recoveryFragment.set(key,'');});
 const passwordInput=byId('login-password'),passwordToggle=byId('toggle-password');
 function setPasswordVisible(visible){
   passwordInput.type=visible?'text':'password';
@@ -161,5 +186,108 @@ form.onsubmit=async event=>{
     }
   }catch(error){if(!pending&&!enrollment&&!firstEnrollment)stage(false);status.textContent=error.message;}finally{form.elements.password.value='';form.elements.code.value='';form.elements.newCode.value='';form.elements.firstCode.value='';submit.disabled=false;busy=false;}
 };
-(async()=>{if(forceContracts||deviceMode||biometricMode||totpMode||new URLSearchParams(location.search).get('reconnect')==='1')return;const token=localStorage.getItem(storageKey);if(!token)return;try{const response=await call('portal-v7','validate',{},token);if(localStorage.getItem(storageKey)!==token)return;if(response.ok)showSession(true);else if(response.status===401)forget(token);else throw Error();}catch{status.textContent='Não foi possível verificar a sessão. Atualize para tentar novamente.';}})();
+
+const recoveryForm=byId('recovery-form'), recoverySubmit=byId('recovery-submit');
+let recoveryMode='', recoveryBusy=false, recoveryFactors=[];
+const recoveryBase='https://hkalmvrygmkkxkuiplkz.supabase.co/auth/v1/';
+const recoveryRedirect='https://inteligencia-design.github.io/Mundonovo/';
+async function recoveryAuth(path,method='GET',body,token){
+  const headers={apikey:pricingKey,'Content-Type':'application/json'};
+  if(token)headers.Authorization='Bearer '+token;
+  const response=await fetch(recoveryBase+path,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)}),cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok){const e=Error('Não foi possível concluir a recuperação.');e.httpStatus=response.status;e.code=data.error_code||data.code;throw e;}
+  return data;
+}
+function recoveryView(mode){
+  recoveryMode=mode;form.hidden=!!mode;recoveryForm.hidden=!mode;
+  byId('mn-contracts-login-note').hidden=!!mode||!forceContracts;
+  const request=mode==='request',reset=mode==='reset';
+  byId('recovery-request').hidden=!request;byId('recovery-request').disabled=!request;
+  byId('recovery-reset').hidden=!reset;byId('recovery-reset').disabled=!reset;
+  byId('recovery-mfa').hidden=!reset||!recoveryFactors.length;byId('recovery-mfa').disabled=!reset||!recoveryFactors.length;
+  byId('recovery-title').textContent=reset?'Redefinir senha':'Recuperar senha';
+  byId('recovery-description').textContent=reset?'Cadastre sua nova senha para acessar o portal.':'Informe o e-mail cadastrado no portal (Pricing).';
+  recoverySubmit.textContent=reset?'Salvar nova senha':'Enviar link de recuperação';
+  recoverySubmit.hidden=!request&&!reset;
+  byId('recovery-password').value='';byId('recovery-confirm').value='';byId('recovery-code').value='';
+}
+function recoveryLock(lock){
+  recoveryBusy=lock;recoverySubmit.disabled=lock;byId('recovery-back').disabled=lock;
+}
+function recoveryForget(){recoveryNative=null;recoveryFactors=[];byId('recovery-factor').replaceChildren();}
+function recoveryRequestView(){
+  recoveryForget();recoveryView('request');
+  const email=form.elements.identifier.value.trim();if(email.includes('@'))byId('recovery-email').value=email;
+  byId('recovery-email').focus();
+}
+byId('forgot-password').onclick=()=>{if(busy||recoveryBusy||forceContracts)return;status.textContent='';recoveryRequestView();};
+byId('recovery-back').onclick=()=>{
+  if(recoveryBusy)return;
+  recoveryForget();recoveryView('');status.textContent='';form.elements.identifier.focus();
+};
+async function startRecovery(){
+  if(!recoveryArrival)return;
+  recoveryView('loading');recoveryLock(true);status.textContent='Verificando o link de recuperação.';
+  try{
+    if(!recoveryNative?.access_token||!recoveryNative?.refresh_token)throw Error('invalid');
+    const account=await recoveryAuth('user','GET',undefined,recoveryNative.access_token);
+    if(typeof account.id!=='string'||!account.email)throw Error('invalid');
+    const list=await pricing('factors',{},recoveryNative);
+    if(!Array.isArray(list.totp))throw Error('invalid');
+    recoveryFactors=list.totp.filter(f=>f.status==='verified');
+    if(Array.isArray(account.factors)&&account.factors.some(f=>f.status==='verified'&&!recoveryFactors.some(t=>t.id===f.id)))throw Error('unsupported');
+    const select=byId('recovery-factor');select.replaceChildren();
+    recoveryFactors.forEach((f,i)=>{const option=document.createElement('option');option.value=f.id;option.textContent=f.friendly_name||('Autenticador '+(i+1));select.append(option);});
+    byId('recovery-email').value=account.email;form.elements.identifier.value=account.email;
+    recoveryView('reset');status.textContent='';byId('recovery-password').focus();
+  }catch{
+    recoveryRequestView();status.textContent='Link inválido, expirado ou não confirmado. Solicite um novo link ou contate o administrador.';
+  }finally{recoveryLock(false);}
+}
+recoveryForm.onsubmit=async event=>{
+  event.preventDefault();if(recoveryBusy)return;
+  if(recoveryMode==='request'){
+    recoveryLock(true);status.textContent='';
+    try{
+      await recoveryAuth('recover?redirect_to='+encodeURIComponent(recoveryRedirect),'POST',{email:byId('recovery-email').value.trim()});
+      status.textContent='Se o e-mail estiver cadastrado, você receberá um link para recuperar a senha. Confira também o spam.';
+    }catch(e){status.textContent=e.httpStatus===429?'Limite de solicitações atingido. Aguarde antes de tentar novamente.':'Não foi possível enviar o link agora. Tente novamente mais tarde.';}
+    finally{recoveryLock(false);}
+    return;
+  }
+  if(recoveryMode!=='reset'||!recoveryNative)return;
+  const password=byId('recovery-password').value;
+  if(password.length<12||new TextEncoder().encode(password).length>72){status.textContent='Use pelo menos 12 caracteres e no máximo 72 bytes.';return;}
+  if(password!==byId('recovery-confirm').value){status.textContent='As senhas não coincidem.';return;}
+  recoveryLock(true);status.textContent='Verificando e salvando a nova senha.';
+  let verified=false;
+  try{
+    if(recoveryFactors.length){
+      const factor_id=byId('recovery-factor').value,code=byId('recovery-code').value;
+      if(!recoveryFactors.some(f=>f.id===factor_id)||!/^\d{6}$/.test(code))throw Error('mfa');
+      const v=await pricing('verify',{factor_id,code},recoveryNative);
+      if(!v.verified||!v.session?.access_token||!v.session?.refresh_token)throw Error('mfa');
+      recoveryNative=v.session;
+    }
+    verified=true;
+    await recoveryAuth('user','PUT',{password},recoveryNative.access_token);
+    // End the temporary recovery session; do not exchange it for a portal token.
+    try{await recoveryAuth('logout?scope=local','POST',undefined,recoveryNative.access_token);}catch{}
+    try{localStorage.removeItem(storageKey);}catch{}
+    recoveryForget();recoveryView('');status.textContent='Senha atualizada. Entre novamente com sua nova senha e o Google Authenticator.';
+    form.elements.password.focus();
+  }catch(e){
+    if(e.httpStatus===401||e.code==='session_not_found'||e.code==='reauthentication_needed'){
+      recoveryRequestView();status.textContent='A sessão de recuperação não está mais válida ou exige nova confirmação. Solicite um novo link.';
+    }else{
+      status.textContent=verified?'Não foi possível salvar a senha. Confira os requisitos ou solicite um novo link.':'Código do autenticador inválido ou não confirmado. Tente novamente.';
+    }
+  }finally{
+    byId('recovery-password').value='';byId('recovery-confirm').value='';byId('recovery-code').value='';recoveryLock(false);
+  }
+};
+startRecovery();
+
+(async()=>{if(recoveryArrival||forceContracts||deviceMode||biometricMode||totpMode||new URLSearchParams(location.search).get('reconnect')==='1')return;const token=localStorage.getItem(storageKey);if(!token)return;try{const response=await call('portal-v7','validate',{},token);if(recoveryMode||localStorage.getItem(storageKey)!==token)return;if(response.ok)showSession(true);else if(response.status===401)forget(token);else throw Error();}catch{status.textContent='Não foi possível verificar a sessão. Atualize para tentar novamente.';}})();
 </script></html>
