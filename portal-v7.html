@@ -134,7 +134,9 @@ function showInvitePreview(){
  document.body.append(panel);
  if(guestName){
   const greeting=panel.querySelector('.mn-invite-greeting');
-  greeting.textContent='Olá, '+guestName;
+  const name=document.createElement('strong');
+  name.textContent=guestName;
+  greeting.append('Olá, ',name);
   greeting.hidden=false;
  }
  const form=panel.querySelector('form');
