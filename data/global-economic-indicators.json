@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02T17:44:31.336416+00:00",
+  "checked_at": "2026-12-03T21:44:05.630714+00:00",
   "series": {
     "rate_BR": {
       "label": "Taxa básica · Brasil",
@@ -9,10 +9,6 @@
       "unit": "% a.a.",
       "frequency": "mensal",
       "history": [
-        {
-          "date": "2024-11",
-          "value": 11.25
-        },
         {
           "date": "2024-12",
           "value": 12.25
@@ -104,6 +100,10 @@
         {
           "date": "2026-10",
           "value": 13.75
+        },
+        {
+          "date": "2026-11",
+          "value": 13.75
         }
       ],
       "note": "Taxa no encerramento do mês; rótulo traduzido pela Mundo Novo, não tradução oficial do BIS."
@@ -115,10 +115,6 @@
       "unit": "% a.a.",
       "frequency": "mensal",
       "history": [
-        {
-          "date": "2024-11",
-          "value": 4.625
-        },
         {
           "date": "2024-12",
           "value": 4.375
@@ -210,6 +206,10 @@
         {
           "date": "2026-10",
           "value": 3.875
+        },
+        {
+          "date": "2026-11",
+          "value": 3.875
         }
       ],
       "note": "Taxa no encerramento do mês; rótulo traduzido pela Mundo Novo, não tradução oficial do BIS."
@@ -221,10 +221,6 @@
       "unit": "% a.a.",
       "frequency": "mensal",
       "history": [
-        {
-          "date": "2024-11",
-          "value": 3.25
-        },
         {
           "date": "2024-12",
           "value": 3.0
@@ -315,6 +311,10 @@
         },
         {
           "date": "2026-10",
+          "value": 2.5
+        },
+        {
+          "date": "2026-11",
           "value": 2.5
         }
       ],
@@ -328,10 +328,6 @@
       "frequency": "mensal",
       "history": [
         {
-          "date": "2024-11",
-          "value": 3.1
-        },
-        {
           "date": "2024-12",
           "value": 3.1
         },
@@ -421,6 +417,10 @@
         },
         {
           "date": "2026-10",
+          "value": 3.0
+        },
+        {
+          "date": "2026-11",
           "value": 3.0
         }
       ],
@@ -434,10 +434,6 @@
       "frequency": "mensal",
       "history": [
         {
-          "date": "2024-11",
-          "value": 3.0
-        },
-        {
           "date": "2024-12",
           "value": 3.0
         },
@@ -528,6 +524,10 @@
         {
           "date": "2026-10",
           "value": 2.75
+        },
+        {
+          "date": "2026-11",
+          "value": 2.75
         }
       ],
       "note": "Taxa no encerramento do mês; rótulo traduzido pela Mundo Novo, não tradução oficial do BIS."
@@ -539,10 +539,6 @@
       "unit": "% a.a.",
       "frequency": "mensal",
       "history": [
-        {
-          "date": "2024-11",
-          "value": 6.0
-        },
         {
           "date": "2024-12",
           "value": 6.0
@@ -634,6 +630,10 @@
         {
           "date": "2026-10",
           "value": 5.75
+        },
+        {
+          "date": "2026-11",
+          "value": 6.0
         }
       ],
       "note": "Taxa no encerramento do mês; rótulo traduzido pela Mundo Novo, não tradução oficial do BIS."
@@ -752,10 +752,6 @@
       "frequency": "mensal",
       "history": [
         {
-          "date": "2024-11",
-          "value": 0.25
-        },
-        {
           "date": "2024-12",
           "value": 0.25
         },
@@ -845,6 +841,10 @@
         },
         {
           "date": "2026-10",
+          "value": 1.25
+        },
+        {
+          "date": "2026-11",
           "value": 1.25
         }
       ],
@@ -858,10 +858,6 @@
       "frequency": "mensal",
       "history": [
         {
-          "date": "2024-11",
-          "value": 4.75
-        },
-        {
           "date": "2024-12",
           "value": 4.75
         },
@@ -952,6 +948,10 @@
         {
           "date": "2026-10",
           "value": 3.75
+        },
+        {
+          "date": "2026-11",
+          "value": 4.0
         }
       ],
       "note": "Taxa no encerramento do mês; rótulo traduzido pela Mundo Novo, não tradução oficial do BIS."
@@ -5009,8 +5009,8 @@
       "series": 9
     },
     "OCDE": {
-      "state": "ok",
-      "series": 26
+      "state": "error",
+      "detail": "The read operation timed out"
     },
     "WB PIB": {
       "state": "ok",
