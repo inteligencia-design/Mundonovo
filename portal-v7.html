@@ -288,6 +288,7 @@ function showUserPreview(){
  const displayName=main.querySelector('[name="displayName"]');
  function previewUrl(){
   const url=new URL(route('users'),location.href);
+  url.searchParams.set('v','convite-demo-20261203');
   url.searchParams.set('preview','invite');
   const name=displayName.value.trim();
   if(name)url.searchParams.set('nome',name);
@@ -460,6 +461,8 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
   showInvitePreview(true,recovery);
   return;
  }
+ // Somente a demonstração de convite pode abrir sem uma sessão.
+ if(screen==='users'&&q.get('preview')==='invite'){showInvitePreview();return}
  if(!token){login();return}
  const returning=sessionStorage.getItem('mn.v7.return');sessionStorage.removeItem('mn.v7.return');
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
@@ -478,7 +481,6 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
     return;
    }
    if(q.get('preview')==='reset')showInvitePreview(true);
-   else if(q.get('preview')==='invite')showInvitePreview();
    else showUserPreview();
    return;
   }
