@@ -215,12 +215,14 @@ function showUserPreview(){
     <a href="?page=users&amp;preview=reset">Visualizar tela de redefinição →</a>
     <p role="status" id="mn-password-result"></p>
    </form>
-   <section class="users-card">
+   <form class="users-card" id="mn-mfa-recovery">
     <h2>Google Authenticator</h2>
-    <button type="button" data-preview="Solicitação de recuperação do autenticador simulada.">Simular recuperação do autenticador</button>
-    <p>O portal utiliza Google Authenticator para a segunda etapa de login.</p>
+    <p>Use quando o titular perder o acesso ao autenticador. Os códigos antigos param de funcionar e o titular cadastra um novo autenticador no próximo login.</p>
+    <label>E-mail do usuário <input type="email" name="mfaEmail" required maxlength="254" placeholder="usuario@exemplo.com"></label>
+    <label class="mfa-confirm"><input type="checkbox" name="identityConfirmed" required> Confirmei a identidade do titular e autorizei a remoção dos autenticadores antigos.</label>
+    <button type="submit">Recuperar autenticador</button>
     <p role="status" id="mn-security-result"></p>
-   </section>
+   </form>
    </div>
   </section>
   <p class="users-credit"><a href="https://pixabay.com/photos/padlock-lock-security-protection-7471151/" target="_blank" rel="noopener noreferrer">Foto de Ray_Shrewsberry · Pixabay</a></p>`;
@@ -241,8 +243,9 @@ function showUserPreview(){
   #mn-user-settings label{display:flex;gap:8px;align-items:center}
   #mn-user-settings form>label,#mn-user-settings .users-identity label{align-items:stretch;flex-direction:column}
   #mn-user-settings .users-identity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
+  #mn-user-settings .mfa-confirm{display:flex;align-items:flex-start;flex-direction:row;margin:12px 0}
   #mn-user-settings .users-security{display:grid;gap:14px;align-content:start}
-  #mn-user-settings input:is([name=displayName],[name=inviteEmail],[name=invitePhone],[name=resetEmail],[name=resetLink]){padding:9px;color:#fff;background:#191919;border:1px solid #806a32;border-radius:5px;font:inherit}
+  #mn-user-settings input:is([name=displayName],[name=inviteEmail],[name=invitePhone],[name=resetEmail],[name=resetLink],[name=mfaEmail]){padding:9px;color:#fff;background:#191919;border:1px solid #806a32;border-radius:5px;font:inherit}
   #mn-user-settings fieldset{margin:16px 0;border:1px solid #594a2c;border-radius:8px}
   #mn-user-banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));grid-auto-rows:70px;gap:8px;max-height:148px;overflow-y:auto;scrollbar-color:#a38136 #151515;scrollbar-gutter:stable;padding-right:6px}
   #mn-user-banners .users-banner{box-sizing:border-box;min-width:0;border:1px solid #766036;border-radius:8px;padding:8px;background:linear-gradient(90deg,#080808dc,#08080870),var(--thumbnail) center/cover;font-size:12px;font-weight:750;line-height:1.2;cursor:pointer}
@@ -339,10 +342,25 @@ function showUserPreview(){
   }catch{resetResult.textContent='Não foi possível conectar ao portal.';}
   finally{button.disabled=false;}
  });
- main.querySelectorAll('[data-preview]').forEach(button=>{
-  button.addEventListener('click',()=>{
-   main.querySelector('#mn-security-result').textContent=button.dataset.preview;
-  });
+ const mfaForm=main.querySelector('#mn-mfa-recovery');
+ mfaForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=mfaForm.querySelector('button[type="submit"]');
+  const result=main.querySelector('#mn-security-result');
+  button.disabled=true;
+  result.textContent='Processando recuperação…';
+  try{
+   const response=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'mfa-recovery',email:mfaForm.elements.mfaEmail.value.trim(),identity_confirmed:mfaForm.elements.identityConfirmed.checked})});
+   if(response.ok){
+    const {removed}=await response.json();
+    result.textContent=removed?'Autenticador removido. Oriente o titular a entrar com a senha e cadastrar o novo QR Code.':'A conta já está sem autenticador. O titular pode cadastrá-lo no próximo login.';
+    mfaForm.reset();
+   }else{
+    const messages={403:'Apenas administradores podem recuperar o autenticador.',404:'Conta não elegível. Contas administrativas ou de direção precisam de recuperação pelo responsável técnico.',428:'Saia e entre novamente com Google Authenticator. A confirmação de administrador vale por 10 minutos.',429:'Muitas solicitações. Aguarde antes de tentar novamente.',502:'A recuperação pode ter sido parcial. Confira o estado antes de tentar novamente.'};
+    result.textContent=messages[response.status]||'Não foi possível recuperar o autenticador.';
+   }
+  }catch{result.textContent='Não foi possível confirmar a recuperação. Confira o estado antes de tentar novamente.';}
+  finally{button.disabled=false;}
  });
 }
 
