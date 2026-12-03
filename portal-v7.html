@@ -662,6 +662,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   doc.documentElement.style.setProperty('background','transparent','important');
   doc.body.style.setProperty('background','transparent','important');
  }
+ if(screen==='quotes'){
+  // O iframe cobre toda a tela, inclusive as margens laterais em zoom reduzido.
+  const earth=new URL('./assets/card11-earth.webp',publishedAssets).href;
+  doc.documentElement.style.setProperty('background',
+    'linear-gradient(#08080852,#08080852),url('+JSON.stringify(earth)+') center/cover fixed no-repeat #080808','important');
+  const wallpaper=doc.createElement('style');
+  wallpaper.textContent='@media screen { #executive-section-1, #verified-market-charts { background:transparent!important } }';
+  doc.head.append(wallpaper);
+ }
  if(screen==='stocks'){
  const dataLoader=doc.createElement('script');
  dataLoader.textContent="(function(){\nvar originalFetch=window.fetch.bind(window);\nvar names=['world-inflation.json','global-economic-indicators.json','market-news.json'];\nwindow.fetch=async function(input,options){\nvar address=typeof input==='string'?input:(input&&input.url)||String(input);\nvar parsed;try{parsed=new URL(address,document.baseURI);}catch(e){return originalFetch(input,options);}\nvar name=parsed.pathname.split('/').pop();\nif(names.indexOf(name)===-1||parsed.pathname.indexOf('/data/')===-1||(options&&options.method&&options.method.toUpperCase()!=='GET'))return originalFetch(input,options);\nvar roots=['https://inteligencia-design.github.io/Mundonovo/data/','https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/'];\nfor(var i=0;i<roots.length;i++){try{\nvar response=await originalFetch(roots[i]+name,{cache:'no-cache',credentials:'omit'});\nif(!response.ok)continue;\nvar data=await response.clone().json();\nif(!data||typeof data!=='object'||!Object.keys(data).length)continue;\nif(name==='market-news.json'&&(!Array.isArray(data.news)||!data.news.length))continue;\nif(name==='global-economic-indicators.json'&&(!data.series||!Object.keys(data.series).length))continue;\nreturn response;\n}catch(e){}}\nreturn originalFetch(input,options);\n};\n})();";
