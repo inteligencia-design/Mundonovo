@@ -225,6 +225,12 @@ function showUserPreview(){
    </form>
    </div>
   </section>
+  <footer class="users-footer">
+   <a class="users-card users-staging-card" href="https://inteligencia-design.github.io/mundonovo-v7-homologacao/portal-homologacao.html" target="_blank" rel="noopener noreferrer">
+    <strong>Central de Homologação</strong>
+    <span aria-hidden="true">ACESSAR ↗</span>
+   </a>
+  </footer>
   <p class="users-credit"><a href="https://pixabay.com/photos/padlock-lock-security-protection-7471151/" target="_blank" rel="noopener noreferrer">Foto de Ray_Shrewsberry · Pixabay</a></p>`;
  const css=document.createElement('style');
  css.textContent=`
@@ -256,6 +262,11 @@ function showUserPreview(){
   #mn-user-banners input:focus-visible,#mn-user-banners:focus-visible{outline:2px solid #e8c665;outline-offset:2px}
   #mn-user-settings button{cursor:pointer;margin:4px 0}
   #mn-user-settings [role=status]{color:#e8c665}
+  #mn-user-settings .users-footer{margin-top:14px}
+  #mn-user-settings .users-staging-card{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #a8863e;background:linear-gradient(115deg,#2e2414,#080808 72%);padding:16px 20px;color:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+  #mn-user-settings .users-staging-card span{color:#f1d07e;font-size:12px;font-weight:700}
+  #mn-user-settings .users-staging-card:hover,#mn-user-settings .users-staging-card:focus-visible{border-color:#d4af37;box-shadow:0 0 18px #d4af3738}
+  #mn-user-settings .users-staging-card:focus-visible{outline:2px solid #f1d07e;outline-offset:3px}
   #mn-user-settings .users-credit{font-size:12px}
   @media(max-width:720px){#mn-user-settings .users-grid{grid-template-columns:1fr}}
  `;
