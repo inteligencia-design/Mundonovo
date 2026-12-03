@@ -1086,6 +1086,12 @@ if(screen==='quotes'){
    panels.before(terminal);
    terminal.classList.add('mn-intelligence-history');
    history.classList.add('mn-visible-history');
+   const heading=doc.querySelector('#mn-tv > .mt-head :is(h2,h3,h4)');
+   const duplicate=history.querySelector('h2,h3,h4');
+   if(heading){
+    heading.textContent='EVOLUÇÃO HISTÓRICA';
+    duplicate?.remove();
+   }
    const layout=doc.createElement('style');
    layout.textContent='#mn-tv>.mt-four,#mn-tv>.mt-progress,#mn-tv>.mt-foot,#tg15.mn-intelligence-history>:not(.mn-visible-history){display:none!important} #tg15.mn-intelligence-history{display:block!important;width:100%;margin:8px 0}';
    doc.head.append(layout);
