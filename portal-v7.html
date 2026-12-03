@@ -1085,6 +1085,7 @@ if(screen==='quotes'){
    .replace('const n=a.length, mx=', 'caption.dataset.comparisonNote=""; comparisons.forEach(field=>{field.disabled=!!(def.tv&&def.id!=="usdbrl");for(const option of field.options)option.disabled=!!option.value&&(option.value===def.id||comparisons.some(other=>other!==field&&other.value===option.value));}); const n=a.length, mx=')
    .replace('chart.setOption({backgroundColor:', 'chart.setOption(comparisonOptions({backgroundColor:')
    .replace('itemStyle:{color:"#eee"}}]:[])]},true);','itemStyle:{color:"#eee"}}]:[])]},def,a,caption),true);')
+   .replace('load("data/brent-history.json","brent"', 'load("data/brent-open-history.json","brent"')
    .replace('+trendNote;', '+trendNote+caption.dataset.comparisonNote;');
   if(updated.includes('},def,a,caption),true);')&&updated.includes('comparisons.forEach'))script.textContent=updated;
  }
