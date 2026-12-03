@@ -184,7 +184,8 @@ function showUserPreview(){
  main.id='mn-user-settings';
  main.innerHTML=`
   <header class="users-hero">
-   <div><h1>Configuração de usuários</h1>
+   <img class="users-hero-logo" src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade" width="160" height="82">
+   <div class="users-hero-copy"><h1>Configuração de usuários</h1>
    <p>Ambiente de demonstração. Use dados fictícios.</p>
    <a href="portal-v7.html">← CENTRAL DE INTELIGÊNCIA</a></div>
   </header>
@@ -227,11 +228,13 @@ function showUserPreview(){
  css.textContent=`
   #mn-user-settings{width:min(1200px,calc(100% - 32px));margin:24px auto;box-sizing:border-box;color:#fff}
   #mn-user-settings .users-hero,#mn-user-settings .users-card{border:1px solid #594a2c;border-radius:16px;padding:clamp(16px,3vw,34px);background:#080808ec}
-  #mn-user-settings .users-hero{background:linear-gradient(90deg,#080808f2,#08080891 54%,#08080850),url('https://cdn.pixabay.com/photo/2022/09/21/20/27/padlock-7471151_640.jpg') center 53%/cover}
-  #mn-user-settings .users-hero{text-align:center}
-  #mn-user-settings .users-hero p{margin:6px 0 12px}
+  #mn-user-settings .users-hero{background:linear-gradient(90deg,#080808c9,#080808a0 45%,#08080825),url('https://cdn.pixabay.com/photo/2022/09/21/20/27/padlock-7471151_640.jpg') center 53%/cover}
+  #mn-user-settings .users-hero{display:flex;align-items:center;gap:clamp(10px,2vw,24px);text-align:left;padding:clamp(14px,2vw,24px)}
+  #mn-user-settings .users-hero-logo{box-sizing:border-box;width:clamp(78px,12vw,160px);height:auto;aspect-ratio:160/82;object-fit:contain;padding:5px;border-radius:9px;background:#fff;flex:none}
+  #mn-user-settings .users-hero-copy{min-width:0;border-left:1px solid #d4af378c;padding-left:clamp(10px,2vw,24px)}
+  #mn-user-settings .users-hero p{margin:3px 0 5px;color:#e1e1e1}
   #mn-user-settings .users-hero a{font-size:12px;font-weight:750}
-  #mn-user-settings h1{margin:0 0 6px;font-size:clamp(24px,4vw,40px)}
+  #mn-user-settings h1{margin:0;font-size:clamp(20px,3vw,36px);line-height:1.12}
   #mn-user-settings h2{margin-top:0;font-size:20px}
   #mn-user-settings a{color:#e8c665;background:transparent;border:0;padding:0}
   #mn-user-settings .users-grid{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-top:14px}
