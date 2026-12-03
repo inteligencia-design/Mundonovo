@@ -88,11 +88,13 @@ async function openPortalFullscreen(trigger){
  }catch{/* A área expandida continua disponível no navegador. */}
 }
 function showInvitePreview(){
+ const guestName=(q.get('nome')||'').trim().slice(0,80);
  document.documentElement.classList.add('mn-earth-wallpaper');
  notice.remove();
  const panel=document.createElement('main');
  panel.className='mn-invite-preview';
  panel.innerHTML=`
+  <p class="mn-invite-greeting" hidden></p>
   <h1>BEM-VINDO AO MERCADO GLOBAL</h1>
   <img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade" width="180" height="99">
   <p>Crie sua senha</p>
@@ -113,6 +115,7 @@ function showInvitePreview(){
  css.textContent=`
   .mn-invite-preview{box-sizing:border-box;width:min(520px,calc(100% - 32px));margin:auto;padding:clamp(20px,4vw,36px);border:1px solid #806a32;border-radius:20px;background:rgba(0,0,0,.6);text-align:center;text-shadow:0 1px 5px #000,0 0 10px #000;box-shadow:0 12px 48px #000a;animation:mn-invite-enter .55s ease-out;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
   .mn-invite-preview img{object-fit:contain;max-width:100%;padding:6px;background:#fff;border-radius:8px;box-shadow:0 4px 14px #0009,0 0 12px #d4af3740}
+  .mn-invite-preview .mn-invite-greeting{margin:0 0 10px;color:#f4d67c;font:400 clamp(12px,3vw,19px)/1.35 Michroma,Arial,sans-serif;overflow-wrap:anywhere}
   .mn-invite-preview h1{margin:0 0 16px;white-space:nowrap;font:700 clamp(9px,3vw,17px)/1.2 Michroma,Arial,sans-serif}
   @media(hover:hover){.mn-invite-preview:hover{transform:scale(1.04);border-color:#ffe18a;box-shadow:0 0 0 2px #f4c753,0 0 16px #ffc94eb3,0 0 36px #d4af3780,inset 0 0 14px #ffd96b59}}
   @media(hover:hover) and (min-width:540px) and (min-height:600px){.mn-invite-preview:hover{transform:scale(1.12)}}
@@ -129,6 +132,11 @@ function showInvitePreview(){
  `;
  document.head.append(css);
  document.body.append(panel);
+ if(guestName){
+  const greeting=panel.querySelector('.mn-invite-greeting');
+  greeting.textContent='Olá, '+guestName;
+  greeting.hidden=false;
+ }
  const form=panel.querySelector('form');
  form.addEventListener('submit',event=>{
   event.preventDefault();
@@ -155,6 +163,7 @@ function showUserPreview(){
     <fieldset><legend>Banners disponíveis</legend><div id="mn-user-banners" tabindex="0" role="region" aria-label="Seleção de banners"></div></fieldset>
     <button type="submit">Simular cadastro</button>
     <a class="users-invite-link" href="?page=users&amp;preview=invite">Visualizar tela de convite →</a>
+    <button type="button" class="users-copy-invite">Copiar link de demonstração</button>
     <p role="status" id="mn-user-result"></p>
    </form>
    <section class="users-card">
@@ -220,6 +229,26 @@ function showUserPreview(){
   label.append(checkbox,title);
   banners.append(label);
  }
+ const previewLink=main.querySelector('.users-invite-link');
+ const displayName=main.querySelector('[name="displayName"]');
+ function previewUrl(){
+  const url=new URL(route('users'),location.href);
+  url.searchParams.set('preview','invite');
+  const name=displayName.value.trim();
+  if(name)url.searchParams.set('nome',name);
+  return url.href;
+ }
+ displayName.addEventListener('input',()=>{previewLink.href=previewUrl();});
+ main.querySelector('.users-copy-invite').addEventListener('click',async()=>{
+  if(!displayName.reportValidity())return;
+  const result=main.querySelector('#mn-user-result');
+  try{
+   await navigator.clipboard.writeText(previewUrl());
+   result.textContent='Link de demonstração copiado.';
+  }catch{
+   result.textContent='Abra a prévia e copie o endereço da página.';
+  }
+ });
  main.querySelector('form').addEventListener('submit',event=>{
   event.preventDefault();
   const data=new FormData(event.currentTarget);
