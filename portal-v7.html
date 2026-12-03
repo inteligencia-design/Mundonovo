@@ -1086,6 +1086,8 @@ if(screen==='quotes'){
    .replace('chart.setOption({backgroundColor:', 'chart.setOption(comparisonOptions({backgroundColor:')
    .replace('itemStyle:{color:"#eee"}}]:[])]},true);','itemStyle:{color:"#eee"}}]:[])]},def,a,caption),true);')
    .replace('load("data/brent-history.json","brent"', 'load("data/brent-open-history.json","brent"')
+   .replace('state.series.soybr=[{date:"2026-11-26",value:144},{date:"2026-11-27",value:140}];draw();', 'load("data/soy-maringa-history.json","soybr",d=>d.history);')
+   .replace('DERAL · HISTÓRICO PARCIAL', 'DERAL/SEAB-PR · SIMA · REGIONAL MARINGÁ')
    .replace('+trendNote;', '+trendNote+caption.dataset.comparisonNote;');
   if(updated.includes('},def,a,caption),true);')&&updated.includes('comparisons.forEach'))script.textContent=updated;
  }
