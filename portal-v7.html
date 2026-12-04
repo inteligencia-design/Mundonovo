@@ -804,7 +804,8 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   'IFAD':snapshots['Petróleo Murban']
  };
  // Rótulos de exibição seguem as siglas ou a marca usadas pelo operador.
- const marketLabels={'ICE US':'IFUS','ICE Europe':'IFEU','A3':'A3 Mercados','NSE India':'NSE','BSE India':'BSE'};
+ const marketInitials={'ICE US':'IFUS','ICE Europe':'IFEU','ICE NGX':'NGX','NSE India':'NSE','BSE India':'BSE'};
+ const marketNames={'B3':'B3 – Brasil, Bolsa, Balcão','BMD':'Bursa Malaysia Derivatives','BSE India':'BSE Limited'};
  const liveMarkets={'CBOT':'Soja','BMD':'Óleo de palma bruto (CPO / FCPO)'};
  const marketReports={
   'NSE India':'https://www.nseindia.com/all-reports-derivatives#cr_derv_commodity_daily',
@@ -905,7 +906,15 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   }));
   setItems(marketTape,entries(exchanges).map(([name,note])=>{
    const [code]=name.split(' · ');
-   const item=card(marketLabels[code]||code,name+' · '+note);
+   const officialName=marketNames[code]||name.split(' · ')[1]||code;
+   const initials=marketInitials[code]||code;
+   const item=card(officialName,name+' · '+note);
+   const badge=node('span',initials,'mn-home-market-badge');
+   badge.setAttribute('aria-hidden','true');
+   if(initials.length>4)badge.classList.add('mn-home-market-badge-long');
+   const heading=item.querySelector('strong');
+   heading.classList.add('mn-home-market-heading');
+   heading.prepend(badge);
    const quote=sampledMarkets[code]||feedQuote(liveMarkets[code]);
    if(quote)addQuote(item,quote,true);
    else{
@@ -918,7 +927,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
      link.target='_blank';
      link.rel='noopener noreferrer';
      footer.append(link);
-    }else footer.textContent=name.slice(code.length+3)||code;
+    }else footer.textContent=note.split(' · ').slice(1).join(' · ');
     item.append(footer);
    }
    return item;
@@ -965,7 +974,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-siglas-oficiais-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-nomes-icones-bolsas-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1824,7 +1833,7 @@ if(screen==='home'){
     if(script.textContent.includes('mn-home-quotes')&&script.textContent.includes('refreshHome'))script.remove();
    }
    const quoteStyle=doc.createElement('style');
-   quoteStyle.textContent="#mn-home-quotes .mn-home-selected-track{animation-duration:105s}\n#mn-home-quotes .mn-home-market-window{background:#090a0a}\n#mn-home-quotes .mt-tv-quotes-group{align-items:stretch}\n#mn-home-quotes .mt-tv-quote{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,auto));align-content:center;gap:2px;min-height:56px;padding:4px 10px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote{min-width:122px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote strong{color:#b6ff00}\n#mn-home-quotes .mn-home-tape-value{display:flex;gap:5px;align-items:baseline;white-space:nowrap}\n#mn-home-quotes .mt-tv-quote small{color:#b8b8b8;font-weight:400}\n#mn-home-quotes .mt-tv-quote small a{color:inherit!important;font-weight:inherit;text-decoration:underline;text-underline-offset:2px}\n#mn-home-quotes .mt-footer-window:is(:hover,:focus-within) .mn-home-selected-track{animation-play-state:paused}\n@media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-footer-window{overflow-x:auto}}\n#mn-home-quotes .mn-home-trend{display:inline-block;white-space:nowrap;border-radius:4px;padding:1px 4px;font-size:.86em;font-weight:700}\n#mn-home-quotes .mn-home-trend.up{background:#90c33719;color:#b6ff59}\n#mn-home-quotes .mn-home-trend.down{background:#f45d5d20;color:#ff8787}\n#mn-home-quotes .mn-home-trend.flat{background:#ffffff10;color:#c8c8c8}\n#mn-home-quotes .mn-home-pinned-row{align-items:stretch}\n#mn-home-quotes .mn-home-pinned-quote{box-sizing:border-box;flex:0 0 clamp(162px,22vw,294px);min-width:0;border:1px solid #51452e;border-radius:7px;background:#080a0a;overflow:hidden}\n#mn-home-quotes .mn-home-pinned-quote tv-ticker-tape{width:100%;min-height:56px;height:100%}\n#mn-home-quotes .mn-home-pinned-fallback{display:flex;align-items:center;min-height:56px;padding:4px 8px;color:#b8b8b8!important;font-size:12px;text-decoration:underline}\n@media(max-width:600px){#mn-home-quotes .mn-home-pinned-quote{flex-basis:min(48%,188px)}}";
+   quoteStyle.textContent="#mn-home-quotes .mn-home-selected-track{animation-duration:105s}\n#mn-home-quotes .mn-home-market-window{background:#090a0a}\n#mn-home-quotes .mt-tv-quotes-group{align-items:stretch}\n#mn-home-quotes .mt-tv-quote{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,auto));align-content:center;gap:2px;min-height:56px;padding:4px 10px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote{min-width:122px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote strong{color:#b6ff00}\n#mn-home-quotes .mn-home-tape-value{display:flex;gap:5px;align-items:baseline;white-space:nowrap}\n#mn-home-quotes .mt-tv-quote small{color:#b8b8b8;font-weight:400}\n#mn-home-quotes .mt-tv-quote small a{color:inherit!important;font-weight:inherit;text-decoration:underline;text-underline-offset:2px}\n#mn-home-quotes .mt-footer-window:is(:hover,:focus-within) .mn-home-selected-track{animation-play-state:paused}\n@media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-footer-window{overflow-x:auto}}\n#mn-home-quotes .mn-home-trend{display:inline-block;white-space:nowrap;border-radius:4px;padding:1px 4px;font-size:.86em;font-weight:700}\n#mn-home-quotes .mn-home-trend.up{background:#90c33719;color:#b6ff59}\n#mn-home-quotes .mn-home-trend.down{background:#f45d5d20;color:#ff8787}\n#mn-home-quotes .mn-home-trend.flat{background:#ffffff10;color:#c8c8c8}\n#mn-home-quotes .mn-home-pinned-row{align-items:stretch}\n#mn-home-quotes .mn-home-pinned-quote{box-sizing:border-box;flex:0 0 clamp(162px,22vw,294px);min-width:0;border:1px solid #51452e;border-radius:7px;background:#080a0a;overflow:hidden}\n#mn-home-quotes .mn-home-pinned-quote tv-ticker-tape{width:100%;min-height:56px;height:100%}\n#mn-home-quotes .mn-home-pinned-fallback{display:flex;align-items:center;min-height:56px;padding:4px 8px;color:#b8b8b8!important;font-size:12px;text-decoration:underline}\n@media(max-width:600px){#mn-home-quotes .mn-home-pinned-quote{flex-basis:min(48%,188px)}}\n#mn-home-quotes .mn-home-market-heading{display:flex;align-items:center;gap:7px}\n#mn-home-quotes .mn-home-market-badge{display:inline-grid;place-items:center;box-sizing:border-box;flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid #475d86;background:#172746;color:#f1f5ff;font:750 9px/1 system-ui,sans-serif;letter-spacing:-.035em}\n#mn-home-quotes .mn-home-market-badge-long{font-size:7.5px;letter-spacing:-.055em}";
    doc.head.append(quoteStyle);
    const quoteScript=doc.createElement('script');
    quoteScript.textContent='('+mountHomeMarketTapes.toString()+')('+JSON.stringify(overviewCatalogHtml)+','+JSON.stringify(publishedAssets)+');';
