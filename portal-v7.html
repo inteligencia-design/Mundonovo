@@ -974,7 +974,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-nomes-icones-bolsas-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-dados-corrigidos-20261204':!page||page==='home'?'home-nomes-icones-bolsas-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1240,8 +1240,30 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  }
  if(screen==='stocks'){
  const dataLoader=doc.createElement('script');
- dataLoader.textContent="(function(){\nvar originalFetch=window.fetch.bind(window);\nvar names=['world-inflation.json','global-economic-indicators.json','market-news.json','market-movers.json'];\nwindow.fetch=async function(input,options){\nvar address=typeof input==='string'?input:(input&&input.url)||String(input);\nvar parsed;try{parsed=new URL(address,document.baseURI);}catch(e){return originalFetch(input,options);}\nvar name=parsed.pathname.split('/').pop();\nif(names.indexOf(name)===-1||parsed.pathname.indexOf('/data/')===-1||(options&&options.method&&options.method.toUpperCase()!=='GET'))return originalFetch(input,options);\nvar roots=['https://inteligencia-design.github.io/Mundonovo/data/','https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/'];\nfor(var i=0;i<roots.length;i++){try{\nvar response=await originalFetch(roots[i]+name,{cache:'no-cache',credentials:'omit'});\nif(!response.ok)continue;\nvar data=await response.clone().json();\nif(!data||typeof data!=='object'||!Object.keys(data).length)continue;\nif(name==='market-news.json'&&(!Array.isArray(data.news)||!data.news.length))continue;\nif(name==='market-movers.json'&&(!Number.isFinite(Date.parse(data.updated_at))||!['commodity-down','commodity-up','general-down','general-up'].every(group=>Array.isArray(data[group]))||!['commodity-down','commodity-up','general-down','general-up'].some(group=>data[group].length)))continue;\nif(name==='global-economic-indicators.json'&&(!data.series||!Object.keys(data.series).length))continue;\nreturn response;\n}catch(e){}}\nreturn originalFetch(input,options);\n};\n})();";
+ const dataRoots=[new URL('data/',publishedAssets).href,'https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/'];
+ dataLoader.textContent='window.mnFetchOverviewData=('+async function(name,roots){
+  const valid={
+   'market-news.json':data=>Array.isArray(data?.news)&&data.news.length>0,
+   'global-economic-indicators.json':data=>Object.keys(data?.series||{}).length>0,
+   'world-inflation.json':data=>Object.values(data||{}).some(series=>series?.history?.length)
+  };
+  if(!Object.hasOwn(valid,name))throw Error('Fonte do Overview desconhecida');
+  for(const root of roots){
+   try{
+    const response=await parent.fetch(new URL(name,root),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6500)});
+    if(response.ok&&valid[name](await response.clone().json()))return response;
+   }catch{}
+  }
+  throw Error('Dados indisponíveis: '+name);
+ }.toString()+').bind(null);';
+ dataLoader.textContent+='const mnOverviewSources='+JSON.stringify(dataRoots)+';';
  doc.head.insertBefore(dataLoader,baseTag.nextSibling);
+ for(const script of doc.querySelectorAll('script:not([src])')){
+  script.textContent=script.textContent.replace(
+   /\b(fetch|get)\(\s*(['"])(?:\.\/)?data\/(market-news|world-inflation|global-economic-indicators)\.json\2(?:\s*,\s*\{[^{}]*\})?\s*\)/g,
+   (_,method,quote,name)=>'mnFetchOverviewData('+JSON.stringify(name+'.json')+',mnOverviewSources)'+(method==='get'?'.then(response=>response.json())':'')
+  );
+ }
  }
  if(screen==='stocks'){
  const photoLoader=doc.createElement('script');
