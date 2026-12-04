@@ -1951,6 +1951,7 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
   const sound=document.createElement('button');sound.type='button';sound.textContent='Ativar som';sound.hidden=true;
   const source='https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/cnn-money-live.json';
   const channelId='UCqfm5IQhpMlfeAWMmVL_uNg',channelMode='@channel';
+  const featuredVideoId='yEGv9xsNx0Q';
   let player=null,playerFrame=null,apiPromise=null,opened=false,epoch=0,querying=false,videoId='',timer=null,stalledAt=0,nextRetry=0,muted=true,paused=false;
   const rejected=new Set();
   const fallback=document.createElement('aside');
@@ -1998,7 +1999,7 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
    player=new YT.Player(el,{events:{
     onReady:function(e){if(!isCurrent())return;try{if(muted)e.target.mute();else e.target.unMute();sound.hidden=false;e.target.playVideo();}catch(err){}},
     onStateChange:function(e){if(!isCurrent())return;
-     if(e.data===1){stalledAt=0;paused=false;status.textContent=unverified?'CNN Money — vídeo recente; ao vivo não confirmado':'CNN Money ao vivo';}
+     if(e.data===1){stalledAt=0;paused=false;status.textContent=unverified?'CNN Money — vídeo do canal oficial':'CNN Money ao vivo';}
      else if(e.data===2){paused=true;stalledAt=0;status.textContent='CNN Money pausada';}
      else if(e.data===3){if(!stalledAt)stalledAt=Date.now();status.textContent='Carregando transmissão…';}
      else if(e.data===0){if(id!==channelMode)rejected.add(id);stopPlayer();nextRetry=Date.now()+5000;showFallback('Transmissão encerrada. Buscando outra live…');setTimeout(refreshLive,5500);}
@@ -2028,9 +2029,10 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
    }finally{querying=false;}
    if(!opened||run!==epoch||Date.now()<nextRetry)return;
    const stalled=stalledAt&&Date.now()-stalledAt>45000&&!paused;
-   if(player&&!stalled&&(videoId===channelMode||ids.includes(videoId)||!ids.length))return;
-   const id=ids[0]||channelMode;
-   await playLive(id,run,id!==channelMode&&unverified);
+   const featured=rejected.has(featuredVideoId)?'':featuredVideoId;
+   const id=ids[0]||featured||channelMode;
+   if(player&&!stalled&&(videoId===id||ids.includes(videoId)))return;
+   await playLive(id,run,id===featuredVideoId||(id!==channelMode&&unverified));
   }
   function setOpen(on){
    opened=on;epoch++;toggle.setAttribute('aria-expanded',String(on));toggle.textContent=on?'CNN Money | fechar player':'CNN Money | abrir player';retry.hidden=!on;
