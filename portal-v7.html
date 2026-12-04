@@ -747,7 +747,7 @@ function mountOverviewMarketPanel(dataRoot) {
  },{rootMargin:'300px'});
  observer.observe(panel);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-graficos-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1285,6 +1285,24 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  const marketPanel=doc.createElement('template');
  marketPanel.innerHTML="\u003csection id=\"mn-market-panel\" aria-labelledby=\"mn-market-title\">\n\u003cdiv class=\"mn-market-heading\">\u003ch2 id=\"mn-market-title\">Painel de commodities\u003c/h2>\u003ca data-market=\"external\" href=\"https://www.tradingview.com/\" target=\"_blank\" rel=\"noopener noreferrer\" hidden>Abrir no TradingView\u003c/a>\u003c/div>\n\u003cdiv class=\"mn-market-presets\" aria-label=\"Atalhos de ativos\">\n\u003cbutton type=\"button\" data-contract=\"Óleo de palma bruto (CPO / FCPO)\" aria-pressed=\"false\">Palma · FCPO\u003c/button>\u003cbutton type=\"button\" data-contract=\"Soja\" aria-pressed=\"false\">Soja\u003c/button>\u003cbutton type=\"button\" data-contract=\"Farelo de soja\" aria-pressed=\"false\">Farelo\u003c/button>\u003cbutton type=\"button\" data-contract=\"Óleo de soja\" aria-pressed=\"false\">Óleo de soja\u003c/button>\u003cbutton type=\"button\" data-contract=\"Petróleo Brent\" aria-pressed=\"false\">Brent\u003c/button>\u003cbutton type=\"button\" data-contract=\"Petróleo WTI\" aria-pressed=\"false\">WTI\u003c/button>\n\u003c/div>\n\u003cdiv class=\"mn-market-selects\">\n\u003clabel>Bolsa\u003cselect data-market=\"exchange\">\u003coption value=\"\">Todas as bolsas\u003c/option>\u003c/select>\u003c/label>\u003clabel>Ativo\u003cselect data-market=\"asset\">\u003c/select>\u003c/label>\u003clabel>Gráfico\u003cselect data-market=\"view\">\u003c/select>\u003c/label>\n\u003clabel>Intervalo\u003cselect data-market=\"interval\">\u003coption value=\"D\">Diário\u003c/option>\u003coption value=\"W\">Semanal\u003c/option>\u003coption value=\"M\">Mensal\u003c/option>\u003c/select>\u003c/label>\n\u003clabel>Período\u003cselect data-market=\"range\">\u003coption value=\"30\">30 dias\u003c/option>\u003coption value=\"90\" selected>90 dias\u003c/option>\u003coption value=\"180\">180 dias\u003c/option>\u003c/select>\u003c/label>\n\u003c/div>\n\u003cdiv class=\"mn-market-instrument\">\u003cstrong data-market=\"instrument\">\u003c/strong>\u003cspan data-market=\"reference\">\u003c/span>\u003c/div>\n\u003cdiv data-market=\"stage\" class=\"mn-market-stage\">\u003c/div>\u003cp data-market=\"status\" role=\"status\">\u003c/p>\n\u003c/section>";
  marketPanel.content.firstElementChild.append(catalogMarkup.content);
+ // O painel de commodities substitui as grades antigas nesta página.
+ const legacyNote=doc.querySelector('.market-note');
+ const legacyGrid=legacyNote?.previousElementSibling;
+ const legacyHistory=doc.getElementById('mn-history-controls');
+ const legacyMovers=doc.getElementById('mn-movers');
+ if(legacyGrid?.matches('main')&&legacyGrid.querySelector('article')){
+  legacyGrid.remove();
+  legacyNote.remove();
+ }else if(legacyHistory){
+  const marketGrid=[...doc.querySelectorAll('main')].find(grid=>grid.querySelector('article tv-ticker-tape'));
+  marketGrid?.remove();
+ }
+ legacyHistory?.remove();
+ legacyMovers?.remove();
+ for(const script of doc.querySelectorAll('script:not([src])')){
+  if((script.textContent.includes('market-movers.json')&&script.textContent.includes('commodity-down'))||
+     (script.textContent.includes('mn-history-period')&&script.textContent.includes('mn-movers')))script.remove();
+ }
  const newsAnchor=doc.querySelector('#mn-news');
  const marketScreen=doc.getElementById('market-screen');
  if(newsAnchor)newsAnchor.after(marketPanel.content);
