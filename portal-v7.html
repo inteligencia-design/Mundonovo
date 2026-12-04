@@ -567,7 +567,7 @@ async function offerContractsLogin(){
    }
  };
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-banner-hd-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-paineis-fixos-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1055,7 +1055,39 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  for(const script of doc.querySelectorAll('script[src*="embed-widget-ticker"],script[src*="embed-widget-single-quote"]')){
  try{const config=JSON.parse(script.textContent);config.isTransparent=true;config.colorTheme='dark';script.textContent=JSON.stringify(config);const host=script.parentElement;if(host){host.style.setProperty('background','#000','important');host.style.setProperty('background-image','none','important');}}catch(e){}
  }
- const blackStyle=doc.createElement('style');blackStyle.textContent='.mn-value-black{background:#000!important}';doc.head.append(blackStyle);
+ const stocksStyle=doc.createElement('style');
+ stocksStyle.textContent=`
+  .mn-value-black {background:#000!important}
+  #mn-tapes #mt-inflation, #mn-economic .econ-track {
+   display:block; width:100%; animation:none!important; transform:none!important;
+  }
+  #mn-tapes #mt-inflation > .mt-group, #mn-economic .econ-track > ul {
+   display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,126px),1fr));
+   gap:5px; padding:0;
+  }
+  #mn-tapes #mt-inflation > .mt-group {grid-template-columns:repeat(auto-fill,minmax(min(100%,106px),1fr));}
+  #mn-tapes #mt-inflation > [aria-hidden="true"], #mn-economic .econ-track > [aria-hidden="true"] {
+   display:none!important;
+  }
+  #mn-tapes #mt-inflation .mt-card, #mn-economic .econ-track li {
+   width:auto; min-width:0; min-height:54px; height:auto; padding:4px 6px;
+  }
+  #mn-economic .econ-track li {grid-template-rows:auto auto auto;}
+  #mn-economic .econ-track li b {white-space:normal; overflow-wrap:anywhere;}
+  #mn-tapes #mt-inflation .mt-spark {width:32%;}
+  #mn-economic .econ-track .econ-plot {width:28%; top:auto; bottom:5px; height:17px;}
+  #mn-economic .econ-track li:has(.econ-plot) small {padding-inline-end:32%;}
+  @media (max-width:650px) {
+   #mn-tapes .mt-band:has(#mt-inflation), #mn-economic .econ-band:has(.econ-track) {
+    grid-template-columns:minmax(0,1fr); row-gap:4px;
+   }
+   #mn-tapes .mt-band:has(#mt-inflation) > .mt-window {grid-column:1;}
+   #mn-tapes #mt-label-inflation, #mn-economic #economic-title {
+    border-right:0; border-bottom:1px solid #66532a;
+   }
+  }
+ `;
+ doc.head.append(stocksStyle);
  }
   if(screen==='home'){
   const homeStyle=doc.createElement('style');
