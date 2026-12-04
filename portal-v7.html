@@ -1951,6 +1951,8 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
   const sound=document.createElement('button');sound.type='button';sound.textContent='Ativar som';sound.hidden=true;
   const source='https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/cnn-money-live.json';
   const channelId='UCqfm5IQhpMlfeAWMmVL_uNg',channelMode='@channel';
+  const testVideo='mRzFWDU7xTw';
+  const directTest=new URLSearchParams(location.search).get('cnn_test')===testVideo;
   let player=null,playerFrame=null,apiPromise=null,opened=false,epoch=0,querying=false,videoId='',timer=null,stalledAt=0,nextRetry=0,muted=true,paused=false;
   const rejected=new Set();
   const fallback=document.createElement('aside');
@@ -1960,6 +1962,10 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
   const fallbackMessage=document.createElement('p');
   const fallbackLink=official.cloneNode(true);
   fallbackLink.textContent='Abrir transmissão oficial';
+  if(directTest){
+   fallbackLink.href='https://www.youtube.com/watch?v='+testVideo;
+   fallbackLink.textContent='Abrir este vídeo no YouTube';
+  }
   fallback.append(fallbackMessage,fallbackLink);
   function showFallback(message){
    status.textContent=message;
@@ -1998,12 +2004,12 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
    player=new YT.Player(el,{events:{
     onReady:function(e){if(!isCurrent())return;try{if(muted)e.target.mute();else e.target.unMute();sound.hidden=false;e.target.playVideo();}catch(err){}},
     onStateChange:function(e){if(!isCurrent())return;
-     if(e.data===1){stalledAt=0;paused=false;status.textContent='CNN Money ao vivo';}
+     if(e.data===1){stalledAt=0;paused=false;status.textContent=directTest?'Teste direto — vídeo em reprodução':'CNN Money ao vivo';}
      else if(e.data===2){paused=true;stalledAt=0;status.textContent='CNN Money pausada';}
      else if(e.data===3){if(!stalledAt)stalledAt=Date.now();status.textContent='Carregando transmissão…';}
-     else if(e.data===0){if(id!==channelMode)rejected.add(id);stopPlayer();nextRetry=Date.now()+5000;showFallback('Transmissão encerrada. Buscando outra live…');setTimeout(refreshLive,5500);}
+     else if(e.data===0){if(directTest){rejected.add(id);stopPlayer();showFallback('O vídeo do teste terminou.');return;}if(id!==channelMode)rejected.add(id);stopPlayer();nextRetry=Date.now()+5000;showFallback('Transmissão encerrada. Buscando outra live…');setTimeout(refreshLive,5500);}
     },
-    onError:function(e){if(!isCurrent())return;if(id!==channelMode&&[2,100,101,150].includes(e.data))rejected.add(id);stopPlayer();nextRetry=Date.now()+(id===channelMode?90000:15000);showFallback('A transmissão está indisponível no player do portal.');},
+    onError:function(e){if(!isCurrent())return;if(id!==channelMode&&[2,100,101,150].includes(e.data))rejected.add(id);stopPlayer();nextRetry=Date.now()+(id===channelMode?90000:15000);if(directTest)rejected.add(id);showFallback(directTest?'O YouTube não reproduziu o vídeo no painel (erro '+e.data+').':'A transmissão está indisponível no player do portal.');},
     onAutoplayBlocked:function(){if(!isCurrent())return;stalledAt=0;paused=true;status.textContent='Pressione play no vídeo para iniciar a transmissão.';}
    }});
   }
@@ -2011,6 +2017,10 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
    if(!opened||querying)return;
    if(!navigator.onLine){status.textContent='Sem internet. Aguardando reconexão…';return;}
    if(Date.now()<nextRetry)return;
+   if(directTest){
+    if(!videoId&&!rejected.has(testVideo))await playLive(testVideo,epoch);
+    return;
+   }
    const run=epoch;querying=true;
    let ids=[];
    try{
