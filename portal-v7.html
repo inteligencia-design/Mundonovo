@@ -1835,6 +1835,15 @@ if(screen==='quotes'){
  const overviewImage='url("https://cdn.pixabay.com/photo/2017/03/19/21/24/singapore-2157636_1280.jpg")';
  const cardLighting='linear-gradient(90deg,rgba(8,8,8,.82) 0%,rgba(8,8,8,.66) 42%,rgba(8,8,8,.30) 74%,rgba(8,8,8,.17) 100%)';
  if(screen==='news'){
+  const transparentLabels=new Set(['oferta e demanda','notícias e acontecimentos']);
+  const newsLinks=doc.querySelectorAll('a, button, [role="tab"], [role="button"]');
+  for(const link of newsLinks){
+   const label=(link.textContent||'').replace(/\s+/g,' ').trim().toLocaleLowerCase('pt-BR');
+   if(transparentLabels.has(label))link.classList.add('mn-news-clear-tab');
+  }
+  const tabsStyle=doc.createElement('style');
+  tabsStyle.textContent='.mn-news-clear-tab{background:transparent!important}';
+  doc.head.append(tabsStyle);
   const hero=doc.querySelector(window.mnPortalBannerCopy.news[2]);
   hero?.style.setProperty('background',cardLighting+',url("'+newsBannerPhoto+'") center 47% / cover no-repeat #101416','important');
  }
