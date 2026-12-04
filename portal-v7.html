@@ -1951,7 +1951,6 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
   const sound=document.createElement('button');sound.type='button';sound.textContent='Ativar som';sound.hidden=true;
   const source='https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/cnn-money-live.json';
   const channelId='UCqfm5IQhpMlfeAWMmVL_uNg',channelMode='@channel';
-  const featuredVideoId='yEGv9xsNx0Q';
   let player=null,playerFrame=null,apiPromise=null,opened=false,epoch=0,querying=false,videoId='',timer=null,stalledAt=0,nextRetry=0,muted=true,paused=false;
   const rejected=new Set();
   const fallback=document.createElement('aside');
@@ -1985,7 +1984,7 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
    if(playerFrame)playerFrame.remove();
    player=null;playerFrame=null;videoId='';stalledAt=0;sound.hidden=true;paused=false;
   }
-  async function playLive(id,run,unverified=false){
+  async function playLive(id,run){
    stopPlayer();fallback.hidden=true;videoId=id;status.textContent='Conectando à CNN Money…';
    try{await loadYT();}catch(e){if(opened&&run===epoch){videoId='';nextRetry=Date.now()+30000;showFallback('Player indisponível. Tentaremos novamente em instantes.');}return;}
    if(!opened||run!==epoch||videoId!==id)return;
@@ -1999,7 +1998,7 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
    player=new YT.Player(el,{events:{
     onReady:function(e){if(!isCurrent())return;try{if(muted)e.target.mute();else e.target.unMute();sound.hidden=false;e.target.playVideo();}catch(err){}},
     onStateChange:function(e){if(!isCurrent())return;
-     if(e.data===1){stalledAt=0;paused=false;status.textContent=unverified?'CNN Money — vídeo do canal oficial':'CNN Money ao vivo';}
+     if(e.data===1){stalledAt=0;paused=false;status.textContent='CNN Money ao vivo';}
      else if(e.data===2){paused=true;stalledAt=0;status.textContent='CNN Money pausada';}
      else if(e.data===3){if(!stalledAt)stalledAt=Date.now();status.textContent='Carregando transmissão…';}
      else if(e.data===0){if(id!==channelMode)rejected.add(id);stopPlayer();nextRetry=Date.now()+5000;showFallback('Transmissão encerrada. Buscando outra live…');setTimeout(refreshLive,5500);}
@@ -2013,15 +2012,14 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
    if(!navigator.onLine){status.textContent='Sem internet. Aguardando reconexão…';return;}
    if(Date.now()<nextRetry)return;
    const run=epoch;querying=true;
-   let ids=[],unverified=false;
+   let ids=[];
    try{
     const response=await fetch(source+'?t='+Math.floor(Date.now()/30000),{cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
     if(response.ok){
      const data=await response.json();
      const age=Date.now()-Date.parse(data.checked_at);
-     if(data.channel===channelId&&Number.isFinite(age)&&age>=-300000&&age<=45*60000){
+     if(data.source==='youtube_api'&&data.channel===channelId&&Number.isFinite(age)&&age>=-300000&&age<=45*60000){
       ids=(Array.isArray(data.videos)?data.videos:[]).map(v=>v.id).filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)&&!rejected.has(id));
-      unverified=data.source==='atom_candidates';
      }
     }
    }catch(e){
@@ -2029,10 +2027,9 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
    }finally{querying=false;}
    if(!opened||run!==epoch||Date.now()<nextRetry)return;
    const stalled=stalledAt&&Date.now()-stalledAt>45000&&!paused;
-   const featured=rejected.has(featuredVideoId)?'':featuredVideoId;
-   const id=ids[0]||featured||channelMode;
+   const id=ids[0]||channelMode;
    if(player&&!stalled&&(videoId===id||ids.includes(videoId)))return;
-   await playLive(id,run,id===featuredVideoId||(id!==channelMode&&unverified));
+   await playLive(id,run);
   }
   function setOpen(on){
    opened=on;epoch++;toggle.setAttribute('aria-expanded',String(on));toggle.textContent=on?'CNN Money | fechar player':'CNN Money | abrir player';retry.hidden=!on;
