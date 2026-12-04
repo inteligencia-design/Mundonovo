@@ -803,6 +803,8 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   'INE':snapshots['Petróleo de Xangai'],
   'IFAD':snapshots['Petróleo Murban']
  };
+ // Rótulos de exibição seguem as siglas ou a marca usadas pelo operador.
+ const marketLabels={'ICE US':'IFUS','ICE Europe':'IFEU','A3':'A3 Mercados','NSE India':'NSE','BSE India':'BSE'};
  const liveMarkets={'CBOT':'Soja','BMD':'Óleo de palma bruto (CPO / FCPO)'};
  const marketReports={
   'NSE India':'https://www.nseindia.com/all-reports-derivatives#cr_derv_commodity_daily',
@@ -903,7 +905,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   }));
   setItems(marketTape,entries(exchanges).map(([name,note])=>{
    const [code]=name.split(' · ');
-   const item=card(code,name+' · '+note);
+   const item=card(marketLabels[code]||code,name+' · '+note);
    const quote=sampledMarkets[code]||feedQuote(liveMarkets[code]);
    if(quote)addQuote(item,quote,true);
    else{
@@ -963,7 +965,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-dolar-ibovespa-fixos-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-siglas-oficiais-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
