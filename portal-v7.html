@@ -2018,7 +2018,7 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
     if(response.ok){
      const data=await response.json();
      const age=Date.now()-Date.parse(data.checked_at);
-     if(data.source==='youtube_api'&&data.channel===channelId&&Number.isFinite(age)&&age>=-300000&&age<=45*60000){
+     if(['youtube_api','youtube_public_live'].includes(data.source)&&data.channel===channelId&&Number.isFinite(age)&&age>=-300000&&age<=45*60000){
       ids=(Array.isArray(data.videos)?data.videos:[]).map(v=>v.id).filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)&&!rejected.has(id));
      }
     }
