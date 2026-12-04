@@ -5,106 +5,110 @@
   "unit": "metric_tonne",
   "price_type": "official_settlement",
   "contract_policy": "highest_daily_volume",
-  "data_status": "93_sessions",
+  "data_status": "complete",
   "latest": {
-    "date": "2026-11-27",
-    "source_file": "derivative_trading_statistic_20261127.csv",
-    "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261127.csv",
+    "date": "2026-12-03",
+    "source_file": "derivative_trading_statistic_20261203.csv",
+    "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261203.csv",
     "selected": {
-      "date": "2026-11-27",
+      "date": "2026-12-03",
       "contract_month": "202702",
-      "settlement_myr_per_tonne": 4308,
-      "previous_myr_per_tonne": 4292,
-      "change_myr_per_tonne": 16,
-      "open_price": 4291,
-      "high_price": 4352,
-      "low_price": 4286,
-      "volume": 26823,
-      "open_interest": 65736
+      "settlement_myr_per_tonne": 4300.0,
+      "previous_myr_per_tonne": 4373.0,
+      "change_myr_per_tonne": -73.0,
+      "volume": 33038,
+      "open_interest": 64591.0,
+      "open_price": 4383.0,
+      "high_price": 4404.0,
+      "low_price": 4299.0
     },
-    "total_fcpo_volume": 83041,
-    "total_fcpo_open_interest": 332792
+    "total_fcpo_volume": 115875,
+    "contracts_count": 24,
+    "total_fcpo_open_interest": 340565
   },
   "last_three": [
     {
-      "date": "2026-11-25",
-      "source_file": "derivative_trading_statistic_20261125.csv",
-      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261125.csv",
+      "date": "2026-12-01",
+      "source_file": "derivative_trading_statistic_20261201.csv",
+      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261201.csv",
       "selected": {
-        "date": "2026-11-25",
+        "date": "2026-12-01",
         "contract_month": "202702",
-        "settlement_myr_per_tonne": 4229,
-        "previous_myr_per_tonne": 4240,
-        "change_myr_per_tonne": -11,
-        "open_price": 4223,
-        "high_price": 4285,
-        "low_price": 4167,
-        "volume": 36738,
-        "open_interest": 63945
+        "settlement_myr_per_tonne": 4241.0,
+        "previous_myr_per_tonne": 4264.0,
+        "change_myr_per_tonne": -23.0,
+        "volume": 28225,
+        "open_interest": 67652.0,
+        "open_price": 4257.0,
+        "high_price": 4265.0,
+        "low_price": 4216.0
       },
-      "total_fcpo_volume": 119585,
-      "total_fcpo_open_interest": 334109
+      "total_fcpo_volume": 81559,
+      "contracts_count": 24,
+      "total_fcpo_open_interest": 334069
     },
     {
-      "date": "2026-11-26",
-      "source_file": "derivative_trading_statistic_20261126.csv",
-      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261126.csv",
+      "date": "2026-12-02",
+      "source_file": "derivative_trading_statistic_20261202.csv",
+      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261202.csv",
       "selected": {
-        "date": "2026-11-26",
+        "date": "2026-12-02",
         "contract_month": "202702",
-        "settlement_myr_per_tonne": 4292,
-        "previous_myr_per_tonne": 4229,
-        "change_myr_per_tonne": 63,
-        "open_price": 4214,
-        "high_price": 4303,
-        "low_price": 4210,
-        "volume": 27561,
-        "open_interest": 64392
+        "settlement_myr_per_tonne": 4373.0,
+        "previous_myr_per_tonne": 4241.0,
+        "change_myr_per_tonne": 132.0,
+        "volume": 40507,
+        "open_interest": 67839.0,
+        "open_price": 4239.0,
+        "high_price": 4419.0,
+        "low_price": 4237.0
       },
-      "total_fcpo_volume": 87459,
-      "total_fcpo_open_interest": 332290
+      "total_fcpo_volume": 140866,
+      "contracts_count": 24,
+      "total_fcpo_open_interest": 341539
     },
     {
-      "date": "2026-11-27",
-      "source_file": "derivative_trading_statistic_20261127.csv",
-      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261127.csv",
+      "date": "2026-12-03",
+      "source_file": "derivative_trading_statistic_20261203.csv",
+      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261203.csv",
       "selected": {
-        "date": "2026-11-27",
+        "date": "2026-12-03",
         "contract_month": "202702",
-        "settlement_myr_per_tonne": 4308,
-        "previous_myr_per_tonne": 4292,
-        "change_myr_per_tonne": 16,
-        "open_price": 4291,
-        "high_price": 4352,
-        "low_price": 4286,
-        "volume": 26823,
-        "open_interest": 65736
+        "settlement_myr_per_tonne": 4300.0,
+        "previous_myr_per_tonne": 4373.0,
+        "change_myr_per_tonne": -73.0,
+        "volume": 33038,
+        "open_interest": 64591.0,
+        "open_price": 4383.0,
+        "high_price": 4404.0,
+        "low_price": 4299.0
       },
-      "total_fcpo_volume": 83041,
-      "total_fcpo_open_interest": 332792
+      "total_fcpo_volume": 115875,
+      "contracts_count": 24,
+      "total_fcpo_open_interest": 340565
     }
   ],
-  "three_day_average": 4276.333333333333,
+  "three_day_average": 4304.6667,
   "reference_30d": {
-    "target_date": "2026-10-28",
+    "target_date": "2026-11-03",
     "session": {
-      "date": "2026-10-28",
-      "source_file": "derivative_trading_statistic_20261028.csv",
-      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261028.csv",
+      "date": "2026-11-03",
+      "source_file": "derivative_trading_statistic_20261103.csv",
+      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261103.csv",
       "selected": {
-        "date": "2026-10-28",
+        "date": "2026-11-03",
         "contract_month": "202701",
-        "settlement_myr_per_tonne": 4685,
-        "previous_myr_per_tonne": 4701,
-        "change_myr_per_tonne": -16,
-        "open_price": 4698,
-        "high_price": 4738,
-        "low_price": 4681,
-        "volume": 24911,
-        "open_interest": 74560
+        "settlement_myr_per_tonne": 4551,
+        "previous_myr_per_tonne": 4649,
+        "change_myr_per_tonne": -98,
+        "open_price": 4644,
+        "high_price": 4656,
+        "low_price": 4543,
+        "volume": 31068,
+        "open_interest": 75728
       },
-      "total_fcpo_volume": 66192,
-      "total_fcpo_open_interest": 338941
+      "total_fcpo_volume": 88707,
+      "total_fcpo_open_interest": 337745
     }
   },
   "observations": [
@@ -1874,6 +1878,86 @@
       },
       "total_fcpo_volume": 83041,
       "total_fcpo_open_interest": 332792
+    },
+    {
+      "date": "2026-11-30",
+      "source_file": "derivative_trading_statistic_20261130.csv",
+      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261130.csv",
+      "selected": {
+        "date": "2026-11-30",
+        "contract_month": "202702",
+        "settlement_myr_per_tonne": 4264.0,
+        "previous_myr_per_tonne": 4308.0,
+        "change_myr_per_tonne": -44.0,
+        "volume": 17365,
+        "open_interest": 65682.0,
+        "open_price": 4326.0,
+        "high_price": 4335.0,
+        "low_price": 4260.0
+      },
+      "total_fcpo_volume": 53811,
+      "contracts_count": 24,
+      "total_fcpo_open_interest": 333189
+    },
+    {
+      "date": "2026-12-01",
+      "source_file": "derivative_trading_statistic_20261201.csv",
+      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261201.csv",
+      "selected": {
+        "date": "2026-12-01",
+        "contract_month": "202702",
+        "settlement_myr_per_tonne": 4241.0,
+        "previous_myr_per_tonne": 4264.0,
+        "change_myr_per_tonne": -23.0,
+        "volume": 28225,
+        "open_interest": 67652.0,
+        "open_price": 4257.0,
+        "high_price": 4265.0,
+        "low_price": 4216.0
+      },
+      "total_fcpo_volume": 81559,
+      "contracts_count": 24,
+      "total_fcpo_open_interest": 334069
+    },
+    {
+      "date": "2026-12-02",
+      "source_file": "derivative_trading_statistic_20261202.csv",
+      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261202.csv",
+      "selected": {
+        "date": "2026-12-02",
+        "contract_month": "202702",
+        "settlement_myr_per_tonne": 4373.0,
+        "previous_myr_per_tonne": 4241.0,
+        "change_myr_per_tonne": 132.0,
+        "volume": 40507,
+        "open_interest": 67839.0,
+        "open_price": 4239.0,
+        "high_price": 4419.0,
+        "low_price": 4237.0
+      },
+      "total_fcpo_volume": 140866,
+      "contracts_count": 24,
+      "total_fcpo_open_interest": 341539
+    },
+    {
+      "date": "2026-12-03",
+      "source_file": "derivative_trading_statistic_20261203.csv",
+      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261203.csv",
+      "selected": {
+        "date": "2026-12-03",
+        "contract_month": "202702",
+        "settlement_myr_per_tonne": 4300.0,
+        "previous_myr_per_tonne": 4373.0,
+        "change_myr_per_tonne": -73.0,
+        "volume": 33038,
+        "open_interest": 64591.0,
+        "open_price": 4383.0,
+        "high_price": 4404.0,
+        "low_price": 4299.0
+      },
+      "total_fcpo_volume": 115875,
+      "contracts_count": 24,
+      "total_fcpo_open_interest": 340565
     }
   ],
   "note": "Rolling most-liquid contract: changes of contract may affect comparisons. Offline import only."
