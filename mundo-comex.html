@@ -618,8 +618,9 @@ async function validatePortal(){
  try{
   const token=localStorage.getItem(sessionKey);
   if(!token){content.hidden=true;gate.hidden=false;gate.textContent='Sessão ausente.';login();return}
-  const r=await fetch('https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/portal-v7',{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'validate'})});
+  const r=await fetch('https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/portal-v7',{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'module-access',screen:'comex'})});
   if(r.status===401){if(localStorage.getItem(sessionKey)===token)localStorage.removeItem(sessionKey);content.hidden=true;gate.hidden=false;login();return}
+  if(r.status===403){content.hidden=true;gate.hidden=false;gate.textContent='Sua conta não tem acesso ao Mundo Comex.';return}
   if(r.status!==204||localStorage.getItem(sessionKey)!==token)throw Error('Sessão não validada');
   validatedToken=token;content.hidden=false;gate.hidden=true;
   if(!initialized){

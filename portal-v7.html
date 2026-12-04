@@ -87,7 +87,7 @@ async function openPortalFullscreen(trigger){
   if(currentFullscreen()===shell)opened=true;
  }catch{/* A área expandida continua disponível no navegador. */}
 }
-function showInvitePreview(reset=false,recovery=null){
+function showInvitePreview(reset=false,recovery=null,real=false){
  const guestName=(q.get('nome')||'').trim().slice(0,80);
  document.documentElement.classList.add('mn-earth-wallpaper');
  notice.remove();
@@ -98,10 +98,10 @@ function showInvitePreview(reset=false,recovery=null){
   <h1>${reset?"REDEFINIR SENHA":"BEM-VINDO AO MERCADO GLOBAL"}</h1>
   <img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade" width="180" height="99">
   <p>${reset?"Escolha uma nova senha":"Crie sua senha"}</p>
-  ${recovery?"":'<p class="preview-note">Demonstração · use uma senha fictícia</p>'}
+  ${recovery||real?"":'<p class="preview-note">Demonstração · use uma senha fictícia</p>'}
   <form>
-   <label for="mn-invite-password">Senha de 6 caracteres</label>
-   <input id="mn-invite-password" type="password" required minlength="6" maxlength="6" autocomplete="off" aria-describedby="mn-invite-next">
+   <label for="mn-invite-password">${real?"Nova senha":"Senha de 6 caracteres"}</label>
+   <input id="mn-invite-password" type="password" required ${real?'maxlength="1024" autocomplete="new-password"':'minlength="6" maxlength="6" autocomplete="off"'} aria-describedby="mn-invite-next">
    ${reset?'<label for="mn-reset-confirm">Confirme a nova senha</label><input id="mn-reset-confirm" type="password" required minlength="6" maxlength="6" autocomplete="off">':''}
    <button type="submit">${reset?"Salvar nova senha":"Continuar"}</button>
   </form>
@@ -140,6 +140,7 @@ function showInvitePreview(reset=false,recovery=null){
   greeting.append('Olá, ',name);
   greeting.hidden=false;
  }
+ if(real)return panel;
  const form=panel.querySelector('form');
  form.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -177,6 +178,136 @@ function showInvitePreview(reset=false,recovery=null){
  });
 }
 
+async function showRealInvite() {
+ const storage = 'mn.portal.invite';
+ const incoming = new URLSearchParams(location.hash.slice(1)).get('convite');
+ let previous;
+ try { previous = JSON.parse(sessionStorage.getItem(storage) || 'null'); } catch {}
+ let state = previous && (!incoming || previous.convite === incoming)
+  ? previous : { convite: incoming };
+ const persist = () => sessionStorage.setItem(storage, JSON.stringify(state));
+ if (incoming) {
+  persist();
+  history.replaceState(null, '', location.pathname + location.search);
+ }
+ const panel = showInvitePreview(false, null, true);
+ const form = panel.querySelector('form');
+ const status = panel.querySelector('#mn-invite-next');
+ const greeting = panel.querySelector('.mn-invite-greeting');
+ const heading = panel.querySelector('img + p');
+ const link = panel.querySelector('a');
+ link.href = './index.html';
+ link.textContent = 'Voltar ao login';
+ let busy = false;
+ const run = async operation => {
+  if (busy) return;
+  busy = true;
+  form.querySelectorAll('button').forEach(button => { button.disabled = true; });
+  status.textContent = '';
+  try { await operation(); }
+  catch (error) { status.textContent = error.message; }
+  finally {
+   busy = false;
+   form.querySelectorAll('button').forEach(button => { button.disabled = false; });
+  }
+ };
+ async function request(action, payload = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (state.session) headers.Authorization = 'Bearer ' + state.session.access_token;
+  let response;
+  try {
+   response = await fetch(endpoint, {
+    method: 'POST', cache: 'no-store', credentials: 'omit', headers,
+    body: JSON.stringify({
+     action, convite: state.convite, refresh_token: state.session?.refresh_token, ...payload,
+    }),
+   });
+  } catch { throw Error('Não foi possível conectar. Confira a internet e tente novamente.'); }
+  const result = await response.json().catch(() => ({}));
+  if (result.session) {
+   state.session = result.session;
+   persist();
+  }
+  if (!response.ok) throw Error(result.message || 'Não foi possível avançar. Tente novamente.');
+  return result;
+ }
+ function complete() {
+  state = {};
+  sessionStorage.removeItem(storage);
+  heading.textContent = 'Cadastro concluído';
+  form.replaceChildren();
+  form.hidden = true;
+  status.textContent = 'Sua conta está pronta para entrar com o Google Authenticator.';
+  link.textContent = 'Entrar no portal';
+  link.href = './index.html?reconnect=1';
+  link.focus();
+ }
+ function authenticator(enrolled) {
+  heading.textContent = 'Configurar Google Authenticator';
+  form.innerHTML = `
+   <p>Abra o Google Authenticator. Escaneie o QR code ou adicione a conta com a chave manual.</p>
+   <div class="mn-authenticator-details" hidden></div>
+   <button type="button" name="setup"></button>
+   <label for="mn-invite-code">Código de 6 dígitos</label>
+   <input id="mn-invite-code" name="code" type="text" inputmode="numeric"
+     autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+   <button type="submit">Verificar e finalizar</button>`;
+  const setup = form.elements.setup;
+  setup.textContent = enrolled ? 'Gerar nova chave se não escaneou o QR code' : 'Exibir QR code e chave manual';
+  setup.onclick = () => run(async () => {
+   const info = await request('invite-enroll');
+   const details = form.querySelector('.mn-authenticator-details');
+   const label = document.createElement('label');
+   label.textContent = 'Chave manual';
+   const key = document.createElement('input');
+   key.type = 'text';
+   key.readOnly = true;
+   key.value = info.key;
+   label.append(key);
+   details.replaceChildren(label);
+   if (typeof info.qr === 'string' && info.qr.startsWith('data:image/svg+xml;utf-8,')) {
+    const image = document.createElement('img');
+    image.src = info.qr;
+    image.alt = 'QR code da conta Mundo Novo Trade';
+    image.width = image.height = 180;
+    details.prepend(image);
+   }
+   details.hidden = false;
+   setup.hidden = true;
+   status.textContent = 'Após adicionar a conta, digite o código exibido no aplicativo.';
+   form.elements.code.focus();
+  });
+  form.onsubmit = event => {
+   event.preventDefault();
+   run(async () => {
+    const code = form.elements.code.value;
+    form.elements.code.value = '';
+    const result = await request('invite-verify', { code });
+    if (result.complete) complete();
+   });
+  };
+ }
+ form.hidden = true;
+ await run(async () => {
+  const current = await request('invite-preview');
+  greeting.textContent = 'Olá, ' + current.name;
+  greeting.hidden = false;
+  if (current.complete) return complete();
+  form.hidden = false;
+  if (current.passwordSet) return authenticator(current.enrolled);
+  const password = form.querySelector('#mn-invite-password');
+  form.onsubmit = event => {
+   event.preventDefault();
+   run(async () => {
+    const value = password.value;
+    password.value = '';
+    await request('invite-password', { password: value });
+    authenticator(false);
+   });
+  };
+ });
+}
+
 function showUserPreview(){
  document.documentElement.classList.add('mn-earth-wallpaper');
  notice.remove();
@@ -186,21 +317,21 @@ function showUserPreview(){
   <header class="users-hero">
    <img class="users-hero-logo" src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade" width="160" height="82">
    <div class="users-hero-copy"><h1>Configuração de usuários</h1>
-   <p>Ambiente de demonstração. Use dados fictícios.</p>
    <a href="portal-v7.html">← CENTRAL DE INTELIGÊNCIA</a></div>
   </header>
   <section class="users-grid">
    <form class="users-card" id="mn-preview-user">
-    <h2>Cadastro e acesso aos banners</h2>
+    <h2>Criar usuário</h2>
     <div class="users-identity">
-     <label>Nome fictício <input name="displayName" required maxlength="80" placeholder="Ex.: Conta de demonstração"></label>
+     <label>Nome do usuário <input name="displayName" required maxlength="80" placeholder="Ex.: Conta de demonstração"></label>
      <label>E-mail do usuário <input type="email" name="inviteEmail" required maxlength="254" placeholder="usuario@exemplo.com"></label>
-     <label>Telefone (opcional) <input type="tel" name="invitePhone" autocomplete="tel" maxlength="24" placeholder="(44) 99999-9999"></label>
     </div>
-    <fieldset><legend>Banners disponíveis</legend><div id="mn-user-banners" tabindex="0" role="region" aria-label="Seleção de banners"></div></fieldset>
-    <button type="submit">Simular cadastro</button>
-    <a class="users-invite-link" href="?page=users&amp;preview=invite">Visualizar tela de convite →</a>
-    <button type="button" class="users-copy-invite">Copiar link de demonstração</button>
+    <fieldset><legend>Módulos disponíveis</legend><div id="mn-user-banners" tabindex="0" role="region" aria-label="Seleção de módulos"></div></fieldset>
+    <button type="submit">Gerar convite</button>
+    <div id="mn-issued-invite" hidden>
+     <label>Link para encaminhar <input name="inviteLink" type="text" readonly></label>
+     <button type="button" class="users-copy-invite">Copiar link</button>
+    </div>
     <p role="status" id="mn-user-result"></p>
    </form>
    <div class="users-security">
@@ -284,7 +415,9 @@ function showUserPreview(){
   portfolio:'https://cdn.pixabay.com/photo/2018/07/14/11/33/earth-3537401_1280.jpg'
  };
  const banners=main.querySelector('#mn-user-banners');
+ const invitationModules=new Set(['quotes','supply','news','intelligence','calculator','stocks','shipping','refineries','contracts','products','curve','comex','portfolio']);
  for(const [id,[title]] of Object.entries(window.mnPortalBannerCopy)){
+  if(!invitationModules.has(id))continue;
   const checkbox=document.createElement('input');
   checkbox.type='checkbox';
   checkbox.name='banner';
@@ -295,33 +428,38 @@ function showUserPreview(){
   label.append(checkbox,title);
   banners.append(label);
  }
- const previewLink=main.querySelector('.users-invite-link');
- const displayName=main.querySelector('[name="displayName"]');
- function previewUrl(){
-  const url=new URL(route('users'),location.href);
-  url.searchParams.set('v','convite-demo-20261203');
-  url.searchParams.set('preview','invite');
-  const name=displayName.value.trim();
-  if(name)url.searchParams.set('nome',name);
-  return url.href;
- }
- displayName.addEventListener('input',()=>{previewLink.href=previewUrl();});
- main.querySelector('.users-copy-invite').addEventListener('click',async()=>{
-  if(!displayName.reportValidity())return;
-  const result=main.querySelector('#mn-user-result');
-  try{
-   await navigator.clipboard.writeText(previewUrl());
-   result.textContent='Link de demonstração copiado.';
-  }catch{
-   result.textContent='Abra a prévia e copie o endereço da página.';
-  }
- });
- main.querySelector('form').addEventListener('submit',event=>{
+ const inviteForm=main.querySelector('#mn-preview-user');
+ const inviteResult=main.querySelector('#mn-user-result');
+ const issued=main.querySelector('#mn-issued-invite');
+ const linkField=inviteForm.elements.inviteLink;
+ inviteForm.addEventListener('submit',async event=>{
   event.preventDefault();
-  const data=new FormData(event.currentTarget);
-  const count=data.getAll('banner').length;
-  main.querySelector('#mn-user-result').textContent='Cadastro simulado com '+count+(count===1?' banner selecionado.':' banners selecionados.');
+  const button=event.submitter;
+  if(button.disabled)return;
+  button.disabled=true;
+  issued.hidden=true;
+  linkField.value='';
+  inviteResult.textContent='Gerando convite…';
+  const data=new FormData(inviteForm);
+  try{
+   const response=await fetch(endpoint,{
+    method:'POST',cache:'no-store',
+    headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    body:JSON.stringify({action:'invite-issue',name:data.get('displayName'),email:data.get('inviteEmail'),modules:data.getAll('banner')})
+   });
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok||!result.url)throw Error(result.message||'Não foi possível gerar o convite.');
+   linkField.value=result.url;
+   issued.hidden=false;
+   inviteResult.textContent='Convite gerado. Confira o link antes de encaminhar.';
+   linkField.focus();
+  }catch(error){inviteResult.textContent=error.message;}
+  finally{button.disabled=false;}
  });
+ inviteForm.querySelector('.users-copy-invite').onclick=async()=>{
+  try{await navigator.clipboard.writeText(linkField.value);inviteResult.textContent='Link copiado.';}
+  catch{linkField.select();inviteResult.textContent='Selecione e copie o link.';}
+ };
  const resetForm=main.querySelector('#mn-password-reset');
  const resetResult=main.querySelector('#mn-password-result');
  const resetLink=resetForm.elements.resetLink;
@@ -462,6 +600,7 @@ async function logoutAll(){
 }
 document.querySelector('#logout').onclick=async()=>{try{await logoutAll();location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}};
 (async()=>{
+ if(q.get('cadastro')==='1'){await showRealInvite();return;}
  if(q.get('recuperar')==='1'){
   const recovery=new URLSearchParams(location.hash.slice(1)).get('token_hash');
   history.replaceState(null,'',location.pathname+location.search);
@@ -495,6 +634,8 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    else showUserPreview();
    return;
   }
+  const moduleAccess=await api('module-access');
+  if(moduleAccess.status!==204){notice.textContent='Sua conta não tem acesso a este módulo.';return;}
   location.replace(screen==='portfolio'?'portfolio-intelligence.html?v=terra-20261202':'mundo-comex.html?v=terra-20261202');return;
  }
  let response=await api('screen');
@@ -506,7 +647,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  if(response.status===403){if(screen==='contracts')await offerContractsLogin();else notice.textContent='Sua conta não tem acesso a este módulo.';return}
  if(!response.ok)throw Error();
  import('./assets/js/portal-alertas-plantao-v3.js').then(({startAlerts}) => startAlerts()).catch(() => {});
- let {html,integratedContracts}=await response.json();
+ let {html,integratedContracts,selectedModules}=await response.json();
  if(commercialMode&&!integratedContracts){notice.textContent='O Card 12 exige sessão integrada e autorização de Contratos.';const a=document.createElement('a');a.href=route('home');a.textContent='Voltar à Central';document.body.append(a);return;}
  if(screen==='contracts'&&integratedContracts){
    const oldModels="[['','Ficha sem modelo'],...data.filter(x=>x.approved).map(x=>[String(x.id),x.name+' · V'+x.version])]";
@@ -771,6 +912,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   const credit=doc.createElement('span');credit.setAttribute('data-mn-portfolio-credit','');credit.append(doc.createTextNode(' · Portfólio: '));
   const creditLink=doc.createElement('a');creditLink.href='https://pixabay.com/illustrations/earth-network-blockchain-globe-3537401/';creditLink.target='_blank';creditLink.rel='noopener noreferrer';creditLink.textContent='geralt / Pixabay';
   credit.append(creditLink,doc.createTextNode(' (imagem ilustrativa)'));creditTarget.append(credit);
+ }
+ if(Array.isArray(selectedModules)){
+  for(const card of doc.querySelectorAll('a.portal-card[href]')){
+   const target=new URL(card.getAttribute('href'),location.href);
+   const name=target.searchParams.get('page')||paths[target.pathname.split('/').pop()];
+   if(!selectedModules.includes(name==='commercial'?'contracts':name))card.remove();
+  }
  }
  
  }
