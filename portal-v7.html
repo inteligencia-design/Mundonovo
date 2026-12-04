@@ -747,7 +747,116 @@ function mountOverviewMarketPanel(dataRoot) {
  },{rootMargin:'300px'});
  observer.observe(panel);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+const overviewCatalogHtml="\u003csection id=\"mn-approved-catalog\" aria-label=\"Bolsas e ativos de commodities\">\u003cdetails>\u003csummary>Bolsas e mercados \u003cspan>19 selecionados\u003c/span>\u003c/summary>\u003cdiv class=\"mn-approved-group\">\u003ch3>América do Norte\u003c/h3>\u003cul>\u003cli>\u003cstrong>CME · Chicago Mercantile Exchange\u003c/strong>\u003csmall>EUA · Pecuária, laticínios e madeira\u003c/small>\u003c/li>\u003cli>\u003cstrong>CBOT · Chicago Board of Trade · CME Group\u003c/strong>\u003csmall>EUA · Soja, milho, trigo e arroz\u003c/small>\u003c/li>\u003cli>\u003cstrong>NYMEX · New York Mercantile Exchange · CME Group\u003c/strong>\u003csmall>EUA · Petróleo, gás e combustíveis\u003c/small>\u003c/li>\u003cli>\u003cstrong>COMEX · Commodity Exchange · CME Group\u003c/strong>\u003csmall>EUA · Ouro, prata e cobre\u003c/small>\u003c/li>\u003cli>\u003cstrong>ICE US · ICE Futures U.S.\u003c/strong>\u003csmall>EUA · Café, açúcar, cacau, algodão e canola\u003c/small>\u003c/li>\u003cli>\u003cstrong>ICE NGX · ICE NGX\u003c/strong>\u003csmall>Canadá · Gás natural e eletricidade\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>América Latina\u003c/h3>\u003cul>\u003cli>\u003cstrong>B3 · Brasil Bolsa Balcão\u003c/strong>\u003csmall>Brasil · Milho, soja, boi gordo, café, etanol e ouro\u003c/small>\u003c/li>\u003cli>\u003cstrong>A3 · A3 Mercados · antiga Matba Rofex\u003c/strong>\u003csmall>Argentina · Futuros agrícolas\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Europa\u003c/h3>\u003cul>\u003cli>\u003cstrong>ICE Europe · ICE Futures Europe\u003c/strong>\u003csmall>Reino Unido · Brent, gasóleo, café robusta e cacau\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Ásia-Pacífico\u003c/h3>\u003cul>\u003cli>\u003cstrong>DCE · Dalian Commodity Exchange\u003c/strong>\u003csmall>China · Soja, farelo, óleo de palma e minério de ferro\u003c/small>\u003c/li>\u003cli>\u003cstrong>INE · Shanghai International Energy Exchange\u003c/strong>\u003csmall>China · Petróleo, borracha e cobre\u003c/small>\u003c/li>\u003cli>\u003cstrong>BMD · Bursa Malaysia Derivatives\u003c/strong>\u003csmall>Malásia · Óleo de palma bruto (FCPO)\u003c/small>\u003c/li>\u003cli>\u003cstrong>ICDX · Indonesia Commodity &amp; Derivatives Exchange\u003c/strong>\u003csmall>Indonésia · Palma, estanho e metais\u003c/small>\u003c/li>\u003cli>\u003cstrong>NSE India · National Stock Exchange of India · Commodities\u003c/strong>\u003csmall>Índia · Derivativos de commodities\u003c/small>\u003c/li>\u003cli>\u003cstrong>BSE India · BSE · Commodity Derivatives\u003c/strong>\u003csmall>Índia · Derivativos de commodities\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Oriente Médio\u003c/h3>\u003cul>\u003cli>\u003cstrong>GME · Gulf Mercantile Exchange · antiga DME\u003c/strong>\u003csmall>Emirados Árabes Unidos · Petróleo de Omã\u003c/small>\u003c/li>\u003cli>\u003cstrong>IFAD · ICE Futures Abu Dhabi\u003c/strong>\u003csmall>Emirados Árabes Unidos · Petróleo Murban\u003c/small>\u003c/li>\u003cli>\u003cstrong>IRENEX · Iran Energy Exchange\u003c/strong>\u003csmall>Irã · Energia e combustíveis\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>África\u003c/h3>\u003cul>\u003cli>\u003cstrong>JSE · Johannesburg Stock Exchange · Commodity Derivatives\u003c/strong>\u003csmall>África do Sul · Milho, trigo, soja e girassol\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003c/details>\u003cdetails>\u003csummary>Ativos de commodities \u003cspan>19 selecionados\u003c/span>\u003c/summary>\u003cp>Referências de mercado por ativo.\u003c/p>\u003cdiv class=\"mn-approved-group\">\u003ch3>Oleaginosas, óleos e farelos\u003c/h3>\u003cul>\u003cli>\u003cstrong>Soja\u003c/strong>\u003csmall>CBOT, B3, DCE, A3\u003c/small>\u003c/li>\u003cli>\u003cstrong>Farelo de soja\u003c/strong>\u003csmall>CBOT, DCE, A3\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de soja\u003c/strong>\u003csmall>CBOT, DCE, A3\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de palma bruto (CPO / FCPO)\u003c/strong>\u003csmall>Bursa Malaysia Derivatives\u003c/small>\u003c/li>\u003cli>\u003cstrong>Oleína de palma (RBD)\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Estearina de palma (RBD)\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de palmiste (PKO)\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Farelo de palmiste (PKE)\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de coco\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de milho\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de cozinha usado (UCO)\u003c/strong>\u003csmall>Referência física e contratos selecionados\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Petróleo, gás e energia\u003c/h3>\u003cul>\u003cli>\u003cstrong>Petróleo Brent\u003c/strong>\u003csmall>ICE Futures Europe\u003c/small>\u003c/li>\u003cli>\u003cstrong>Petróleo WTI\u003c/strong>\u003csmall>NYMEX\u003c/small>\u003c/li>\u003cli>\u003cstrong>Petróleo de Omã\u003c/strong>\u003csmall>Gulf Mercantile Exchange\u003c/small>\u003c/li>\u003cli>\u003cstrong>Petróleo Murban\u003c/strong>\u003csmall>ICE Futures Abu Dhabi\u003c/small>\u003c/li>\u003cli>\u003cstrong>Petróleo de Xangai\u003c/strong>\u003csmall>INE\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Biocombustíveis e químicos\u003c/h3>\u003cul>\u003cli>\u003cstrong>Metanol\u003c/strong>\u003csmall>ZCE e referências físicas\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Referências relacionadas\u003c/h3>\u003cul>\u003cli>\u003cstrong>Frete marítimo Panamax\u003c/strong>\u003csmall>Derivativos de frete, não é commodity física\u003c/small>\u003c/li>\u003cli>\u003cstrong>Frete marítimo Capesize\u003c/strong>\u003csmall>Derivativos de frete, não é commodity física\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003c/details>\u003c/section>";
+function mountHomeMarketTapes(catalogHtml,dataRoot) {
+ const strip=document.getElementById('mn-home-quotes');
+ if(!strip)return;
+ const template=document.createElement('template');
+ template.innerHTML=catalogHtml;
+ const [exchanges,assets]=template.content.querySelectorAll('details');
+ const entries=section=>[...section.querySelectorAll('li')].map(card=>[
+  card.querySelector('strong').textContent,card.querySelector('small')?.textContent||''
+ ]);
+ const assetEntries=entries(assets);
+ const feeds={
+  'Óleo de palma bruto (CPO / FCPO)':['cpo-history.json','Palma · FCPO','MYR/t','Bursa Malaysia · ajuste'],
+  'Soja':['soybean-history.json','Soja · CBOT','US¢/bu','Yahoo Finance · indicativo'],
+  'Farelo de soja':['usda-soybean-meal.json','Farelo de soja · USDA','USD/ton curta','USDA AMS'],
+  'Óleo de soja':['usda-soybean-oil.json','Óleo de soja · USDA semanal','US¢/lb','USDA AMS'],
+  'Petróleo Brent':['brent-open-history.json','Brent · spot','USD/barril','EIA via FRED · preço à vista'],
+  'Petróleo WTI':['wti-open-history.json','WTI · spot','USD/barril','EIA via FRED · preço à vista']
+ };
+ const node=(tag,text,cls)=>{
+  const element=document.createElement(tag);
+  if(text)element.textContent=text;
+  if(cls)element.className=cls;
+  return element;
+ };
+ function makeTape(label,extraClass){
+  const row=node('div','','mt-footer-row');
+  const viewport=node('div','','mt-footer-window '+extraClass);
+  viewport.setAttribute('aria-label',label);
+  viewport.setAttribute('role','region');
+  viewport.tabIndex=0;
+  row.append(viewport);
+  strip.append(row);
+  return viewport;
+ }
+ function setItems(viewport,items){
+  const track=node('div','','mt-tv-quotes-track mn-home-selected-track');
+  const group=node('div','','mt-tv-quotes-group');
+  group.append(...items);
+  const clone=group.cloneNode(true);
+  clone.setAttribute('aria-hidden','true');
+  track.append(group,clone);
+  viewport.replaceChildren(track);
+ }
+ function card(name,note){
+  const item=node('div','','mt-tv-quote');
+  item.title=note;
+  item.append(node('strong',name));
+  return item;
+ }
+ const number=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const prices=new Map();
+ function printAssets(){
+  setItems(assetTape,assetEntries.map(([name,note])=>{
+   const [file,label,unit,source]=feeds[name]||[];
+   const points=prices.get(file);
+   const latest=points?.at(-1),previous=points?.at(-2);
+   const item=card(label||name,latest?source:note);
+   if(!latest){item.append(node('small',file?'Cotação indisponível':'Sem cotação integrada'));return item;}
+   item.append(node('span',number.format(latest.value)+' '+unit));
+   if(previous){
+    const change=(latest.value/previous.value-1)*100;
+    item.append(node('span',(change>0?'+':'')+number.format(change)+'%',change>0?'up':change<0?'down':''));
+   }
+   item.append(node('small',latest.date));
+   return item;
+  }));
+ }
+ function parse(file,data){
+  let rows;
+  if(file==='cpo-history.json'){
+   const p=data.latest?.selected;
+   rows=p?[{value:p.previous_myr_per_tonne},{value:p.settlement_myr_per_tonne,date:p.date}]:[];
+  }else if(file==='usda-soybean-oil.json'){
+   rows=(data.history||[]).map(row=>({date:row.period_end,value:row.price}));
+  }else{
+   rows=file==='soybean-history.json'?(data.last_three||[]):(data.history||[]);
+  }
+  return rows.filter(row=>row&&Number.isFinite(row.value)&&row.value>0&&(!row.date||/^\d{4}-\d{2}-\d{2}$/.test(row.date)))
+   .sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ }
+ strip.replaceChildren();
+ const assetTape=makeTape('Ativos selecionados','mn-home-asset-window');
+ const marketTape=makeTape('Bolsas selecionadas','mt-stocks-window mn-home-market-window');
+ setItems(marketTape,entries(exchanges).map(([name,note])=>{
+  const [code]=name.split(' · ');
+  const item=card(code,name+' · '+note);
+  item.append(node('span',note.split(' · ')[0]),node('small',name.slice(code.length+3)||code));
+  return item;
+ }));
+ printAssets();
+ let busy=false;
+ async function refresh(){
+  if(busy)return;
+  busy=true;
+  try{
+   await Promise.allSettled(Object.values(feeds).map(async ([file])=>{
+    const response=await fetch(new URL('data/'+file,dataRoot),{cache:'no-cache',signal:AbortSignal.timeout(12000)});
+    if(!response.ok)return;
+    const rows=parse(file,await response.json());
+    if(rows.at(-1)?.date)prices.set(file,rows);
+   }));
+   printAssets();
+  }finally{busy=false;}
+ }
+ refresh();
+ setInterval(refresh,900000);
+ window.addEventListener('online',refresh);
+}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-reguas-selecionadas-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1281,7 +1390,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  `;
  doc.head.append(stocksStyle);
  const catalogMarkup=doc.createElement('template');
- catalogMarkup.innerHTML="\u003csection id=\"mn-approved-catalog\" aria-label=\"Bolsas e ativos de commodities\">\u003cdetails>\u003csummary>Bolsas e mercados \u003cspan>19 selecionados\u003c/span>\u003c/summary>\u003cdiv class=\"mn-approved-group\">\u003ch3>América do Norte\u003c/h3>\u003cul>\u003cli>\u003cstrong>CME · Chicago Mercantile Exchange\u003c/strong>\u003csmall>EUA · Pecuária, laticínios e madeira\u003c/small>\u003c/li>\u003cli>\u003cstrong>CBOT · Chicago Board of Trade · CME Group\u003c/strong>\u003csmall>EUA · Soja, milho, trigo e arroz\u003c/small>\u003c/li>\u003cli>\u003cstrong>NYMEX · New York Mercantile Exchange · CME Group\u003c/strong>\u003csmall>EUA · Petróleo, gás e combustíveis\u003c/small>\u003c/li>\u003cli>\u003cstrong>COMEX · Commodity Exchange · CME Group\u003c/strong>\u003csmall>EUA · Ouro, prata e cobre\u003c/small>\u003c/li>\u003cli>\u003cstrong>ICE US · ICE Futures U.S.\u003c/strong>\u003csmall>EUA · Café, açúcar, cacau, algodão e canola\u003c/small>\u003c/li>\u003cli>\u003cstrong>ICE NGX · ICE NGX\u003c/strong>\u003csmall>Canadá · Gás natural e eletricidade\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>América Latina\u003c/h3>\u003cul>\u003cli>\u003cstrong>B3 · Brasil Bolsa Balcão\u003c/strong>\u003csmall>Brasil · Milho, soja, boi gordo, café, etanol e ouro\u003c/small>\u003c/li>\u003cli>\u003cstrong>A3 · A3 Mercados · antiga Matba Rofex\u003c/strong>\u003csmall>Argentina · Futuros agrícolas\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Europa\u003c/h3>\u003cul>\u003cli>\u003cstrong>ICE Europe · ICE Futures Europe\u003c/strong>\u003csmall>Reino Unido · Brent, gasóleo, café robusta e cacau\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Ásia-Pacífico\u003c/h3>\u003cul>\u003cli>\u003cstrong>DCE · Dalian Commodity Exchange\u003c/strong>\u003csmall>China · Soja, farelo, óleo de palma e minério de ferro\u003c/small>\u003c/li>\u003cli>\u003cstrong>INE · Shanghai International Energy Exchange\u003c/strong>\u003csmall>China · Petróleo, borracha e cobre\u003c/small>\u003c/li>\u003cli>\u003cstrong>BMD · Bursa Malaysia Derivatives\u003c/strong>\u003csmall>Malásia · Óleo de palma bruto (FCPO)\u003c/small>\u003c/li>\u003cli>\u003cstrong>ICDX · Indonesia Commodity &amp; Derivatives Exchange\u003c/strong>\u003csmall>Indonésia · Palma, estanho e metais\u003c/small>\u003c/li>\u003cli>\u003cstrong>NSE India · National Stock Exchange of India · Commodities\u003c/strong>\u003csmall>Índia · Derivativos de commodities\u003c/small>\u003c/li>\u003cli>\u003cstrong>BSE India · BSE · Commodity Derivatives\u003c/strong>\u003csmall>Índia · Derivativos de commodities\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Oriente Médio\u003c/h3>\u003cul>\u003cli>\u003cstrong>GME · Gulf Mercantile Exchange · antiga DME\u003c/strong>\u003csmall>Emirados Árabes Unidos · Petróleo de Omã\u003c/small>\u003c/li>\u003cli>\u003cstrong>IFAD · ICE Futures Abu Dhabi\u003c/strong>\u003csmall>Emirados Árabes Unidos · Petróleo Murban\u003c/small>\u003c/li>\u003cli>\u003cstrong>IRENEX · Iran Energy Exchange\u003c/strong>\u003csmall>Irã · Energia e combustíveis\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>África\u003c/h3>\u003cul>\u003cli>\u003cstrong>JSE · Johannesburg Stock Exchange · Commodity Derivatives\u003c/strong>\u003csmall>África do Sul · Milho, trigo, soja e girassol\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003c/details>\u003cdetails>\u003csummary>Ativos de commodities \u003cspan>19 selecionados\u003c/span>\u003c/summary>\u003cp>Referências de mercado por ativo.\u003c/p>\u003cdiv class=\"mn-approved-group\">\u003ch3>Oleaginosas, óleos e farelos\u003c/h3>\u003cul>\u003cli>\u003cstrong>Soja\u003c/strong>\u003csmall>CBOT, B3, DCE, A3\u003c/small>\u003c/li>\u003cli>\u003cstrong>Farelo de soja\u003c/strong>\u003csmall>CBOT, DCE, A3\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de soja\u003c/strong>\u003csmall>CBOT, DCE, A3\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de palma bruto (CPO / FCPO)\u003c/strong>\u003csmall>Bursa Malaysia Derivatives\u003c/small>\u003c/li>\u003cli>\u003cstrong>Oleína de palma (RBD)\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Estearina de palma (RBD)\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de palmiste (PKO)\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Farelo de palmiste (PKE)\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de coco\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de milho\u003c/strong>\u003csmall>Referência física regional\u003c/small>\u003c/li>\u003cli>\u003cstrong>Óleo de cozinha usado (UCO)\u003c/strong>\u003csmall>Referência física e contratos selecionados\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Petróleo, gás e energia\u003c/h3>\u003cul>\u003cli>\u003cstrong>Petróleo Brent\u003c/strong>\u003csmall>ICE Futures Europe\u003c/small>\u003c/li>\u003cli>\u003cstrong>Petróleo WTI\u003c/strong>\u003csmall>NYMEX\u003c/small>\u003c/li>\u003cli>\u003cstrong>Petróleo de Omã\u003c/strong>\u003csmall>Gulf Mercantile Exchange\u003c/small>\u003c/li>\u003cli>\u003cstrong>Petróleo Murban\u003c/strong>\u003csmall>ICE Futures Abu Dhabi\u003c/small>\u003c/li>\u003cli>\u003cstrong>Petróleo de Xangai\u003c/strong>\u003csmall>INE\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Biocombustíveis e químicos\u003c/h3>\u003cul>\u003cli>\u003cstrong>Metanol\u003c/strong>\u003csmall>ZCE e referências físicas\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv class=\"mn-approved-group\">\u003ch3>Referências relacionadas\u003c/h3>\u003cul>\u003cli>\u003cstrong>Frete marítimo Panamax\u003c/strong>\u003csmall>Derivativos de frete, não é commodity física\u003c/small>\u003c/li>\u003cli>\u003cstrong>Frete marítimo Capesize\u003c/strong>\u003csmall>Derivativos de frete, não é commodity física\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003c/details>\u003c/section>";
+ catalogMarkup.innerHTML=overviewCatalogHtml;
  const marketPanel=doc.createElement('template');
  marketPanel.innerHTML="\u003csection id=\"mn-market-panel\" aria-labelledby=\"mn-market-title\">\n\u003cdiv class=\"mn-market-heading\">\u003ch2 id=\"mn-market-title\">Painel de commodities\u003c/h2>\u003ca data-market=\"external\" href=\"https://www.tradingview.com/\" target=\"_blank\" rel=\"noopener noreferrer\" hidden>Abrir no TradingView\u003c/a>\u003c/div>\n\u003cdiv class=\"mn-market-presets\" aria-label=\"Atalhos de ativos\">\n\u003cbutton type=\"button\" data-contract=\"Óleo de palma bruto (CPO / FCPO)\" aria-pressed=\"false\">Palma · FCPO\u003c/button>\u003cbutton type=\"button\" data-contract=\"Soja\" aria-pressed=\"false\">Soja\u003c/button>\u003cbutton type=\"button\" data-contract=\"Farelo de soja\" aria-pressed=\"false\">Farelo\u003c/button>\u003cbutton type=\"button\" data-contract=\"Óleo de soja\" aria-pressed=\"false\">Óleo de soja\u003c/button>\u003cbutton type=\"button\" data-contract=\"Petróleo Brent\" aria-pressed=\"false\">Brent\u003c/button>\u003cbutton type=\"button\" data-contract=\"Petróleo WTI\" aria-pressed=\"false\">WTI\u003c/button>\n\u003c/div>\n\u003cdiv class=\"mn-market-selects\">\n\u003clabel>Bolsa\u003cselect data-market=\"exchange\">\u003coption value=\"\">Todas as bolsas\u003c/option>\u003c/select>\u003c/label>\u003clabel>Ativo\u003cselect data-market=\"asset\">\u003c/select>\u003c/label>\u003clabel>Gráfico\u003cselect data-market=\"view\">\u003c/select>\u003c/label>\n\u003clabel>Intervalo\u003cselect data-market=\"interval\">\u003coption value=\"D\">Diário\u003c/option>\u003coption value=\"W\">Semanal\u003c/option>\u003coption value=\"M\">Mensal\u003c/option>\u003c/select>\u003c/label>\n\u003clabel>Período\u003cselect data-market=\"range\">\u003coption value=\"30\">30 dias\u003c/option>\u003coption value=\"90\" selected>90 dias\u003c/option>\u003coption value=\"180\">180 dias\u003c/option>\u003c/select>\u003c/label>\n\u003c/div>\n\u003cdiv class=\"mn-market-instrument\">\u003cstrong data-market=\"instrument\">\u003c/strong>\u003cspan data-market=\"reference\">\u003c/span>\u003c/div>\n\u003cdiv data-market=\"stage\" class=\"mn-market-stage\">\u003c/div>\u003cp data-market=\"status\" role=\"status\">\u003c/p>\n\u003c/section>";
  marketPanel.content.firstElementChild.append(catalogMarkup.content);
@@ -1600,6 +1709,18 @@ if(screen==='quotes'){
   }
  }
 if(screen==='home'){
+  const homeQuotes=doc.getElementById('mn-home-quotes');
+  if(homeQuotes){
+   for(const script of doc.querySelectorAll('script:not([src])')){
+    if(script.textContent.includes('mn-home-quotes')&&script.textContent.includes('refreshHome'))script.remove();
+   }
+   const quoteStyle=doc.createElement('style');
+   quoteStyle.textContent="#mn-home-quotes .mn-home-selected-track{animation-duration:95s}\n#mn-home-quotes .mn-home-market-window{background:#090a0a}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote{padding-block:5px;min-width:122px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote strong{color:#f4d27a}\n#mn-home-quotes .mt-footer-window:is(:hover,:focus-within) .mn-home-selected-track{animation-play-state:paused}\n@media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-footer-window{overflow-x:auto}}";
+   doc.head.append(quoteStyle);
+   const quoteScript=doc.createElement('script');
+   quoteScript.textContent='('+mountHomeMarketTapes.toString()+')('+JSON.stringify(overviewCatalogHtml)+','+JSON.stringify(publishedAssets)+');';
+   doc.body.append(quoteScript);
+  }
   // Os seletores das imagens usam o destino original, mesmo após a normalização dos links.
   for(const card of doc.querySelectorAll('.portal-card[href]')){
    card.dataset.cardSource=card.getAttribute('href');
