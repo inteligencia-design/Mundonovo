@@ -47,10 +47,16 @@ jobs:
                   playback = player.get("playabilityStatus", {})
                   broadcast = player.get("microformat", {}).get("playerMicroformatRenderer", {}).get("liveBroadcastDetails", {})
                   vid = video.get("videoId", "")
+                  active = broadcast.get("isLiveNow") is True or video.get("isLive") is True
+                  print("Public player metadata:", "official_channel=", video.get("channelId") == channel,
+                        "active=", active, "ended=", bool(broadcast.get("endTimestamp")),
+                        "playback=", playback.get("status"), "embed=", playback.get("playableInEmbed"))
                   if (video.get("channelId") == channel and re.fullmatch(r"[A-Za-z0-9_-]{11}", vid)
-                          and broadcast.get("isLiveNow") is True and not broadcast.get("endTimestamp")
-                          and playback.get("status") == "OK" and playback.get("playableInEmbed") is True):
+                          and active and not broadcast.get("endTimestamp")
+                          and playback.get("status") == "OK" and playback.get("playableInEmbed") is not False):
                       live.append({"id": vid, "title": video.get("title", ""), "started_at": broadcast.get("startTimestamp")})
+              else:
+                  print("Public channel URL did not return video player metadata.")
               path = pathlib.Path("data/cnn-money-live.json")
               path.parent.mkdir(exist_ok=True)
               path.write_text(json.dumps({"channel": channel, "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "source": "youtube_public_live", "videos": live}, ensure_ascii=False, indent=2) + "\n")
