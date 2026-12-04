@@ -762,15 +762,16 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  const crude='https://beyondex.asia/markets/crude-oil-prices';
  const china='https://beyondex.asia/markets/china-futures-prices';
  const freight='https://freightx.gr/reports/';
+ const pct=(current,previous)=>(current/previous-1)*100;
  // As referências pontuais têm a data da observação. As séries do portal são recarregadas à parte.
  const snapshots={
-  'Oleína de palma (RBD)':['Oleína RBD · FOB Malásia',1016,'USD/t','03/12/2026','MPOB',mpob+'2026-12-03'],
-  'Estearina de palma (RBD)':['Estearina RBD · FOB Malásia',969.5,'USD/t','03/12/2026','MPOB',mpob+'2026-12-03'],
-  'Óleo de palmiste (PKO)':['Palmiste bruto · Malásia',7027,'MYR/t','03/12/2026','MPOB',mpob+'2026-12-03'],
-  'Farelo de palmiste (PKE)':['PKE · FOB Malásia · jan/27',150.5,'USD/t','02/12/2026','MPOB',mpob+'2026-12-02'],
-  'Óleo de coco':['Óleo de coco · média mensal',2134,'USD/t','Nov/2026','Banco Mundial',worldBank],
+  'Oleína de palma (RBD)':['Oleína RBD · FOB Malásia',1016,'USD/t','03/12/2026','MPOB',mpob+'2026-12-03',pct(1016,1032),'sessão anterior · 02/12'],
+  'Estearina de palma (RBD)':['Estearina RBD · FOB Malásia',969.5,'USD/t','03/12/2026','MPOB',mpob+'2026-12-03',pct(969.5,985),'sessão anterior · 02/12'],
+  'Óleo de palmiste (PKO)':['Palmiste bruto · Malásia',7027,'MYR/t','03/12/2026','MPOB',mpob+'2026-12-03',pct(7027,7080),'sessão anterior · 02/12'],
+  'Farelo de palmiste (PKE)':['PKE · FOB Malásia · jan/27',150.5,'USD/t','02/12/2026','MPOB',mpob+'2026-12-02',pct(150.5,153),'mesmo vencimento · 01/12'],
+  'Óleo de coco':['Óleo de coco · média mensal',2134,'USD/t','Nov/2026','Banco Mundial',worldBank,pct(2134,2029),'média de outubro de 2026'],
   'Óleo de milho':['Óleo de milho de destilaria · Iowa',65.69,'US¢/lb','Semana de 20/11/2026','USDA AMS','https://mymarketnews.ams.usda.gov/viewReport/3618'],
-  'Óleo de cozinha usado (UCO)':['UCO · faixa FOB ARA','1.355–1.365','USD/t','02/11/2026','Argus Biofuels','https://view.argusmedia.com/rs/584-BUW-606/images/Argus%20Biofuels%20%282026-11-02%29.pdf#page=7'],
+  'Óleo de cozinha usado (UCO)':['UCO · faixa FOB ARA','1.355–1.365','USD/t','02/11/2026','Argus Biofuels','https://view.argusmedia.com/rs/584-BUW-606/images/Argus%20Biofuels%20%282026-11-02%29.pdf#page=7',0,'faixa sem alteração segundo o boletim'],
   'Petróleo de Omã':['Petróleo de Omã · futuro',82.56,'USD/barril','04/12/2026','Beyondex',crude,-3.19],
   'Petróleo Murban':['Petróleo Murban · futuro',90.22,'USD/barril','04/12/2026','Beyondex',crude,-2.38],
   'Petróleo de Xangai':['Petróleo de Xangai · futuro',592.3,'CNY/barril','04/12/2026','Beyondex',crude,-2.26],
@@ -787,14 +788,27 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   'Petróleo WTI':['wti-open-history.json','WTI · à vista','USD/barril','EIA/FRED','https://fred.stlouisfed.org/series/DCOILWTICO']
  };
  const sampledMarkets={
+  'CME':['Gado terminado · futuro',224.1,'US¢/lb','03/12/2026','Beyondex','https://beyondex.asia/price/live-cattle',1.84],
+  'COMEX':['Ouro · futuro',3732.10,'USD/oz troy','04/12/2026','COMEX Live','https://comexlive.org/',-1.03],
+  'ICE US':['Café arábica · futuro',270.50,'US¢/lb','04/12/2026','Beyondex','https://beyondex.asia/price/coffee-arabica',-0.04],
+  'ICE NGX':['Gás AECO · jan/27',2.09,'CAD/GJ','02/12/2026','DOB Energy','https://www.dobenergy.com/data/markets/prices/'],
+  'A3':['Soja Rosario · dez/26',359,'USD/t','02/12/2026','BCR · ajuste A3','https://www.bcr.com.ar/sites/default/files/boletin-mercado-granos-19198.pdf#page=2',-0.28],
+  'ICDX':['Palma bruta · físico',14530,'IDR/kg','02/12/2026','ICDX via IPOSS','https://data.iposs.co.id/en/data/cpo-price-indonesia/icdx',0],
+  'GME':['Omã · marcador OQD',84.66,'USD/barril','04/12/2026','Gulf Mercantile Exchange','https://www.gulfmerc.com/',pct(84.66,88.04),'marcador de 03/12'],
+  'JSE':['Soja · ajuste SAFEX',9422,'ZAR/t','04/12/2026','Applied Derivatives','https://derivative.co.za/safex-prices.html',pct(9422,9447)],
   'NYMEX':['WTI · futuro',83.16,'USD/barril','04/12/2026','Beyondex',crude,-1.47],
-  'B3':['Minissoja · SJCF27',27.82,'USD/saca 60 kg','03/12/2026','B3 via DadoAgro','https://dadoagro.com.br/produto/soja'],
+  'B3':['Minissoja · SJCF27',27.82,'USD/saca 60 kg','03/12/2026','B3 via NexGATE','https://nexgate.nexunio.com.br/cotacao/soja',-0.88],
   'ICE Europe':['Brent · futuro',91.65,'USD/barril','04/12/2026','Beyondex',crude,1.59],
   'DCE':['Farelo de soja · futuro',3192,'CNY/t','04/12/2026','Beyondex','https://beyondex.asia/price/soybean-meal-dalian',-1.36],
   'INE':snapshots['Petróleo de Xangai'],
   'IFAD':snapshots['Petróleo Murban']
  };
  const liveMarkets={'CBOT':'Soja','BMD':'Óleo de palma bruto (CPO / FCPO)'};
+ const marketReports={
+  'NSE India':'https://www.nseindia.com/all-reports-derivatives#cr_derv_commodity_daily',
+  'BSE India':'https://www.bseindia.com/markets/MarketInfo/BhavCopy.aspx',
+  'IRENEX':'https://www.iee.ir/'
+ };
  const prices=new Map();
  const formatting=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
  const node=(tag,text,cls)=>{
@@ -830,13 +844,23 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   return item;
  }
  function addQuote(item,quote,contractTitle){
-  const [label,value,unit,date,source,url,change]=quote;
+  const [label,value,unit,date,source,url,change,comparison]=quote;
   const format=typeof value==='number'?formatting.format(value):value;
   const measure=node('div','','mn-home-tape-value');
   if(contractTitle)measure.append(node('span',label+' · '));
   measure.append(node('span',format+' '+unit));
   if(Number.isFinite(change)){
-   measure.append(node('span',' '+(change>0?'+':'')+formatting.format(change)+'%',change>0?'up':change<0?'down':''));
+   const sign=Math.abs(change)<.005?0:Math.sign(change);
+   const direction=sign>0?'Alta':sign<0?'Queda':'Estável';
+   const trend=node('span',(sign>0?'▲ +':sign<0?'▼ −':'= ')+formatting.format(sign?Math.abs(change):0)+'%','mn-home-trend '+(sign>0?'up':sign<0?'down':'flat'));
+   trend.title=direction+' · '+(comparison||'observação anterior da mesma referência');
+   trend.setAttribute('aria-label',direction+' '+formatting.format(Math.abs(change))+' por cento');
+   measure.append(trend);
+  }else{
+   const missing=node('span','–','mn-home-trend flat');
+   missing.title='Sem observação anterior comparável';
+   missing.setAttribute('aria-label',missing.title);
+   measure.append(missing);
   }
   const footer=node('small',date+' · ');
   const sourceLink=node('a',source);
@@ -868,7 +892,19 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
    const item=card(code,name+' · '+note);
    const quote=sampledMarkets[code]||feedQuote(liveMarkets[code]);
    if(quote)addQuote(item,quote,true);
-   else item.append(node('span',note.split(' · ')[0]),node('small',name.slice(code.length+3)||code));
+   else{
+    item.append(node('span',note.split(' · ')[0]));
+    const footer=node('small');
+    const url=marketReports[code];
+    if(url){
+     const link=node('a','Consultar boletim');
+     link.href=url;
+     link.target='_blank';
+     link.rel='noopener noreferrer';
+     footer.append(link);
+    }else footer.textContent=name.slice(code.length+3)||code;
+    item.append(footer);
+   }
    return item;
   }));
  }
@@ -907,7 +943,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-reguas-cotacoes-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-reguas-variacoes-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1766,7 +1802,7 @@ if(screen==='home'){
     if(script.textContent.includes('mn-home-quotes')&&script.textContent.includes('refreshHome'))script.remove();
    }
    const quoteStyle=doc.createElement('style');
-   quoteStyle.textContent="#mn-home-quotes .mn-home-selected-track{animation-duration:105s}\n#mn-home-quotes .mn-home-market-window{background:#090a0a}\n#mn-home-quotes .mt-tv-quotes-group{align-items:stretch}\n#mn-home-quotes .mt-tv-quote{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,auto));align-content:center;gap:2px;min-height:56px;padding:4px 10px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote{min-width:122px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote strong{color:#f4d27a}\n#mn-home-quotes .mn-home-tape-value{display:flex;gap:5px;align-items:baseline;white-space:nowrap}\n#mn-home-quotes .mt-tv-quote small a{color:#d9c07c;text-decoration:underline;text-underline-offset:2px}\n#mn-home-quotes .mt-footer-window:is(:hover,:focus-within) .mn-home-selected-track{animation-play-state:paused}\n@media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-footer-window{overflow-x:auto}}";
+   quoteStyle.textContent="#mn-home-quotes .mn-home-selected-track{animation-duration:105s}\n#mn-home-quotes .mn-home-market-window{background:#090a0a}\n#mn-home-quotes .mt-tv-quotes-group{align-items:stretch}\n#mn-home-quotes .mt-tv-quote{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,auto));align-content:center;gap:2px;min-height:56px;padding:4px 10px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote{min-width:122px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote strong{color:#f4d27a}\n#mn-home-quotes .mn-home-tape-value{display:flex;gap:5px;align-items:baseline;white-space:nowrap}\n#mn-home-quotes .mt-tv-quote small a{color:#d9c07c;text-decoration:underline;text-underline-offset:2px}\n#mn-home-quotes .mt-footer-window:is(:hover,:focus-within) .mn-home-selected-track{animation-play-state:paused}\n@media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-footer-window{overflow-x:auto}}\n#mn-home-quotes .mn-home-trend{display:inline-block;white-space:nowrap;border-radius:4px;padding:1px 4px;font-size:.86em;font-weight:700}\n#mn-home-quotes .mn-home-trend.up{background:#90c33719;color:#b6ff59}\n#mn-home-quotes .mn-home-trend.down{background:#f45d5d20;color:#ff8787}\n#mn-home-quotes .mn-home-trend.flat{background:#ffffff10;color:#c8c8c8}";
    doc.head.append(quoteStyle);
    const quoteScript=doc.createElement('script');
    quoteScript.textContent='('+mountHomeMarketTapes.toString()+')('+JSON.stringify(overviewCatalogHtml)+','+JSON.stringify(publishedAssets)+');';
