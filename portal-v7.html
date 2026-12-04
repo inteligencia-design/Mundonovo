@@ -974,7 +974,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-grade-responsiva-20261204':!page||page==='home'?'home-nomes-icones-bolsas-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-inflacao-responsiva-20261204':!page||page==='home'?'home-nomes-icones-bolsas-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1490,10 +1490,26 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   #mn-tapes #mt-inflation, #mn-economic .econ-track {
    display:block!important; width:100%!important; animation:none!important; transform:none!important;
   }
+  #mn-tapes .mt-window:has(#mt-inflation) {container-type:inline-size;}
   #mn-tapes #mt-inflation > .mt-group {
-   display:flex!important; flex-wrap:wrap; gap:5px; width:100%; padding:0;
+   display:grid!important; grid-template-columns:minmax(0,1fr);
+   gap:5px; width:100%; padding:0;
   }
-  #mn-tapes #mt-inflation .mt-card {flex:1 1 100px;}
+  @container (min-width:235px) {
+   #mn-tapes #mt-inflation > .mt-group {grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @container (min-width:355px) {
+   #mn-tapes #mt-inflation > .mt-group {grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @container (min-width:475px) {
+   #mn-tapes #mt-inflation > .mt-group {grid-template-columns:repeat(4,minmax(0,1fr));}
+  }
+  @container (min-width:715px) {
+   #mn-tapes #mt-inflation > .mt-group {grid-template-columns:repeat(6,minmax(0,1fr));}
+  }
+  @container (min-width:1435px) {
+   #mn-tapes #mt-inflation > .mt-group {grid-template-columns:repeat(12,minmax(0,1fr));}
+  }
   #mn-economic .econ-window {container-type:inline-size;}
   #mn-economic .econ-track > ul {
    display:grid!important; grid-template-columns:minmax(0,1fr);
