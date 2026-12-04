@@ -515,7 +515,11 @@ function showUserPreview(){
  });
 }
 
-function login(){sessionStorage.setItem('mn.v7.return',all.includes(requestedScreen)?requestedScreen:'home');location.replace('index.html?next=portal-v7.html')}
+function login(){
+ if(screen==='home'&&q.get('transition')==='news-expand')sessionStorage.setItem('mn.v7.newsExpansionTest','1');
+ sessionStorage.setItem('mn.v7.return',all.includes(requestedScreen)?requestedScreen:'home');
+ location.replace('index.html?next=portal-v7.html');
+}
 async function offerContractsLogin(){
  notice.textContent='';
  if(document.getElementById('mn-contracts-sso-dialog'))return;
@@ -1023,6 +1027,13 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  if(screen==='users'&&q.get('preview')==='invite'){showInvitePreview();return}
  if(!token){login();return}
  const returning=sessionStorage.getItem('mn.v7.return');sessionStorage.removeItem('mn.v7.return');
+ if(screen==='home'&&sessionStorage.getItem('mn.v7.newsExpansionTest')==='1'){
+  sessionStorage.removeItem('mn.v7.newsExpansionTest');
+  q.set('transition','news-expand');
+  const url=new URL(location.href);
+  url.searchParams.set('transition','news-expand');
+  history.replaceState(history.state,'',url.href);
+ }
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
  if(screen==='users'||screen==='portfolio'||screen==='comex'){
   const validation=await api('validate');
@@ -1054,7 +1065,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  if(response.status===428&&screen==='contracts'){await showContractStepup();return}
  if(response.status===403){if(screen==='contracts')await offerContractsLogin();else notice.textContent='Sua conta não tem acesso a este módulo.';return}
  if(!response.ok)throw Error();
- import('./assets/js/portal-alertas-plantao-v3.js').then(({startAlerts}) => startAlerts()).catch(() => {});
+ if(!(screen==='news'&&q.get('transition')==='news-preload'&&window.parent!==window))import('./assets/js/portal-alertas-plantao-v3.js').then(({startAlerts}) => startAlerts()).catch(() => {});
  let {html,integratedContracts,selectedModules}=await response.json();
  if(commercialMode&&!integratedContracts){notice.textContent='O Card 12 exige sessão integrada e autorização de Contratos.';const a=document.createElement('a');a.href=route('home');a.textContent='Voltar à Central';document.body.append(a);return;}
  if(screen==='contracts'&&integratedContracts){
@@ -1433,8 +1444,59 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  doc.head.insertBefore(bridge,baseTag.nextSibling);
  doc.querySelectorAll('script:not([src])').forEach(el=>{if(el!==bridge)el.textContent=el.textContent.replace(/\b(?:window\.)?location\.search\b/g,'mnPageSearch')});
  doc.querySelectorAll('script[src$="tv-auto-update.js"]').forEach(el=>el.remove());
- const newsExpansionTest=new URLSearchParams(location.search).get('transition')==='news-expand';
- let expandingNews=false;
+ const newsExpansionTest=screen==='home'&&q.get('transition')==='news-expand';
+ const embeddedNewsTest=screen==='news'&&q.get('transition')==='news-preload'&&window.parent!==window;
+ let expandingNews=false, newsPreview=null, newsReady=null, newsVisible=false;
+ if(embeddedNewsTest)frame.addEventListener('load',()=>{
+  if(frame.contentDocument?.querySelector('#news-section > .exec18-hero')){
+   window.parent.postMessage({mnNewsReady:true},location.origin);
+  }
+ });
+ function prepareNewsPreview(){
+  if(newsReady)return newsReady;
+  const preview=document.createElement('iframe');
+  newsPreview=preview;
+  preview.title='Notícias e Acontecimentos';
+  preview.inert=true;
+  preview.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:100;visibility:hidden;background:#080808';
+  const destination=new URL(route('news'),base);
+  destination.searchParams.set('transition','news-preload');
+  newsReady=new Promise(resolve=>{
+   const timer=setTimeout(()=>finish(false),12000);
+   function finish(ready){
+    clearTimeout(timer);
+    window.removeEventListener('message',readyMessage);
+    if(!ready){preview.remove();newsPreview=null;newsReady=null;}
+    resolve(ready);
+   }
+   function readyMessage(event){
+    if(event.origin===location.origin&&event.source===preview.contentWindow&&event.data?.mnNewsReady===true)finish(true);
+   }
+   window.addEventListener('message',readyMessage);
+   preview.src=destination.href;
+   document.body.append(preview);
+  });
+  return newsReady;
+ }
+ function showNewsPreview(visible){
+  newsVisible=visible;
+  newsPreview.style.visibility=visible?'visible':'hidden';
+  newsPreview.inert=!visible;
+  frame.inert=visible;
+  if(visible)newsPreview.focus();
+  else{
+   try{frame.contentDocument?.querySelector('.portal-card.mn-news-photo')?.focus({preventScroll:true});}catch{}
+  }
+ }
+ if(newsExpansionTest){
+  frame.addEventListener('load',()=>{void prepareNewsPreview();},{once:true});
+  window.addEventListener('popstate',event=>{
+   if(newsPreview)showNewsPreview(event.state?.mnNewsPreview===true);
+  });
+  window.addEventListener('message',event=>{
+   if(event.origin===location.origin&&event.source===newsPreview?.contentWindow&&event.data?.mnNewsBack===true&&newsVisible)history.back();
+  });
+ }
  async function expandNewsCard(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const page=frame.contentDocument;
@@ -1454,13 +1516,25 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'},
    {left:'12px',top:'12px',width:overlay.style.width,height:overlay.style.height}
   ],{duration:420,easing:'cubic-bezier(.22,.7,.23,1)'});
-  try{await animation.finished;}catch{}
+  try{await animation.finished;}catch{}finally{overlay.remove();}
  }
  window.addEventListener('message',async event=>{if(event.source!==frame.contentWindow)return;if(event.data?.mnPushSettings===true){location.assign('https://inteligencia-design.github.io/Mundonovo/push-test.html');return;}if(event.data?.mnLogout===true){try{await logoutAll();location.replace('index.html')}catch{notice.textContent='Não foi possível sair. Tente novamente.'}return}if(event.data?.mnNavigate==='contracts'&&screen==='home'){try{if(linkedToken()){location.assign(route('contracts'));return;}const check=await api('screen','contracts');if(check.status===428){await showContractStepup();return;}if(check.status===403){await offerContractsLogin();return;}location.assign(route('contracts'));}catch{notice.textContent='Não foi possível confirmar o acesso a Contratos.';}return;}if(all.includes(event.data?.mnNavigate)){const target=new URL(route(event.data.mnNavigate),base);for(const [key,value] of new URLSearchParams(event.data.mnSearch)){if(key!=='page'&&key!=='v')target.searchParams.append(key,value)}if(typeof event.data.mnHash==='string')target.hash=event.data.mnHash;
-  if(newsExpansionTest&&screen==='home'&&event.data.mnNavigate==='news'){
+  if(embeddedNewsTest&&event.data.mnNavigate==='home'){
+   window.parent.postMessage({mnNewsBack:true},location.origin);
+   return;
+  }
+  if(newsExpansionTest&&event.data.mnNavigate==='news'){
    if(expandingNews)return;
    expandingNews=true;
-   try{await expandNewsCard();}catch{}
+   try{
+    if(await prepareNewsPreview()){
+     try{await expandNewsCard();}catch{}
+     target.searchParams.set('transition','news-expand');
+     history.pushState({mnNewsPreview:true},'',target.href);
+     showNewsPreview(true);
+     return;
+    }
+   }finally{expandingNews=false;}
   }
   location.assign(target.href)}});
  if(screen==='contracts'&&!commercialMode){
