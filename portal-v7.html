@@ -2007,29 +2007,30 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
     onAutoplayBlocked:function(){if(!isCurrent())return;stalledAt=0;paused=true;status.textContent='Pressione play no vídeo para iniciar a transmissão.';}
    }});
   }
-  function discoveryWaiting(message){if(!player)showFallback(message);}
   async function refreshLive(){
    if(!opened||querying)return;
    if(!navigator.onLine){status.textContent='Sem internet. Aguardando reconexão…';return;}
    if(Date.now()<nextRetry)return;
    const run=epoch;querying=true;
+   let ids=[],unverified=false;
    try{
     const response=await fetch(source+'?t='+Math.floor(Date.now()/30000),{cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
-    if(!response.ok)throw new Error('Dados indisponíveis');
-    const data=await response.json();
-    if(!opened||run!==epoch)return;
-    const age=Date.now()-Date.parse(data.checked_at);
-    if(data.channel!==channelId||!Number.isFinite(age)||age< -300000||age>45*60000){discoveryWaiting('Busca sem dados recentes. Aguardando atualização automática; canal oficial disponível.');return;}
-    const unverified=data.source==='atom_candidates';
-    const ids=(Array.isArray(data.videos)?data.videos:[]).map(v=>v.id).filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)&&!rejected.has(id));
-    if(videoId&&ids.includes(videoId)){
-     if(stalledAt&&Date.now()-stalledAt>45000&&!paused){stopPlayer();await playLive(ids[0],run,unverified);}
-     return;
+    if(response.ok){
+     const data=await response.json();
+     const age=Date.now()-Date.parse(data.checked_at);
+     if(data.channel===channelId&&Number.isFinite(age)&&age>=-300000&&age<=45*60000){
+      ids=(Array.isArray(data.videos)?data.videos:[]).map(v=>v.id).filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)&&!rejected.has(id));
+      unverified=data.source==='atom_candidates';
+     }
     }
-    if(!ids.length){if(player)stopPlayer();discoveryWaiting('Nenhuma transmissão disponível no player do portal.');return;}
-    await playLive(ids[0],run,unverified);
-   }catch(e){if(opened&&run===epoch)discoveryWaiting('Fonte automática ainda indisponível. Nova consulta em 30 segundos; use Ao vivo no YouTube se necessário.');}
-   finally{querying=false;}
+   }catch(e){
+    // The official channel player can still be tried if discovery fails.
+   }finally{querying=false;}
+   if(!opened||run!==epoch||Date.now()<nextRetry)return;
+   const stalled=stalledAt&&Date.now()-stalledAt>45000&&!paused;
+   if(player&&!stalled&&(videoId===channelMode||ids.includes(videoId)||!ids.length))return;
+   const id=ids[0]||channelMode;
+   await playLive(id,run,id!==channelMode&&unverified);
   }
   function setOpen(on){
    opened=on;epoch++;toggle.setAttribute('aria-expanded',String(on));toggle.textContent=on?'CNN Money | fechar player':'CNN Money | abrir player';retry.hidden=!on;
