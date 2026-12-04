@@ -758,6 +758,35 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   card.querySelector('strong').textContent,card.querySelector('small')?.textContent||''
  ]);
  const assetEntries=entries(assets);
+ const tradingViewAssets={
+  'Soja':'CBOT:ZS1!','Farelo de soja':'CBOT:ZM1!','Óleo de soja':'CBOT:ZL1!',
+  'Óleo de palma bruto (CPO / FCPO)':'MYX:FCPO1!',
+  'Oleína de palma (RBD)':'MYX:FPOL1!',
+  'Óleo de palmiste (PKO)':'MYX:FPKO1!',
+  'Óleo de cozinha usado (UCO)':'MYX:FUCO1!',
+  'Petróleo Brent':'ICEEUR:BRN1!','Petróleo WTI':'NYMEX:CL1!',
+  'Petróleo de Omã':'DFM:OMOIL1!','Petróleo Murban':'ICEAD:ADM1!',
+  'Metanol':'ZCE:MA1!'
+ };
+ const contractLabels={
+  'Oleína de palma (RBD)':'Oleína RBD · futuro Bursa',
+  'Óleo de palmiste (PKO)':'Palmiste bruto · futuro Bursa',
+  'Óleo de cozinha usado (UCO)':'UCO FOB Straits · futuro Bursa',
+  'Petróleo de Omã':'Omã · microfuturo DFM',
+  'Petróleo Murban':'Murban · futuro ICE Abu Dhabi',
+  'Metanol':'Metanol · futuro Zhengzhou'
+ };
+ const tradingViewMarkets={
+  'CME':['CME:LE1!','Gado terminado'],
+  'CBOT':['CBOT:ZS1!','Soja'],
+  'NYMEX':['NYMEX:CL1!','Petróleo WTI'],
+  'COMEX':['COMEX:GC1!','Ouro'],
+  'ICE US':['ICEUS:KC1!','Café arábica'],
+  'B3':['BMFBOVESPA:SJC1!','Minissoja'],
+  'ICE Europe':['ICEEUR:BRN1!','Petróleo Brent'],
+  'BMD':['MYX:FCPO1!','Óleo de palma bruto'],
+  'IFAD':['ICEAD:ADM1!','Petróleo Murban']
+ };
  const feeds={
   'Óleo de palma bruto (CPO / FCPO)':['cpo-history.json','Palma · FCPO','MYR/t','Bursa Malaysia · ajuste'],
   'Soja':['soybean-history.json','Soja · CBOT','US¢/bu','Yahoo Finance · indicativo'],
@@ -788,6 +817,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   group.append(...items);
   const clone=group.cloneNode(true);
   clone.setAttribute('aria-hidden','true');
+  clone.inert=true;
   track.append(group,clone);
   viewport.replaceChildren(track);
  }
@@ -797,6 +827,21 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   item.append(node('strong',name));
   return item;
  }
+ function tradingViewLink(symbol,label){
+  const link=node('a',label,'mn-home-tv-link');
+  link.href='https://www.tradingview.com/symbols/'+encodeURIComponent(symbol.replace(':','-'))+'/';
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.title='Abrir '+symbol+' no TradingView';
+  return link;
+ }
+ function appendTradingView(item,symbol,label){
+  const display=node('tv-single-ticker','','mn-home-tv-quote');
+  display.setAttribute('symbol',symbol);
+  display.setAttribute('theme','dark');
+  display.setAttribute('hide-market-status','');
+  item.append(display,tradingViewLink(symbol,label));
+ }
  const number=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
  const prices=new Map();
  function printAssets(){
@@ -804,14 +849,21 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
    const [file,label,unit,source]=feeds[name]||[];
    const points=prices.get(file);
    const latest=points?.at(-1),previous=points?.at(-2);
-   const item=card(label||name,latest?source:note);
-   if(!latest){item.append(node('small',file?'Cotação indisponível':'Sem cotação integrada'));return item;}
+   const symbol=tradingViewAssets[name];
+   const item=card(latest?label:contractLabels[name]||name,latest?source:note);
+   if(!latest){
+    if(symbol)appendTradingView(item,symbol,'Contrato no TradingView');
+    else item.append(node('small','Sem fonte de cotação integrada'));
+    return item;
+   }
    item.append(node('span',number.format(latest.value)+' '+unit));
    if(previous){
     const change=(latest.value/previous.value-1)*100;
     item.append(node('span',(change>0?'+':'')+number.format(change)+'%',change>0?'up':change<0?'down':''));
    }
-   item.append(node('small',latest.date));
+   const date=node('small',latest.date);
+   if(symbol)date.append(document.createTextNode(' · '),tradingViewLink(symbol,'Ver futuro'));
+   item.append(date);
    return item;
   }));
  }
@@ -834,10 +886,22 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setItems(marketTape,entries(exchanges).map(([name,note])=>{
   const [code]=name.split(' · ');
   const item=card(code,name+' · '+note);
-  item.append(node('span',note.split(' · ')[0]),node('small',name.slice(code.length+3)||code));
+  const reference=tradingViewMarkets[code];
+  if(reference){
+   const [symbol,contract]=reference;
+   appendTradingView(item,symbol,contract+' · futuro');
+  }else{
+   item.append(node('span',note.split(' · ')[0]),node('small',name.slice(code.length+3)||code));
+  }
   return item;
  }));
  printAssets();
+ if(!customElements.get('tv-single-ticker')){
+  const module=document.createElement('script');
+  module.type='module';
+  module.src='https://widgets.tradingview-widget.com/w/br/tv-single-ticker.js';
+  document.head.append(module);
+ }
  let busy=false;
  async function refresh(){
   if(busy)return;
@@ -856,7 +920,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-reguas-selecionadas-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-reguas-tradingview-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1715,7 +1779,7 @@ if(screen==='home'){
     if(script.textContent.includes('mn-home-quotes')&&script.textContent.includes('refreshHome'))script.remove();
    }
    const quoteStyle=doc.createElement('style');
-   quoteStyle.textContent="#mn-home-quotes .mn-home-selected-track{animation-duration:95s}\n#mn-home-quotes .mn-home-market-window{background:#090a0a}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote{padding-block:5px;min-width:122px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote strong{color:#f4d27a}\n#mn-home-quotes .mt-footer-window:is(:hover,:focus-within) .mn-home-selected-track{animation-play-state:paused}\n@media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-footer-window{overflow-x:auto}}";
+   quoteStyle.textContent="#mn-home-quotes .mn-home-selected-track{animation-duration:95s}\n#mn-home-quotes .mn-home-market-window{background:#090a0a}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote{padding-block:5px;min-width:122px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote strong{color:#f4d27a}\n#mn-home-quotes .mt-footer-window:is(:hover,:focus-within) .mn-home-selected-track{animation-play-state:paused}\n@media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-footer-window{overflow-x:auto}}\n#mn-home-quotes .mn-home-tv-quote{display:block;grid-column:1/-1;width:180px;min-height:26px;color-scheme:dark}\n#mn-home-quotes .mn-home-tv-quote:not(:defined){display:none}\n#mn-home-quotes .mn-home-tv-link{color:#d9c07c;font-size:.83em;text-decoration:underline;text-underline-offset:2px;grid-column:1/-1}\n#mn-home-quotes .mn-home-tv-link:focus-visible{outline:1px solid #d9c07c;outline-offset:2px}";
    doc.head.append(quoteStyle);
    const quoteScript=doc.createElement('script');
    quoteScript.textContent='('+mountHomeMarketTapes.toString()+')('+JSON.stringify(overviewCatalogHtml)+','+JSON.stringify(publishedAssets)+');';
