@@ -8,6 +8,7 @@ const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/portal-v7'
 const key='mundonovo.v7.homologacao.session';
 const base=new URL('./',location.href).href;
 const publishedAssets=base;
+const newsBannerPhoto='https://cdn.pixabay.com/photo/2020/03/20/05/31/coffee-4949530_1280.jpg';
 const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logistica.html':'shipping','refinarias.html':'refineries','contratos.html':'contracts','outros-produtos.html':'products','curva-mensal.html':'curve'};
 const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users'];
 const all=[...sections,...Object.values(paths)];
@@ -405,7 +406,7 @@ function showUserPreview(){
  document.body.append(main);
  const thumbnails={
   quotes:'./data/home-images/quotes.jpg',
-  news:'./data/home-images/news.jpg',
+  news:newsBannerPhoto,
   intelligence:'https://cdn.pixabay.com/photo/2016/12/13/22/15/chart-1905225_960_720.jpg',
   calculator:'https://images.pexels.com/photos/33175669/pexels-photo-33175669.jpeg?auto=compress&cs=tinysrgb&w=640',
   stocks:'https://cdn.pixabay.com/photo/2017/03/19/21/24/singapore-2157636_640.jpg',
@@ -974,7 +975,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-reguas-principal-20261204':!page||page==='home'?'home-nomes-icones-bolsas-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-reguas-principal-20261204':!page||page==='home'?'home-cafe-jornais-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1916,10 +1917,18 @@ if(screen==='home'){
   }
   const marketCard=doc.querySelector('.portal-card[data-card-source="?page=intelligence"]');
   marketCard?.style.setProperty('--banner',marketImage);
+  const newsCard=[...doc.querySelectorAll('.portal-card[data-card-source]')].find(card=>
+   new URL(card.dataset.cardSource,base).searchParams.get('page')==='news'
+   || card.textContent.includes(window.mnPortalBannerCopy.news[0]));
+  if(newsCard){
+   newsCard.classList.add('mn-news-photo');
+   newsCard.style.setProperty('--banner','url("'+newsBannerPhoto+'")');
+  }
   const overviewCard=doc.querySelector('.portal-card[data-card-source="teste-bolsas.html"]');
   overviewCard?.style.setProperty('--banner',overviewImage);
   const light=doc.createElement('style');
-  light.textContent='body[data-portal-page="home"] .portal-card[data-card-source]::after{background-image:'+cardLighting+',var(--banner)!important}';
+  light.textContent='body[data-portal-page="home"] .portal-card[data-card-source]::after{background-image:'+cardLighting+',var(--banner)!important}'
+   +'body[data-portal-page="home"] .portal-card.mn-news-photo::after{background-position:center,center 47%!important}';
   doc.head.append(light);
  }
  // Resolve também os links copiados ou abertos em outra aba, fora do clique interceptado.
