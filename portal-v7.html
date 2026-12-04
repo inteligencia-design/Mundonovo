@@ -13,6 +13,7 @@ const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logis
 const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users'];
 const all=[...sections,...Object.values(paths)];
 const q=new URLSearchParams(location.search), requestedScreen=q.get('page')||'home', commercialMode=requestedScreen==='commercial', screen=commercialMode?'contracts':requestedScreen;
+const embeddedNewsTest=screen==='news'&&q.get('transition')==='news-preload'&&window.parent!==window;
 const mainToken=localStorage.getItem(key);
 const linkedTokenKey='mn.v7.contracts.sso.token', linkedOwnerKey='mn.v7.contracts.sso.owner';
 const linkedToken=()=>sessionStorage.getItem(linkedOwnerKey)===mainToken?sessionStorage.getItem(linkedTokenKey):null;
@@ -1025,7 +1026,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  }
  // Somente a demonstração de convite pode abrir sem uma sessão.
  if(screen==='users'&&q.get('preview')==='invite'){showInvitePreview();return}
- if(!token){login();return}
+ if(!token){if(embeddedNewsTest)window.parent.postMessage({mnNewsReady:false},location.origin);else login();return}
  const returning=sessionStorage.getItem('mn.v7.return');sessionStorage.removeItem('mn.v7.return');
  if(screen==='home'&&sessionStorage.getItem('mn.v7.newsExpansionTest')==='1'){
   sessionStorage.removeItem('mn.v7.newsExpansionTest');
@@ -1059,13 +1060,14 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  }
  let response=await api('screen');
  if(screen==='contracts'&&response.status===401&&token!==mainToken){clearLinked();token=mainToken;response=await api('screen');}
+ if(embeddedNewsTest&&!response.ok){window.parent.postMessage({mnNewsReady:false},location.origin);return;}
  if(response.status===401){localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);login();return}
  document.querySelector('#logout').hidden = screen !== 'home';
  document.querySelector('nav').hidden=false;
  if(response.status===428&&screen==='contracts'){await showContractStepup();return}
  if(response.status===403){if(screen==='contracts')await offerContractsLogin();else notice.textContent='Sua conta não tem acesso a este módulo.';return}
  if(!response.ok)throw Error();
- if(!(screen==='news'&&q.get('transition')==='news-preload'&&window.parent!==window))import('./assets/js/portal-alertas-plantao-v3.js').then(({startAlerts}) => startAlerts()).catch(() => {});
+ if(!embeddedNewsTest)import('./assets/js/portal-alertas-plantao-v3.js').then(({startAlerts}) => startAlerts()).catch(() => {});
  let {html,integratedContracts,selectedModules}=await response.json();
  if(commercialMode&&!integratedContracts){notice.textContent='O Card 12 exige sessão integrada e autorização de Contratos.';const a=document.createElement('a');a.href=route('home');a.textContent='Voltar à Central';document.body.append(a);return;}
  if(screen==='contracts'&&integratedContracts){
@@ -1445,13 +1447,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  doc.querySelectorAll('script:not([src])').forEach(el=>{if(el!==bridge)el.textContent=el.textContent.replace(/\b(?:window\.)?location\.search\b/g,'mnPageSearch')});
  doc.querySelectorAll('script[src$="tv-auto-update.js"]').forEach(el=>el.remove());
  const newsExpansionTest=screen==='home'&&q.get('transition')==='news-expand';
- const embeddedNewsTest=screen==='news'&&q.get('transition')==='news-preload'&&window.parent!==window;
  let expandingNews=false, newsPreview=null, newsReady=null, newsVisible=false;
- if(embeddedNewsTest)frame.addEventListener('load',()=>{
-  if(frame.contentDocument?.querySelector('#news-section > .exec18-hero')){
-   window.parent.postMessage({mnNewsReady:true},location.origin);
-  }
- });
+ if(embeddedNewsTest){
+  const readyScript=doc.createElement('script');
+  readyScript.textContent='parent.parent.postMessage({mnNewsReady:Boolean(document.querySelector("#news-section > .exec18-hero"))},'+JSON.stringify(location.origin)+')';
+  doc.body.append(readyScript);
+ }
  function prepareNewsPreview(){
   if(newsReady)return newsReady;
   const preview=document.createElement('iframe');
@@ -1470,7 +1471,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
     resolve(ready);
    }
    function readyMessage(event){
-    if(event.origin===location.origin&&event.source===preview.contentWindow&&event.data?.mnNewsReady===true)finish(true);
+    const fromPreview=event.source===preview.contentWindow||event.source===preview.contentWindow?.frames[0];
+    if(event.origin===location.origin&&fromPreview&&typeof event.data?.mnNewsReady==='boolean')finish(event.data.mnNewsReady);
    }
    window.addEventListener('message',readyMessage);
    preview.src=destination.href;
@@ -1489,7 +1491,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   }
  }
  if(newsExpansionTest){
-  frame.addEventListener('load',()=>{void prepareNewsPreview();},{once:true});
   window.addEventListener('popstate',event=>{
    if(newsPreview)showNewsPreview(event.state?.mnNewsPreview===true);
   });
@@ -1528,13 +1529,19 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    expandingNews=true;
    try{
     if(await prepareNewsPreview()){
+     notice.textContent='';
      try{await expandNewsCard();}catch{}
      target.searchParams.set('transition','news-expand');
      history.pushState({mnNewsPreview:true},'',target.href);
      showNewsPreview(true);
      return;
     }
+    const ordinaryLink=document.createElement('a');
+    ordinaryLink.href=target.href;
+    ordinaryLink.textContent='Abrir Notícias';
+    notice.replaceChildren('A prévia de Notícias demorou para abrir. ',ordinaryLink);
    }finally{expandingNews=false;}
+   return;
   }
   location.assign(target.href)}});
  if(screen==='contracts'&&!commercialMode){
@@ -2064,6 +2071,7 @@ if(screen==='home'){
   anchor.target='_top';
  }
 frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
+if(newsExpansionTest)void prepareNewsPreview();
  if(screen==='stocks'){
   const controls=document.createElement('section');
   controls.setAttribute('aria-label','Modo TV CNN Money');
@@ -2205,5 +2213,8 @@ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.appen
  }
 
 
-})().catch(()=>notice.textContent='Não foi possível carregar a página. Atualize para tentar novamente.');
+})().catch(()=>{
+ if(embeddedNewsTest)window.parent.postMessage({mnNewsReady:false},location.origin);
+ else notice.textContent='Não foi possível carregar a página. Atualize para tentar novamente.';
+});
 </script></html>
