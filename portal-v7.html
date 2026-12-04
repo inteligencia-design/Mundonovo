@@ -817,13 +817,27 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   if(cls)element.className=cls;
   return element;
  };
- function makeTape(label,extraClass){
-  const row=node('div','','mt-footer-row');
+ function makeTape(label,extraClass,symbol,pinnedLabel){
+  const row=node('div','','mt-footer-row mn-home-pinned-row');
   const viewport=node('div','','mt-footer-window '+extraClass);
   viewport.setAttribute('aria-label',label);
   viewport.setAttribute('role','region');
   viewport.tabIndex=0;
-  row.append(viewport);
+  const pinned=node('div','','mn-home-pinned-quote');
+  pinned.setAttribute('role','region');
+  pinned.setAttribute('aria-label',pinnedLabel+' · TradingView');
+  const ticker=node('tv-ticker-tape');
+  ticker.setAttribute('symbols',symbol);
+  ticker.setAttribute('theme','dark');
+  ticker.setAttribute('item-size','compact');
+  ticker.setAttribute('disable-scroll','');
+  const fallback=node('a',pinnedLabel+' · TradingView','mn-home-pinned-fallback');
+  fallback.href='https://www.tradingview.com/symbols/'+symbol.replace(':','-')+'/';
+  fallback.target='_blank';
+  fallback.rel='noopener noreferrer';
+  ticker.append(fallback);
+  pinned.append(ticker);
+  row.append(viewport,pinned);
   strip.append(row);
   return viewport;
  }
@@ -922,8 +936,14 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
    .sort((a,b)=>(a.date||'').localeCompare(b.date||''));
  }
  strip.replaceChildren();
- const assetTape=makeTape('Ativos selecionados','mn-home-asset-window');
- const marketTape=makeTape('Bolsas selecionadas','mt-stocks-window mn-home-market-window');
+ const assetTape=makeTape('Ativos selecionados','mn-home-asset-window','FX_IDC:USDBRL','Dólar · USD/BRL');
+ const marketTape=makeTape('Bolsas selecionadas','mt-stocks-window mn-home-market-window','BMFBOVESPA:IBOV','Ibovespa · B3');
+ if(!document.querySelector('script[src*="/tv-ticker-tape.js"]')&&!customElements.get('tv-ticker-tape')){
+  const widgetScript=node('script');
+  widgetScript.type='module';
+  widgetScript.src='https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js';
+  document.head.append(widgetScript);
+ }
  render();
  let busy=false;
  async function refresh(){
@@ -943,7 +963,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-fontes-cinza-corrigido-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'terra-noticias-20261203':page==='stocks'?'overview-simplificado-20261204':!page||page==='home'?'home-dolar-ibovespa-fixos-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1802,7 +1822,7 @@ if(screen==='home'){
     if(script.textContent.includes('mn-home-quotes')&&script.textContent.includes('refreshHome'))script.remove();
    }
    const quoteStyle=doc.createElement('style');
-   quoteStyle.textContent="#mn-home-quotes .mn-home-selected-track{animation-duration:105s}\n#mn-home-quotes .mn-home-market-window{background:#090a0a}\n#mn-home-quotes .mt-tv-quotes-group{align-items:stretch}\n#mn-home-quotes .mt-tv-quote{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,auto));align-content:center;gap:2px;min-height:56px;padding:4px 10px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote{min-width:122px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote strong{color:#b6ff00}\n#mn-home-quotes .mn-home-tape-value{display:flex;gap:5px;align-items:baseline;white-space:nowrap}\n#mn-home-quotes .mt-tv-quote small{color:#b8b8b8;font-weight:400}\n#mn-home-quotes .mt-tv-quote small a{color:inherit!important;font-weight:inherit;text-decoration:underline;text-underline-offset:2px}\n#mn-home-quotes .mt-footer-window:is(:hover,:focus-within) .mn-home-selected-track{animation-play-state:paused}\n@media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-footer-window{overflow-x:auto}}\n#mn-home-quotes .mn-home-trend{display:inline-block;white-space:nowrap;border-radius:4px;padding:1px 4px;font-size:.86em;font-weight:700}\n#mn-home-quotes .mn-home-trend.up{background:#90c33719;color:#b6ff59}\n#mn-home-quotes .mn-home-trend.down{background:#f45d5d20;color:#ff8787}\n#mn-home-quotes .mn-home-trend.flat{background:#ffffff10;color:#c8c8c8}";
+   quoteStyle.textContent="#mn-home-quotes .mn-home-selected-track{animation-duration:105s}\n#mn-home-quotes .mn-home-market-window{background:#090a0a}\n#mn-home-quotes .mt-tv-quotes-group{align-items:stretch}\n#mn-home-quotes .mt-tv-quote{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,auto));align-content:center;gap:2px;min-height:56px;padding:4px 10px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote{min-width:122px}\n#mn-home-quotes .mn-home-market-window .mt-tv-quote strong{color:#b6ff00}\n#mn-home-quotes .mn-home-tape-value{display:flex;gap:5px;align-items:baseline;white-space:nowrap}\n#mn-home-quotes .mt-tv-quote small{color:#b8b8b8;font-weight:400}\n#mn-home-quotes .mt-tv-quote small a{color:inherit!important;font-weight:inherit;text-decoration:underline;text-underline-offset:2px}\n#mn-home-quotes .mt-footer-window:is(:hover,:focus-within) .mn-home-selected-track{animation-play-state:paused}\n@media(prefers-reduced-motion:reduce){#mn-home-quotes .mt-footer-window{overflow-x:auto}}\n#mn-home-quotes .mn-home-trend{display:inline-block;white-space:nowrap;border-radius:4px;padding:1px 4px;font-size:.86em;font-weight:700}\n#mn-home-quotes .mn-home-trend.up{background:#90c33719;color:#b6ff59}\n#mn-home-quotes .mn-home-trend.down{background:#f45d5d20;color:#ff8787}\n#mn-home-quotes .mn-home-trend.flat{background:#ffffff10;color:#c8c8c8}\n#mn-home-quotes .mn-home-pinned-row{align-items:stretch}\n#mn-home-quotes .mn-home-pinned-quote{box-sizing:border-box;flex:0 0 clamp(162px,22vw,294px);min-width:0;border:1px solid #51452e;border-radius:7px;background:#080a0a;overflow:hidden}\n#mn-home-quotes .mn-home-pinned-quote tv-ticker-tape{width:100%;min-height:56px;height:100%}\n#mn-home-quotes .mn-home-pinned-fallback{display:flex;align-items:center;min-height:56px;padding:4px 8px;color:#b8b8b8!important;font-size:12px;text-decoration:underline}\n@media(max-width:600px){#mn-home-quotes .mn-home-pinned-quote{flex-basis:min(48%,188px)}}";
    doc.head.append(quoteStyle);
    const quoteScript=doc.createElement('script');
    quoteScript.textContent='('+mountHomeMarketTapes.toString()+')('+JSON.stringify(overviewCatalogHtml)+','+JSON.stringify(publishedAssets)+');';
