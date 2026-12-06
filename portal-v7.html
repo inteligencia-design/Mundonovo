@@ -1265,7 +1265,23 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   for(const root of roots){
    try{
     const response=await parent.fetch(new URL(name,root),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6500)});
-    if(response.ok&&valid[name](await response.clone().json()))return response;
+    if(!response.ok)continue;
+    const data=await response.clone().json();
+    if(!valid[name](data))continue;
+    if(name!=='market-news.json')return response;
+    const compact=(value,limit)=>{
+     const text=typeof value==='string'?value.replace(/\s+/g,' ').trim():value;
+     if(typeof text!=='string'||text.length<=limit)return text;
+     const end=text.lastIndexOf(' ',limit-1);
+     return text.slice(0,end>=limit/2?end:limit-1).trimEnd()+'…';
+    };
+    return new Response(JSON.stringify({
+     ...data,news:data.news.map(item=>({
+      ...item,
+      title_pt:compact(item.title_pt,120),title_original:compact(item.title_original,120),
+      summary_pt:compact(item.summary_pt,160),summary_original:compact(item.summary_original,160)
+     }))
+    }),{headers:{'Content-Type':'application/json'}});
    }catch{}
   }
   throw Error('Dados indisponíveis: '+name);
