@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/cnn-money-live.yml']
+    paths: ['.github/workflows/cnn-money-live.yml', 'scripts/discover_cnn_money_live.py']
 permissions:
   contents: write
 concurrency:
@@ -22,73 +22,7 @@ jobs:
       - name: Find active CNN Money broadcast
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: |
-          python3 - <<'PY'
-          import json, os, urllib.request, urllib.parse, pathlib, datetime
-          key = os.environ.get("YOUTUBE_API_KEY")
-          if not key:
-              import re
-              channel = "UCqfm5IQhpMlfeAWMmVL_uNg"
-              url = "https://www.youtube.com/@cnnbrmoney/live"
-              request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "pt-BR,pt;q=0.9"})
-              try:
-                  with urllib.request.urlopen(request, timeout=25) as response:
-                      html = response.read(10_000_001).decode("utf-8", errors="replace")
-              except OSError as exc:
-                  raise SystemExit("YouTube public live page unavailable: " + str(getattr(exc, "code", type(exc).__name__))) from None
-              match = re.search(r"\bytInitialPlayerResponse\s*=\s*", html)
-              live = []
-              if match:
-                  try:
-                      player, _ = json.JSONDecoder().raw_decode(html, match.end())
-                  except ValueError:
-                      raise SystemExit("Could not read YouTube player metadata.") from None
-                  video = player.get("videoDetails", {})
-                  playback = player.get("playabilityStatus", {})
-                  broadcast = player.get("microformat", {}).get("playerMicroformatRenderer", {}).get("liveBroadcastDetails", {})
-                  vid = video.get("videoId", "")
-                  active = broadcast.get("isLiveNow") is True or video.get("isLive") is True
-                  print("Public player metadata:", "official_channel=", video.get("channelId") == channel,
-                        "active=", active, "ended=", bool(broadcast.get("endTimestamp")),
-                        "playback=", playback.get("status"), "embed=", playback.get("playableInEmbed"))
-                  if (video.get("channelId") == channel and re.fullmatch(r"[A-Za-z0-9_-]{11}", vid)
-                          and active and not broadcast.get("endTimestamp")
-                          and playback.get("status") == "OK" and playback.get("playableInEmbed") is not False):
-                      live.append({"id": vid, "title": video.get("title", ""), "started_at": broadcast.get("startTimestamp")})
-              else:
-                  print("Public channel URL did not return video player metadata.")
-              path = pathlib.Path("data/cnn-money-live.json")
-              path.parent.mkdir(exist_ok=True)
-              path.write_text(json.dumps({"channel": channel, "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "source": "youtube_public_live", "videos": live}, ensure_ascii=False, indent=2) + "\n")
-              print("Active embeddable broadcasts from public channel page:", len(live))
-              raise SystemExit(0)
-          def api(endpoint, **params):
-              params["key"] = key
-              url = "https://www.googleapis.com/youtube/v3/" + endpoint + "?" + urllib.parse.urlencode(params)
-              try:
-                  with urllib.request.urlopen(url, timeout=25) as r:
-                      return json.load(r)["items"]
-              except Exception as e:
-                  raise SystemExit("YouTube API request failed: " + type(e).__name__ + " " + str(getattr(e,"code",""))) from None
-          channels = api("channels", part="id", forHandle="@cnnbrmoney")
-          if len(channels) != 1:
-              raise SystemExit("Official channel could not be resolved.")
-          channel = channels[0]["id"]
-          hits = api("search", part="id", channelId=channel, type="video", eventType="live", videoEmbeddable="true", videoSyndicated="true", maxResults=10)
-          ids = [h["id"]["videoId"] for h in hits]
-          details = api("videos", part="snippet,status,liveStreamingDetails", id=",".join(ids)) if ids else []
-          live = []
-          for v in details:
-              d = v.get("liveStreamingDetails", {})
-              s = v.get("snippet", {})
-              if s.get("channelId") == channel and s.get("liveBroadcastContent") == "live" and v.get("status", {}).get("embeddable") and d.get("actualStartTime") and not d.get("actualEndTime"):
-                  live.append({"id": v["id"], "title": s.get("title", ""), "started_at": d["actualStartTime"]})
-          live.sort(key=lambda v: v["started_at"], reverse=True)
-          path = pathlib.Path("data/cnn-money-live.json")
-          path.parent.mkdir(exist_ok=True)
-          path.write_text(json.dumps({"channel": channel, "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "source": "youtube_api", "videos": live}, ensure_ascii=False, indent=2) + "\n")
-          print("Active embeddable broadcasts:", len(live))
-          PY
+        run: python3 scripts/discover_cnn_money_live.py
       - name: Publish discovery
         run: |
           git config user.name "github-actions[bot]"
