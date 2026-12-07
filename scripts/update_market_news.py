@@ -34,6 +34,8 @@ TOPICS=[
  ("Biodiesel","biodiesel biofuels (site:eia.gov OR site:epa.gov OR site:reuters.com OR site:europa.eu)","en"),
  ("Logística","(shipping OR freight OR port) (site:reuters.com OR site:maersk.com OR site:drewry.co.uk)","en"),
  ("Logística","portos frete exportações (site:gov.br OR site:portosdoparana.pr.gov.br)","pt"),
+ ("Logística",'("Porto de Santos" OR "Porto Sem Papel" OR Supervia OR "terminal portuário") ("ataque cibernético" OR hacker OR indisponibilidade OR contingência OR restabelecimento OR retomada)',"pt"),
+ ("Logística",'("Porto de Santos" OR "Porto de Paranaguá" OR "porto brasileiro" OR "terminal portuário") (greve OR interdição OR suspensão OR paralisação OR bloqueio OR congestionamento OR praticagem)',"pt"),
  ("Câmbio","(dollar OR exchange rate OR currencies) (site:reuters.com OR site:federalreserve.gov OR site:ecb.europa.eu)","en"),
  ("Câmbio","dólar câmbio Banco Central (site:agenciabrasil.ebc.com.br OR site:bcb.gov.br OR site:valor.globo.com)","pt"),
  ("Petróleo","(Brent OR crude oil) (site:reuters.com OR site:eia.gov OR site:opec.org)","en"),
@@ -324,6 +326,7 @@ def news_host(url):
   return ""
 
 PUBLISHER_FEEDS = {
+ "autoridade portuária de santos": ("portodesantos.com.br", "https://www.portodesantos.com.br/category/press-releases/feed/"),
  "agência brasil": ("agenciabrasil.ebc.com.br", "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"),
  "cnn brasil": ("cnnbrasil.com.br", "https://www.cnnbrasil.com.br/feed/"),
  "repórter maceió": ("reportermaceio.com.br", "https://reportermaceio.com.br/feed/"),
@@ -392,20 +395,36 @@ def is_article_link(item):
              and item.get("link_kind") not in ("publisher_site","headline_search")
              and urllib.parse.urlsplit(url).path.strip("/"))
 
+PORT_CONTEXT=re.compile(r"\b(?:porto de santos|porto de paranaguá|porto de itajaí|porto de suape|porto de rio grande|porto do itaqui|porto de pecém|porto de santana|portos? brasileir\w*|porto sem papel|supervia|autoridade portuária de santos)\b",re.I)
+PORT_FACILITY=re.compile(r"\b(?:portos?|portuári\w+|atraca[çc]\w+|praticagem|termina(?:l|is) de cargas?)\b",re.I)
+PORT_INCIDENT=re.compile(r"\b(?:cibernétic\w*|hackers?|ransomware|apag[ãa]o|instabilidade|indispon[íi]\w*|conting[êe]ncia|paralisa\w*|greve|suspend\w*|suspens\w*|interdi\w*|bloquei\w*|restri[çct]\w*|congestionamento|retom\w*|restabelec\w*)\b",re.I)
+
+def brazil_port_incident(title, source, url=""):
+ host=news_host(url)
+ location=(PORT_CONTEXT.search(title) or source.casefold()=="autoridade portuária de santos"
+           or re.search(r"\b(?:Brasil|ANTAQ|Capitania dos Portos)\b",title,re.I)
+           or host=="portodesantos.com.br" or host.endswith(".portodesantos.com.br"))
+ return bool(location and PORT_INCIDENT.search(title) and
+             (PORT_FACILITY.search(title) or PORT_CONTEXT.search(title)
+              or (source.casefold()=="autoridade portuária de santos" and re.search(r"\bsistemas?\b",title,re.I))))
+
 def direct_feed_items(articles):
- source_names={"agência brasil":"Agência Brasil","cnn brasil":"CNN Brasil","repórter maceió":"Repórter Maceió","valor econômico":"Valor Econômico","canal rural":"Canal Rural"}
+ source_names={"autoridade portuária de santos":"Autoridade Portuária de Santos","agência brasil":"Agência Brasil","cnn brasil":"CNN Brasil","repórter maceió":"Repórter Maceió","valor econômico":"Valor Econômico","canal rural":"Canal Rural"}
  categories=("Óleo de palma","Soja","Biodiesel","Petróleo","Câmbio","Economia Brasileira","Logística","Comércio exterior","Mercado Financeiro Global")
  for (source,_), matches in articles.items():
   for url,pub,title in matches:
    if not NOW-dt.timedelta(days=7)<=pub<=NOW+dt.timedelta(minutes=10):
     continue
-   category=next((name for name in categories if re.search(MARKET_TERMS[name],title,re.IGNORECASE)),None)
+   port_incident=brazil_port_incident(title,source_names[source],url)
+   if source=="autoridade portuária de santos" and not port_incident:
+    continue
+   category="Logística" if port_incident else next((name for name in categories if re.search(MARKET_TERMS[name],title,re.IGNORECASE)),None)
    if category is None:
     continue
    key=hashlib.sha256(("publisher|"+url).encode()).hexdigest()[:18]
    yield {"id":key,"title_original":title,"title_pt":title,"summary_pt":None,"summary_original":None,
           "source":source_names[source],"url":url,"link_kind":"article","published_at":pub.isoformat(),
-          "collected_at":NOW.isoformat(),"regions":["Brasil"] if category=="Economia Brasileira" else ["Global"],
+          "collected_at":NOW.isoformat(),"regions":["Brasil"] if port_incident or category=="Economia Brasileira" else ["Global"],
           "category":category,"commodities":[category] if category in ("Óleo de palma","Soja","Petróleo") else [],
           "impact":"Baixo","impact_reason":"Monitoramento informativo; impacto econômico não confirmado",
           "context_confirmed":None,"commercial_analysis":None,"verification":"Link publicado diretamente no RSS do veículo.",
@@ -565,8 +584,13 @@ def main():
   if news_url_id(entry["url"]) not in existing_urls:
    items[entry["id"]]=entry
    existing_urls.add(news_url_id(entry["url"]))
+ for article in items.values():
+  if brazil_port_incident(article["title_original"],article["source"],article["url"]):
+   article.update(category="Logística",regions=list(dict.fromkeys(["Brasil",*article["regions"]])),commodities=[])
  ranked=sorted(deduplicate_news(items.values()),key=lambda article:article["published_at"],reverse=True)
- reserved={}
+ reserved={article["id"]:article for article in [
+  item for item in ranked if brazil_port_incident(item["title_original"],item["source"],item["url"])
+ ][:4]}
  coverage={}
  groups=[
   (sorted({topic[0] for topic in TOPICS}),lambda n:[n["category"]]),
