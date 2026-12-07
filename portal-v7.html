@@ -1396,13 +1396,18 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   frame.addEventListener('load',()=>{
    const page=frame.contentDocument;
    if(!page?.body||page.getElementById('mn-shipping-selector'))return;
+   const banner=page.querySelector('header.logistics-hero');
+   const shell=banner?.parentElement;
+   if(!shell)return;
+   shell.classList.add('mn-shipping-shell');
    const style=page.createElement('style');
    style.textContent=`
-    #mn-shipping-selector{display:flex;gap:4px;width:max-content;max-width:calc(100% - 24px);margin:12px auto;padding:4px;box-sizing:border-box;border:1px solid #806a32;border-radius:9px;background:#0b0b0b}
-    #mn-shipping-selector button{min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:6px;background:transparent;color:#fff;font:600 14px system-ui;cursor:pointer}
+    #mn-shipping-selector{display:inline-flex;flex:0 0 auto;align-self:center;align-items:center;gap:4px;max-width:100%;margin-inline-start:auto;padding:4px;box-sizing:border-box;position:relative;z-index:2;border:1px solid #806a32;border-radius:9px;background:#0b0b0b}
+    #mn-shipping-selector button{min-height:44px;min-width:68px;white-space:nowrap;padding:8px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:#fff;font:600 14px system-ui;cursor:pointer}
     #mn-shipping-selector button[aria-pressed="true"]{background:#d4af37;color:#080808}
     #mn-shipping-selector button:focus-visible{outline:2px solid #f9df80;outline-offset:2px}
-    body.mn-show-invoice>:not(#mn-shipping-selector):not(#mn-shipping-invoice){display:none!important}
+    body.mn-show-invoice>.mn-shipping-shell>:not(.logistics-hero):not(#mn-shipping-invoice){display:none!important}
+    @media(max-width:520px){#mn-shipping-selector{margin-top:8px}#mn-shipping-selector button{padding-inline:8px}}
     #mn-shipping-invoice{display:block;width:100%;min-height:70vh;border:0}
     #mn-shipping-invoice[hidden]{display:none!important}
    `;
@@ -1442,8 +1447,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
     return button;
    });
    selector.append(...buttons);
-   page.body.prepend(selector);
-   page.body.append(invoice);
+   banner.append(selector);
+   shell.append(invoice);
   });
  }
 
