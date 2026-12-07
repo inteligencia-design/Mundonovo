@@ -420,22 +420,13 @@ class PalmArticleHead(HTMLParser):
   super().__init__()
   self.meta={}
   self.canonical=None
-  self.in_head=False
 
  def handle_starttag(self,tag,attrs):
-  if tag=="head":
-   self.in_head=True
-  if not self.in_head:
-   return
   values=dict(attrs)
   if tag=="meta" and values.get("property") and values.get("content"):
-   self.meta[values["property"]]=values["content"]
+   self.meta.setdefault(values["property"],values["content"])
   if tag=="link" and values.get("rel")=="canonical":
    self.canonical=values.get("href")
-
- def handle_endtag(self,tag):
-  if tag=="head":
-   self.in_head=False
 
 def palm_index():
  request=urllib.request.Request(PALM_SITEMAP,headers={"User-Agent":"MundoNovoNoticias/1.0"})
