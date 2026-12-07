@@ -6,23 +6,19 @@
   "instrument": "Futuro contínuo de soja (vencimento pode mudar por rolagem)",
   "price_type": "Fechamento diário indicativo; não settlement oficial",
   "unit": "centavos de USD/bushel",
-  "updated_at_utc": "2026-12-06T00:36:23.405080+00:00",
+  "updated_at_utc": "2026-12-07T09:00:04.097073+00:00",
   "latest": {
-    "date": "2026-12-04",
-    "value": 1258.0
+    "date": "2026-12-07",
+    "value": 1253.5
   },
   "baseline_30d": {
     "date": "2026-11-06",
     "value": 1189.0
   },
-  "target_30d": "2026-11-06",
-  "change_30d_absolute": 69.0,
-  "change_30d_percent": 5.8032,
+  "target_30d": "2026-11-07",
+  "change_30d_absolute": 64.5,
+  "change_30d_percent": 5.4247,
   "last_three": [
-    {
-      "date": "2026-12-02",
-      "value": 1273.25
-    },
     {
       "date": "2026-12-03",
       "value": 1262.0
@@ -30,16 +26,13 @@
     {
       "date": "2026-12-04",
       "value": 1258.0
+    },
+    {
+      "date": "2026-12-07",
+      "value": 1253.5
     }
   ],
   "converted_last_three": [
-    {
-      "date": "2026-12-02",
-      "value": 1273.25,
-      "brl_per_60kg_bag": 156.947,
-      "ptax_date": "2026-12-02",
-      "ptax_brl_usd": 5.5912
-    },
     {
       "date": "2026-12-03",
       "value": 1262.0,
@@ -53,6 +46,13 @@
       "brl_per_60kg_bag": 157.9016,
       "ptax_date": "2026-12-04",
       "ptax_brl_usd": 5.6934
+    },
+    {
+      "date": "2026-12-07",
+      "value": 1253.5,
+      "brl_per_60kg_bag": 157.3368,
+      "ptax_date": "2026-12-04",
+      "ptax_brl_usd": 5.6934
     }
   ],
   "converted_baseline_30d": {
@@ -63,12 +63,12 @@
     "ptax_brl_usd": 5.5013
   },
   "converted_latest": {
-    "date": "2026-12-04",
-    "value": 1258.0,
-    "brl_per_60kg_bag": 157.9016,
+    "date": "2026-12-07",
+    "value": 1253.5,
+    "brl_per_60kg_bag": 157.3368,
     "ptax_date": "2026-12-04",
     "ptax_brl_usd": 5.6934
   },
-  "average_last_three_brl_per_60kg_bag": 156.9448,
+  "average_last_three_brl_per_60kg_bag": 157.0748,
   "conversion_method": "CBOT US¢/bushel / 100 × (60 / 27.2155422) × PTAX venda BRL/USD na data ou último pregão anterior (até 5 dias)"
 }
