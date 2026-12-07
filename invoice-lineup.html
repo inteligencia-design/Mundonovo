@@ -76,7 +76,18 @@ main{width:100%;max-width:none;padding-inline:0}
 
 <main>
 <p class="badge" id="stamp">Acervo privado da ICOF</p>
-<section class="sync"><strong>Documentos ICOF</strong><p id="sync" role="status">Verificando acesso…</p><div class="actions"><button id="refresh">Atualizar dados</button></div></section>
+<section class="sync"><strong>Documentos ICOF</strong><p id="sync" role="status">Verificando acesso…</p><div class="actions"><button id="refresh">Atualizar dados</button><button id="import-open" class="secondary" type="button" aria-expanded="false" aria-controls="import-panel" hidden>Importar invoices</button></div></section>
+<section id="import-panel" class="card" hidden>
+<h2>Importar invoices da ICOF</h2>
+<form id="import-form">
+<label>PDFs da ICOF<input id="invoice-files" type="file" accept=".pdf,application/pdf" multiple required></label>
+<p>Confirme o número e o tipo de cada invoice conforme o PDF. Limite de 6 MB por arquivo.</p>
+<div id="import-fields"></div>
+<div class="actions"><button id="import-submit" type="submit" disabled>Importar PDFs</button></div>
+<p id="import-status" role="status" aria-live="polite"></p>
+<ul id="import-results" hidden></ul>
+</form>
+</section>
 <section id="result" class="card" hidden>
 <div class="dashboard">
 <section class="chart"><h3>Documentos por tipo</h3><div id="types"></div></section>
@@ -150,9 +161,10 @@ async function load(){
   const stamp=Date.parse(data.gerado_em);
   node('stamp').textContent=Number.isFinite(stamp)?'Última importação · '+new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(stamp)+' (Brasília)':'Última importação · data indisponível';
   node('sync').textContent=docs.length+' documentos · '+docs.filter(d=>!d.leitura).length+' pendências · sincronização automática de e-mail pendente';
-  node('result').hidden=false;
+  node('result').hidden=false;node('import-open').hidden=false;
   render();
  }catch(e){
+  node('import-open').hidden=true;node('import-panel').hidden=true;node('import-open').setAttribute('aria-expanded','false');
   docs=[];active='';node('rows').innerHTML='';node('details').innerHTML='';node('details').hidden=true;node('result').hidden=true;
   node('stamp').textContent='Acervo privado da ICOF';node('sync').textContent=e.message;
  }finally{refresh.disabled=false;}
@@ -160,6 +172,68 @@ async function load(){
 for(const id of ['types','states'])node(id).addEventListener('click',e=>{const b=e.target.closest('button[data-key]');if(!b)return;const key=b.dataset.key;filters[id]=filters[id]===key?'':key;render();[...node(id).querySelectorAll('button')].find(x=>x.dataset.key===key)?.focus();});
 node('month').addEventListener('change',render);
 node('query').addEventListener('input',render);
+const selectedFiles=node('invoice-files');
+const importResults=node('import-results');
+node('import-open').addEventListener('click',()=>{
+ const panel=node('import-panel');
+ panel.hidden=!panel.hidden;
+ node('import-open').setAttribute('aria-expanded',String(!panel.hidden));
+ if(!panel.hidden)selectedFiles.focus();
+});
+selectedFiles.addEventListener('change',()=>{
+ const files=[...selectedFiles.files];
+ node('import-fields').innerHTML=files.map((file,i)=>{
+  const guess=file.name.match(/^PI-\d{4}-\d+/i)?.[0]||'';
+  return '<fieldset class="meta"><legend>'+esc(file.name)+'</legend><div class="grid">'+
+   '<label>Número da invoice<input id="invoice-no-'+i+'" required minlength="3" maxlength="60" value="'+esc(guess)+'"></label>'+
+   '<label>Tipo<select id="invoice-kind-'+i+'" required><option value="">Selecione</option>'+
+   '<option'+(guess?' selected':'')+'>Proforma Invoice</option><option>Commercial Invoice</option></select></label>'+
+   '</div></fieldset>';
+ }).join('');
+ node('import-submit').disabled=!files.length;
+ importResults.hidden=true;
+ importResults.replaceChildren();
+ node('import-status').textContent='';
+});
+node('import-form').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const token=localStorage.getItem(securityKey);
+ if(!token){node('import-status').textContent='Entre novamente no portal para importar.';return;}
+ const entries=[...selectedFiles.files].map((file,i)=>({file,
+  number:node('invoice-no-'+i).value.trim(),kind:node('invoice-kind-'+i).value}));
+ if(!entries.length)return;
+ const form=node('import-form');
+ const controls=[...form.querySelectorAll('input,select,button')];
+ controls.forEach(control=>control.disabled=true);
+ importResults.replaceChildren();
+ importResults.hidden=false;
+ let imported=0, duplicates=0, errors=0;
+ for(const [i,{file,number,kind}] of entries.entries()){
+  node('import-status').textContent='Processando '+(i+1)+' de '+entries.length+'…';
+  let message;
+  try{
+   if(!/\.pdf$/i.test(file.name)||file.size>6*1024*1024)throw Error('Selecione um PDF de até 6 MB.');
+   if(!/^[A-Za-z0-9][A-Za-z0-9 ._/-]{2,59}$/.test(number))throw Error('Número da invoice inválido.');
+   const response=await fetch(endpoint,{method:'POST',cache:'no-store',
+    headers:{Authorization:'Bearer '+token,'Content-Type':'application/pdf',
+     'X-Invoice-Filename':encodeURIComponent(file.name),'X-Invoice-Number':number,'X-Invoice-Type':kind},
+    body:file,signal:AbortSignal.timeout(65000)});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw Error(result.error||'Não foi possível importar.');
+   if(result.status==='imported'){message='Importada.';imported++;}
+   else if(result.status==='duplicate'){message='PDF já existente.';duplicates++;}
+   else if(result.status==='number_exists'){message='Número já cadastrado ou com importação pendente. Confira a ficha antes de reenviar.';duplicates++;}
+   else throw Error('Resposta inesperada.');
+  }catch(error){message=error.message;errors++;}
+  const item=document.createElement('li');
+  item.textContent=file.name+' — '+message;importResults.append(item);
+ }
+ controls.forEach(control=>control.disabled=false);
+ node('import-status').textContent=imported+' importada(s), '+duplicates+' já existente(s) ou pendente(s), '+errors+' com falha.';
+ if(imported||duplicates){
+  filters={types:'',states:''};node('month').value='';node('query').value='';await load();
+ }
+});
 node('refresh').addEventListener('click',load);
 node('clear').addEventListener('click',()=>{filters={types:'',states:''};node('month').value='';node('query').value='';render();node('query').focus();});
 node('rows').addEventListener('click',e=>{const d=docs.find(x=>x.sha256===e.target.closest('[data-doc]')?.dataset.doc);if(d)openDetail(d);});
