@@ -113,7 +113,7 @@ html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,
 </div>
 <div class="bar"><h2>Documentos</h2><label>Buscar por invoice, proforma ou IUK<input id="query" type="search"></label></div>
 <div class="filter-bar"><p id="count" role="status"></p><button id="clear" class="secondary" hidden>Limpar filtros</button></div>
-<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Invoice / Proforma</th><th>Sales Contract No. (IUK)</th><th>Emissão</th><th>Valor</th><th>Leitura</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Invoice / Proforma</th><th>Sales Contract No. (IUK)</th><th>Emissão</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="details" class="meta" hidden></div>
 </section>
 </main>
@@ -130,7 +130,6 @@ const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-invoice
 const value=(d,...keys)=>d.campos?.find(f=>keys.includes(f.campo)&&f.valor!=null)?.valor||'';
 const kind=d=>d.tipo||'A classificar';
 const isInvoice=d=>/^(?:commercial|proforma) invoice$/i.test(kind(d));
-const status=d=>d.leitura?'Conferido':String(d.situacao).startsWith('Falha')?'Falha de leitura':'Pendente de revisão';
 const contract=d=>value(d,'Sales Contract No.','Contract No. (IUK)');
 const number=d=>value(d,'Invoice Number','Número');
 const issued=d=>String(value(d,'Invoice Date','Emissão'));
@@ -186,7 +185,7 @@ function render(){
  charts('types',kind,[...new Set(scoped.map(kind))].sort(),source);
  node('clear').hidden=!(filters.supplier||m||q||t);
  node('count').textContent=visible.length+' de '+scoped.length+' documentos';
- node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc(contract(d)||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><span class="badge">'+esc(status(d))+'</span></td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td></tr>').join('')||'<tr><td colspan="7">Nenhum documento encontrado.</td></tr>';
+ node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc(contract(d)||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td></tr>').join('')||'<tr><td colspan="6">Nenhum documento encontrado.</td></tr>';
 }
 function openDetail(d){
  active=d.sha256;
