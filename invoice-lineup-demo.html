@@ -73,7 +73,7 @@ main{width:100%;max-width:none;padding-inline:0}
   }
 }
 </style>
-<main><p class="badge">Demonstração · dados fictícios</p>
+<main><p class="badge" id="invoice-update" role="status">Última atualização de teste · aguardando simulação</p>
   <section id="billing-view" aria-labelledby="billing-title">
   <div class="invoice-heading">
     <span class="invoice-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span>
@@ -112,6 +112,8 @@ const operations = [fixture(1),fixture(2,{port:'Santos',arrival:'2026-04-10',bl:
 const notes = [{number:'TESTE-584',series:'1',issued:'2026-04-15',received:'2026-04-16',issuer:'Emitente fictício',amount:62000,currency:'BRL',type:'purchase',reference:'C-TESTE-003',bl:'BL-TESTE-003',product:'Óleo de palmiste',quantity:'10 t',linked:null,queue:3}];
 const files = [{name:'PF-TESTE-001.pdf',kind:'Proforma fictícia',hash:'pdf-fixture-001',op:1},{name:'COA-TESTE.pdf',kind:'Certificado fictício'}];
 let current, stage=0, lastSync='';
+const syncKey='mn.invoice.demo.last-success.v1';
+const syncFormatter=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'});
 const filters={stage:null,pending:null};
 const pendingLabels={
   proforma:'Revisar proforma', link:'Revisar vínculo', invoice:'Aguardando nota fiscal',
@@ -124,6 +126,13 @@ const date = s => s ? s.split('-').reverse().join('/') : 'Pendente';
 const money = (n,c) => (n === '' || n == null) ? 'Pendente' : c+' '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4});
 const tag = (value,style='') => '<span class="badge '+style+'">'+esc(value)+'</span>';
 const say = value => {byId('message').textContent=value;};
+function showLastSync(timestamp){
+  if(!timestamp||!Number.isFinite(Date.parse(timestamp)))return;
+  lastSync=syncFormatter.format(new Date(timestamp));
+  byId('invoice-update').innerHTML='Última atualização de teste · <time datetime="'+esc(timestamp)+'">'+esc(lastSync)+'</time> (Brasília)';
+  byId('sync').textContent='Último sucesso simulado: '+lastSync+' · Frequência prevista: 5 min';
+}
+try{showLastSync(localStorage.getItem(syncKey));}catch{}
 function samplePdf(lines) {
   const stream='BT /F1 14 Tf 48 780 Td '+lines.map(line=>'('+line+') Tj 0 -24 Td').join(' ')+' ET';
   const objects=[
@@ -313,8 +322,9 @@ byId('resend').addEventListener('click',()=>{
   const attachment={name:'PF-TESTE-001-encaminhado.pdf',kind:'Proforma fictícia',hash:'pdf-fixture-001',op:1};
   const existing=files.find(file=>file.hash===attachment.hash);
   if(!existing) files.push(attachment);
-  lastSync=new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
-  byId('sync').textContent='Último sucesso simulado: '+lastSync+' · Frequência prevista: 5 min';
+  const timestamp=new Date().toISOString();
+  showLastSync(timestamp);
+  try{localStorage.setItem(syncKey,timestamp);}catch{}
 
   say(existing?'Reenvio identificado. '+files.filter(f=>f.hash===attachment.hash).length+' cópia de '+existing.name+' no acervo.':'PDF de teste incluído no acervo.');
 });
