@@ -50,12 +50,19 @@ main{width:100%;max-width:none;padding-inline:0}
 #billing-view :is(.card,.chart,.meta,.sync){background:#000}
 .invoice-heading{
   display:flex;align-items:center;gap:clamp(.8rem,2vw,1.35rem);
-  min-height:155px;margin-top:0;padding:clamp(1rem,3vw,2rem);
-  background:linear-gradient(90deg,#000 20%,rgb(0 0 0 / 91%) 48%,rgb(0 0 0 / 36%) 100%),
-    url("https://cdn.pixabay.com/photo/2015/12/29/13/54/calculator-1112860_1280.jpg") right center / auto 180% no-repeat #000;
+  min-height:155px;margin:0 0 1rem;padding:clamp(1rem,3vw,2rem);
+  background-color:#000;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.48) 50%,rgba(0,0,0,.23)),
+    url("https://cdn.pixabay.com/photo/2015/12/29/13/54/calculator-1112860_1280.jpg");
+  background-position:center,center 54%;
+  background-size:cover,cover;
+  background-repeat:no-repeat;
   border:1px solid #61532c;border-radius:14px;
 }
+.invoice-heading h1{margin:0}
 .invoice-heading p{margin:.35rem 0 0;color:#dddde0}
+html.invoice-standalone{background:#07090b}
+html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,2vw,1.25rem)}
 .invoice-mark{
   display:grid;place-items:center;flex:none;
   width:clamp(3rem,7vw,4.25rem);aspect-ratio:1;
@@ -66,15 +73,15 @@ main{width:100%;max-width:none;padding-inline:0}
 #billing-view .sync{margin-top:1rem;min-width:0}
 .iuk-contract{color:#f6d675;white-space:nowrap}
 @media(max-width:620px){
-  .invoice-heading{
-    min-height:128px;
-    background-image:linear-gradient(90deg,#000 10%,rgb(0 0 0 / 88%) 54%,rgb(0 0 0 / 55%)),url("https://cdn.pixabay.com/photo/2015/12/29/13/54/calculator-1112860_1280.jpg");
-    background-size:auto,auto 145%;
-  }
+  .invoice-heading{min-height:128px}
 }
 </style>
 
 <main>
+<header class="invoice-heading" id="invoice-heading" hidden>
+  <span class="invoice-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span>
+  <div><h1>Invoice</h1><p>Operações de importação · Inter-Continental Oils (ICOF)</p></div>
+</header>
 <p class="badge" id="stamp">Acervo privado da ICOF</p>
 <section class="sync"><strong>Documentos ICOF</strong><p id="sync" role="status">Verificando acesso…</p><div class="actions"><button id="refresh">Atualizar dados</button><button id="import-open" class="secondary" type="button" aria-expanded="false" aria-controls="import-panel" hidden>Importar invoices</button></div></section>
 <section id="import-panel" class="card" hidden>
@@ -101,6 +108,10 @@ main{width:100%;max-width:none;padding-inline:0}
 </main>
 <script>
 const node=id=>document.getElementById(id);
+if(window.self===window.top){
+ document.documentElement.classList.add('invoice-standalone');
+ node('invoice-heading').hidden=false;
+}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=v=>String(v??'').toUpperCase().trim();
 const securityKey='mundonovo.v7.homologacao.session';
