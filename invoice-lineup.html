@@ -75,6 +75,11 @@ html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,
 @media(max-width:620px){
   .invoice-heading{min-height:128px}
 }
+.invoice-filters{display:grid;gap:.65rem;margin:0 0 1rem}
+.invoice-filter-row{display:flex;align-items:center;gap:.5rem;flex-wrap:nowrap;overflow-x:auto;padding:.2rem .2rem .45rem}
+.invoice-filter-row button{white-space:nowrap;flex:none;min-height:42px}
+.invoice-filter-row button[aria-pressed="true"]{background:#edc84e;color:#171306;border-color:#edc84e}
+.invoice-filters p{margin:0;font-size:.875rem}
 </style>
 
 <main>
@@ -96,11 +101,20 @@ html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,
 </form>
 </section>
 <section id="result" class="card" hidden>
+<div class="invoice-filters">
+  <div class="invoice-filter-row" id="supplier-filters" role="group" aria-label="Fornecedor">
+    <button class="secondary" type="button" data-supplier="" aria-pressed="true">Todos os fornecedores</button>
+    <button class="secondary" type="button" data-supplier="icof" aria-pressed="false">ICOF</button>
+    <button class="secondary" type="button" data-supplier="golden" aria-pressed="false">Golden Agri</button>
+  </div>
+  <div class="invoice-filter-row" id="month-filters" role="group" aria-label="Mês de emissão"></div>
+  <p id="month-empty" hidden>Sem invoices com mês de emissão cadastrado para este fornecedor.</p>
+</div>
 <div class="dashboard">
 <section class="chart"><h3>Documentos por tipo</h3><div id="types"></div></section>
 <section class="chart" data-chart="pending"><h3>Situação da leitura</h3><div id="states"></div></section>
 </div>
-<div class="bar"><h2>Documentos</h2><label>Mês de emissão<select id="month"><option value="">Todos os meses</option></select></label><label>Buscar por invoice, proforma ou IUK<input id="query" type="search"></label></div>
+<div class="bar"><h2>Documentos</h2><label>Buscar por invoice, proforma ou IUK<input id="query" type="search"></label></div>
 <div class="filter-bar"><p id="count" role="status"></p><button id="clear" class="secondary" hidden>Limpar filtros</button></div>
 <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Invoice / Proforma</th><th>Sales Contract No. (IUK)</th><th>Emissão</th><th>Valor</th><th>Leitura</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="details" class="meta" hidden></div>
@@ -126,7 +140,29 @@ const name=d=>d.origens?.[0]?.arquivo||d.arquivo;
 const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(issued(d));
 const month=d=>iso(d)?issued(d).slice(0,7):'unknown';
 const monthLabel=s=>s==='unknown'?'Sem data de emissão':new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'-01T00:00:00Z'));
-let docs=[],filters={types:'',states:''},active='';
+const filterDefaults=()=>({supplier:'',month:'',types:'',states:''});
+let docs=[],filters=filterDefaults(),active='';
+function supplier(doc){
+ const origins=(doc.origens||[]).flatMap(o=>[o.remetente,o.origem]);
+ return [doc.fornecedor,doc.supplier,number(doc),...origins].some(value=>
+  /golden[ .-]+agri|^gais20\d{2}\//i.test(String(value??'')))?'golden':'icof';
+}
+function invoiceMonths(documents){
+ return [...new Set(documents.filter(doc=>iso(doc)&&/^(?:commercial|proforma) invoice$/i.test(kind(doc)))
+  .map(month))].sort();
+}
+function renderFilterRows(months){
+ for(const button of node('supplier-filters').querySelectorAll('button')){
+  button.setAttribute('aria-pressed',String(button.dataset.supplier===filters.supplier));
+ }
+ const strip=node('month-filters'), offset=strip.scrollLeft;
+ strip.hidden=!months.length;
+ node('month-empty').hidden=!!months.length;
+ strip.innerHTML=months.length?['',...months].map(key=>
+  '<button type="button" class="secondary" data-month="'+esc(key)+'" aria-pressed="'+
+  (key===filters.month)+'">'+esc(key?monthLabel(key):'Todos os meses')+'</button>').join(''):'';
+ strip.scrollLeft=offset;
+}
 async function api(action,sha256){
  const token=localStorage.getItem(securityKey);
  if(!token)throw Error('Entre no portal para consultar o Invoice.');
@@ -141,13 +177,18 @@ function charts(id,key,categories,source){
  node(id).innerHTML=counts.map(([label,n])=>'<button class="chart-row" data-key="'+esc(label)+'" aria-pressed="'+(label===filters[id])+'"><span>'+esc(label)+'</span><strong>'+n+'</strong><span class="track" aria-hidden="true"><span style="width:'+100*n/max+'%"></span></span></button>').join('');
 }
 function render(){
- const m=node('month').value, q=norm(node('query').value), t=filters.types, s=filters.states;
- const source=docs.filter(d=>(!m||month(d)===m)&&[number(d),contract(d),name(d)].some(x=>norm(x).includes(q)));
+ const q=norm(node('query').value), t=filters.types, s=filters.states;
+ const scoped=docs.filter(d=>!filters.supplier||supplier(d)===filters.supplier);
+ const months=invoiceMonths(scoped);
+ if(filters.month&&!months.includes(filters.month))filters.month='';
+ const m=filters.month;
+ renderFilterRows(months);
+ const source=scoped.filter(d=>(!m||month(d)===m)&&[number(d),contract(d),name(d)].some(x=>norm(x).includes(q)));
  const visible=source.filter(d=>(!t||kind(d)===t)&&(!s||status(d)===s));
- charts('types',kind,[...new Set(docs.map(kind))].sort(),source.filter(d=>!s||status(d)===s));
+ charts('types',kind,[...new Set(scoped.map(kind))].sort(),source.filter(d=>!s||status(d)===s));
  charts('states',status,['Conferido','Pendente de revisão','Falha de leitura'],source.filter(d=>!t||kind(d)===t));
- node('clear').hidden=!(m||q||t||s);
- node('count').textContent=visible.length+' de '+docs.length+' documentos';
+ node('clear').hidden=!(filters.supplier||m||q||t||s);
+ node('count').textContent=visible.length+' de '+scoped.length+' documentos';
  node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc(contract(d)||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><span class="badge">'+esc(status(d))+'</span></td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td></tr>').join('')||'<tr><td colspan="7">Nenhum documento encontrado.</td></tr>';
 }
 function openDetail(d){
@@ -166,10 +207,6 @@ async function load(){
  try{
   const data=await api('list');
   docs=data.documentos;
-  const previous=node('month').value;
-  const months=[...new Set(docs.map(month))].sort().reverse();
-  node('month').innerHTML='<option value="">Todos os meses</option>'+months.map(m=>'<option value="'+esc(m)+'">'+esc(monthLabel(m))+'</option>').join('');
-  if(months.includes(previous))node('month').value=previous;
   const stamp=Date.parse(data.gerado_em);
   node('stamp').textContent=Number.isFinite(stamp)?'Última importação · '+new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(stamp)+' (Brasília)':'Última importação · data indisponível';
   node('sync').textContent=docs.length+' documentos · '+docs.filter(d=>!d.leitura).length+' pendências';
@@ -182,7 +219,20 @@ async function load(){
  }finally{refresh.disabled=false;}
 }
 for(const id of ['types','states'])node(id).addEventListener('click',e=>{const b=e.target.closest('button[data-key]');if(!b)return;const key=b.dataset.key;filters[id]=filters[id]===key?'':key;render();[...node(id).querySelectorAll('button')].find(x=>x.dataset.key===key)?.focus();});
-node('month').addEventListener('change',render);
+node('supplier-filters').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-supplier]');
+ if(!button||button.dataset.supplier===filters.supplier)return;
+ filters={...filterDefaults(),supplier:button.dataset.supplier};
+ render();
+});
+node('month-filters').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-month]');
+ if(!button||button.dataset.month===filters.month)return;
+ const monthKey=button.dataset.month;
+ filters.month=monthKey;
+ render();
+ [...node('month-filters').querySelectorAll('button')].find(item=>item.dataset.month===monthKey)?.focus();
+});
 node('query').addEventListener('input',render);
 const selectedFiles=node('invoice-files');
 const importResults=node('import-results');
@@ -243,7 +293,7 @@ node('import-form').addEventListener('submit',async event=>{
  controls.forEach(control=>control.disabled=false);
  node('import-status').textContent=imported+' importada(s), '+duplicates+' já existente(s) ou pendente(s), '+errors+' com falha.';
  if(imported||duplicates){
-  filters={types:'',states:''};node('month').value='';node('query').value='';await load();
+  filters=filterDefaults();node('query').value='';await load();
  }
 });
 node('refresh').addEventListener('click',async ()=>{
@@ -259,7 +309,7 @@ node('refresh').addEventListener('click',async ()=>{
  }catch(error){message.textContent=error.message;}
  finally{refresh.disabled=false;await load();}
 });
-node('clear').addEventListener('click',()=>{filters={types:'',states:''};node('month').value='';node('query').value='';render();node('query').focus();});
+node('clear').addEventListener('click',()=>{filters=filterDefaults();node('query').value='';render();node('query').focus();});
 node('rows').addEventListener('click',e=>{const d=docs.find(x=>x.sha256===e.target.closest('[data-doc]')?.dataset.doc);if(d)openDetail(d);});
 node('details').addEventListener('click',async e=>{
  if(e.target.id==='close'){node('details').hidden=true;active='';node('query').focus();return;}
