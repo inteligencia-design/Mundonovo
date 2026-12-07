@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import unicodedata
 from difflib import SequenceMatcher
 import html
+from html.parser import HTMLParser
 import urllib.error
 import datetime as dt, email.utils, hashlib, json, pathlib, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -327,6 +328,7 @@ PUBLISHER_FEEDS = {
  "cnn brasil": ("cnnbrasil.com.br", "https://www.cnnbrasil.com.br/feed/"),
  "repórter maceió": ("reportermaceio.com.br", "https://reportermaceio.com.br/feed/"),
  "valor econômico": ("valor.globo.com", "https://valor.globo.com/rss/valor/"),
+ "canal rural": ("canalrural.com.br", "https://www.canalrural.com.br/agricultura/soja/feed/"),
 }
 # Links conferidos pelo título na publicação do próprio veículo.
 VERIFIED_ARTICLES = {
@@ -391,7 +393,7 @@ def is_article_link(item):
              and urllib.parse.urlsplit(url).path.strip("/"))
 
 def direct_feed_items(articles):
- source_names={"agência brasil":"Agência Brasil","cnn brasil":"CNN Brasil","repórter maceió":"Repórter Maceió","valor econômico":"Valor Econômico"}
+ source_names={"agência brasil":"Agência Brasil","cnn brasil":"CNN Brasil","repórter maceió":"Repórter Maceió","valor econômico":"Valor Econômico","canal rural":"Canal Rural"}
  categories=("Óleo de palma","Soja","Biodiesel","Petróleo","Câmbio","Economia Brasileira","Logística","Comércio exterior","Mercado Financeiro Global")
  for (source,_), matches in articles.items():
   for url,pub,title in matches:
@@ -408,6 +410,94 @@ def direct_feed_items(articles):
           "impact":"Baixo","impact_reason":"Monitoramento informativo; impacto econômico não confirmado",
           "context_confirmed":None,"commercial_analysis":None,"verification":"Link publicado diretamente no RSS do veículo.",
           "language":"pt","source_type":"RSS do veículo"}
+
+PALM_ORIGIN="https://palmoileconomics.com"
+PALM_SITEMAP=PALM_ORIGIN+"/sitemaps/articles/1.xml"
+PALM_PATH=re.compile(r"/news/(\d{4}-\d{2}-\d{2})-market-brief/?$")
+
+class PalmArticleHead(HTMLParser):
+ def __init__(self):
+  super().__init__()
+  self.meta={}
+  self.canonical=None
+  self.in_head=False
+
+ def handle_starttag(self,tag,attrs):
+  if tag=="head":
+   self.in_head=True
+  if not self.in_head:
+   return
+  values=dict(attrs)
+  if tag=="meta" and values.get("property") and values.get("content"):
+   self.meta[values["property"]]=values["content"]
+  if tag=="link" and values.get("rel")=="canonical":
+   self.canonical=values.get("href")
+
+ def handle_endtag(self,tag):
+  if tag=="head":
+   self.in_head=False
+
+def palm_index():
+ request=urllib.request.Request(PALM_SITEMAP,headers={"User-Agent":"MundoNovoNoticias/1.0"})
+ with urllib.request.urlopen(request,timeout=8) as response:
+  tree=ET.fromstring(response.read(2_000_000))
+ candidates=[]
+ for loc in tree.findall("{*}url/{*}loc"):
+  url=(loc.text or "").strip()
+  if not url.startswith(PALM_ORIGIN+"/"):
+   continue
+  match=PALM_PATH.fullmatch(urllib.parse.urlsplit(url).path)
+  if not match:
+   continue
+  day=dt.date.fromisoformat(match[1])
+  if NOW.date()-dt.timedelta(days=7)<=day<=NOW.date():
+   candidates.append((day,url))
+ return sorted(set(candidates),reverse=True)[:8]
+
+def palm_article(candidate):
+ day,url=candidate
+ request=urllib.request.Request(url,headers={"User-Agent":"MundoNovoNoticias/1.0"})
+ with urllib.request.urlopen(request,timeout=8) as response:
+  page=PalmArticleHead()
+  page.feed(response.read(400_000).decode("utf-8",errors="replace"))
+ title=page.meta.get("og:title","").strip()
+ published=page.meta.get("article:published_time","")
+ if page.canonical!=url or not title or published!=day.isoformat():
+  return None
+ stamp=dt.datetime.combine(day,dt.time.min,dt.timezone.utc)
+ if not NOW-dt.timedelta(days=7)<=stamp<=NOW:
+  return None
+ return {"id":hashlib.sha256(("publisher|"+url).encode()).hexdigest()[:18],
+         "title_original":title,"title_pt":None,"summary_pt":None,"source":"Palm Oil Economics",
+         "url":url,"link_kind":"article","published_at":stamp.isoformat(),"published_precision":"date",
+         "collected_at":NOW.isoformat(),"regions":["Global"],"category":"Óleo de palma","commodities":["Óleo de palma"],
+         "impact":"Médio","impact_reason":"Boletim de mercado do óleo de palma.",
+         "context_confirmed":None,"commercial_analysis":None,"verification":"Título, data e endereço conferidos no editor.",
+         "language":"en","source_type":"Boletim direto do editor"}
+
+def palm_briefs(errors):
+ try:
+  candidates=palm_index()
+ except (OSError,ValueError,ET.ParseError) as exc:
+  errors.append("Palm Oil Economics: "+type(exc).__name__)
+  return []
+ results=[]
+ with ThreadPoolExecutor(max_workers=4) as pool:
+  tasks=[pool.submit(palm_article,candidate) for candidate in candidates]
+  for task in tasks:
+   try:
+    article=task.result()
+   except (OSError,ValueError) as exc:
+    errors.append("Palm Oil Economics: "+type(exc).__name__)
+    continue
+   if article:
+    results.append(article)
+ return results
+
+def news_url_id(url):
+ if url.startswith("https://analytics.palmoileconomics.com/"):
+  url=url.replace("https://analytics.palmoileconomics.com",PALM_ORIGIN,1)
+ return url.rstrip("/")
 
 def curated_week():
  path=ROOT/"data"/"news-curated-week.json"
@@ -478,22 +568,25 @@ def main():
   apply_news_link(article,publisher_urls,direct_articles)
   if not is_article_link(article):
    del items[key]
- existing_urls={article["url"].rstrip("/") for article in items.values()}
- for entry in [*curated_week(),*direct_feed_items(direct_articles)]:
+ existing_urls={news_url_id(article["url"]) for article in items.values()}
+ for entry in [*palm_briefs(errors),*curated_week(),*direct_feed_items(direct_articles)]:
   if not cutoff<=dt.datetime.fromisoformat(entry["published_at"])<=NOW:continue
-  if entry["url"].rstrip("/") not in existing_urls:
+  if news_url_id(entry["url"]) not in existing_urls:
    items[entry["id"]]=entry
-   existing_urls.add(entry["url"].rstrip("/"))
+   existing_urls.add(news_url_id(entry["url"]))
  ranked=sorted(deduplicate_news(items.values()),key=lambda article:article["published_at"],reverse=True)
  reserved={}
+ coverage={}
  groups=[
   (sorted({topic[0] for topic in TOPICS}),lambda n:[n["category"]]),
   (["Global",*[name.title() for name in COUNTRIES]],lambda n:n["regions"]),
   (["Alto","Médio","Baixo"],lambda n:[n["impact"]]),
  ]
- for labels,values in groups:
+ for dimension,(labels,values) in zip(("category","region","impact"),groups):
+  coverage[dimension]={}
   for label in labels:
    matching=[article for article in ranked if label in values(article)]
+   coverage[dimension][label]=len(matching)
    for article in matching[:4]:
     reserved[article["id"]]=article
    if len(matching)<4:
@@ -623,7 +716,7 @@ def main():
     if failures>=5: failures=0; break
  print("Pixabay: downloads tentados",attempts,"notícias com imagens",count,"de",len(ordered))
  translate_titles(ordered)
- payload={"updated_at_utc":NOW.isoformat(),"feed":"Feeds dos veículos com links diretos; descoberta via Google News RSS","limitations":"Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.","errors":errors,"news":ordered}
+ payload={"updated_at_utc":NOW.isoformat(),"feed":"Feeds dos veículos com links diretos; descoberta via Google News RSS","limitations":"Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.","errors":errors,"coverage_7d":coverage,"news":ordered}
  OUT.parent.mkdir(exist_ok=True)
  OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print("Salvas",len(ordered),"notícias; fontes:",len(set(x["source"] for x in ordered)),"falhas:",len(errors))
