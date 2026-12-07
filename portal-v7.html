@@ -1398,7 +1398,18 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    if(!page?.body||page.getElementById('mn-shipping-selector'))return;
    const banner=page.querySelector('header.logistics-hero');
    const shell=banner?.parentElement;
-   if(!shell)return;
+   const brand=banner?.querySelector('.mn-portal-brand');
+   const heading=brand?.querySelector('h1');
+   const description=brand?.querySelector('p');
+   if(!shell||!heading||!description)return;
+   const shippingTitle=heading.textContent;
+   const shippingDescription=description.textContent;
+   const icon=page.createElement('span');
+   icon.className='mn-invoice-mark';
+   icon.setAttribute('aria-hidden','true');
+   icon.hidden=true;
+   icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v13H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>';
+   brand.prepend(icon);
    shell.classList.add('mn-shipping-shell');
    const style=page.createElement('style');
    style.textContent=`
@@ -1408,6 +1419,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
     #mn-shipping-selector button:focus-visible{outline:2px solid #f9df80;outline-offset:2px}
     body.mn-show-invoice>.mn-shipping-shell>:not(.logistics-hero):not(#mn-shipping-invoice){display:none!important}
     @media(max-width:520px){#mn-shipping-selector{margin-top:8px}#mn-shipping-selector button{padding-inline:8px}}
+    .mn-show-invoice header.logistics-hero{background-color:#000!important;background-image:linear-gradient(90deg,#000 42%,rgba(0,0,0,.81) 68%,rgba(0,0,0,.46)),url('https://cdn.pixabay.com/photo/2015/12/29/13/54/calculator-1112860_1280.jpg')!important;background-position:center,right center!important;background-size:cover,auto 190%!important;background-repeat:no-repeat!important}
+    .mn-show-invoice .logistics-hero .mn-portal-brand>:is(.mn-portal-logo,.mn-portal-divider){display:none!important}
+    .logistics-hero .mn-invoice-mark[hidden]{display:none!important}
+    .logistics-hero .mn-invoice-mark{display:grid;place-items:center;flex:none;width:clamp(42px,6vw,56px);aspect-ratio:1;margin-inline:12px 4px;border:1px solid #d4af37;border-radius:50%;color:#edc84e;background:#080808}
+    .logistics-hero .mn-invoice-mark svg{width:50%;height:50%}
     #mn-shipping-invoice{display:block;width:100%;min-height:70vh;border:0;background:transparent;color-scheme:dark}
     #mn-shipping-invoice[hidden]{display:none!important}
    `;
@@ -1423,6 +1439,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    invoice.addEventListener('load',()=>{
     const content=invoice.contentDocument?.querySelector('main');
     if(!content)return;
+    const duplicateHeading=content.querySelector('.invoice-heading');
+    if(duplicateHeading){
+     const label=duplicateHeading.querySelector('h1');
+     if(label)content.querySelector('#billing-view')?.setAttribute('aria-label',label.textContent);
+     duplicateHeading.hidden=true;
+    }
     const resize=()=>{invoice.style.height=Math.ceil(content.getBoundingClientRect().height)+'px';};
     new ResizeObserver(resize).observe(content);
     resize();
@@ -1436,6 +1458,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
     button.addEventListener('click',()=>{
      const showInvoice=index===1;
      page.body.classList.toggle('mn-show-invoice',showInvoice);
+     heading.textContent=showInvoice?'Invoice':shippingTitle;
+     description.textContent=showInvoice?'Operações de importação · Inter-Continental Oils (ICOF)':shippingDescription;
+     icon.hidden=!showInvoice;
      invoice.hidden=!showInvoice;
      if(showInvoice&&!invoice.getAttribute('src')){
       invoice.src=new URL('invoice-lineup-demo.html?v=20261207-invoice-v5',publishedAssets).href;
