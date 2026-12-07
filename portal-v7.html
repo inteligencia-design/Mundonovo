@@ -1392,6 +1392,61 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  
  }
  const frame=document.createElement('iframe');frame.title='Portal Mundo Novo';
+ if(screen==='shipping'){
+  frame.addEventListener('load',()=>{
+   const page=frame.contentDocument;
+   if(!page?.body||page.getElementById('mn-shipping-selector'))return;
+   const style=page.createElement('style');
+   style.textContent=`
+    #mn-shipping-selector{display:flex;gap:4px;width:max-content;max-width:calc(100% - 24px);margin:12px auto;padding:4px;box-sizing:border-box;border:1px solid #806a32;border-radius:9px;background:#0b0b0b}
+    #mn-shipping-selector button{min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:6px;background:transparent;color:#fff;font:600 14px system-ui;cursor:pointer}
+    #mn-shipping-selector button[aria-pressed="true"]{background:#d4af37;color:#080808}
+    #mn-shipping-selector button:focus-visible{outline:2px solid #f9df80;outline-offset:2px}
+    body.mn-show-invoice>:not(#mn-shipping-selector):not(#mn-shipping-invoice){display:none!important}
+    #mn-shipping-invoice{display:block;width:100%;min-height:70vh;border:0}
+    #mn-shipping-invoice[hidden]{display:none!important}
+   `;
+   page.head.append(style);
+   const selector=page.createElement('div');
+   selector.id='mn-shipping-selector';
+   selector.setAttribute('role','group');
+   selector.setAttribute('aria-label','Selecionar painel marítimo');
+   const invoice=page.createElement('iframe');
+   invoice.id='mn-shipping-invoice';
+   invoice.title='Invoice · demonstração';
+   invoice.hidden=true;
+   invoice.addEventListener('load',()=>{
+    const content=invoice.contentDocument?.querySelector('main');
+    if(!content)return;
+    const resize=()=>{invoice.style.height=Math.ceil(content.getBoundingClientRect().height)+'px';};
+    new ResizeObserver(resize).observe(content);
+    resize();
+   });
+   const buttons=['Line Up','Invoice'].map((label,index)=>{
+    const button=page.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.setAttribute('aria-pressed',String(index===0));
+    if(index===1)button.setAttribute('aria-controls',invoice.id);
+    button.addEventListener('click',()=>{
+     const showInvoice=index===1;
+     page.body.classList.toggle('mn-show-invoice',showInvoice);
+     invoice.hidden=!showInvoice;
+     if(showInvoice&&!invoice.getAttribute('src')){
+      invoice.src=new URL('invoice-lineup-demo.html?v=20261207-invoice-v1',publishedAssets).href;
+     }
+     for(const control of selector.querySelectorAll('button')){
+      control.setAttribute('aria-pressed',String(control===button));
+     }
+    });
+    return button;
+   });
+   selector.append(...buttons);
+   page.body.prepend(selector);
+   page.body.append(invoice);
+  });
+ }
+
  if(screen==='products'){
   // Posicionar os dois fabricantes como primeiro conteúdo da Biblioteca de Catálogos.
   // A página de Produtos vem de um HTML externo e pode construir a biblioteca depois do load.
