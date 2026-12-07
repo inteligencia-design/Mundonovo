@@ -1434,7 +1434,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    selector.setAttribute('aria-label','Selecionar painel marítimo');
    const invoice=page.createElement('iframe');
    invoice.id='mn-shipping-invoice';
-   invoice.title='Invoice · demonstração';
+   invoice.title='Invoice · documentos da ICOF';
    invoice.hidden=true;
    invoice.addEventListener('load',()=>{
     const content=invoice.contentDocument?.querySelector('main');
@@ -1463,7 +1463,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
      icon.hidden=!showInvoice;
      invoice.hidden=!showInvoice;
      if(showInvoice&&!invoice.getAttribute('src')){
-      invoice.src=new URL('invoice-lineup-demo.html?v=20261207-invoice-v9',publishedAssets).href;
+      invoice.src=new URL('invoice-lineup.html?v=20261207-invoice-produção-v1',publishedAssets).href;
      }
      for(const control of selector.querySelectorAll('button')){
       control.setAttribute('aria-pressed',String(control===button));
