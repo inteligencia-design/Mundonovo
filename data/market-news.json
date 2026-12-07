@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-07T01:07:42.538513+00:00",
+  "updated_at_utc": "2026-12-07T09:54:58.750800+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
   "errors": [],
@@ -7,34 +7,664 @@
     "category": {
       "Aviação": 4,
       "Biodiesel": 4,
-      "Comércio exterior": 8,
+      "Comércio exterior": 12,
       "Conflitos Internacionais": 5,
-      "Câmbio": 5,
-      "Economia Brasileira": 9,
-      "Logística": 6,
-      "Mercado Financeiro Global": 16,
+      "Câmbio": 6,
+      "Economia Brasileira": 20,
+      "Logística": 7,
+      "Mercado Financeiro Global": 18,
       "Petróleo": 5,
       "Soja": 13,
-      "Óleo de palma": 10
+      "Óleo de palma": 11
     },
     "region": {
-      "Global": 37,
+      "Global": 46,
       "Malásia": 4,
       "Indonésia": 5,
       "China": 6,
       "Índia": 4,
-      "Brasil": 27,
+      "Brasil": 38,
       "Estados Unidos": 12,
       "Argentina": 8,
       "União Europeia": 4
     },
     "impact": {
       "Alto": 7,
-      "Médio": 39,
-      "Baixo": 39
+      "Médio": 42,
+      "Baixo": 56
     }
   },
   "news": [
+    {
+      "id": "ca2cc085a8c3173187",
+      "title_original": "Goiás autua Aclara por informações falsas em projeto de terras raras",
+      "title_pt": "Goiás autua Aclara por informações falsas em projeto de terras raras",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/infra/goias-autua-aclara-por-informacoes-falsas-em-projeto-de-terras-raras/",
+      "link_kind": "article",
+      "published_at": "2026-12-07T09:01:11+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "bull and bear, bull, bear, stock exchange, money, shares, share prices, seem, securities, rise, fall, courses, chart, trading, finance, e commerce",
+        "url": "./data/news-images/ea3bbf0e42cdac0acc4fa4c5.jpg",
+        "page": "https://pixabay.com/photos/bull-and-bear-bull-bear-7965522/",
+        "author": "BiggiBe"
+      }
+    },
+    {
+      "id": "8a4694bb4a3ae05c65",
+      "title_original": "Porto de Santos retoma controle de acesso um mês após ataque cibernético",
+      "title_pt": "Porto de Santos retoma controle de acesso um mês após ataque cibernético",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/infra/porto-de-santos-retoma-controle-de-acesso-um-mes-apos-ataque-cibernetico/",
+      "link_kind": "article",
+      "published_at": "2026-12-07T09:00:45+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ship, oil tanker, lake, nature, sea, water, oil",
+        "url": "./data/news-images/72a1fa773860f46be7e167f4.jpg",
+        "page": "https://pixabay.com/photos/ship-oil-tanker-lake-sea-water-629472/",
+        "author": "jpeter2"
+      }
+    },
+    {
+      "id": "8cb471b5a381f2a6c3",
+      "title_original": "Copom deverá manter a Selic em 13,75% na última reunião do ano - Valor Econômico",
+      "title_pt": "Copom deverá manter a Selic em 13,75% na última reunião do ano - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/impresso/noticia/2026/12/07/copom-devera-manter-a-selic-em-1375-na-ultima-reuniao-do-ano.ghtml",
+      "published_at": "2026-12-07T08:09:49+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQM2Q4VmJYdU9zU1dHNFRsN2lkVGlHSGFpeDJBTkhvbkg5aWszcXoxMnBwVlBIZE5HQ3ltS2Yza01hdV9xVWlMZWRFSVZGSzdwRkpGcXhaQWlkaWRYV2JVZTJVTnVZMTBYSTZCeC1vV090ek9NSjdPYVpHRU90T0NNQnJrQUk0a1ROamVBVzlHT2hGTUxHbnEtc2FmWmVZRkxSTkpwVFhhbjdNekREUlA4dE5sMVhWZUJWVnc?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "accountant, accounting, adviser, advisor, arithmetic, assets, banking, bills, business, businessman, calculation, calculator, closeup, college, commerce, contract, deadline, dealing, deals, economics, engineer, estimate, exams, finance, financial, funding, homework, income, investment, macro, mathematics, office, paperwork, pen, professional, revise, savings, science, secretarial, study, tax, transaction, university, work, accounting, calculator, calculator, calculator, calculator, calculator, estimate, finance, tax, tax, tax",
+        "url": "./data/news-images/551f8c62bb00e66cbbb12ea0.jpg",
+        "page": "https://pixabay.com/photos/accountant-accounting-adviser-1238598/",
+        "author": "Shutterbug26"
+      }
+    },
+    {
+      "id": "4e161c89a4213d5115",
+      "title_original": "Como levar a Selic a 6,5% em menos de dois anos",
+      "title_pt": "Como levar a Selic a 6,5% em menos de dois anos",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/politica/coluna/como-levar-a-selic-a-65-em-menos-de-dois-anos.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-07T08:00:08+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "national bank, swiss national bank, bank, switzerland, independent, central bank, building, bern, europe, bank, central bank, central bank, central bank, central bank, central bank",
+        "url": "./data/news-images/ad66b77792b70eaf9132f5f1.jpg",
+        "page": "https://pixabay.com/photos/national-bank-swiss-national-bank-371288/",
+        "author": "hslergr1"
+      }
+    },
+    {
+      "id": "13c9fa99f71cef5adb",
+      "title_original": "Investidor de emergente mostra menos receio com dólar",
+      "title_pt": "Investidor de emergente mostra menos receio com dólar",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/07/investidor-de-emergente-mostra-menos-receio-com-dolar.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-07T08:00:05+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "currencies, finance, business, pounds, money, dollars, euro, dollar, cash, trade, banknotes, mix, mixture, various, variety, international, foreign exchange, pounds, pounds, pounds, foreign exchange, foreign exchange, foreign exchange, foreign exchange, foreign exchange",
+        "url": "./data/news-images/10cc127477a395df6c83bcaf.jpg",
+        "page": "https://pixabay.com/photos/currencies-finance-business-pounds-69522/",
+        "author": "PublicDomainPictures"
+      }
+    },
+    {
+      "id": "076c780384c14117d4",
+      "title_original": "Pausa no trade de IA",
+      "title_pt": "Pausa no trade de IA",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/impresso/noticia/2026/12/07/pausa-no-trade-de-ia.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-07T08:00:01+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "harbor, freighter, ship, shipping, rusty, port, docked, ship, ship, ship, ship, ship, shipping, shipping, port",
+        "url": "./data/news-images/beb3feb79b0e6ba704f31c4e.jpg",
+        "page": "https://pixabay.com/photos/harbor-freighter-ship-shipping-3493887/",
+        "author": "analogicus"
+      }
+    },
+    {
+      "id": "513dd4a7bbfe49d457",
+      "title_original": "Um país afogado em gastos com juros - Valor Econômico",
+      "title_pt": "Um país afogado em gastos com juros - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/coluna/um-pais-afogado-em-gastos-com-juros.ghtml",
+      "published_at": "2026-12-07T08:00:01+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: juros",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSHZHVnNvYmpjUEJkdjNNLXlnN1cwOE1YdWI4ZkhCSzRQUW14SEpXUktpS3lPS0dZemR0cmsycHBQaWJsZy1DQjZOcldHU3dRU2JPYS12UE9hSm9VbnlRUnVkakx1SGJSbnhmeGVLODhha0laMF9panZEbUZOS3ZnOUMwSmUtd9IBlAFBVV95cUxOa2J0TXVMMnB4VTRBMWZ2bU95Q2c4T3k3a2diQTdUVFBEUmxKOXVwMTR5N1hZWmVlY3d5bXpjR1lrS1VINzNuQ0RBaGNScl9ZRHlYd2FKQ2JGZGdQZmRGRGhvUEd1aW5ESDNTTF9FbDVNOHhwejJaTzdwdU52MHF6QUgxcUp1b2gySHp5TGRJNERJWlgt?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ballots, money, real, note, brazilian currency, brazil, fifty reals, currency, income, wage, finances, brazilian reais, one hundred reais, ten reais, money image, money picture, five reais, metal, economy, money, money, money, money, money, income, income, income, wage, wage, money image, economy, economy, economy, economy",
+        "url": "./data/news-images/c034706680a8cef8745b47b0.jpg",
+        "page": "https://pixabay.com/photos/ballots-money-real-note-1195065/",
+        "author": "joelfotos"
+      }
+    },
+    {
+      "id": "da275a2e29526bcff9",
+      "title_original": "Copom deve manter Selic em 13,75%, e cortes em 2027 dependerão de ajustes na política fiscal - Valor Econômico",
+      "title_pt": "Copom deve manter Selic em 13,75%, e cortes em 2027 dependerão de ajustes na política fiscal - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/07/copom-deve-manter-selic-em-1375-e-cortes-em-2027-dependerao-de-ajustes-na-politica-fiscal.ghtml",
+      "published_at": "2026-12-07T08:00:01+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNbW1wZHlSWE1SRU9lVjBuYmtmTkZhck5yLUY5WnRfQ2w3TkhkNGRIdlRzVUFveWpEUG5na2tZMXJsNkNRSEdKUENuTWVObVZpcXlCczV6bmJISFJuU3ZoX1FsUEgzeW5XUDZ4SzlELW42QU5wNzl2R21SXy1nWmN0a2V1S2tpZ3FOaHlQSzZSb0t1S3FkMTZLamplVnpvSFRLdXJoYmdBYU1PenZlVFpGN1kzQVVVRnNzb0s2a3dFajhvb0xRX09WUWx1MFJEODN1M2cyVWp6cTc2N0IxaWlaMdIB7wFBVV95cUxQbzV2RVhMRVJHT1BORGkyYjI4emNRaXBkekJYY2lqMkFieXpDR3ZLRlN3dWEzUEhHY1paejJKcWd6VW9qSDRLXzE1Q2xlLURHdGQyc0tHS1dvZUtaNGgtNGh1SXZneHFUV0djbGRKd04xM1drdXp1Y01KcXoxcWpqOU9MS2tEQTBZa2c0RjRFY2lNV1ZSVXJTRjJ0a191ekcwUHpTYjA5d2ViQ0lGNmc5WDVwMTY0d05zT2tOOFpsVi1ULWN1VGVoNkQteGp3VG00Zkt1MUZ2WHdKcWpxZjNrTDkzNUNONzVySTVKS21zcw?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "money, euro, finance, currency, wealth, dollar bill, cash, banknotes, taxes, financial world, parliament, bundestag, government, germany, euro, cash, taxes, government, government, government, government, government",
+        "url": "./data/news-images/9c430fac84889c879f4a4dc7.jpg",
+        "page": "https://pixabay.com/photos/money-euro-finance-currency-wealth-3864576/",
+        "author": "Ralphs_Fotos"
+      }
+    },
+    {
+      "id": "a289e4d887e2944eff",
+      "title_original": "Modelos inovadores de crédito aproximam investidores da sociobiodiversidade",
+      "title_pt": "Modelos inovadores de crédito aproximam investidores da sociobiodiversidade",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/publicacoes/especiais/negocios-sustentaveis/noticia/2026/12/07/modelos-inovadores-de-credito-aproximam-investidores-da-sociobiodiversidade.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-07T08:00:01+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "new york stock exchange, wall street, new york city, new, street, stock, business, exchange, york, wall, finance, city, manhattan, usa, market, nyc, america, financial, trade, money, district, economy, united, downtown, investment, sign, building, landmark, corporate, us, banking, symbol, flag, urban, brown money, brown finance, brown economy",
+        "url": "./data/news-images/e25e9553e8573e05a22bdd5f.jpg",
+        "page": "https://pixabay.com/photos/new-york-stock-exchange-wall-street-1708834/",
+        "author": "bones64"
+      }
+    },
+    {
+      "id": "0d4c5d93d8a716a0f8",
+      "title_original": "Sob pressão de importados, indústria local de moda corta produção",
+      "title_pt": "Sob pressão de importados, indústria local de moda corta produção",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/empresas/noticia/2026/12/07/sob-pressao-de-importados-industria-local-de-moda-corta-producao.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-07T08:00:00+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "power station, chimneys, factory, smog, industry, contamination, energy, electricity, smoke, cloud, electric, atmosphere, factory, factory, factory, factory, factory, smog, industry, smoke, smoke",
+        "url": "./data/news-images/98a758519592e44673973808.jpg",
+        "page": "https://pixabay.com/photos/power-station-chimneys-factory-smog-6579092/",
+        "author": "jwvein"
+      }
+    },
+    {
+      "id": "fc1adb27509fc92eed",
+      "title_original": "Apesar de respiro em novembro, Argentina perde mais espaço na exportação brasileira",
+      "title_pt": "Apesar de respiro em novembro, Argentina perde mais espaço na exportação brasileira",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/07/apesar-de-respiro-em-novembro-argentina-perde-mais-espaco-na-exportacao-brasileira.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-07T08:00:00+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "sea, ocean, port, coast, marine, natural, nature, landscape, sunset",
+        "url": "./data/news-images/fa7613632aefd395f2e23b5a.jpg",
+        "page": "https://pixabay.com/photos/sea-ocean-port-coast-marine-7302187/",
+        "author": "Joa3"
+      }
+    },
+    {
+      "id": "9dfe2c79179c1bd56c",
+      "title_original": "Para criador do termo ‘Sete Magníficas’, ‘trade da IA’ deve ter pausa antes de seguir adiante",
+      "title_pt": "Para criador do termo ‘Sete Magníficas’, ‘trade da IA’ deve ter pausa antes de seguir adiante",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/07/para-criador-do-termo-sete-magnificas-trade-da-ia-deve-ter-pausa-antes-de-seguir-adiante.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-07T08:00:00+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "loading dock, sea, port, ships, harbor, nature, cargo ship, freighter, ocean, dock, cargo",
+        "url": "./data/news-images/14731924f082247a77c7ae3a.jpg",
+        "page": "https://pixabay.com/photos/loading-dock-sea-port-ships-harbor-7989197/",
+        "author": "papazachariasa"
+      }
+    },
+    {
+      "id": "3505e0c3ab8daabc3e",
+      "title_original": "Trump critica política de juros altos - Valor Econômico",
+      "title_pt": "Trump critica política de juros altos - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/07/trump-critica-politica-de-juros-altos.ghtml",
+      "published_at": "2026-12-07T08:00:00+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: juros",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdDM5TVpvUWhMTkx0MzEyUGU0Y2xMU1FPQm8xVVJRTEFuTjZxYUZjLWhSQlFHaE8xOG1VdmxrZDFCaU9aZ3UtQTIyUmFxTU1NZHJ0TGV3NUo4QmtKdjlRMzhqYklYN3lNLU4yMVpfTEo5SUNKQ1lsT2hUQmNNYW85cmNPUVREcEJER2UxaFc4RU1VOThaM013R1RwTdIBqgFBVV95cUxOQ25UNHZYUjlJYTZ0QlFyWEF0RkxjMTRueHRYRDZ2TGtuTmhROFk5SnJqa1ZEemNWT004SC1OQlpuYU1jT3hBOHJSR2J0a3dLRTdJc1dDblhiR2xuMmM3WWJZSElxMUp2OUFSNGxTRW5IdVhWM01BTDRUOUNnMzdTREdHR0xTXzUteWlyaXBkVnRLdlA4M3RFSkVhakQtdU1hWmZuY2pJLWRkdw?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "calculator, numbers, accounting, charts, graphs, finance, macbook, laptop, computer, technology, gray computer, gray technology, gray laptop, gray finance, gray numbers, gray accounting, accounting, accounting, accounting, accounting, accounting, finance",
+        "url": "./data/news-images/37fef6792ac3462ef2247b86.jpg",
+        "page": "https://pixabay.com/photos/calculator-numbers-accounting-2620140/",
+        "author": "StockSnap"
+      }
+    },
+    {
+      "id": "d50c63fb1ab7aa7b17",
+      "title_original": "Balança comercial expõe dependência de insumos",
+      "title_pt": "Balança comercial expõe dependência de insumos",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/publicacoes/especiais/industria-farmaceutica/noticia/2026/12/07/balanca-comercial-expoe-dependencia-de-insumos.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-07T08:00:00+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "sign, open sign, signage, business, shop, shopping, open sign, open sign, open sign, open sign, open sign, shop, shop, shop, shop, shop, shopping",
+        "url": "./data/news-images/83591d72d95913000a5765ab.jpg",
+        "page": "https://pixabay.com/photos/sign-open-sign-signage-business-8032702/",
+        "author": "timmossholder"
+      }
+    },
+    {
+      "id": "99742ad88294dc61b6",
+      "title_original": "Reforma tributária deixa dúvidas na indústria farmacêutica sobre cobranças",
+      "title_pt": "Reforma tributária deixa dúvidas na indústria farmacêutica sobre cobranças",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/publicacoes/especiais/industria-farmaceutica/noticia/2026/12/07/reforma-tributaria-deixa-duvidas-na-industria-farmaceutica-sobre-cobrancas.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-07T08:00:00+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "brasilia, pgr, reflection, brasilia, brasilia, brasilia, brasilia, brasilia",
+        "url": "./data/news-images/07f45d54634830d6feb5d7f1.jpg",
+        "page": "https://pixabay.com/photos/brasilia-pgr-reflection-2447958/",
+        "author": "daherjr"
+      }
+    },
+    {
+      "id": "f18db01d3d2db00e1e",
+      "title_original": "Com cenário adverso, Brasil e EUA têm últimas decisões sobre juros do ano",
+      "title_pt": "Com cenário adverso, Brasil e EUA têm últimas decisões sobre juros do ano",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/com-cenario-adverso-brasil-e-eua-tem-ultimas-decisoes-sobre-juros-do-ano/",
+      "link_kind": "article",
+      "published_at": "2026-12-07T07:30:57+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "accounting, report, credit card, payment, charge, calculator, pen, math, finance, commerce, percentage, tax, refund, documents, business, insurance, accounting, accounting, accounting, accounting, accounting, report, payment, calculator, math, math, math, finance, tax, tax, refund, insurance, insurance",
+        "url": "./data/news-images/009977df5975d084b81891cb.jpg",
+        "page": "https://pixabay.com/photos/accounting-report-credit-card-761599/",
+        "author": "777546"
+      }
+    },
+    {
+      "id": "834a48e74c6ac86a21",
+      "title_original": "US stock markets to launch overnight trading late Sunday - AP News",
+      "title_pt": "Mercados de ações dos EUA para lançar negociação noturna no final do domingo - AP News",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/e14dabab1d0cca96a6e87156ead44110",
+      "published_at": "2026-12-07T07:21:00+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: stock",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "en",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZnRTRGpHZUN2TUhuQ3lmZWJuZ2FpTUNNMDh2cDRuRXVXTnUyNnh1NVJaMDU5WXJHbDZ5Wi1sWGRPVjdHR1c4MmYzaDMySDNDS0dseW1UZXM4Q0pqdkZrV2hLRFR3NGd0TWpacXFKenBhd0lJZWVhTGFHeDJKdWhoakJWRm1FR0NvLW41eno2SnR1TExDSVI1WXVR?oc=5",
+      "publisher_url": "https://apnews.com",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "graph, rate, progress, table, work, graph, graph, graph, graph, rate, rate, rate, rate, rate",
+        "url": "./data/news-images/79bee0a73c2d050a6c736e74.jpg",
+        "page": "https://pixabay.com/photos/graph-rate-progress-table-work-2588994/",
+        "author": "StockSnap"
+      }
+    },
+    {
+      "id": "afc78b7629988af20d",
+      "title_original": "Governo deve enviar PEC do ajuste fiscal ao Congresso nesta segunda (7)",
+      "title_pt": "Governo deve enviar PEC do ajuste fiscal ao Congresso nesta segunda (7)",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/governo-deve-enviar-pec-do-ajuste-fiscal-ao-congresso-nesta-segunda-7/",
+      "link_kind": "article",
+      "published_at": "2026-12-07T07:10:37+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "financial, analytics, blur, business, close-up, document, focus, graphs, paper, work, analysis, chart, economy, finance, investment, office, plan, report, strategy, success, studying, wealth, stock, statistic, consultancy, trade, working, economy, finance, investment, report, report, report, report, report",
+        "url": "./data/news-images/e74d020cf3bd81a3f6ec475e.jpg",
+        "page": "https://pixabay.com/photos/financial-analytics-blur-business-2860753/",
+        "author": "6689062"
+      }
+    },
+    {
+      "id": "2ee537368be422302a",
+      "title_original": "Governo quer avançar com nova rodada do pacote fiscal nesta semana",
+      "title_pt": "Governo quer avançar com nova rodada do pacote fiscal nesta semana",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/politica/governo-quer-avancar-com-nova-rodada-do-pacote-fiscal-nesta-semana/",
+      "link_kind": "article",
+      "published_at": "2026-12-07T07:00:31+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "bookkeeper, accountant, office, coffee, calculator, keyboard, pen, usb drive, invoice, company, paperwork, administration, accounting, work, desk, profit, paper, mouse, document, financial, finance, business, accountant, invoice, invoice, invoice, administration, administration, administration, administration, administration, accounting, accounting, accounting",
+        "url": "./data/news-images/b24832edbdb7851fd5a3584c.jpg",
+        "page": "https://pixabay.com/photos/bookkeeper-accountant-office-coffee-1016299/",
+        "author": "cloudhoreca"
+      }
+    },
+    {
+      "id": "65f3bfc5d99ea3dabf",
+      "title_original": "Lula Promete Manter Saúde, Educação e Benefícios Sociais Sem Cortes em Novo Ajuste Fiscal Durante Quarto Mandato Como Presidente do Brasil",
+      "title_pt": "Lula Promete Manter Saúde, Educação e Benefícios Sociais Sem Cortes em Novo Ajuste Fiscal Durante Quarto Mandato Como Presidente do Brasil",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/lula-promete-manter-saude-educacao-e-beneficios-sociais-sem-cortes-em-novo-ajuste-fiscal-durante-quarto-mandato-como-presidente-do-brasil/",
+      "link_kind": "article",
+      "published_at": "2026-12-07T02:35:19+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "bundestag, german flag, parliament, federal election, germany, capital city, flag, nature, architecture, banner, building, government district, berlin, government, germany flag, city, politics, government building, german, flutter, clouds, facade, story, sightseeing",
+        "url": "./data/news-images/3c16233056703a12cd5898a9.jpg",
+        "page": "https://pixabay.com/photos/bundestag-german-flag-parliament-2463236/",
+        "author": "Felix-Mittermeier"
+      }
+    },
     {
       "id": "df28e4b893f6f27689",
       "title_original": "Supremo Tribunal Federal valida Lei da Dosimetria, gerando reações divergentes entre esquerda e direita sobre as penas dos envolvidos no 8 de Janeiro.",
@@ -64,6 +694,39 @@
         "url": "./data/news-images/0b153cf1ae0917c91bab2450.jpg",
         "page": "https://pixabay.com/photos/business-chart-graph-graphic-5475664/",
         "author": "Buffik"
+      }
+    },
+    {
+      "id": "0bbf662d699db84267",
+      "title_original": "Palm oil steadies as heavy stocks offset firmer crude and soft ringgit",
+      "title_pt": "Estações de óleo de palma como estoques pesados offset ringgit mais firme bruto e macio",
+      "summary_pt": null,
+      "source": "Palm Oil Economics",
+      "url": "https://palmoileconomics.com/news/2026-12-07-market-brief",
+      "link_kind": "article",
+      "published_at": "2026-12-07T00:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Boletim de mercado do óleo de palma.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Título, data e endereço conferidos no editor.",
+      "language": "en",
+      "source_type": "Boletim direto do editor",
+      "image": {
+        "illustrative_country": null,
+        "tags": "mountains, trees, palm trees, palm, clouds, sky, horizon, rural, landscape, countryside, thailand, nature, agriculture, asia, rural scene, scenic, outdoors, hills, farm, field",
+        "url": "./data/news-images/fee6513103ccd5544526dbdb.jpg",
+        "page": "https://pixabay.com/photos/mountains-trees-palm-trees-palm-5767602/",
+        "author": "Erik_Karits"
       }
     },
     {
@@ -106,7 +769,7 @@
       "source": "Repórter Maceió",
       "url": "https://reportermaceio.com.br/incidente-com-caca-f-16-eua-investigam-erro-de-mira-em-ambiente-de-conflito-no-oriente-medio/",
       "published_at": "2026-12-06T21:40:00+00:00",
-      "collected_at": "2026-12-07T01:07:42.538513+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
       "regions": [
         "Global"
       ],
@@ -128,39 +791,6 @@
         "url": "./data/news-images/93f87b9c117716f2538f895b.jpg",
         "page": "https://pixabay.com/photos/eyeglasses-world-map-map-8227429/",
         "author": "beasternchen"
-      }
-    },
-    {
-      "id": "834a48e74c6ac86a21",
-      "title_original": "US stock markets to launch overnight trading late Sunday - AP News",
-      "title_pt": "Mercados de ações dos EUA para lançar negociação noturna no final do domingo - AP News",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "AP News",
-      "url": "https://apnews.com/article/e14dabab1d0cca96a6e87156ead44110",
-      "published_at": "2026-12-06T21:34:00+00:00",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Médio",
-      "impact_reason": "A manchete menciona fatores de mercado: stock",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "en",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZnRTRGpHZUN2TUhuQ3lmZWJuZ2FpTUNNMDh2cDRuRXVXTnUyNnh1NVJaMDU5WXJHbDZ5Wi1sWGRPVjdHR1c4MmYzaDMySDNDS0dseW1UZXM4Q0pqdkZrV2hLRFR3NGd0TWpacXFKenBhd0lJZWVhTGFHeDJKdWhoakJWRm1FR0NvLW41eno2SnR1TExDSVI1WXVR?oc=5",
-      "publisher_url": "https://apnews.com",
-      "link_kind": "article",
-      "image": {
-        "illustrative_country": null,
-        "tags": "graph, rate, progress, table, work, graph, graph, graph, graph, rate, rate, rate, rate, rate",
-        "url": "./data/news-images/79bee0a73c2d050a6c736e74.jpg",
-        "page": "https://pixabay.com/photos/graph-rate-progress-table-work-2588994/",
-        "author": "StockSnap"
       }
     },
     {
@@ -668,6 +1298,41 @@
       }
     },
     {
+      "id": "9c358ed1aed3d5d02f",
+      "title_original": "Volatilidade nos preços reduz ritmo de comercialização da soja no Brasil; como ficou o mercado no início de dezembro? - Canal Rural",
+      "title_pt": "Volatilidade nos preços reduz ritmo de comercialização da soja no Brasil; como ficou o mercado no início de dezembro? - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/diversos/volatilidade-nos-precos-reduz-ritmo-de-comercializacao-da-soja-no-brasil-como-ficou-o-mercado-no-inicio-de-dezembro/",
+      "published_at": "2026-12-05T22:06:02+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: preço",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUE1PWFBXcDZHaU42WkxPRkFFZ01Na1NCUFdTMUM1T0c5WEZTOTZoc2wxdFczUnA1VnFyOHpiNVpEM0pSTS1PZEUtY1BQZVFWc1NOZ28xSHZYSG1KY2JPQ2k1ZnYtWlB0cDYwWWNNQ2FnX19VSmttYlFHRWQxMVo2c0VJamVkeVl0X3A2ZVZnaEdWbFZjUG8zZUo5RTVzcGRxTEhGY0lmT0FQZzhRanVxSE5yUjVxdnRLUVN6cUk0ZnZzekhaM1B2cGZQaVpzUzlpck1uN3FmUDl3RmJRclFpQ3lxdmtmdzZiOGF3?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "plantation, soy, planting, grains, farm, thick, brazil, soy, soy, soy, soy, soy, brazil",
+        "url": "./data/news-images/8b9886192b044f29c1762990.jpg",
+        "page": "https://pixabay.com/photos/plantation-soy-planting-grains-330239/",
+        "author": "Voggacom"
+      }
+    },
+    {
       "id": "9e5dea185181a12867",
       "title_original": "Warren Buffett é sepultado em Omaha; filho anuncia homenagem pública - CNN Brasil",
       "title_pt": "Warren Buffett é sepultado em Omaha; filho anuncia homenagem pública - CNN Brasil",
@@ -676,7 +1341,7 @@
       "source": "CNN Brasil",
       "url": "https://www.cnnbrasil.com.br/economia/money/mercado/warren-buffett-e-sepultado-em-omaha-filho-anuncia-homenagem-publica-em-2027/",
       "published_at": "2026-12-05T21:25:35+00:00",
-      "collected_at": "2026-12-07T01:07:42.538513+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
       "regions": [
         "Brasil"
       ],
@@ -966,7 +1631,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-escassez-de-ofertas-trava-negociacoes-e-limita-oscilacoes-nos-precos/",
       "published_at": "2026-12-04T21:53:58+00:00",
-      "collected_at": "2026-12-07T01:07:42.538513+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
       "regions": [
         "Global"
       ],
@@ -1096,7 +1761,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/el-nino-favorece-ferrugem-na-soja-que-precisa-de-ate-10-h-de-molhamento-para-se-desenvolver-aponta-pesquisador/",
       "published_at": "2026-12-04T21:04:02+00:00",
-      "collected_at": "2026-12-07T01:07:42.538513+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
       "regions": [
         "Global"
       ],
@@ -1197,7 +1862,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/chuvas-abaixo-da-media-ameacam-lavouras-de-soja-em-mato-grosso-e-no-matopiba-aponta-earthdaily/",
       "published_at": "2026-12-04T19:03:41+00:00",
-      "collected_at": "2026-12-07T01:07:42.538513+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
       "regions": [
         "Global"
       ],
@@ -1224,41 +1889,6 @@
       }
     },
     {
-      "id": "9c358ed1aed3d5d02f",
-      "title_original": "Volatilidade nos preços reduz ritmo de comercialização da soja no Brasil; como ficou o mercado no início de dezembro? - Canal Rural",
-      "title_pt": "Volatilidade nos preços reduz ritmo de comercialização da soja no Brasil; como ficou o mercado no início de dezembro? - Canal Rural",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/diversos/volatilidade-nos-precos-reduz-ritmo-de-comercializacao-da-soja-no-brasil-como-ficou-o-mercado-no-inicio-de-dezembro/",
-      "published_at": "2026-12-04T17:49:00+00:00",
-      "collected_at": "2026-12-07T01:07:42.538513+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Médio",
-      "impact_reason": "A manchete menciona fatores de mercado: preço",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUE1PWFBXcDZHaU42WkxPRkFFZ01Na1NCUFdTMUM1T0c5WEZTOTZoc2wxdFczUnA1VnFyOHpiNVpEM0pSTS1PZEUtY1BQZVFWc1NOZ28xSHZYSG1KY2JPQ2k1ZnYtWlB0cDYwWWNNQ2FnX19VSmttYlFHRWQxMVo2c0VJamVkeVl0X3A2ZVZnaEdWbFZjUG8zZUo5RTVzcGRxTEhGY0lmT0FQZzhRanVxSE5yUjVxdnRLUVN6cUk0ZnZzekhaM1B2cGZQaVpzUzlpck1uN3FmUDl3RmJRclFpQ3lxdmtmdzZiOGF3?oc=5",
-      "publisher_url": "https://www.canalrural.com.br",
-      "link_kind": "article",
-      "image": {
-        "illustrative_country": null,
-        "tags": "plantation, soy, planting, grains, farm, thick, brazil, soy, soy, soy, soy, soy, brazil",
-        "url": "./data/news-images/8b9886192b044f29c1762990.jpg",
-        "page": "https://pixabay.com/photos/plantation-soy-planting-grains-330239/",
-        "author": "Voggacom"
-      }
-    },
-    {
       "id": "e68a1bb25e6889c18b",
       "title_original": "Embrapa atualiza publicação sobre eficácia de fungicidas no controle de doenças da soja - Canal Rural",
       "title_pt": "Embrapa atualiza publicação sobre eficácia de fungicidas no controle de doenças da soja - Canal Rural",
@@ -1267,7 +1897,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/embrapa-atualiza-publicacao-sobre-eficacia-de-fungicidas-no-controle-de-doencas-da-soja/",
       "published_at": "2026-12-04T15:04:48+00:00",
-      "collected_at": "2026-12-07T01:07:42.538513+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
       "regions": [
         "Global"
       ],
@@ -1354,102 +1984,6 @@
         "url": "./data/news-images/f1a5173a827dfcc3f9a5af76.jpg",
         "page": "https://pixabay.com/photos/surfing-sunset-waves-surf-2212948/",
         "author": "Kanenori"
-      }
-    },
-    {
-      "id": "482e409abb493c0d24",
-      "title_original": "Brasil anuncia que pretende negociar acordos comerciais sem o Mercosul",
-      "title_pt": "Brasil anuncia que pretende negociar acordos comerciais sem o Mercosul",
-      "summary_pt": null,
-      "source": "AP News",
-      "url": "https://apnews.com/article/415b93747a932f6a04d374b5fcfb9491",
-      "link_kind": "article",
-      "published_at": "2026-12-04T03:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
-      "regions": [
-        "Brasil",
-        "Argentina"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Alto",
-      "impact_reason": "Classificação editorial indicativa do tema.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Endereço direto conferido na fonte.",
-      "language": "pt",
-      "source_type": "Seleção editorial",
-      "image": {
-        "illustrative_country": null,
-        "tags": "uganda, transport, banana, fruit, tropical, green, market, trade, food, uganda, uganda, uganda, uganda, uganda, banana, banana, banana, banana, market, trade, trade",
-        "url": "./data/news-images/2426ab2164ef165cdf25f97f.jpg",
-        "page": "https://pixabay.com/photos/uganda-transport-banana-fruit-5005579/",
-        "author": "Redfam"
-      }
-    },
-    {
-      "id": "39f6aa9199e19e9a71",
-      "title_original": "Mercosul enfrenta impasse após Brasil anunciar negociações individuais",
-      "title_pt": "Mercosul enfrenta impasse após Brasil anunciar negociações individuais",
-      "summary_pt": null,
-      "source": "El País",
-      "url": "https://elpais.com/argentina/2026-12-04/el-mercosur-cruje-tras-el-anuncio-de-que-brasil-negociara-en-solitario-con-otros-paises.html",
-      "link_kind": "article",
-      "published_at": "2026-12-04T03:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
-      "regions": [
-        "Argentina",
-        "Brasil",
-        "União Europeia"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Alto",
-      "impact_reason": "Classificação editorial indicativa do tema.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Endereço direto conferido na fonte.",
-      "language": "pt",
-      "source_type": "Seleção editorial",
-      "image": {
-        "illustrative_country": null,
-        "tags": "crane, nature, port, shipping industry, harbor, pier, clouds, industrial plant, unloading, gripper, tower crane, twilight, dusk",
-        "url": "./data/news-images/8cbf39ddf7651744f03c89a0.jpg",
-        "page": "https://pixabay.com/photos/crane-port-shipping-industry-harbor-3109757/",
-        "author": "Tama66"
-      }
-    },
-    {
-      "id": "516ca1f9cc1f08558d",
-      "title_original": "Empresas estrangeiras avaliam riscos crescentes para operar na China",
-      "title_pt": "Empresas estrangeiras avaliam riscos crescentes para operar na China",
-      "summary_pt": null,
-      "source": "AP News",
-      "url": "https://apnews.com/article/1cdfde65a713be2f74da37affd35b935",
-      "link_kind": "article",
-      "published_at": "2026-12-04T03:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
-      "regions": [
-        "China"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial indicativa do tema.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Endereço direto conferido na fonte.",
-      "language": "pt",
-      "source_type": "Seleção editorial",
-      "image": {
-        "illustrative_country": null,
-        "tags": "harbor crane, sunset, heaven, clouds, industry, port, mood, crane, shipping, evening atmosphere, dusk, loading crane, freight transport, nature, evening sky, transport, harbor romance, afterglow, red sky, evening glow, eve, reddish, atmospheric",
-        "url": "./data/news-images/be8aaf306e6c1148dbe20e08.jpg",
-        "page": "https://pixabay.com/photos/harbor-crane-sunset-heaven-clouds-1643476/",
-        "author": "pixel2013"
       }
     },
     {
@@ -1645,6 +2179,37 @@
       }
     },
     {
+      "id": "516ca1f9cc1f08558d",
+      "title_original": "Empresas estrangeiras avaliam riscos crescentes para operar na China",
+      "title_pt": "Empresas estrangeiras avaliam riscos crescentes para operar na China",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/1cdfde65a713be2f74da37affd35b935",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "China"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "harbor crane, sunset, heaven, clouds, industry, port, mood, crane, shipping, evening atmosphere, dusk, loading crane, freight transport, nature, evening sky, transport, harbor romance, afterglow, red sky, evening glow, eve, reddish, atmospheric",
+        "url": "./data/news-images/be8aaf306e6c1148dbe20e08.jpg",
+        "page": "https://pixabay.com/photos/harbor-crane-sunset-heaven-clouds-1643476/",
+        "author": "pixel2013"
+      }
+    },
+    {
       "id": "86fbf7b6f91cca510a",
       "title_original": "Análise de mercado acompanha os futuros da soja e os embarques dos EUA",
       "title_pt": "Análise de mercado acompanha os futuros da soja e os embarques dos EUA",
@@ -1741,6 +2306,71 @@
       }
     },
     {
+      "id": "482e409abb493c0d24",
+      "title_original": "Brasil anuncia que pretende negociar acordos comerciais sem o Mercosul",
+      "title_pt": "Brasil anuncia que pretende negociar acordos comerciais sem o Mercosul",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/415b93747a932f6a04d374b5fcfb9491",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil",
+        "Argentina"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Alto",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "uganda, transport, banana, fruit, tropical, green, market, trade, food, uganda, uganda, uganda, uganda, uganda, banana, banana, banana, banana, market, trade, trade",
+        "url": "./data/news-images/2426ab2164ef165cdf25f97f.jpg",
+        "page": "https://pixabay.com/photos/uganda-transport-banana-fruit-5005579/",
+        "author": "Redfam"
+      }
+    },
+    {
+      "id": "39f6aa9199e19e9a71",
+      "title_original": "Mercosul enfrenta impasse após Brasil anunciar negociações individuais",
+      "title_pt": "Mercosul enfrenta impasse após Brasil anunciar negociações individuais",
+      "summary_pt": null,
+      "source": "El País",
+      "url": "https://elpais.com/argentina/2026-12-04/el-mercosur-cruje-tras-el-anuncio-de-que-brasil-negociara-en-solitario-con-otros-paises.html",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Argentina",
+        "Brasil",
+        "União Europeia"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Alto",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "crane, nature, port, shipping industry, harbor, pier, clouds, industrial plant, unloading, gripper, tower crane, twilight, dusk",
+        "url": "./data/news-images/8cbf39ddf7651744f03c89a0.jpg",
+        "page": "https://pixabay.com/photos/crane-port-shipping-industry-harbor-3109757/",
+        "author": "Tama66"
+      }
+    },
+    {
       "id": "09a1df97735874c8e7",
       "title_original": "Soja, farelo e óleo de soja fecham em baixa nos EUA",
       "title_pt": "Soja, farelo e óleo de soja fecham em baixa nos EUA",
@@ -1808,7 +2438,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-produtores-aguardam-melhores-precos-e-negocios-seguem-pontuais-no-brasil/",
       "published_at": "2026-12-03T21:24:05+00:00",
-      "collected_at": "2026-12-07T01:07:42.538513+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
       "regions": [
         "Brasil"
       ],
@@ -1835,16 +2465,15 @@
       }
     },
     {
-      "id": "21e5c9364e69e5d500",
-      "title_original": "Plantio de soja ultrapassa 70% da área no Rio Grande do Sul, mas falta de chuva preocupa no estado",
-      "title_pt": "Plantio de soja ultrapassa 70% da área no Rio Grande do Sul, mas falta de chuva preocupa no estado",
+      "id": "495379678fae073152",
+      "title_original": "Plantio de soja ultrapassa 70% da área no Rio Grande do Sul, mas falta de chuva preocupa no estado - Canal Rural",
+      "title_pt": "Plantio de soja ultrapassa 70% da área no Rio Grande do Sul, mas falta de chuva preocupa no estado - Canal Rural",
       "summary_pt": null,
       "summary_original": null,
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/plantio-de-soja-ultrapassa-70-da-area-no-rio-grande-do-sul-mas-falta-de-chuva-preocupa-no-estado/",
-      "link_kind": "article",
       "published_at": "2026-12-03T20:36:41+00:00",
-      "collected_at": "2026-12-07T01:04:52.529462+00:00",
+      "collected_at": "2026-12-07T09:54:58.750800+00:00",
       "regions": [
         "Global"
       ],
@@ -1856,9 +2485,12 @@
       "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
       "context_confirmed": null,
       "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
       "language": "pt",
-      "source_type": "RSS do veículo",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOSGdDMXZZbWd6THN0T3NMbm5zMGZtSEJKVEw3TzRwMnhzdm5WZDhaaWw4cTFYVzRnMU0yX1ZkdVQxU0c3bDN6dmZmb2ozR2xYOXBhcVdUaXBvdGRPVmVDaE5Uc2g2c2x2UlNVNG5DSTQ4UmZRMS16ekxOa3hUZ3VZMHRLeEJmWDBsTFdWWS1MOFhKbFVCOE15c1N3Y01LSTk0czBnai1jd25TUmxXV1VpbUotQ2tXTnFQcXp4d081NHRidXBmRXBOcUxBZU1TWDJlYTQ3cEZ4SExoOFd2SVpGLUVCaXIzR0pQdlR3Um5HNjY?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
       "image": {
         "illustrative_country": null,
         "tags": "soy, combine, harvest, grains, brazil, agricultural machine, farm, harvester, crop, soy plantation, soy, soy, soy, soy, soy, combine, combine, combine, combine, brazil",
@@ -1963,21 +2595,24 @@
       }
     },
     {
-      "id": "7824fa99e39f081bd0",
-      "title_original": "Dólar sobe 1,77% em dia de tensão fiscal",
-      "title_pt": "Dólar sobe 1,77% em dia de tensão fiscal",
+      "id": "408da6ee74d5e40b7a",
+      "title_original": "Petróleo recua com alta dos estoques e fraqueza no emprego dos Estados Unidos",
+      "title_pt": "Petróleo recua com alta dos estoques e fraqueza no emprego dos Estados Unidos",
       "summary_pt": null,
-      "source": "Agência Brasil",
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-dispara-177-e-fecha-r-568-em-dia-de-tensao-fiscal",
+      "source": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-inches-up-after-more-than-2-drop-investors-eye-middle-east-disruptions-5065931",
       "link_kind": "article",
       "published_at": "2026-12-03T03:00:00+00:00",
       "published_precision": "date",
       "collected_at": "2026-12-07T00:56:55.914890+00:00",
       "regions": [
-        "Brasil"
+        "Global",
+        "Estados Unidos"
       ],
-      "category": "Câmbio",
-      "commodities": [],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
       "impact": "Médio",
       "impact_reason": "Classificação editorial indicativa do tema.",
       "context_confirmed": null,
@@ -1987,10 +2622,10 @@
       "source_type": "Seleção editorial",
       "image": {
         "illustrative_country": null,
-        "tags": "ballots, money, real, note, brazilian currency, brazil, fifty reals, currency, income, wage, finances, brazilian reais, one hundred reais, ten reais, money image, money picture, five reais, holding, hand holding money, money, money, money, money, money, income",
-        "url": "./data/news-images/2576cce7fd120bd1f41cecdf.jpg",
-        "page": "https://pixabay.com/photos/ballots-money-real-note-1195013/",
-        "author": "joelfotos"
+        "tags": "oil refinery, industry, oil, mineral oil, architecture, factory, nature, factory building, pipeline, towers, rusty, industrial plant, ugly, old, heavy industry, stole, usa, new orleans, plant",
+        "url": "./data/news-images/143dd2d52b463f4f9adf8843.jpg",
+        "page": "https://pixabay.com/photos/oil-refinery-industry-oil-3713276/",
+        "author": "McRonny"
       }
     },
     {
@@ -2026,40 +2661,6 @@
       }
     },
     {
-      "id": "408da6ee74d5e40b7a",
-      "title_original": "Petróleo recua com alta dos estoques e fraqueza no emprego dos Estados Unidos",
-      "title_pt": "Petróleo recua com alta dos estoques e fraqueza no emprego dos Estados Unidos",
-      "summary_pt": null,
-      "source": "Reuters via Investing.com",
-      "url": "https://www.investing.com/news/commodities-news/oil-inches-up-after-more-than-2-drop-investors-eye-middle-east-disruptions-5065931",
-      "link_kind": "article",
-      "published_at": "2026-12-03T03:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
-      "regions": [
-        "Global",
-        "Estados Unidos"
-      ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial indicativa do tema.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Endereço direto conferido na fonte.",
-      "language": "pt",
-      "source_type": "Seleção editorial",
-      "image": {
-        "illustrative_country": null,
-        "tags": "oil refinery, industry, oil, mineral oil, architecture, factory, nature, factory building, pipeline, towers, rusty, industrial plant, ugly, old, heavy industry, stole, usa, new orleans, plant",
-        "url": "./data/news-images/143dd2d52b463f4f9adf8843.jpg",
-        "page": "https://pixabay.com/photos/oil-refinery-industry-oil-3713276/",
-        "author": "McRonny"
-      }
-    },
-    {
       "id": "bb72929d4a9d5a7379",
       "title_original": "Mercosul diverge sobre a divisão de cotas do acordo com a União Europeia",
       "title_pt": "Mercosul diverge sobre a divisão de cotas do acordo com a União Europeia",
@@ -2090,6 +2691,37 @@
         "url": "./data/news-images/425840697f9934bfe99aa935.jpg",
         "page": "https://pixabay.com/photos/workers-people-boats-ships-pier-5708691/",
         "author": "shouravsheikh"
+      }
+    },
+    {
+      "id": "7824fa99e39f081bd0",
+      "title_original": "Dólar sobe 1,77% em dia de tensão fiscal",
+      "title_pt": "Dólar sobe 1,77% em dia de tensão fiscal",
+      "summary_pt": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-dispara-177-e-fecha-r-568-em-dia-de-tensao-fiscal",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ballots, money, real, note, brazilian currency, brazil, fifty reals, currency, income, wage, finances, brazilian reais, one hundred reais, ten reais, money image, money picture, five reais, holding, hand holding money, money, money, money, money, money, income",
+        "url": "./data/news-images/2576cce7fd120bd1f41cecdf.jpg",
+        "page": "https://pixabay.com/photos/ballots-money-real-note-1195013/",
+        "author": "joelfotos"
       }
     },
     {
