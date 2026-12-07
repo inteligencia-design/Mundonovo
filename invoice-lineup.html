@@ -15,7 +15,6 @@
 .chart-row:hover,.chart-row[aria-pressed="true"]{background:#f0e3eb;border-color:#b57d9d}
 .track{grid-column:1/-1;display:block;height:.34rem;border-radius:999px;background:#e9dfe6;overflow:hidden}
 .track span{display:block;height:100%;background:var(--wine);border-radius:999px}
-.chart[data-chart="pending"] .track span{background:#9e5b2e}
 .filter-bar{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.8rem 0}
 .filter-bar p{margin:0}.filter-bar button{margin-left:auto}
 :root{color-scheme:dark;color:#f5f5f5;background:#07090b;--wine:#edc84e;--line:#414144;--muted:#bcbdc2}
@@ -38,7 +37,6 @@ button:focus-visible,a:focus-visible{outline-color:#f6d675}
 .chart-row{background:transparent;color:#ededef}
 .chart-row:hover,.chart-row[aria-pressed="true"]{background:#28251b;border-color:#ad9140}
 .track{background:#302d26}
-.chart[data-chart="pending"] .track span{background:#cc9544}
 #message{color:#f6d675}
 .lineup-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.65rem;margin:1rem 0 0}
 .lineup-summary div{border:1px solid var(--line);border-radius:9px;background:#131416;padding:.8rem}
@@ -112,7 +110,6 @@ html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,
 </div>
 <div class="dashboard">
 <section class="chart"><h3>Documentos por tipo</h3><div id="types"></div></section>
-<section class="chart" data-chart="pending"><h3>Situação da leitura</h3><div id="states"></div></section>
 </div>
 <div class="bar"><h2>Documentos</h2><label>Buscar por invoice, proforma ou IUK<input id="query" type="search"></label></div>
 <div class="filter-bar"><p id="count" role="status"></p><button id="clear" class="secondary" hidden>Limpar filtros</button></div>
@@ -140,7 +137,7 @@ const name=d=>d.origens?.[0]?.arquivo||d.arquivo;
 const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(issued(d));
 const month=d=>iso(d)?issued(d).slice(0,7):'unknown';
 const monthLabel=s=>s==='unknown'?'Sem data de emissão':new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'-01T00:00:00Z'));
-const filterDefaults=()=>({supplier:'',month:'',types:'',states:''});
+const filterDefaults=()=>({supplier:'',month:'',types:''});
 let docs=[],filters=filterDefaults(),active='';
 function supplier(doc){
  const origins=(doc.origens||[]).flatMap(o=>[o.remetente,o.origem]);
@@ -177,17 +174,16 @@ function charts(id,key,categories,source){
  node(id).innerHTML=counts.map(([label,n])=>'<button class="chart-row" data-key="'+esc(label)+'" aria-pressed="'+(label===filters[id])+'"><span>'+esc(label)+'</span><strong>'+n+'</strong><span class="track" aria-hidden="true"><span style="width:'+100*n/max+'%"></span></span></button>').join('');
 }
 function render(){
- const q=norm(node('query').value), t=filters.types, s=filters.states;
+ const q=norm(node('query').value), t=filters.types;
  const scoped=docs.filter(d=>!filters.supplier||supplier(d)===filters.supplier);
  const months=invoiceMonths(scoped);
  if(filters.month&&!months.includes(filters.month))filters.month='';
  const m=filters.month;
  renderFilterRows(months);
  const source=scoped.filter(d=>(!m||month(d)===m)&&[number(d),contract(d),name(d)].some(x=>norm(x).includes(q)));
- const visible=source.filter(d=>(!t||kind(d)===t)&&(!s||status(d)===s));
- charts('types',kind,[...new Set(scoped.map(kind))].filter(type=>/^(?:commercial|proforma) invoice$/i.test(type)).sort(),source.filter(d=>!s||status(d)===s));
- charts('states',status,['Conferido','Pendente de revisão','Falha de leitura'],source.filter(d=>!t||kind(d)===t));
- node('clear').hidden=!(filters.supplier||m||q||t||s);
+ const visible=t?source.filter(d=>kind(d)===t):source;
+ charts('types',kind,[...new Set(scoped.map(kind))].filter(type=>/^(?:commercial|proforma) invoice$/i.test(type)).sort(),source);
+ node('clear').hidden=!(filters.supplier||m||q||t);
  node('count').textContent=visible.length+' de '+scoped.length+' documentos';
  node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc(contract(d)||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><span class="badge">'+esc(status(d))+'</span></td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td></tr>').join('')||'<tr><td colspan="7">Nenhum documento encontrado.</td></tr>';
 }
@@ -218,7 +214,7 @@ async function load(){
   node('stamp').textContent='Acervo privado de invoices';node('sync').textContent=e.message;
  }finally{refresh.disabled=false;}
 }
-for(const id of ['types','states'])node(id).addEventListener('click',e=>{const b=e.target.closest('button[data-key]');if(!b)return;const key=b.dataset.key;filters[id]=filters[id]===key?'':key;render();[...node(id).querySelectorAll('button')].find(x=>x.dataset.key===key)?.focus();});
+node('types').addEventListener('click',e=>{const b=e.target.closest('button[data-key]');if(!b)return;const key=b.dataset.key;filters.types=filters.types===key?'':key;render();[...node('types').querySelectorAll('button')].find(x=>x.dataset.key===key)?.focus();});
 node('supplier-filters').addEventListener('click',event=>{
  const button=event.target.closest('button[data-supplier]');
  if(!button||button.dataset.supplier===filters.supplier)return;
