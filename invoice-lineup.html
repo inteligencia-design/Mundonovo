@@ -83,7 +83,7 @@ html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,
   <div><h1>Invoice</h1><p>Operações de importação · Inter-Continental Oils (ICOF)</p></div>
 </header>
 <p class="badge" id="stamp">Acervo privado da ICOF</p>
-<section class="sync"><strong>Documentos ICOF</strong><p id="sync" role="status">Verificando acesso…</p><div class="actions"><button id="refresh">Atualizar dados</button><button id="import-open" class="secondary" type="button" aria-expanded="false" aria-controls="import-panel" hidden>Importar invoices</button></div></section>
+<section class="sync"><strong>Documentos ICOF</strong><p id="sync" role="status">Verificando acesso…</p><div class="actions"><button id="refresh" type="button">Atualizar dados</button><button id="import-open" class="secondary" type="button" aria-expanded="false" aria-controls="import-panel" hidden>Importar invoices</button></div><p id="mail-status" role="status" hidden></p></section>
 <section id="import-panel" class="card" hidden>
 <h2>Importar invoices da ICOF</h2>
 <form id="import-form">
@@ -130,9 +130,10 @@ let docs=[],filters={types:'',states:''},active='';
 async function api(action,sha256){
  const token=localStorage.getItem(securityKey);
  if(!token)throw Error('Entre no portal para consultar o Invoice.');
- const r=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,sha256}),signal:AbortSignal.timeout(16000)});
- if(!r.ok)throw Error(r.status===403?'Sua conta não tem permissão para consultar o Invoice.':r.status===401?'Sessão expirada. Entre novamente.':'Acervo privado indisponível.');
- return r.json();
+ const r=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,sha256}),signal:AbortSignal.timeout(action==='sync'?100000:16000)});
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(r.status===403?'Sua conta não tem permissão para consultar o Invoice.':r.status===401?'Sessão expirada. Entre novamente.':data.error||'Acervo privado indisponível.');
+ return data;
 }
 function charts(id,key,categories,source){
  const counts=categories.map(label=>[label,source.filter(d=>key(d)===label).length]);
@@ -171,7 +172,7 @@ async function load(){
   if(months.includes(previous))node('month').value=previous;
   const stamp=Date.parse(data.gerado_em);
   node('stamp').textContent=Number.isFinite(stamp)?'Última importação · '+new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(stamp)+' (Brasília)':'Última importação · data indisponível';
-  node('sync').textContent=docs.length+' documentos · '+docs.filter(d=>!d.leitura).length+' pendências · sincronização automática de e-mail pendente';
+  node('sync').textContent=docs.length+' documentos · '+docs.filter(d=>!d.leitura).length+' pendências';
   node('result').hidden=false;node('import-open').hidden=false;
   render();
  }catch(e){
@@ -245,7 +246,19 @@ node('import-form').addEventListener('submit',async event=>{
   filters={types:'',states:''};node('month').value='';node('query').value='';await load();
  }
 });
-node('refresh').addEventListener('click',load);
+node('refresh').addEventListener('click',async ()=>{
+ const refresh=node('refresh'), message=node('mail-status');
+ refresh.disabled=true;
+ message.hidden=false;
+ message.textContent='Consultando o e-mail da ICOF…';
+ try{
+  const r=await api('sync');
+  message.textContent=r.imported+' nova(s), '+r.duplicates+' já cadastrada(s), '+
+   r.review+' para revisão e '+r.unverified+' mensagem(ns) sem origem validada.'+
+   (r.remaining?' Ainda há '+r.remaining+' mensagem(ns) na busca. Clique em Atualizar dados para continuar.':'');
+ }catch(error){message.textContent=error.message;}
+ finally{refresh.disabled=false;await load();}
+});
 node('clear').addEventListener('click',()=>{filters={types:'',states:''};node('month').value='';node('query').value='';render();node('query').focus();});
 node('rows').addEventListener('click',e=>{const d=docs.find(x=>x.sha256===e.target.closest('[data-doc]')?.dataset.doc);if(d)openDetail(d);});
 node('details').addEventListener('click',async e=>{
