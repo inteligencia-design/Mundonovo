@@ -185,7 +185,7 @@ function render(){
  renderFilterRows(months);
  const source=scoped.filter(d=>(!m||month(d)===m)&&[number(d),contract(d),name(d)].some(x=>norm(x).includes(q)));
  const visible=source.filter(d=>(!t||kind(d)===t)&&(!s||status(d)===s));
- charts('types',kind,[...new Set(scoped.map(kind))].sort(),source.filter(d=>!s||status(d)===s));
+ charts('types',kind,[...new Set(scoped.map(kind))].filter(type=>/^(?:commercial|proforma) invoice$/i.test(type)).sort(),source.filter(d=>!s||status(d)===s));
  charts('states',status,['Conferido','Pendente de revisão','Falha de leitura'],source.filter(d=>!t||kind(d)===t));
  node('clear').hidden=!(filters.supplier||m||q||t||s);
  node('count').textContent=visible.length+' de '+scoped.length+' documentos';
