@@ -1408,7 +1408,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
     #mn-shipping-selector button:focus-visible{outline:2px solid #f9df80;outline-offset:2px}
     body.mn-show-invoice>.mn-shipping-shell>:not(.logistics-hero):not(#mn-shipping-invoice){display:none!important}
     @media(max-width:520px){#mn-shipping-selector{margin-top:8px}#mn-shipping-selector button{padding-inline:8px}}
-    #mn-shipping-invoice{display:block;width:100%;min-height:70vh;border:0}
+    #mn-shipping-invoice{display:block;width:100%;min-height:70vh;border:0;background:transparent;color-scheme:dark}
     #mn-shipping-invoice[hidden]{display:none!important}
    `;
    page.head.append(style);
