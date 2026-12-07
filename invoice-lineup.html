@@ -129,6 +129,7 @@ const securityKey='mundonovo.v7.homologacao.session';
 const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-invoice-private';
 const value=(d,...keys)=>d.campos?.find(f=>keys.includes(f.campo)&&f.valor!=null)?.valor||'';
 const kind=d=>d.tipo||'A classificar';
+const isInvoice=d=>/^(?:commercial|proforma) invoice$/i.test(kind(d));
 const status=d=>d.leitura?'Conferido':String(d.situacao).startsWith('Falha')?'Falha de leitura':'Pendente de revisão';
 const contract=d=>value(d,'Sales Contract No.','Contract No. (IUK)');
 const number=d=>value(d,'Invoice Number','Número');
@@ -145,7 +146,7 @@ function supplier(doc){
   /golden[ .-]+agri|^gais20\d{2}\//i.test(String(value??'')))?'golden':'icof';
 }
 function invoiceMonths(documents){
- return [...new Set(documents.filter(doc=>iso(doc)&&/^(?:commercial|proforma) invoice$/i.test(kind(doc)))
+ return [...new Set(documents.filter(iso)
   .map(month))].sort();
 }
 function renderFilterRows(months){
@@ -182,7 +183,7 @@ function render(){
  renderFilterRows(months);
  const source=scoped.filter(d=>(!m||month(d)===m)&&[number(d),contract(d),name(d)].some(x=>norm(x).includes(q)));
  const visible=t?source.filter(d=>kind(d)===t):source;
- charts('types',kind,[...new Set(scoped.map(kind))].filter(type=>/^(?:commercial|proforma) invoice$/i.test(type)).sort(),source);
+ charts('types',kind,[...new Set(scoped.map(kind))].sort(),source);
  node('clear').hidden=!(filters.supplier||m||q||t);
  node('count').textContent=visible.length+' de '+scoped.length+' documentos';
  node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc(contract(d)||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><span class="badge">'+esc(status(d))+'</span></td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td></tr>').join('')||'<tr><td colspan="7">Nenhum documento encontrado.</td></tr>';
@@ -202,7 +203,7 @@ async function load(){
  node('sync').textContent='Consultando acervo privado…';
  try{
   const data=await api('list');
-  docs=data.documentos;
+  docs=data.documentos.filter(isInvoice);
   const stamp=Date.parse(data.gerado_em);
   node('stamp').textContent=Number.isFinite(stamp)?'Última importação · '+new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(stamp)+' (Brasília)':'Última importação · data indisponível';
   node('sync').textContent=docs.length+' documentos · '+docs.filter(d=>!d.leitura).length+' pendências';
