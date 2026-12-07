@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice | Mundo Novo Trading</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#23222b;background:#f5f5f8;--wine:#6b033b;--line:#e5e2e8;--muted:#625d6c}
+*{box-sizing:border-box}body{margin:0}header{background:#2a1423;color:#fff;padding:1rem max(1.25rem,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;gap:1rem;align-items:center}header span{font-size:.875rem;color:#ead5e2}main{max-width:1220px;margin:auto;padding:2.25rem 1.25rem}h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;margin:0}h2,h3,p{margin-top:0}p{line-height:1.5;color:var(--muted)}.hero,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}.hero p{margin:.45rem 0 0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:1.25rem;margin-top:1.1rem}.sync{min-width:min(100%,300px);background:#f1e5ed;border-radius:14px;padding:1rem}.sync p{margin:.3rem 0 0;font-size:.875rem}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.9rem .65rem;border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:top}th{color:var(--muted);white-space:nowrap}tbody tr:last-child td{border:0}small{color:var(--muted);font-size:.875rem}.badge{display:inline-block;background:#f1e5ed;color:#6b033b;font-weight:650;border-radius:999px;padding:.3rem .65rem;font-size:.84rem}.warning{background:#fff3d8;color:#704703}.ready{background:#e1f2eb;color:#175640}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.9rem}label{display:grid;gap:.35rem;font-size:.9rem;font-weight:600}input,select,button{font:inherit}input,select{width:100%;padding:.64rem;border:1px solid #bcb5c1;border-radius:8px;color:inherit;background:white}button{border:1px solid var(--wine);border-radius:8px;padding:.58rem .8rem;color:white;background:var(--wine);cursor:pointer;font-weight:650}button.secondary{color:var(--wine);background:white}button:focus-visible,a:focus-visible{outline:3px solid #b34a86;outline-offset:3px}.bar label{width:min(100%,410px)}.bar h2{margin:0}.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.tabs button{font-size:.9rem}.meta{margin-top:1rem;padding:1rem;background:#f7f5f8;border-radius:10px}.meta p:last-child{margin-bottom:0}.actions{justify-content:flex-start;margin-top:1rem}details summary{cursor:pointer;font-weight:650;color:var(--wine)}details p,details li{margin-top:.65rem;line-height:1.5}#message{min-height:1.5em;margin:.75rem 0 0;color:#5f1741}a{color:var(--wine)}[hidden]{display:none!important}@media(max-width:620px){main{padding-top:1.25rem}.card{padding:.85rem}th,td{min-width:95px}}
+</style>
+<style>
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1rem;margin-bottom:1.35rem}
+.chart{min-width:0;background:#faf8fa;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.chart h3{font-size:1rem;margin:0 0 .65rem}
+.chart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .7rem;width:100%;text-align:left;background:transparent;color:#342531;border:1px solid transparent;padding:.35rem .45rem;font-size:.875rem}
+.chart-row:hover,.chart-row[aria-pressed="true"]{background:#f0e3eb;border-color:#b57d9d}
+.track{grid-column:1/-1;display:block;height:.34rem;border-radius:999px;background:#e9dfe6;overflow:hidden}
+.track span{display:block;height:100%;background:var(--wine);border-radius:999px}
+.chart[data-chart="pending"] .track span{background:#9e5b2e}
+.filter-bar{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.8rem 0}
+.filter-bar p{margin:0}.filter-bar button{margin-left:auto}
+:root{color-scheme:dark;color:#f5f5f5;background:#07090b;--wine:#edc84e;--line:#414144;--muted:#bcbdc2}
+main{max-width:1220px;padding-top:1rem}
+.portal-header{margin:0 0 1.1rem;padding:1.1rem 1.25rem;flex-wrap:wrap;border:1px solid #61532c;border-radius:14px;background:linear-gradient(110deg,#13171a,#182631)}
+.portal-header p{margin:.25rem 0 0;font-size:.9rem}
+.portal-header strong{font-size:1.35rem;letter-spacing:.025em}
+.view-picker{display:inline-flex;gap:.25rem;padding:.25rem;border:1px solid #61532c;border-radius:9px;background:#090b0d}
+.view-picker button{border-color:transparent;background:transparent;color:#ececf0;min-height:44px}
+.view-picker button[aria-pressed="true"]{background:#edc84e;color:#171306}
+.view-picker button:hover:not([aria-pressed="true"]){background:#242522}
+.card,.chart,.meta,.sync{background:#0e0f11;border:1px solid var(--line)}
+input,select{background:#141518;border-color:#5f6067}
+button{background:#edc84e;color:#171306}
+button.secondary{background:#101113;color:#f6d675;border-color:#7a6936}
+button:focus-visible,a:focus-visible{outline-color:#f6d675}
+.badge{background:#27251d;color:#f6d675}
+.badge.warning{background:#382b14;color:#ffe09a}
+.badge.ready{background:#133127;color:#a3e9cc}
+.chart-row{background:transparent;color:#ededef}
+.chart-row:hover,.chart-row[aria-pressed="true"]{background:#28251b;border-color:#ad9140}
+.track{background:#302d26}
+.chart[data-chart="pending"] .track span{background:#cc9544}
+#message{color:#f6d675}
+.lineup-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.65rem;margin:1rem 0 0}
+.lineup-summary div{border:1px solid var(--line);border-radius:9px;background:#131416;padding:.8rem}
+.lineup-summary dt{color:#f6d675;font-size:.875rem}
+.lineup-summary dd{margin:.3rem 0 0;font-size:1.25rem;font-weight:700}
+@media(max-width:620px){.portal-header{padding:.85rem}.view-picker{width:100%}.view-picker button{flex:1}}
+body:has(#billing-view:not([hidden])) {
+  background:linear-gradient(rgb(7 9 11 / 76%),rgb(7 9 11 / 94%)),
+    url("./assets/card11-earth.webp") center top / cover fixed no-repeat #07090b;
+}
+#billing-view :is(.card,.chart,.meta,.sync){background:#000}
+.invoice-heading{
+  display:flex;align-items:center;gap:clamp(.8rem,2vw,1.35rem);
+  min-height:155px;margin-top:0;padding:clamp(1rem,3vw,2rem);
+  background:linear-gradient(90deg,#000 20%,rgb(0 0 0 / 91%) 48%,rgb(0 0 0 / 36%) 100%),
+    url("https://cdn.pixabay.com/photo/2015/12/29/13/54/calculator-1112860_1280.jpg") right center / auto 180% no-repeat #000;
+  border:1px solid #61532c;border-radius:14px;
+}
+.invoice-heading p{margin:.35rem 0 0;color:#dddde0}
+.invoice-mark{
+  display:grid;place-items:center;flex:none;
+  width:clamp(3rem,7vw,4.25rem);aspect-ratio:1;
+  border:1px solid #edc84e;border-radius:50%;color:#edc84e;
+  background:rgb(0 0 0 / 75%);
+}
+.invoice-mark svg{width:50%;height:50%}
+#billing-view .sync{margin-top:1rem;min-width:0}
+.iuk-contract{color:#f6d675;white-space:nowrap}
+@media(max-width:620px){
+  .invoice-heading{
+    min-height:128px;
+    background-image:linear-gradient(90deg,#000 10%,rgb(0 0 0 / 88%) 54%,rgb(0 0 0 / 55%)),url("https://cdn.pixabay.com/photo/2015/12/29/13/54/calculator-1112860_1280.jpg");
+    background-size:auto,auto 145%;
+  }
+}
+</style>
+<main><p class="badge">Demonstração · dados fictícios</p>
+  <section id="billing-view" aria-labelledby="billing-title">
+  <div class="invoice-heading">
+    <span class="invoice-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span>
+    <div><h1 id="billing-title">Invoice</h1><p>Operações de importação · Inter-Continental Oils (ICOF)</p></div>
+  </div>
+  <section class="sync" aria-label="Sincronização"><strong>Sincronização de demonstração</strong><p id="sync">Última execução: nenhuma · Frequência prevista: 5 min</p><div class="actions"><button id="resend">Simular reenvio</button><button id="failure" class="secondary">Simular falha</button></div></section>
+  <p id="message" role="status"></p>
+  <section class="card" id="list">
+    <div class="dashboard" id="dashboard" aria-label="Gráficos de operações">
+      <section class="chart" data-chart="stage" aria-labelledby="stage-title"><h3 id="stage-title">Operações por etapa</h3><div id="stage-chart"></div></section>
+      <section class="chart" data-chart="pending" aria-labelledby="pending-title"><h3 id="pending-title">Situação das pendências</h3><div id="pending-chart"></div></section>
+    </div>
+    <div class="bar"><h2>Operações</h2><label for="invoice-month">Mês de emissão<select id="invoice-month"><option value="">Todos os meses</option></select></label><label for="query">Buscar por proforma ou contrato<input id="query" type="search" placeholder="Proforma, ICOF, Compra, Depósito ou Venda"></label></div>
+    <div class="filter-bar"><p id="active-filters" role="status"></p><button id="clear-filters" class="secondary" hidden>Limpar filtros</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Fornecedor</th><th>Proforma</th><th>Sales Contract No. (IUK)</th><th>Emissão</th><th>Valor</th><th>Etapa atual</th><th>Pendências</th><th><span hidden>Ações</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <section class="card" id="detail" hidden aria-labelledby="detail-title">
+    <div class="bar"><h2 id="detail-title" tabindex="-1"></h2><button class="secondary" id="back">Voltar às operações</button></div>
+    <nav class="tabs" id="tabs" aria-label="Etapas da operação"></nav>
+    <div id="panel"></div>
+  </section>
+  </section>
+</main>
+<script>
+const stages = ['Proforma recebida','Chegada ao porto','Contratos lançados','Notas fiscais recebidas'];
+const purchase = {purchase:'Compra',deposit:'Depósito',sales:'Venda'};
+const referenceTypes = {invoice:'Número da proforma',supplier:'Sales Contract No. da ICOF',...purchase};
+const currencies = {USD:'USD',BRL:'BRL',EUR:'EUR'};
+function fixture(n, ship={}, contracts={}) {
+  return {id:n, invoice:'PF-TESTE-00'+n, issued:n===3?'2026-04-03':'2026-03-0'+n, supplier:'IUK/S/TESTE/0000'+n,
+    origin:n===1?'':'Indonésia', collection:'Março de 2026', currency:'USD', total:12000,
+    items:[{product:'Óleo de palmiste',qty:10,unit:'t',price:800,amount:8000},{product:'Óleo de palma',qty:5,unit:'t',price:800,amount:4000}],
+    ship, contracts, reviewed:n!==1};
+}
+const operations = [fixture(1),fixture(2,{port:'Santos',arrival:'2026-04-10',bl:'BL-TESTE-002'},{purchase:'C-TESTE-002',deposit:'D-TESTE-002',sales:'V-TESTE-002'}),fixture(3,{port:'Paranaguá',arrival:'2026-04-14',bl:'BL-TESTE-003'},{purchase:'C-TESTE-003',deposit:'D-TESTE-003',sales:'V-TESTE-003'})];
+const notes = [{number:'TESTE-584',series:'1',issued:'2026-04-15',received:'2026-04-16',issuer:'Emitente fictício',amount:62000,currency:'BRL',type:'purchase',reference:'C-TESTE-003',bl:'BL-TESTE-003',product:'Óleo de palmiste',quantity:'10 t',linked:null,queue:3}];
+const files = [{name:'PF-TESTE-001.pdf',kind:'Proforma fictícia',hash:'pdf-fixture-001',op:1},{name:'COA-TESTE.pdf',kind:'Certificado fictício'}];
+let current, stage=0, lastSync='';
+const filters={stage:null,pending:null};
+const pendingLabels={
+  proforma:'Revisar proforma', link:'Revisar vínculo', invoice:'Aguardando nota fiscal',
+  confirmed:'Vínculo confirmado', arrival:'Aguardando chegada ou contratos'
+};
+const byId = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s??'').trim().toUpperCase();
+const date = s => s ? s.split('-').reverse().join('/') : 'Pendente';
+const money = (n,c) => (n === '' || n == null) ? 'Pendente' : c+' '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4});
+const tag = (value,style='') => '<span class="badge '+style+'">'+esc(value)+'</span>';
+const say = value => {byId('message').textContent=value;};
+function samplePdf(lines) {
+  const stream='BT /F1 14 Tf 48 780 Td '+lines.map(line=>'('+line+') Tj 0 -24 Td').join(' ')+' ET';
+  const objects=[
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    '<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream'
+  ];
+  let pdf='%PDF-1.4\n';
+  const offsets=objects.map((object,i)=>{
+    const offset=pdf.length;
+    pdf+=(i+1)+' 0 obj\n'+object+'\nendobj\n';
+    return offset;
+  });
+  const xref=pdf.length;
+  pdf+='xref\n0 6\n0000000000 65535 f \n'+offsets.map(offset=>String(offset).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  return URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+}
+function pdfLink(name,lines) {
+  return '<a href="'+samplePdf(lines)+'" download="'+esc(name)+'">Baixar PDF de teste</a>';
+}
+const proformaLinks=operations.map(o=>pdfLink(o.invoice+'.pdf',['PROFORMA INVOICE - TESTE FICTICIO','ICOF - '+o.invoice,'Invoice Date: '+o.issued,'Sales Contract No.: '+o.supplier,'Country of Origin: '+(o.origin||'Pending'),'Collection Period: March 2026','Palm kernel oil | 10 t | USD 800/t | USD 8000','Palm oil | 5 t | USD 800/t | USD 4000','Total: USD 12000']));
+const noteLink=pdfLink('NF-TESTE-584.pdf',['NOTA FISCAL - TESTE FICTICIO','NF TESTE-584 | Serie 1','Emissao: 2026-04-15','Emitente ficticio | BRL 62000','Contrato de Compra: C-TESTE-003','Oleo de palmiste | 10 t | BL-TESTE-003']);
+const coaLink=pdfLink('COA-TESTE.pdf',['CERTIFICADO DE ANALISE - TESTE FICTICIO','ICOF | BL-TESTE-002']);
+function noteCandidates(note) {
+  if(!referenceTypes[note.type] || !norm(note.reference)) return [];
+  return operations.filter(op => norm(op[note.type] ?? op.contracts[note.type]) === norm(note.reference));
+}
+function operationStatus(o) {
+  const open=notes.some(n=>n.queue===o.id && !n.linked);
+  const linked=notes.some(n=>n.linked===o.id);
+  const step=linked||open?3:Object.keys(purchase).every(k=>o.contracts[k])?2:o.ship.port&&o.ship.arrival?1:0;
+  const pending=!o.reviewed?'proforma':open?'link':linked?'confirmed':step===2?'invoice':'arrival';
+  return {step:String(step),pending};
+}
+function renderChart(id, dimension, options, candidates) {
+  const values=options.map(([key,label])=>({
+    key,label,count:candidates.filter(row=>row[dimension]===key).length
+  }));
+  const max=Math.max(1,...values.map(value=>value.count));
+  byId(id).innerHTML=values.map(({key,label,count})=>
+    '<button type="button" class="chart-row" data-filter="'+dimension+'" data-key="'+key+'" aria-pressed="'+(filters[dimension]===key)+'"><span>'+esc(label)+'</span><strong>'+count+'</strong><span class="track" aria-hidden="true"><span style="width:'+count/max*100+'%"></span></span></button>'
+  ).join('');
+}
+function refreshList() {
+  const term=norm(byId('query').value);
+  const picker=byId('invoice-month');
+  const selectedMonth=picker.value;
+  const months=[...new Set(operations.map(o=>o.issued.slice(0,7)).filter(Boolean))].sort().reverse();
+  const monthLabel=value=>value==='undated'?'Sem data de emissão':new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(value+'-01T00:00:00Z'));
+  if(operations.some(o=>!o.issued))months.push('undated');
+  if(selectedMonth&&!months.includes(selectedMonth))months.push(selectedMonth);
+  picker.innerHTML='<option value="">Todos os meses</option>'+months.map(value=>'<option value="'+esc(value)+'">'+esc(monthLabel(value))+'</option>').join('');
+  picker.value=selectedMonth;
+  const searched=operations.filter(o=>(!selectedMonth||(o.issued.slice(0,7)||'undated')===selectedMonth)
+    &&[o.invoice,o.supplier,...Object.values(o.contracts)].some(v=>norm(v).includes(term)))
+    .map(o=>({o,...operationStatus(o)}));
+  const stageMatches=row=>filters.stage===null||filters.stage===row.step;
+  const pendingMatches=row=>filters.pending===null||filters.pending===row.pending;
+  const matched=searched.filter(row=>stageMatches(row)&&pendingMatches(row));
+  renderChart('stage-chart','stage',Object.entries(stages),searched.filter(pendingMatches).map(row=>({...row,stage:row.step})));
+  renderChart('pending-chart','pending',Object.entries(pendingLabels),searched.filter(stageMatches));
+  const selected=[selectedMonth?monthLabel(selectedMonth):'',stages[filters.stage],pendingLabels[filters.pending]].filter(Boolean);
+  byId('active-filters').textContent=matched.length+' de '+operations.length+' operações'+(selected.length?' · '+selected.join(' · '):'');
+  byId('clear-filters').hidden=!(selected.length||term);
+  byId('rows').innerHTML=matched.map(({o,step,pending})=>{
+    const contract=o.supplier?'<strong class="iuk-contract">'+esc(o.supplier)+'</strong>':tag('Pendente de revisão','warning');
+    return '<tr><td>ICOF<br><small>'+ (o.document?'Importação local':'Dados de teste') +'</small></td><td><strong>'+esc(o.invoice||'Pendente')+'</strong></td><td>'+contract+'</td><td>'+date(o.issued)+'</td><td>'+money(o.total,o.currency)+'</td><td>'+tag(stages[step])+'</td><td>'+tag(pendingLabels[pending],pending==='confirmed'?'ready':'warning')+'</td><td><button class="secondary" data-op="'+o.id+'">Abrir</button></td></tr>';
+  }).join('') || '<tr><td colspan="8">Nenhuma operação encontrada.</td></tr>';
+}
+function field(name,label,value,type='text',required=false) {
+  const hint=required&&(value==null||value==='')?' <small>· Pendente de revisão</small>':'';
+  return '<label><span>'+label+hint+'</span><input name="'+name+'" type="'+type+'" '+(type==='number'?'step="any" min="0" ':'')+'value="'+esc(value)+'"></label>';
+}
+function select(name,label,options,value) {
+  return '<label>'+label+'<select name="'+name+'"><option value="">Selecione</option>'+Object.entries(options).map(([key,text])=>'<option value="'+key+'" '+(key===value?'selected':'')+'>'+esc(text)+'</option>').join('')+'</select></label>';
+}
+const saveButton='<div class="actions"><button>Salvar alterações</button></div>';
+function documentOrigin(doc) {
+  return (doc.origens||[]).map(origin=>'<li>'+[origin.arquivo,origin.remetente,origin.assunto,origin.pasta,origin.data_email,origin.origem].map(esc).join(' · ')+'</li>').join('');
+}
+function documentLink(doc) {
+  const original=archiveOriginals.get(doc.arquivo);
+  return original?'<a href="'+original.url+'" download="'+esc(doc.origens?.[0]?.arquivo||doc.arquivo)+'">Baixar original</a>':'Original indisponível na pasta selecionada.';
+}
+function documentField(doc, name) {
+  return String(doc.campos?.find(field=>field.campo===name)?.valor??'').trim();
+}
+function dateInput(value) {
+  const iso=value.match(/^\d{4}-\d{2}-\d{2}(?=$|T)/);
+  if(iso)return iso[0];
+  const local=value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return local?[local[3],local[2],local[1]].join('-'):'';
+}
+function numericInput(value) {
+  return /^\d+(\.\d+)?$/.test(value)?value:'';
+}
+function renderDetail() {
+  byId('detail-title').textContent=current.invoice || 'Proforma pendente';
+  byId('tabs').innerHTML=stages.map((s,i)=>'<button type="button" data-stage="'+i+'" '+(i===stage?'aria-current="step"':'class="secondary"')+'>'+s+'</button>').join('');
+  const o=current;
+  if(stage===0){
+    const itemFields={product:'Produto',qty:'Quantidade',unit:'Unidade',price:'Preço unitário',amount:'Valor do item'};
+    const items=o.items.map((item,i)=>'<fieldset class="meta"><legend>Item '+(i+1)+'</legend><div class="grid">'+Object.entries(itemFields).map(([k,label])=>field('item'+i+k,label,item[k],['qty','price','amount'].includes(k)?'number':'text',true)).join('')+'</div></fieldset>').join('');
+    const source=o.document
+      ?'<p>'+documentLink(o.document)+'</p><h3>E-mails de origem</h3><ul>'+documentOrigin(o.document)+'</ul>'
+      :'<p><strong>Origem fictícia</strong> · fornecedor@icofgroup.com · e-mail recebido em 09/03/2026</p><p>'+proformaLinks[o.id-1]+'</p>';
+    byId('panel').innerHTML='<form id="edit"><div class="grid">'+field('invoice','Número da proforma',o.invoice,'text',true)+field('issued','Emissão da proforma',o.issued,'date',true)+field('supplier','Sales Contract No. da ICOF',o.supplier,'text',true)+field('origin','País de origem',o.origin,'text',true)+field('collection','Período de coleta',o.collection,'text',true)+select('currency','Moeda',currencies,o.currency)+field('total','Total da proforma',o.total,'number',true)+'</div>'+items+saveButton+'</form><div class="meta">'+source+'</div>';
+  }else if(stage===1){
+    byId('panel').innerHTML='<form id="edit"><div class="grid">'+field('port','Porto',o.ship.port)+field('arrival','Data de chegada',o.ship.arrival,'date')+field('bl','Referência de embarque ou BL',o.ship.bl)+'</div>'+saveButton+'</form>';
+  }else if(stage===2){
+    byId('panel').innerHTML='<p>Sales Contract No. da ICOF <strong>'+esc(o.supplier||'Pendente')+'</strong></p><form id="edit"><div class="grid">'+Object.entries(purchase).map(([k,label])=>field(k,'Contrato de '+label,o.contracts[k])).join('')+'</div>'+saveButton+'</form>';
+  }else{
+    const relevant=notes.filter(n=>n.linked===o.id||(!n.linked&&(n.queue===o.id||noteCandidates(n).some(candidate=>candidate.id===o.id))));
+    byId('panel').innerHTML=relevant.map(n=>{
+      const count=noteCandidates(n).length;
+      const supporting=[n.product,n.quantity,n.bl].filter(Boolean).map(esc).join(' · ');
+      return '<div class="meta">'+tag(n.linked?'Vínculo confirmado':'Pendente de revisão',n.linked?'ready':'warning')+'<h3>Nota '+esc(n.number)+' · série '+esc(n.series)+'</h3><p>'+esc(n.issuer)+' · '+money(n.amount,esc(n.currency))+'<br>Emissão '+date(n.issued)+' · Recebimento '+date(n.received)+'</p><p><strong>Referência</strong> '+esc(referenceTypes[n.type]||'')+' · '+esc(n.reference||'Pendente')+(supporting?'<br>'+supporting:'')+'</p><p>'+(n.document?documentLink(n.document):noteLink)+'</p>'+(n.document?'<p>Chave de acesso: '+esc(documentField(n.document,'Chave de acesso')||'Pendente')+'</p>':'')+(n.linked?'':'<p>'+count+' '+(count===1?'operação compatível':'operações compatíveis')+' pela referência. Confirmação manual no teste.</p>'+(count===1&&noteCandidates(n)[0].id===o.id?'<button id="link-note">Confirmar vínculo de teste</button>':''))+'</div>';
+    }).join('')||'<p>Nenhuma nota fiscal vinculada a esta operação.</p>';
+  }
+}
+byId('query').addEventListener('input',refreshList);
+byId('invoice-month').addEventListener('change',refreshList);
+let archiveOriginals=new Map();
+let archiveDocuments=[];
+byId('dashboard').addEventListener('click',ev=>{
+  const button=ev.target.closest('[data-filter]');
+  if(!button)return;
+  const {filter,key}=button.dataset;
+  filters[filter]=filters[filter]===key?null:key;
+  refreshList();
+  byId('dashboard').querySelector('[data-filter="'+filter+'"][data-key="'+key+'"]').focus();
+});
+byId('clear-filters').addEventListener('click',()=>{
+  filters.stage=null;
+  filters.pending=null;
+  byId('query').value='';
+  byId('invoice-month').value='';
+  refreshList();
+  byId('query').focus();
+});
+function openOperation(operation){
+  current=operation;
+  stage=0;
+  byId('list').hidden=true;
+  byId('detail').hidden=false;
+  renderDetail();
+  byId('detail-title').focus();
+}
+byId('rows').addEventListener('click',ev=>{
+  if(!ev.target.dataset.op)return;
+  openOperation(operations.find(o=>o.id===Number(ev.target.dataset.op)));
+});
+byId('back').addEventListener('click',()=>{
+  byId('list').hidden=false;
+  byId('detail').hidden=true;
+  refreshList();
+  byId('query').focus();
+});
+byId('tabs').addEventListener('click',ev=>{
+  if(ev.target.dataset.stage===undefined)return;
+  stage=Number(ev.target.dataset.stage);
+  renderDetail();
+  byId('tabs').querySelector('[aria-current]').focus();
+});
+byId('panel').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const data=Object.fromEntries([...new FormData(ev.target)].map(([k,v])=>[k,v.trim()]));
+  if(stage===0){
+    for(const k of ['invoice','issued','supplier','origin','collection','currency','total']) current[k]=data[k];
+    current.items.forEach((item,i)=>Object.keys(item).forEach(k=>{item[k]=data['item'+i+k];}));
+    current.reviewed=['invoice','issued','supplier','origin','collection','currency','total'].every(k=>current[k]!=='')&&current.items.every(item=>Object.values(item).every(v=>v!==''));
+  }
+  if(stage===1) current.ship=data;
+  if(stage===2) current.contracts=data;
+  refreshList();
+  renderDetail();
+  say('Alterações registradas nesta sessão de teste.');
+});
+byId('panel').addEventListener('click',ev=>{
+  if(ev.target.id!=='link-note') return;
+  const n=notes.find(note=>!note.linked&&noteCandidates(note).length===1&&noteCandidates(note)[0].id===current.id);
+  if(n){n.linked=current.id;renderDetail();refreshList();say('Nota de teste vinculada a '+current.invoice+'.');}
+});
+byId('resend').addEventListener('click',()=>{
+  const attachment={name:'PF-TESTE-001-encaminhado.pdf',kind:'Proforma fictícia',hash:'pdf-fixture-001',op:1};
+  const existing=files.find(file=>file.hash===attachment.hash);
+  if(!existing) files.push(attachment);
+  lastSync=new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
+  byId('sync').textContent='Último sucesso simulado: '+lastSync+' · Frequência prevista: 5 min';
+
+  say(existing?'Reenvio identificado. '+files.filter(f=>f.hash===attachment.hash).length+' cópia de '+existing.name+' no acervo.':'PDF de teste incluído no acervo.');
+});
+byId('failure').addEventListener('click',()=>{
+  byId('sync').textContent='Falha simulada de conexão · Último sucesso: '+(lastSync||'nenhum')+' · Frequência prevista: 5 min';
+  say('A tentativa simulada falhou. Os registros continuam disponíveis.');
+});
+refreshList();
+
+</script>
+</html>
+
