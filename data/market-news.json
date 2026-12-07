@@ -1,10 +1,39 @@
 {
-  "updated_at_utc": "2026-12-07T00:56:55.914890+00:00",
+  "updated_at_utc": "2026-12-07T01:04:52.529462+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Economia Brasileira: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
+  "coverage_7d": {
+    "category": {
+      "Aviação": 4,
+      "Biodiesel": 4,
+      "Comércio exterior": 8,
+      "Conflitos Internacionais": 5,
+      "Câmbio": 5,
+      "Economia Brasileira": 9,
+      "Logística": 6,
+      "Mercado Financeiro Global": 16,
+      "Petróleo": 5,
+      "Soja": 13,
+      "Óleo de palma": 5
+    },
+    "region": {
+      "Global": 32,
+      "Malásia": 4,
+      "Indonésia": 5,
+      "China": 6,
+      "Índia": 4,
+      "Brasil": 27,
+      "Estados Unidos": 12,
+      "Argentina": 8,
+      "União Europeia": 4
+    },
+    "impact": {
+      "Alto": 7,
+      "Médio": 34,
+      "Baixo": 39
+    }
+  },
   "news": [
     {
       "id": "df28e4b893f6f27689",
@@ -77,7 +106,7 @@
       "source": "Repórter Maceió",
       "url": "https://reportermaceio.com.br/incidente-com-caca-f-16-eua-investigam-erro-de-mira-em-ambiente-de-conflito-no-oriente-medio/",
       "published_at": "2026-12-06T21:40:00+00:00",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
       "regions": [
         "Global"
       ],
@@ -647,7 +676,7 @@
       "source": "CNN Brasil",
       "url": "https://www.cnnbrasil.com.br/economia/money/mercado/warren-buffett-e-sepultado-em-omaha-filho-anuncia-homenagem-publica-em-2027/",
       "published_at": "2026-12-05T21:25:35+00:00",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
       "regions": [
         "Brasil"
       ],
@@ -896,6 +925,41 @@
       }
     },
     {
+      "id": "b869286c59757ab817",
+      "title_original": "Soja: escassez de ofertas trava negociações e limita oscilações nos preços - Canal Rural",
+      "title_pt": "Soja: escassez de ofertas trava negociações e limita oscilações nos preços - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-escassez-de-ofertas-trava-negociacoes-e-limita-oscilacoes-nos-precos/",
+      "published_at": "2026-12-04T21:53:58+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: preço",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNNGFfSk41SXVIZUJIZ1BIQk1rSmtSWHphcVJSMkRicXpqZndWMFAzUnJQUmRRQWFWZkFnbGYxNjlSUW1hODZCMjhpR1FSTGxWYUJQcUU0UVhVNkZsXzZoUUJ1SU51VFBiMk1lYmU2emdKLTZMQm44RlA5VGRfZVY2RlRfRzczbU10TWRvUTVMODJoTnFsRkEzM2xfcWtBc2w5Qy0tVHAzTld0akJsOHFUdnYwSkgyQUZKemJITDZrWlhnc1RubTVDRTFsOG1Lblk4V1E?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "harvest, combines, soybeans, agriculture, grain, field, tractor, rural, harvester, harvesting, farm, food, nutrition, autumn, agronomy, soybeans, tractor, agronomy, agronomy, agronomy, agronomy, agronomy",
+        "url": "./data/news-images/c98bcb2f674a2c7808bb0a38.jpg",
+        "page": "https://pixabay.com/photos/harvest-combines-soybeans-5307548/",
+        "author": "hannahlmyers"
+      }
+    },
+    {
       "id": "514486f789ade27d50",
       "title_original": "Dólar fecha acima de R$ 5,70 e Ibovespa recua com payroll e pacote fiscal",
       "title_pt": "Dólar fecha acima de R$ 5,70 e Ibovespa recua com payroll e pacote fiscal",
@@ -991,6 +1055,41 @@
       }
     },
     {
+      "id": "08c5224a7d6d3cba35",
+      "title_original": "'El Niño favorece ferrugem na soja, que precisa de até 10 h de molhamento para se desenvolver', aponta pesquisador - Canal Rural",
+      "title_pt": "'El Niño favorece ferrugem na soja, que precisa de até 10 h de molhamento para se desenvolver', aponta pesquisador - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/el-nino-favorece-ferrugem-na-soja-que-precisa-de-ate-10-h-de-molhamento-para-se-desenvolver-aponta-pesquisador/",
+      "published_at": "2026-12-04T21:04:02+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPMjJhOUlLcW9tY081M0JoN0pNNEVQYmZneTFRa3EyOHVQeUNncFNGemwtdkdaQjJmNG1vRGVuRHBBX09oZEtuZ1FpTEd1dEpXcUR4M25pMFlKcVExaHRyam1wUVRXVmQzSDMwM0hhb0tUcE5XY2Naa01aZ0Fnc2RjcmYwMjdMbW9DOWlqbkNESFZNQWc4OG82dGk4LTh6bVVkZDFZOVlIcXR4SXhDLUJvb3hPRkZ2MmtDUGFUMmxFU0FacVF1Mk55TXJxd1VzSHpRV1hVRTJGdll3YkVjMDVMbmM3dl9TTTNQeXAyR19sUHg5N2htaG94aks3VGR2RmdyNF80?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "wisconsin, corn, soybeans, landscape, sky, clouds, agriculture, farm, country, rural, nature, outdoors, summer, maize, fields, green sky, green landscape, green clouds, green summer, green farm, green field, wisconsin, corn, corn, corn, maize, maize, maize, maize, maize",
+        "url": "./data/news-images/781748e3de82122722003f5b.jpg",
+        "page": "https://pixabay.com/photos/wisconsin-corn-soybeans-landscape-1808154/",
+        "author": "12019"
+      }
+    },
+    {
       "id": "c606a5b80fd1486b9f",
       "title_original": "Juros futuros têm forte alta com estresse sobre fiscal, apesar de ‘payroll’ fraco - Valor Econômico",
       "title_pt": "Juros futuros têm forte alta com estresse sobre fiscal, apesar de ‘payroll’ fraco - Valor Econômico",
@@ -1054,6 +1153,111 @@
         "url": "./data/news-images/99151d6bd4adacc84b355b33.jpg",
         "page": "https://pixabay.com/photos/god-brazilian-money-ballots-brazil-3114511/",
         "author": "Pedrosa_picture"
+      }
+    },
+    {
+      "id": "9bb0472d67e839a653",
+      "title_original": "Chuvas abaixo da média ameaçam lavouras de soja em Mato Grosso e no Matopiba, aponta EarthDaily - Canal Rural",
+      "title_pt": "Chuvas abaixo da média ameaçam lavouras de soja em Mato Grosso e no Matopiba, aponta EarthDaily - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/chuvas-abaixo-da-media-ameacam-lavouras-de-soja-em-mato-grosso-e-no-matopiba-aponta-earthdaily/",
+      "published_at": "2026-12-04T19:03:41+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNUkEwSHU5ZV96eXhlQ0ZmaGlUNmVHQ0VmSjEtd01BM3QwUWZqYnUzZUJoRVJzazlSMFdzci1yaFhQb0hLelpxWDl2czJzaERlY0NFOGFzcHY3VzY0d01hTmU1UnU1QlZTUDRZZGRuWTRTc2hGZXNNbzYxZlJRYjJlOTdqcDhHX1lkaUV2Zm5Zc2J0U1VCLVlNRW8xWDBNRF9XREt2UnNrXzJ3N1drbXlDV2dTZWVua3FHWFJpSEUycnBWYzZiVGlVN1Zta2p0VWxrS1BuYlJFTF9tM1FraEFGeHY3WWxDbVRreWxmbWJn?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "wisconsin, landscape, scenic, sky, clouds, barn, windmill, buildings, soybeans, field, crop, agriculture, nature, outdoors, country, countryside, rural, farm, hdr, wisconsin, wisconsin, wisconsin, barn, barn, barn, barn, barn",
+        "url": "./data/news-images/98e12b2e3bffc423a9157346.jpg",
+        "page": "https://pixabay.com/photos/wisconsin-landscape-scenic-sky-1809870/",
+        "author": "12019"
+      }
+    },
+    {
+      "id": "9c358ed1aed3d5d02f",
+      "title_original": "Volatilidade nos preços reduz ritmo de comercialização da soja no Brasil; como ficou o mercado no início de dezembro? - Canal Rural",
+      "title_pt": "Volatilidade nos preços reduz ritmo de comercialização da soja no Brasil; como ficou o mercado no início de dezembro? - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/diversos/volatilidade-nos-precos-reduz-ritmo-de-comercializacao-da-soja-no-brasil-como-ficou-o-mercado-no-inicio-de-dezembro/",
+      "published_at": "2026-12-04T17:49:00+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: preço",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUE1PWFBXcDZHaU42WkxPRkFFZ01Na1NCUFdTMUM1T0c5WEZTOTZoc2wxdFczUnA1VnFyOHpiNVpEM0pSTS1PZEUtY1BQZVFWc1NOZ28xSHZYSG1KY2JPQ2k1ZnYtWlB0cDYwWWNNQ2FnX19VSmttYlFHRWQxMVo2c0VJamVkeVl0X3A2ZVZnaEdWbFZjUG8zZUo5RTVzcGRxTEhGY0lmT0FQZzhRanVxSE5yUjVxdnRLUVN6cUk0ZnZzekhaM1B2cGZQaVpzUzlpck1uN3FmUDl3RmJRclFpQ3lxdmtmdzZiOGF3?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "plantation, soy, planting, grains, farm, thick, brazil, soy, soy, soy, soy, soy, brazil",
+        "url": "./data/news-images/8b9886192b044f29c1762990.jpg",
+        "page": "https://pixabay.com/photos/plantation-soy-planting-grains-330239/",
+        "author": "Voggacom"
+      }
+    },
+    {
+      "id": "e68a1bb25e6889c18b",
+      "title_original": "Embrapa atualiza publicação sobre eficácia de fungicidas no controle de doenças da soja - Canal Rural",
+      "title_pt": "Embrapa atualiza publicação sobre eficácia de fungicidas no controle de doenças da soja - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/embrapa-atualiza-publicacao-sobre-eficacia-de-fungicidas-no-controle-de-doencas-da-soja/",
+      "published_at": "2026-12-04T15:04:48+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQUTlxT01fZExSdy13dUpyOURwUlZsRFRRa01sWjdmZWZhR01zaEJKY1FwcU92OVlHQV9HUnN0TWNHd1RrYjRZTmVvTGpaXzMycVVWRFIyTWNMSEJEY1FWYm5lejJyNk1yR2hjQWdSVTlqRHNJOTU0dDFfemxOM3dQcF8xOVVGWWo4V2h5a09FbmlNa214QU1JVnpvQlhFREpoQXdBUjc2Nk9wMnlHdTV2RGJZdGNzQUxNUW9Ma0xWYmQ3N0xneGxqanQydVhKWmNhQUM1QW9uRFJxelpzZ0hRdXN3TGo?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "floors, soybean, soy, nature, germination, soybean seedlings, farming, glycine max, green, crops, food, landscape, plantation, end of summer, fields, foreground, leaf, summer, seedling, soybean, soybean, soybean, soy, soy, germination, germination, germination, germination, germination, seedling, seedling, seedling, seedling",
+        "url": "./data/news-images/bdad926a27f50dc8628767e3.jpg",
+        "page": "https://pixabay.com/photos/floors-soybean-soy-nature-1331667/",
+        "author": "jcesar2015"
       }
     },
     {
@@ -1342,66 +1546,6 @@
       }
     },
     {
-      "id": "86fbf7b6f91cca510a",
-      "title_original": "Análise de mercado acompanha os futuros da soja e os embarques dos EUA",
-      "title_pt": "Análise de mercado acompanha os futuros da soja e os embarques dos EUA",
-      "summary_pt": null,
-      "source": "ADM Investor Services",
-      "url": "https://www.admis.com/ag-market-view-for-dec-4-2026/",
-      "link_kind": "article",
-      "published_at": "2026-12-04T03:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
-      "regions": [
-        "Estados Unidos",
-        "China"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial indicativa do tema.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Endereço direto conferido na fonte.",
-      "language": "pt",
-      "source_type": "Seleção editorial",
-      "image": {
-        "illustrative_country": null,
-        "tags": "mail pouch tobacco, barn, farm, soybeans, crop, agriculture, landscape, summer, nature, outdoors, old, country, rural, rustic, hdr, indiana, indiana, indiana, indiana, indiana, indiana, United States, Indiana, Merrillville",
-        "url": "./data/news-images/ef2510543d051505a571c0b3.jpg",
-        "page": "https://pixabay.com/photos/mail-pouch-tobacco-barn-farm-1848558/",
-        "author": "12019"
-      }
-    },
-    {
-      "id": "09a1df97735874c8e7",
-      "title_original": "Soja, farelo e óleo de soja fecham em baixa nos EUA",
-      "title_pt": "Soja, farelo e óleo de soja fecham em baixa nos EUA",
-      "summary_pt": null,
-      "source": "The DeLong Co.",
-      "url": "https://www.delongcompany.com/commentary/daily-closing-grain-update-12-4-26/",
-      "link_kind": "article",
-      "published_at": "2026-12-04T03:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
-      "regions": [
-        "Estados Unidos"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial indicativa do tema.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Endereço direto conferido na fonte.",
-      "language": "pt",
-      "source_type": "Seleção editorial"
-    },
-    {
       "id": "5052c8d67ff7a4f400",
       "title_original": "Futuros de óleo de palma recuam antes da divulgação dos dados do MPOB",
       "title_pt": "Futuros de óleo de palma recuam antes da divulgação dos dados do MPOB",
@@ -1468,6 +1612,40 @@
       }
     },
     {
+      "id": "86fbf7b6f91cca510a",
+      "title_original": "Análise de mercado acompanha os futuros da soja e os embarques dos EUA",
+      "title_pt": "Análise de mercado acompanha os futuros da soja e os embarques dos EUA",
+      "summary_pt": null,
+      "source": "ADM Investor Services",
+      "url": "https://www.admis.com/ag-market-view-for-dec-4-2026/",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Estados Unidos",
+        "China"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "mail pouch tobacco, barn, farm, soybeans, crop, agriculture, landscape, summer, nature, outdoors, old, country, rural, rustic, hdr, indiana, indiana, indiana, indiana, indiana, indiana, United States, Indiana, Merrillville",
+        "url": "./data/news-images/ef2510543d051505a571c0b3.jpg",
+        "page": "https://pixabay.com/photos/mail-pouch-tobacco-barn-farm-1848558/",
+        "author": "12019"
+      }
+    },
+    {
       "id": "7f90bea214c906c3e2",
       "title_original": "Banco Central da Índia publica decisão de política monetária de dezembro",
       "title_pt": "Banco Central da Índia publica decisão de política monetária de dezembro",
@@ -1527,6 +1705,100 @@
         "url": "./data/news-images/b99a41d6ce702914fdaf7e58.jpg",
         "page": "https://pixabay.com/photos/ganges-varanasi-bridge-river-foggy-10021683/",
         "author": "Howsla88"
+      }
+    },
+    {
+      "id": "09a1df97735874c8e7",
+      "title_original": "Soja, farelo e óleo de soja fecham em baixa nos EUA",
+      "title_pt": "Soja, farelo e óleo de soja fecham em baixa nos EUA",
+      "summary_pt": null,
+      "source": "The DeLong Co.",
+      "url": "https://www.delongcompany.com/commentary/daily-closing-grain-update-12-4-26/",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Estados Unidos"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial"
+    },
+    {
+      "id": "b47de505bc247204ba",
+      "title_original": "Soja: produtores aguardam melhores preços e negócios seguem pontuais no Brasil - Canal Rural",
+      "title_pt": "Soja: produtores aguardam melhores preços e negócios seguem pontuais no Brasil - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-produtores-aguardam-melhores-precos-e-negocios-seguem-pontuais-no-brasil/",
+      "published_at": "2026-12-03T21:24:05+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: preço",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNNzdYMlJIa1cyejFtMnJYYk5kX3NIMGY4V2szWEZ3Uk9PR1ppMGhCenpDUTF5dzZ5OEprLXVrNzBxRVRKWk4tTFk1UkZiR0FZWWJvY2lrU2xkSC1hTmFpNDI2N0xpN1FRMUgwN2t2RFhLV2dLVWJMVndTbEJYRnBNTmZwT3FfSFlJSkhhYlE4OGRzMmVfQ1FJYVNndW01bXg0SzJ0d25HaV9rdUh2TnFhN3RUd3FBSURjakZnN2VmdnR0d0t5OF93NHhzbGJGdkNLcU8wMHhfMA?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "soy, plantation, agriculture, green, cultures, crop, fields, grains, brazil, sheets, nature, leaf, paraná, pods of the soybean, nymph, prague, insect",
+        "url": "./data/news-images/10e5e55542a0cad96309f2ca.jpg",
+        "page": "https://pixabay.com/photos/soy-plantation-agriculture-green-4019692/",
+        "author": "mari_lazaro"
+      }
+    },
+    {
+      "id": "21e5c9364e69e5d500",
+      "title_original": "Plantio de soja ultrapassa 70% da área no Rio Grande do Sul, mas falta de chuva preocupa no estado",
+      "title_pt": "Plantio de soja ultrapassa 70% da área no Rio Grande do Sul, mas falta de chuva preocupa no estado",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/plantio-de-soja-ultrapassa-70-da-area-no-rio-grande-do-sul-mas-falta-de-chuva-preocupa-no-estado/",
+      "link_kind": "article",
+      "published_at": "2026-12-03T20:36:41+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "soy, combine, harvest, grains, brazil, agricultural machine, farm, harvester, crop, soy plantation, soy, soy, soy, soy, soy, combine, combine, combine, combine, brazil",
+        "url": "./data/news-images/8e65d278afa238d93d4699fc.jpg",
+        "page": "https://pixabay.com/photos/soy-combine-harvest-grains-brazil-1543071/",
+        "author": "charlesricardo"
       }
     },
     {
@@ -1722,32 +1994,6 @@
       }
     },
     {
-      "id": "f891025ee95f56c410",
-      "title_original": "Boletim de Rosário acompanha cotações de soja, óleo e farelo",
-      "title_pt": "Boletim de Rosário acompanha cotações de soja, óleo e farelo",
-      "summary_pt": null,
-      "source": "Bolsa de Comercio de Rosario",
-      "url": "https://www.bcr.com.ar/sites/default/files/boletin-mercado-granos-19199.pdf#page=8",
-      "link_kind": "article",
-      "published_at": "2026-12-03T03:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
-      "regions": [
-        "Argentina"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Classificação editorial indicativa do tema.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Endereço direto conferido na fonte.",
-      "language": "pt",
-      "source_type": "Seleção editorial"
-    },
-    {
       "id": "bb72929d4a9d5a7379",
       "title_original": "Mercosul diverge sobre a divisão de cotas do acordo com a União Europeia",
       "title_pt": "Mercosul diverge sobre a divisão de cotas do acordo com a União Europeia",
@@ -1779,6 +2025,32 @@
         "page": "https://pixabay.com/photos/workers-people-boats-ships-pier-5708691/",
         "author": "shouravsheikh"
       }
+    },
+    {
+      "id": "f891025ee95f56c410",
+      "title_original": "Boletim de Rosário acompanha cotações de soja, óleo e farelo",
+      "title_pt": "Boletim de Rosário acompanha cotações de soja, óleo e farelo",
+      "summary_pt": null,
+      "source": "Bolsa de Comercio de Rosario",
+      "url": "https://www.bcr.com.ar/sites/default/files/boletin-mercado-granos-19199.pdf#page=8",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Argentina"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial"
     },
     {
       "id": "0aac27077d26eeb08d",
@@ -1841,6 +2113,39 @@
         "url": "./data/news-images/e7a5edb487bb36754c641f73.jpg",
         "page": "https://pixabay.com/photos/cranes-industry-crane-system-port-7921948/",
         "author": "wal_172619"
+      }
+    },
+    {
+      "id": "c89eae5c948c356a06",
+      "title_original": "Entre oscilações de preços, produtor de soja segue tímido e não negocia; confira o fechamento de mercado",
+      "title_pt": "Entre oscilações de preços, produtor de soja segue tímido e não negocia; confira o fechamento de mercado",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/entre-oscilacoes-de-precos-produtor-de-soja-segue-timido-e-nao-negocia-confira-o-fechamento-de-mercado/",
+      "link_kind": "article",
+      "published_at": "2026-12-02T21:44:13+00:00",
+      "collected_at": "2026-12-07T01:04:52.529462+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "combine, soybean harvest, sunset, agriculture, soybean, field, machinery, harvester, harvest, farming, autumn, rural, season, fall, agronomy, farm, agricultural, working, crop, plant, food, nature, cereal, landscape, cultivated, organic, machine, yellow, golden, clouds, blue, equipment, work, countryside, harvesting, growth, grow, rows, land, scene, reaping",
+        "url": "./data/news-images/4c1ce2e0a838096e26624796.jpg",
+        "page": "https://pixabay.com/photos/combine-soybean-harvest-sunset-2927854/",
+        "author": "6734180"
       }
     },
     {
@@ -2094,6 +2399,39 @@
       }
     },
     {
+      "id": "02e0e1db7629e0350f",
+      "title_original": "Comércio entre Mercosul e União Europeia cresce nos primeiros meses do acordo",
+      "title_pt": "Comércio entre Mercosul e União Europeia cresce nos primeiros meses do acordo",
+      "summary_pt": null,
+      "source": "El País",
+      "url": "https://elpais.com/argentina/2026-12-01/el-comercio-entre-el-mercosur-y-la-union-europea-crece-18-en-los-primeros-meses-del-acuerdo.html",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil",
+        "Argentina",
+        "União Europeia"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ship, cranes, loading, dock, port, pier, machinery, heavy machinery, cargo, cargo ship, shipping, shipping industry, freight, freight transport, freight ship, sea, ocean, water, travel, voyage, argentina, nature, transport, transportation, infrastructure",
+        "url": "./data/news-images/4cc8d00521196ae10d489bbf.jpg",
+        "page": "https://pixabay.com/photos/ship-cranes-loading-dock-port-5810249/",
+        "author": "hunt-er"
+      }
+    },
+    {
       "id": "ebb13d2d00b24533bc",
       "title_original": "Indonésia reduz o preço de referência de exportação do óleo de palma para dezembro",
       "title_pt": "Indonésia reduz o preço de referência de exportação do óleo de palma para dezembro",
@@ -2159,39 +2497,6 @@
         "url": "./data/news-images/16254c8d49336357692c9594.jpg",
         "page": "https://pixabay.com/photos/harvest-soy-plantation-harvester-1543064/",
         "author": "charlesricardo"
-      }
-    },
-    {
-      "id": "02e0e1db7629e0350f",
-      "title_original": "Comércio entre Mercosul e União Europeia cresce nos primeiros meses do acordo",
-      "title_pt": "Comércio entre Mercosul e União Europeia cresce nos primeiros meses do acordo",
-      "summary_pt": null,
-      "source": "El País",
-      "url": "https://elpais.com/argentina/2026-12-01/el-comercio-entre-el-mercosur-y-la-union-europea-crece-18-en-los-primeros-meses-del-acuerdo.html",
-      "link_kind": "article",
-      "published_at": "2026-12-01T03:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-07T00:56:55.914890+00:00",
-      "regions": [
-        "Brasil",
-        "Argentina",
-        "União Europeia"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial indicativa do tema.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Endereço direto conferido na fonte.",
-      "language": "pt",
-      "source_type": "Seleção editorial",
-      "image": {
-        "illustrative_country": null,
-        "tags": "ship, cranes, loading, dock, port, pier, machinery, heavy machinery, cargo, cargo ship, shipping, shipping industry, freight, freight transport, freight ship, sea, ocean, water, travel, voyage, argentina, nature, transport, transportation, infrastructure",
-        "url": "./data/news-images/4cc8d00521196ae10d489bbf.jpg",
-        "page": "https://pixabay.com/photos/ship-cranes-loading-dock-port-5810249/",
-        "author": "hunt-er"
       }
     },
     {
