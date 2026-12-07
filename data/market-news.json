@@ -1,8 +1,10 @@
 {
-  "updated_at_utc": "2026-12-07T00:43:47.808150+00:00",
+  "updated_at_utc": "2026-12-07T00:56:55.914890+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [],
+  "errors": [
+    "Economia Brasileira: HTTP Error 429: Too Many Requests"
+  ],
   "news": [
     {
       "id": "df28e4b893f6f27689",
@@ -75,7 +77,7 @@
       "source": "Repórter Maceió",
       "url": "https://reportermaceio.com.br/incidente-com-caca-f-16-eua-investigam-erro-de-mira-em-ambiente-de-conflito-no-oriente-medio/",
       "published_at": "2026-12-06T21:40:00+00:00",
-      "collected_at": "2026-12-07T00:43:47.808150+00:00",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
       "regions": [
         "Global"
       ],
@@ -108,7 +110,7 @@
       "source": "AP News",
       "url": "https://apnews.com/article/e14dabab1d0cca96a6e87156ead44110",
       "published_at": "2026-12-06T21:34:00+00:00",
-      "collected_at": "2026-12-07T00:43:47.808150+00:00",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
       "regions": [
         "Global"
       ],
@@ -507,6 +509,103 @@
       }
     },
     {
+      "id": "d1b5d11424a2f483a0",
+      "title_original": "Forças dos EUA atingem petroleiro que tentava evitar bloqueio a portos iranianos",
+      "title_pt": "Forças dos EUA atingem petroleiro que tentava evitar bloqueio a portos iranianos",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+      "link_kind": "article",
+      "published_at": "2026-12-06T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Estados Unidos",
+        "Global"
+      ],
+      "category": "Conflitos Internacionais",
+      "commodities": [],
+      "impact": "Alto",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "iranian architecture, isfahan city, tourism, travel, tourist, iranian, humanism, life, day, lifestyle, window, monument, tourist attractions, amazing, iran, person, human, mustafa meraji, persian, art, architectural, photojournalism, street photography, success, asia, life, life, amazing, success, success, success, success, success, Iran, Isfahan, Isfahan Province",
+        "url": "./data/news-images/532c8487978ac01b1fd83ec5.jpg",
+        "page": "https://pixabay.com/photos/iranian-architecture-isfahan-city-5243948/",
+        "author": "mostafa_meraji"
+      }
+    },
+    {
+      "id": "701aa015fb4db58966",
+      "title_original": "Paquistão acusa serviço de inteligência indiano após ataque a mina",
+      "title_pt": "Paquistão acusa serviço de inteligência indiano após ataque a mina",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/393310f09bc2832fe97034adbdd437a1",
+      "link_kind": "article",
+      "published_at": "2026-12-06T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Índia"
+      ],
+      "category": "Conflitos Internacionais",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "flag, china, brazil, russia, south africa, south, africa, brics, partnership, communication, community, cooperation, politics, 3d, render, 3d illustration, 3d rendering, rendering, clipping, path, brazil flag, clipping path, cutout, agreement, flags, brazilian, chinese, india, indian, russian, symbol",
+        "url": "./data/news-images/63209663923c2c812761c7cf.jpg",
+        "page": "https://pixabay.com/photos/flag-china-brazil-russia-3036169/",
+        "author": "kirill_makes_pics"
+      }
+    },
+    {
+      "id": "63d4828a0eecaca466",
+      "title_original": "Estoques elevados na Malásia e exportações da Indonésia pressionam o óleo de palma",
+      "title_pt": "Estoques elevados na Malásia e exportações da Indonésia pressionam o óleo de palma",
+      "summary_pt": null,
+      "source": "Palm Oil Economics",
+      "url": "https://analytics.palmoileconomics.com/news/2026-12-06-market-brief",
+      "link_kind": "article",
+      "published_at": "2026-12-06T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Malásia",
+        "Indonésia"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "palm oil, palm tree, oil, fruit, malaysia, palm oil, palm oil, palm oil, palm oil, palm oil",
+        "url": "./data/news-images/ed28930eeb16f16b2d29e816.jpg",
+        "page": "https://pixabay.com/photos/palm-oil-palm-tree-oil-fruit-3800603/",
+        "author": "Orientierungslust"
+      }
+    },
+    {
       "id": "e7d6d364738b878ac1",
       "title_original": "Camilo Santana será relator no Senado da PEC de ajuste fiscal - Valor Econômico",
       "title_pt": "Camilo Santana será relator no Senado da PEC de ajuste fiscal - Valor Econômico",
@@ -548,7 +647,7 @@
       "source": "CNN Brasil",
       "url": "https://www.cnnbrasil.com.br/economia/money/mercado/warren-buffett-e-sepultado-em-omaha-filho-anuncia-homenagem-publica-em-2027/",
       "published_at": "2026-12-05T21:25:35+00:00",
-      "collected_at": "2026-12-07T00:43:47.808150+00:00",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
       "regions": [
         "Brasil"
       ],
@@ -698,6 +797,71 @@
         "url": "./data/news-images/cdd0a3adadef4ad21b699f79.jpg",
         "page": "https://pixabay.com/photos/nyse-stock-exchange-american-flag-3995916/",
         "author": "rabbimichoel"
+      }
+    },
+    {
+      "id": "1a88256aaf39f90128",
+      "title_original": "Irã alerta para volatilidade do conflito com os EUA no Fórum de Doha",
+      "title_pt": "Irã alerta para volatilidade do conflito com os EUA no Fórum de Doha",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/1923daae07f4336cf22c9d811961d856",
+      "link_kind": "article",
+      "published_at": "2026-12-05T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Estados Unidos",
+        "Global"
+      ],
+      "category": "Conflitos Internacionais",
+      "commodities": [],
+      "impact": "Alto",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "silhouette, isfahan, iran, mosque, architectural, trip, canon photo, tourism photography, life, city, tourism, travel, success, iran, mosque, mosque, mosque, mosque, success, success, success, success, success, Iran, Isfahan, Isfahan Province",
+        "url": "./data/news-images/40a98ee14a148d6116e067b5.jpg",
+        "page": "https://pixabay.com/photos/silhouette-isfahan-iran-mosque-5238913/",
+        "author": "mostafa_meraji"
+      }
+    },
+    {
+      "id": "987f337f13a3c3edd0",
+      "title_original": "Futuros de óleo de palma podem oscilar em faixa estreita com chuvas e estoques elevados",
+      "title_pt": "Futuros de óleo de palma podem oscilar em faixa estreita com chuvas e estoques elevados",
+      "summary_pt": null,
+      "source": "Bernama",
+      "url": "https://web26.bernama.com/en/news.php?id=2644029",
+      "link_kind": "article",
+      "published_at": "2026-12-05T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Malásia"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "palm, oil, fruit, background, ripe, red, produce, agriculture, crop, commodity, indonesia, asia, energy, agricultural, industrial, malaysia, palm oil, industry, cooking, oil palm, freshness, nut, resources, seed, tropical, food, yellow, raw material, oil industry, harvest, palm tree, cooking oil, incomplete, orange, vegetable oil, nature, area, conservation, cultivated, environmental, merchandise, palm oil, palm oil, palm oil, palm oil, palm oil",
+        "url": "./data/news-images/43ce41a34b36d68faaf4cbbd.jpg",
+        "page": "https://pixabay.com/photos/palm-oil-fruit-background-ripe-1464662/",
+        "author": "tristantan"
       }
     },
     {
@@ -893,66 +1057,1235 @@
       }
     },
     {
-      "id": "565d5f2b1f7da9b2a6",
-      "title_original": "Trabuco aceita convite de Lula para comandar Ministério da Fazenda - Agência Brasil",
-      "title_pt": "Trabuco aceita convite de Lula para comandar Ministério da Fazenda - Agência Brasil",
-      "summary_pt": "O Planalto confirmou que o presidente do conselho do Bradesco aceitou assumir a Fazenda em 2027. No dia 26/11, o dólar comercial recuou 1,25%, para R$ 5,744, e o Ibovespa avançou 6,07%.",
-      "summary_original": null,
-      "source": "Agência Brasil",
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/trabuco-aceita-convite-de-lula-para-comandar-fazenda-diz-planalto",
-      "published_at": "2026-11-26T23:14:00Z",
-      "collected_at": "2026-11-27T10:27:21.568908+00:00",
+      "id": "ac862006dbe56be3d4",
+      "title_original": "Galeão terá 6,6 milhões de assentos na alta temporada e rotas para Salta e Lima",
+      "title_pt": "Galeão terá 6,6 milhões de assentos na alta temporada e rotas para Salta e Lima",
+      "summary_pt": null,
+      "source": "Panrotas",
+      "url": "https://www.panrotas.com.br/aviacao/aeroportos/2026/12/galeao-tera-66-milhoes-de-assentos-na-alta-temporada-com-novas-rotas-para-salta-e-lima_234235.html",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
       "regions": [
-        "Brasil"
+        "Brasil",
+        "Argentina"
       ],
-      "category": "Economia Brasileira",
+      "category": "Aviação",
       "commodities": [],
-      "impact": "Alto",
-      "impact_reason": "Reação cambial observada no dia do anúncio; não implica causalidade exclusiva.",
-      "context_confirmed": "Confirmação do Planalto reportada pela Agência Brasil e Reuters em 26/11.",
-      "commercial_analysis": "A valorização do real pode reduzir custos de importação em dólares; acompanhar política fiscal, juros e câmbio efetivo.",
-      "verification": "Conteúdo consultado na Agência Brasil e corroborado pela Reuters",
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
       "language": "pt",
-      "source_type": "Agência Brasil — publicação direta",
+      "source_type": "Seleção editorial",
       "image": {
         "illustrative_country": null,
-        "tags": "brasilia, pgr, reflection, brasilia, brasilia, brasilia, brasilia, brasilia",
-        "url": "./data/news-images/07f45d54634830d6feb5d7f1.jpg",
-        "page": "https://pixabay.com/photos/brasilia-pgr-reflection-2447958/",
-        "author": "daherjr"
+        "tags": "airplane, flight, city, landing, river, boeing, aircraft, plane, travel, flying, nature, sky, passenger aircraft, airliner, aviation, arrival, transport, skyscrapers, urban",
+        "url": "./data/news-images/27a7eb9451a1d5d3fd141f24.jpg",
+        "page": "https://pixabay.com/photos/airplane-flight-city-landing-river-3702676/",
+        "author": "2780243"
       }
     },
     {
-      "id": "us-tariffs-20261125",
-      "title_original": "Trump unveils new tariffs over excess industrial capacity, undeterred by midterms defeat",
-      "title_pt": "EUA anunciam tarifas por excesso de capacidade industrial",
-      "summary_pt": "O governo americano propôs novas tarifas para 14 parceiros comerciais, entre eles China, Japão e União Europeia. As alíquotas propostas variam conforme o país e os acordos comerciais em negociação.",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/world/china/us-proposes-new-tariffs-14-trading-partners-fight-excess-factory-capacity-2026-11-25/",
-      "published_at": "2026-11-25T13:15:39+00:00",
-      "collected_at": "2026-11-26T01:52:03.259173+00:00",
+      "id": "5265c3690adff0709b",
+      "title_original": "Semana do biodiesel na Indonésia registra queda do índice de preço e debate sobre B70",
+      "title_pt": "Semana do biodiesel na Indonésia registra queda do índice de preço e debate sobre B70",
+      "summary_pt": null,
+      "source": "Media Biodiesel",
+      "url": "https://mediabiodiesel.com/en/indonesia-biodiesel-weekly-30-november-4-december-2026",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
       "regions": [
-        "Estados Unidos",
-        "União Europeia",
-        "China",
-        "Índia",
-        "Indonésia",
-        "Malásia"
+        "Indonésia"
+      ],
+      "category": "Biodiesel",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "surfing, sunset, waves, surf, surfboard, surfer, water sports, sea, java island, indonesia, water, nature, ocean, seascape",
+        "url": "./data/news-images/f1a5173a827dfcc3f9a5af76.jpg",
+        "page": "https://pixabay.com/photos/surfing-sunset-waves-surf-2212948/",
+        "author": "Kanenori"
+      }
+    },
+    {
+      "id": "482e409abb493c0d24",
+      "title_original": "Brasil anuncia que pretende negociar acordos comerciais sem o Mercosul",
+      "title_pt": "Brasil anuncia que pretende negociar acordos comerciais sem o Mercosul",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/415b93747a932f6a04d374b5fcfb9491",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil",
+        "Argentina"
       ],
       "category": "Comércio exterior",
       "commodities": [],
       "impact": "Alto",
-      "impact_reason": "Novas tarifas propostas para múltiplos parceiros comerciais.",
+      "impact_reason": "Classificação editorial indicativa do tema.",
       "context_confirmed": null,
       "commercial_analysis": null,
-      "verification": "Manchete, data e fonte conferidas na publicação original",
-      "language": "en",
-      "source_type": "Publicação original",
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
       "image": {
         "illustrative_country": null,
-        "tags": "rhine, industry, factory, ship, refinery, oil, tanker, tank, transport, towers, tube, factory, factory, refinery, refinery, refinery, refinery, refinery, tanker",
-        "url": "./data/news-images/1ebad6e12a32f5b85e5aa7ee.jpg",
-        "page": "https://pixabay.com/photos/rhine-industry-factory-ship-5385905/",
+        "tags": "uganda, transport, banana, fruit, tropical, green, market, trade, food, uganda, uganda, uganda, uganda, uganda, banana, banana, banana, banana, market, trade, trade",
+        "url": "./data/news-images/2426ab2164ef165cdf25f97f.jpg",
+        "page": "https://pixabay.com/photos/uganda-transport-banana-fruit-5005579/",
+        "author": "Redfam"
+      }
+    },
+    {
+      "id": "39f6aa9199e19e9a71",
+      "title_original": "Mercosul enfrenta impasse após Brasil anunciar negociações individuais",
+      "title_pt": "Mercosul enfrenta impasse após Brasil anunciar negociações individuais",
+      "summary_pt": null,
+      "source": "El País",
+      "url": "https://elpais.com/argentina/2026-12-04/el-mercosur-cruje-tras-el-anuncio-de-que-brasil-negociara-en-solitario-con-otros-paises.html",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Argentina",
+        "Brasil",
+        "União Europeia"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Alto",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "crane, nature, port, shipping industry, harbor, pier, clouds, industrial plant, unloading, gripper, tower crane, twilight, dusk",
+        "url": "./data/news-images/8cbf39ddf7651744f03c89a0.jpg",
+        "page": "https://pixabay.com/photos/crane-port-shipping-industry-harbor-3109757/",
+        "author": "Tama66"
+      }
+    },
+    {
+      "id": "516ca1f9cc1f08558d",
+      "title_original": "Empresas estrangeiras avaliam riscos crescentes para operar na China",
+      "title_pt": "Empresas estrangeiras avaliam riscos crescentes para operar na China",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/1cdfde65a713be2f74da37affd35b935",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "China"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "harbor crane, sunset, heaven, clouds, industry, port, mood, crane, shipping, evening atmosphere, dusk, loading crane, freight transport, nature, evening sky, transport, harbor romance, afterglow, red sky, evening glow, eve, reddish, atmospheric",
+        "url": "./data/news-images/be8aaf306e6c1148dbe20e08.jpg",
+        "page": "https://pixabay.com/photos/harbor-crane-sunset-heaven-clouds-1643476/",
+        "author": "pixel2013"
+      }
+    },
+    {
+      "id": "5a23e4d09af3a3132e",
+      "title_original": "Dólar fecha acima de R$ 5,70 e sobe 3,5% na semana",
+      "title_pt": "Dólar fecha acima de R$ 5,70 e sobe 3,5% na semana",
+      "summary_pt": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-fecha-acima-de-r-570-e-sobe-35-na-semana",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "money, real, brazilian currency, ballots, wage, fifty reals, one hundred reais, economy, savings, budget, real money, note, financial education, brazilian money, finances, income, money, money, money, real, economy, budget, budget, budget, budget, budget, Brazil, State of São Paulo, Suzano",
+        "url": "./data/news-images/9bb6db365aa66fe32af71ef0.jpg",
+        "page": "https://pixabay.com/photos/money-real-brazilian-currency-2387280/",
+        "author": "lkzmiranda"
+      }
+    },
+    {
+      "id": "814729c95d73f583b1",
+      "title_original": "Rupia indiana recua após decisão de política monetária do RBI",
+      "title_pt": "Rupia indiana recua após decisão de política monetária do RBI",
+      "summary_pt": null,
+      "source": "TaxTMI",
+      "url": "https://www.taxtmi.com/news?catId=10&id=75917&page=1",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Índia"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "indian rupee, india, old rupee, indian currency, macro, test shot, famous people, brown test, indian currency, indian currency, indian currency, indian currency, indian currency",
+        "url": "./data/news-images/00e73ee4e974a64d49ca3464.jpg",
+        "page": "https://pixabay.com/photos/indian-rupee-india-old-rupee-4608738/",
+        "author": "jayartin"
+      }
+    },
+    {
+      "id": "2c964d9a9c9dab4f15",
+      "title_original": "Hapag-Lloyd e CMA CGM elevam fretes da Ásia para o Brasil",
+      "title_pt": "Hapag-Lloyd e CMA CGM elevam fretes da Ásia para o Brasil",
+      "summary_pt": null,
+      "source": "Capital Industrial",
+      "url": "https://capitalindustrial.com.br/frete-e-cambio/hapag-lloyd-e-cma-cgm-sobem-frete-da-asia-em-us-1-000-por-conteiner/",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "houses, fjord, sea, mountains, tanker, tank farm, nature, norway, scandinavia",
+        "url": "./data/news-images/c8790ae902839fe643dc7fec.jpg",
+        "page": "https://pixabay.com/photos/houses-fjord-sea-mountains-tanker-7416758/",
+        "author": "Bernhard_Schuermann"
+      }
+    },
+    {
+      "id": "62de4124cc90725ecd",
+      "title_original": "Petróleo e combustível de aviação influenciam perspectiva de custos empresariais",
+      "title_pt": "Petróleo e combustível de aviação influenciam perspectiva de custos empresariais",
+      "summary_pt": null,
+      "source": "Kiplinger",
+      "url": "https://www.kiplinger.com/economic-forecasts/business-spending",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Estados Unidos"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "buildings, skyline, city, cityscape, skyscrapers, high-rise, high-rise buildings, urban, urban landscape, metropolitan, architecture, new york city, manhattan, usa, towers, america, zoom background, city, city, city, city, city",
+        "url": "./data/news-images/c8c76249a550aeaa53569ed7.jpg",
+        "page": "https://pixabay.com/photos/buildings-skyline-city-cityscape-1850129/",
+        "author": "Pexels"
+      }
+    },
+    {
+      "id": "86fbf7b6f91cca510a",
+      "title_original": "Análise de mercado acompanha os futuros da soja e os embarques dos EUA",
+      "title_pt": "Análise de mercado acompanha os futuros da soja e os embarques dos EUA",
+      "summary_pt": null,
+      "source": "ADM Investor Services",
+      "url": "https://www.admis.com/ag-market-view-for-dec-4-2026/",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Estados Unidos",
+        "China"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "mail pouch tobacco, barn, farm, soybeans, crop, agriculture, landscape, summer, nature, outdoors, old, country, rural, rustic, hdr, indiana, indiana, indiana, indiana, indiana, indiana, United States, Indiana, Merrillville",
+        "url": "./data/news-images/ef2510543d051505a571c0b3.jpg",
+        "page": "https://pixabay.com/photos/mail-pouch-tobacco-barn-farm-1848558/",
+        "author": "12019"
+      }
+    },
+    {
+      "id": "09a1df97735874c8e7",
+      "title_original": "Soja, farelo e óleo de soja fecham em baixa nos EUA",
+      "title_pt": "Soja, farelo e óleo de soja fecham em baixa nos EUA",
+      "summary_pt": null,
+      "source": "The DeLong Co.",
+      "url": "https://www.delongcompany.com/commentary/daily-closing-grain-update-12-4-26/",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Estados Unidos"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial"
+    },
+    {
+      "id": "5052c8d67ff7a4f400",
+      "title_original": "Futuros de óleo de palma recuam antes da divulgação dos dados do MPOB",
+      "title_pt": "Futuros de óleo de palma recuam antes da divulgação dos dados do MPOB",
+      "summary_pt": null,
+      "source": "BernamaBiz",
+      "url": "https://web27.bernama.com/bernamabiz/news.php?id=2643932",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Malásia"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "fall, garden, 4k wallpaper, leaf, fruit, food, full hd wallpaper, windows wallpaper, palm, oil, background, ripe, red, produce, agriculture, crop, 4k wallpaper 1920x1080, commodity, free wallpaper, indonesia, asia, hd wallpaper, energy, wallpaper hd, agricultural, industrial, malaysia, palm oil, industry, cooking, free background, oil palm, freshness, laptop wallpaper, nut, cool backgrounds, resources, wallpaper 4k, seed, tropical, yellow, raw material, oil industry, harvest, healthy, organic, fresh, floral background, green, vegetarian, nature, vitamin, ingredient, beautiful wallpaper, desktop backgrounds, eating, raw, plant, nutrition, colorful, mac wallpaper, natural, green cooking, green energy, green eating, green nutrition, green industry",
+        "url": "./data/news-images/65d1e037eb51284865d87e6e.jpg",
+        "page": "https://pixabay.com/photos/fall-garden-leaf-fruit-food-palm-3306105/",
+        "author": "tristantan"
+      }
+    },
+    {
+      "id": "9127f2a844322805c2",
+      "title_original": "Óleo de palma fecha a semana em queda com demanda fraca e recuo do óleo de soja",
+      "title_pt": "Óleo de palma fecha a semana em queda com demanda fraca e recuo do óleo de soja",
+      "summary_pt": null,
+      "source": "Reuters via Business Recorder",
+      "url": "https://www.brecorder.com/news/40452098/palm-oil-posts-weekly-loss-on-weak-soyoil-sluggish-demand",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Malásia"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "palm oil, oil, palm, agriculture, tropical, food, fruit, seed, industry, green, red, plantation, malaysia, raw, asia, tree, freshness, nature, nut, biodiesel, harvest, farm, resources, fresh, vegetable, crop, leaf, cooking, flora, energy, commodity, estate, rural, orange, cut, conservation, country, produce, growth, palm oil, palm oil, palm oil, palm oil, palm oil",
+        "url": "./data/news-images/7c9a67fe21ecfd1f33fb4790.jpg",
+        "page": "https://pixabay.com/photos/palm-oil-oil-palm-agriculture-1022012/",
+        "author": "feelphotoz"
+      }
+    },
+    {
+      "id": "7f90bea214c906c3e2",
+      "title_original": "Banco Central da Índia publica decisão de política monetária de dezembro",
+      "title_pt": "Banco Central da Índia publica decisão de política monetária de dezembro",
+      "summary_pt": null,
+      "source": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Índia"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "chhath puja, puja, prayer, ritual, worship, women praying, river, saree, red saree, india, festival, religion, ceremony, devotion, spiritual, traditional, cultural, celebration, riverbank, crowd, Harnaut, India, Bihar",
+        "url": "./data/news-images/bd997af0504d890f034d7662.jpg",
+        "page": "https://pixabay.com/photos/chhath-puja-puja-prayer-ritual-10556488/",
+        "author": "artosuraj"
+      }
+    },
+    {
+      "id": "7fa783d4719e2e8002",
+      "title_original": "Presidente do RBI apresenta avaliação da economia e da política monetária",
+      "title_pt": "Presidente do RBI apresenta avaliação da economia e da política monetária",
+      "summary_pt": null,
+      "source": "Reserve Bank of India",
+      "url": "https://worldtradescanner.com/RBI%20Governor%20Statement-04.12.2026.pdf#page=1",
+      "link_kind": "article",
+      "published_at": "2026-12-04T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Índia"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ganges, varanasi, bridge, river, foggy, landscape, india, Uttar Pradesh, Suzabad, India",
+        "url": "./data/news-images/b99a41d6ce702914fdaf7e58.jpg",
+        "page": "https://pixabay.com/photos/ganges-varanasi-bridge-river-foggy-10021683/",
+        "author": "Howsla88"
+      }
+    },
+    {
+      "id": "08a7fb31daa2b56ad3",
+      "title_original": "Azul oferta mais de 153 mil assentos para os EUA durante as férias de verão",
+      "title_pt": "Azul oferta mais de 153 mil assentos para os EUA durante as férias de verão",
+      "summary_pt": null,
+      "source": "Panrotas",
+      "url": "https://www.panrotas.com.br/aviacao/empresas/2026/12/azul-anuncia-mais-de-153-mil-assentos-para-eua-durante-as-ferias-de-verao_234209.html",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil",
+        "Estados Unidos"
+      ],
+      "category": "Aviação",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "airplane, airport, aircraft, burgas, nature, plane, sky, aviation, clouds",
+        "url": "./data/news-images/c2e80f0fd3e907ce9998e81f.jpg",
+        "page": "https://pixabay.com/photos/airplane-airport-aircraft-burgas-7429725/",
+        "author": "Anestiev"
+      }
+    },
+    {
+      "id": "5d60be68c74a0e715f",
+      "title_original": "JetSmart inicia voos diretos de Buenos Aires para Alagoas",
+      "title_pt": "JetSmart inicia voos diretos de Buenos Aires para Alagoas",
+      "summary_pt": null,
+      "source": "Panrotas",
+      "url": "https://www.panrotas.com.br/aviacao/empresas/2026/12/jetsmart-inicia-voos-diretos-entre-buenos-aires-e-alagoas_234219.html",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil",
+        "Argentina"
+      ],
+      "category": "Aviação",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "plane, contrails, desktop backgrounds, 4k wallpaper 1920x1080, blue sky, windows wallpaper, laptop wallpaper, free wallpaper, kerosene, hd wallpaper, mac wallpaper, free background, flying, passenger aircraft, full hd wallpaper, airbus, aviation, flight, cool backgrounds, wallpaper hd, wallpaper 4k, beautiful wallpaper, atmosphere, 4k wallpaper, cloudless, background",
+        "url": "./data/news-images/5c60198d4b241d8901a57661.jpg",
+        "page": "https://pixabay.com/photos/plane-contrails-blue-sky-kerosene-8616271/",
+        "author": "Mylene2401"
+      }
+    },
+    {
+      "id": "b02b15f84794536c62",
+      "title_original": "Preço de referência do biodiesel indonésio recua em dezembro",
+      "title_pt": "Preço de referência do biodiesel indonésio recua em dezembro",
+      "summary_pt": null,
+      "source": "Media Biodiesel",
+      "url": "https://mediabiodiesel.com/en/indonesia-december-2026-biodiesel-hip-falls-idr14043",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Indonésia"
+      ],
+      "category": "Biodiesel",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "sunrise, jungle, valley, forest, morning, sunlight, indonesia, landscape, scenic, fog, haze, mist, trees, wilderness, remote, nature, outdoors, countryside, jungle, jungle, jungle, jungle, jungle",
+        "url": "./data/news-images/4b76674c4d1f7279c6407ea0.jpg",
+        "page": "https://pixabay.com/photos/sunrise-jungle-valley-forest-1950873/",
+        "author": "12019"
+      }
+    },
+    {
+      "id": "7824fa99e39f081bd0",
+      "title_original": "Dólar sobe 1,77% em dia de tensão fiscal",
+      "title_pt": "Dólar sobe 1,77% em dia de tensão fiscal",
+      "summary_pt": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-dispara-177-e-fecha-r-568-em-dia-de-tensao-fiscal",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ballots, money, real, note, brazilian currency, brazil, fifty reals, currency, income, wage, finances, brazilian reais, one hundred reais, ten reais, money image, money picture, five reais, holding, hand holding money, money, money, money, money, money, income",
+        "url": "./data/news-images/2576cce7fd120bd1f41cecdf.jpg",
+        "page": "https://pixabay.com/photos/ballots-money-real-note-1195013/",
+        "author": "joelfotos"
+      }
+    },
+    {
+      "id": "0d1b90d1e758f3e7d1",
+      "title_original": "Relatório semanal do USDA acompanha o transporte e as exportações de grãos",
+      "title_pt": "Relatório semanal do USDA acompanha o transporte e as exportações de grãos",
+      "summary_pt": null,
+      "source": "USDA",
+      "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12032026.pdf#page=7",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Estados Unidos",
+        "China"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "tanker ship, vlcc vessel, oil industry, anchorage area, fujirah, vessel, chemical tanker, import, export, m t gladiator, freight, cargo, transport, shipping, logistic, commercial, blue industry, tanker ship, tanker ship, chemical tanker, chemical tanker, chemical tanker, chemical tanker, chemical tanker, import, import, export, export, export",
+        "url": "./data/news-images/c847e80f2064ad6d3d45cc6a.jpg",
+        "page": "https://pixabay.com/photos/tanker-ship-vlcc-vessel-oil-industry-5117014/",
+        "author": "Capt-M"
+      }
+    },
+    {
+      "id": "408da6ee74d5e40b7a",
+      "title_original": "Petróleo recua com alta dos estoques e fraqueza no emprego dos Estados Unidos",
+      "title_pt": "Petróleo recua com alta dos estoques e fraqueza no emprego dos Estados Unidos",
+      "summary_pt": null,
+      "source": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-inches-up-after-more-than-2-drop-investors-eye-middle-east-disruptions-5065931",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Global",
+        "Estados Unidos"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "oil refinery, industry, oil, mineral oil, architecture, factory, nature, factory building, pipeline, towers, rusty, industrial plant, ugly, old, heavy industry, stole, usa, new orleans, plant",
+        "url": "./data/news-images/143dd2d52b463f4f9adf8843.jpg",
+        "page": "https://pixabay.com/photos/oil-refinery-industry-oil-3713276/",
+        "author": "McRonny"
+      }
+    },
+    {
+      "id": "f891025ee95f56c410",
+      "title_original": "Boletim de Rosário acompanha cotações de soja, óleo e farelo",
+      "title_pt": "Boletim de Rosário acompanha cotações de soja, óleo e farelo",
+      "summary_pt": null,
+      "source": "Bolsa de Comercio de Rosario",
+      "url": "https://www.bcr.com.ar/sites/default/files/boletin-mercado-granos-19199.pdf#page=8",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Argentina"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial"
+    },
+    {
+      "id": "bb72929d4a9d5a7379",
+      "title_original": "Mercosul diverge sobre a divisão de cotas do acordo com a União Europeia",
+      "title_pt": "Mercosul diverge sobre a divisão de cotas do acordo com a União Europeia",
+      "summary_pt": null,
+      "source": "Folha de S.Paulo",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/chanceleres-do-mercosul-nao-chegam-a-acordo-sobre-divisao-de-cotas-em-acordo-com-uniao-europeia.shtml",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil",
+        "Argentina",
+        "União Europeia"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "workers, people, boats, ships, pier, port, coal workers, shipping, shipping port, crossing bridge, wooden plank, workers, workers, workers, workers, workers, port",
+        "url": "./data/news-images/425840697f9934bfe99aa935.jpg",
+        "page": "https://pixabay.com/photos/workers-people-boats-ships-pier-5708691/",
+        "author": "shouravsheikh"
+      }
+    },
+    {
+      "id": "0aac27077d26eeb08d",
+      "title_original": "Tensão no estreito de Ormuz eleva risco de escalada entre EUA e Irã",
+      "title_pt": "Tensão no estreito de Ormuz eleva risco de escalada entre EUA e Irã",
+      "summary_pt": null,
+      "source": "TIME",
+      "url": "https://time.com/article/2026/12/03/iran-us-strait-hormuz-fighting-war-blockade-trump/",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Estados Unidos",
+        "Global"
+      ],
+      "category": "Conflitos Internacionais",
+      "commodities": [],
+      "impact": "Alto",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "iran, tabriz, salar, yarn, bazaar of tabriz, iranian, people, documentary, person, men, man, ideas, life, canon photography, art, persian, mostafa meraji, canon photo, photojournalism, street photography, lifestyle, everyday, travel, tourism, asian, iran, iran, iran, iran, iran, yarn, men, men, street photography, Tabriz, East Azerbaijan Province, Iran",
+        "url": "./data/news-images/e99ea755e0aea34d79f4e0d3.jpg",
+        "page": "https://pixabay.com/photos/iran-tabriz-salar-yarn-5238845/",
+        "author": "mostafa_meraji"
+      }
+    },
+    {
+      "id": "19f5c88b9c2b39a021",
+      "title_original": "Irã busca ampliar comércio regional diante do bloqueio e das sanções",
+      "title_pt": "Irã busca ampliar comércio regional diante do bloqueio e das sanções",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/72c4a0233025b1b9a42630ab5baee5fa",
+      "link_kind": "article",
+      "published_at": "2026-12-03T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "cranes, industry, crane system, port, logistics, technology, yellow, blue, industrial, industry, industry, industry, industry, industry, technology, technology, technology, technology, industrial",
+        "url": "./data/news-images/e7a5edb487bb36754c641f73.jpg",
+        "page": "https://pixabay.com/photos/cranes-industry-crane-system-port-7921948/",
+        "author": "wal_172619"
+      }
+    },
+    {
+      "id": "118c2b312fec3265f5",
+      "title_original": "Air Europa inaugura voos entre Madri e Düsseldorf",
+      "title_pt": "Air Europa inaugura voos entre Madri e Düsseldorf",
+      "summary_pt": null,
+      "source": "Panrotas",
+      "url": "https://www.panrotas.com.br/aviacao/novas-rotas/2026/12/air-europa-inaugura-rota-madri-dusseldorf-com-duas-frequencias-diarias_234179.html",
+      "link_kind": "article",
+      "published_at": "2026-12-02T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "União Europeia"
+      ],
+      "category": "Aviação",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "aircraft, airplane, flying, airport, travel, aviation, vacations, passenger aircraft, tourism",
+        "url": "./data/news-images/76316c59e1d032f29c8517ee.jpg",
+        "page": "https://pixabay.com/photos/aircraft-airplane-flying-airport-4885805/",
+        "author": "dmncwndrlch"
+      }
+    },
+    {
+      "id": "653047129d80a406ae",
+      "title_original": "Petróleo cai com mercado dividido entre oferta crescente e ataques a petroleiros",
+      "title_pt": "Petróleo cai com mercado dividido entre oferta crescente e ataques a petroleiros",
+      "summary_pt": null,
+      "source": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-rises-for-a-third-day-as-gulf-shipping-attacks-increase-supply-worries-5063084",
+      "link_kind": "article",
+      "published_at": "2026-12-02T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Global",
+        "Estados Unidos"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "nyc, new york city, america, usa, city, cityscape, building, skyline, new york, manhattan, united states, architecture, downtown, metropolis, towers, landmark, modern, ny, skyscraper, empire state building, view, famous, city, building, building, new york, new york, new york, new york, new york, united states",
+        "url": "./data/news-images/ab7c7ac6d6d26b589dd7d3ea.jpg",
+        "page": "https://pixabay.com/photos/nyc-new-york-city-america-usa-city-4854718/",
+        "author": "Leonhard_Niederwimmer"
+      }
+    },
+    {
+      "id": "f055ba984d84ca2dc1",
+      "title_original": "Boletim de 2 de dezembro registra preços argentinos de soja e derivados",
+      "title_pt": "Boletim de 2 de dezembro registra preços argentinos de soja e derivados",
+      "summary_pt": null,
+      "source": "Bolsa de Comercio de Rosario",
+      "url": "https://www.bcr.com.ar/sites/default/files/boletin-mercado-granos-19198.pdf#page=9",
+      "link_kind": "article",
+      "published_at": "2026-12-02T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Argentina"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial"
+    },
+    {
+      "id": "cd99a61f0bb6985882",
+      "title_original": "Desembarques de fertilizantes são programados para Santos e Paranaguá",
+      "title_pt": "Desembarques de fertilizantes são programados para Santos e Paranaguá",
+      "summary_pt": null,
+      "source": "Portal do Agronegócio",
+      "url": "https://www.portaldoagronegocio.com.br/agroindustria/adubos-e-fertilizantes/noticias/importacao-de-fertilizantes-tem-8-726-milhoes-de-toneladas-programadas-em-novembro-aponta-williams",
+      "link_kind": "article",
+      "published_at": "2026-12-02T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ship, freighter, tanker, oil, oil tanker, ocean freighters, diesel, fuel, tanker, oil tanker, oil tanker, oil tanker, oil tanker, oil tanker",
+        "url": "./data/news-images/1829954df0dba9bcde950f3b.jpg",
+        "page": "https://pixabay.com/photos/ship-freighter-tanker-oil-5562741/",
+        "author": "Freiheitsjunkie"
+      }
+    },
+    {
+      "id": "0f7a9887bb4a5306a2",
+      "title_original": "Boletim de logística reúne notícias sobre portos e transporte hidroviário",
+      "title_pt": "Boletim de logística reúne notícias sobre portos e transporte hidroviário",
+      "summary_pt": null,
+      "source": "ABTRA",
+      "url": "https://www.abtra.org.br/sintese-de-noticias/02-12-2026/",
+      "link_kind": "article",
+      "published_at": "2026-12-02T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ship, sea, water, sight, nature, transport, cargo ship, tanker, oil, mountains, gibraltar, coastline, strait, Gibraltar",
+        "url": "./data/news-images/df1847b624b288ecef724272.jpg",
+        "page": "https://pixabay.com/photos/ship-sea-water-sight-transport-10038606/",
+        "author": "Bergadder"
+      }
+    },
+    {
+      "id": "853fe56fab3580a5ee",
+      "title_original": "Conselho de Energia da Indonésia aponta obstáculos para elevar a mistura além de B50",
+      "title_pt": "Conselho de Energia da Indonésia aponta obstáculos para elevar a mistura além de B50",
+      "summary_pt": null,
+      "source": "ANTARA",
+      "url": "https://www.antaranews.com/berita/5891863/den-soroti-tantangan-peningkatan-biodiesel-di-atas-b50",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Indonésia"
+      ],
+      "category": "Biodiesel",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "volcano, natural, cloud, landscape, sightseeing, mount sindro, mount sumbing, java island, indonesia, volcano, volcano, cloud, indonesia, indonesia, indonesia, indonesia, indonesia",
+        "url": "./data/news-images/c67edfac76472f3bbd14e307.jpg",
+        "page": "https://pixabay.com/photos/volcano-natural-cloud-landscape-3779159/",
+        "author": "Kanenori"
+      }
+    },
+    {
+      "id": "232c5e1309be75cb8f",
+      "title_original": "ANP apresenta próximos passos para monitorar a qualidade do biodiesel",
+      "title_pt": "ANP apresenta próximos passos para monitorar a qualidade do biodiesel",
+      "summary_pt": null,
+      "source": "ANP",
+      "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/apresentacoes-palestras/2026/arquivos/dialogos-biodiesel/6-perspectiva-da-anp-proximos-passos-para-o-monitoramento-e-a-qualidade-do-biodiesel.pdf",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Biodiesel",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "cane field, the sugar cane-of-sugar, crop, agricultural, farm, combine, harvest, brazil, goias, agriculture, ground, harvester, machining, ground, ground, ground, ground, ground",
+        "url": "./data/news-images/04c195c8dbc7ea100e5263ba.jpg",
+        "page": "https://pixabay.com/photos/cane-field-the-sugar-cane-of-sugar-4362528/",
+        "author": "joaolimafotografias"
+      }
+    },
+    {
+      "id": "a48eeefba868d66943",
+      "title_original": "Petróleo ainda circula pelo Oriente Médio sob risco de escalada",
+      "title_pt": "Petróleo ainda circula pelo Oriente Médio sob risco de escalada",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/a91bc13d2af0266fc0dcfb4344165481",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Global",
+        "Estados Unidos",
+        "China"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Alto",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "entrace, rotating door, building, empire state building, new york, usa, input, output, manhattan, art déco, United States, New York",
+        "url": "./data/news-images/d1d605bd0ba38fe26a075db1.jpg",
+        "page": "https://pixabay.com/photos/entrace-rotating-door-building-4614731/",
+        "author": "Michael_Kastelic"
+      }
+    },
+    {
+      "id": "ebb13d2d00b24533bc",
+      "title_original": "Indonésia reduz o preço de referência de exportação do óleo de palma para dezembro",
+      "title_pt": "Indonésia reduz o preço de referência de exportação do óleo de palma para dezembro",
+      "summary_pt": null,
+      "source": "Media Biodiesel",
+      "url": "https://mediabiodiesel.com/en/december-2026-cpo-reference-price-falls-bpdp-export-levy",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Indonésia"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "palms, coconuts, rural road, nature, lombok, tropical landscape, greenery, travel photography, village life, peaceful road, tradition, lighting, morning, local transport, indonesia, asphalt road, shade",
+        "url": "./data/news-images/be30cbf332fd55d1f6ab5d46.jpg",
+        "page": "https://pixabay.com/photos/palms-coconuts-rural-road-nature-10407062/",
+        "author": "workingzen"
+      }
+    },
+    {
+      "id": "aaacdc5faec883551f",
+      "title_original": "Conab acompanha o desempenho do mercado de soja e a retomada das compras chinesas",
+      "title_pt": "Conab acompanha o desempenho do mercado de soja e a retomada das compras chinesas",
+      "summary_pt": null,
+      "source": "Conab",
+      "url": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/progresso-de-safra/acompanhamento-das-lavouras-23-11-a-29-11-26/desempenho-de-mercado#page=2",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil",
+        "China",
+        "Estados Unidos"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "harvest, soy, plantation, harvester, grains, combine, agricultural machine, farm, brazil, soy, soy, soy, soy, soy, combine, combine, combine, brazil",
+        "url": "./data/news-images/16254c8d49336357692c9594.jpg",
+        "page": "https://pixabay.com/photos/harvest-soy-plantation-harvester-1543064/",
+        "author": "charlesricardo"
+      }
+    },
+    {
+      "id": "02e0e1db7629e0350f",
+      "title_original": "Comércio entre Mercosul e União Europeia cresce nos primeiros meses do acordo",
+      "title_pt": "Comércio entre Mercosul e União Europeia cresce nos primeiros meses do acordo",
+      "summary_pt": null,
+      "source": "El País",
+      "url": "https://elpais.com/argentina/2026-12-01/el-comercio-entre-el-mercosur-y-la-union-europea-crece-18-en-los-primeros-meses-del-acuerdo.html",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil",
+        "Argentina",
+        "União Europeia"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ship, cranes, loading, dock, port, pier, machinery, heavy machinery, cargo, cargo ship, shipping, shipping industry, freight, freight transport, freight ship, sea, ocean, water, travel, voyage, argentina, nature, transport, transportation, infrastructure",
+        "url": "./data/news-images/4cc8d00521196ae10d489bbf.jpg",
+        "page": "https://pixabay.com/photos/ship-cranes-loading-dock-port-5810249/",
+        "author": "hunt-er"
+      }
+    },
+    {
+      "id": "a9552ef978ed236462",
+      "title_original": "Dólar se aproxima de R$ 5,60 e interrompe sequência de quedas",
+      "title_pt": "Dólar se aproxima de R$ 5,60 e interrompe sequência de quedas",
+      "summary_pt": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-aproxima-se-de-r-560-e-interrompe-sequencia-de-quedas",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ballots, money, real, note, brazilian currency, brazil, fifty reals, currency, income, wage, finances, brazilian reais, one hundred reais, ten reais, money image, money picture, five reais, money, money, money, money, money, brazil, income",
+        "url": "./data/news-images/eccf91eadc64250aafe50002.jpg",
+        "page": "https://pixabay.com/photos/ballots-money-real-note-1195005/",
+        "author": "joelfotos"
+      }
+    },
+    {
+      "id": "eecbf847eb2f6a74b1",
+      "title_original": "Petróleo registra primeira queda mensal desde junho",
+      "title_pt": "Petróleo registra primeira queda mensal desde junho",
+      "summary_pt": null,
+      "source": "Axios",
+      "url": "https://www.axios.com/2026/12/01/oil-stocks-glut-markets",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "refinery, oil, industry, silhouette, oil refinery, energy, factory, architecture, tube, factory building, wesseling, industrial plant, chemistry, chemical plant, refinery, refinery, refinery, refinery, oil, oil, oil, oil refinery, oil refinery, oil refinery, oil refinery, oil refinery, factory, factory, factory, chemical plant, chemical plant, chemical plant",
+        "url": "./data/news-images/b0599518217831544e66be85.jpg",
+        "page": "https://pixabay.com/photos/refinery-oil-industry-silhouette-3613522/",
+        "author": "SatyaPrem"
+      }
+    },
+    {
+      "id": "e8e0014e6d2d0f665d",
+      "title_original": "China restringe exportações de robôs avançados",
+      "title_pt": "China restringe exportações de robôs avançados",
+      "summary_pt": null,
+      "source": "AP News",
+      "url": "https://apnews.com/article/5c50feae62b29f1343907cf921716242",
+      "link_kind": "article",
+      "published_at": "2026-12-01T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-07T00:56:55.914890+00:00",
+      "regions": [
+        "China"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Alto",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "industry, port, rhine, ship, industrial port, cologne",
+        "url": "./data/news-images/f62a74184c50962ae8321f7e.jpg",
+        "page": "https://pixabay.com/photos/industry-port-rhine-ship-9562428/",
         "author": "Tho-Ge"
       }
     }
