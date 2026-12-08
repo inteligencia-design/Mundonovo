@@ -2200,7 +2200,7 @@ if(newsExpansionTest)void prepareNewsPreview();
   const sound=document.createElement('button');sound.type='button';sound.textContent='Ativar som';sound.hidden=true;
   const source='https://raw.githubusercontent.com/inteligencia-design/mundonovo-v7-homologacao/main/data/cnn-money-live.json';
   const channelId='UCqfm5IQhpMlfeAWMmVL_uNg';
-  const channelLive='live_stream';
+  const sourceApi='https://api.github.com/repos/inteligencia-design/mundonovo-v7-homologacao/contents/data/cnn-money-live.json?ref=main';
   let player=null,playerFrame=null,apiPromise=null,opened=false,epoch=0,querying=null,videoId='',timer=null,stalledAt=0,nextRetry=0,muted=true,paused=false;
   const rejected=new Map();
   const fallback=document.createElement('aside');
@@ -2257,8 +2257,7 @@ if(newsExpansionTest)void prepareNewsPreview();
    const el=document.createElement('iframe');playerFrame=el;
    el.title='CNN Money — player oficial do YouTube';el.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin';
    el.style.cssText='position:fixed;right:12px;bottom:58px;width:356px;height:200px;min-width:200px;min-height:200px;border:1px solid #806a32;z-index:10000;background:#111;max-width:90vw';
-   const channelParam=id===channelLive?'&channel='+channelId:'';
-   el.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&autoplay=0&origin='+encodeURIComponent(location.origin)+channelParam;
+   el.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&autoplay=0&origin='+encodeURIComponent(location.origin);
    controls.append(el);stalledAt=Date.now();
    function isCurrent(){return opened&&run===epoch&&playerFrame===el;}
    try{player=new YT.Player(el,{events:{
@@ -2275,7 +2274,7 @@ if(newsExpansionTest)void prepareNewsPreview();
     onError:function(e){
      if(!isCurrent())return;
      const blocked=[101,150].includes(e.data);
-     if(id===channelLive||blocked||[2,100].includes(e.data))rejected.set(id,Date.now()+5*60000);
+     if(blocked||[2,100].includes(e.data))rejected.set(id,Date.now()+5*60000);
      stopPlayer();
      nextRetry=Date.now()+([101,150,2,100].includes(e.data)?0:15000);
      showFallback(blocked?'O YouTube restringiu a reprodução no portal. Abra a transmissão oficial.':
@@ -2294,33 +2293,38 @@ if(newsExpansionTest)void prepareNewsPreview();
    if(Date.now()<nextRetry)return;
    const run=epoch,request=new AbortController();
    querying=request;
-   const timeout=setTimeout(()=>request.abort(),12000);
    let ids=null;
-   let unavailable='Sinal ao vivo indisponível no player. Abra a transmissão oficial.';
+   let unavailable='Buscando uma atualização da API do YouTube…';
    try{
-    const response=await fetch(source+'?t='+Math.floor(Date.now()/30000),{cache:'no-store',signal:request.signal});
-    if(response.ok){
-     const data=await response.json();
-     const age=Date.now()-Date.parse(data.checked_at);
-     if(data.channel===channelId&&data.source==='youtube_api'){
-      if(data.status==='configuration_required')unavailable='A detecção automática requer a chave da API do YouTube. Abra a transmissão oficial.';
-      else if(Number.isFinite(age)&&age>=-300000&&age<=45*60000&&Array.isArray(data.videos)){
-       ids=data.videos.map(v=>v?.id).filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id));
+    for(const [url,encoded] of [[source+'?t='+Math.floor(Date.now()/30000),false],[sourceApi,true]]){
+     if(request.signal.aborted)break;
+     try{
+      const signal=AbortSignal.any([request.signal,AbortSignal.timeout(6000)]);
+      const response=await fetch(url,{cache:'no-store',signal});
+      if(!response.ok)continue;
+      const payload=await response.json();
+      const data=encoded?JSON.parse(atob(payload.content)):payload;
+      if(data?.channel!==channelId||data.source!=='youtube_api')continue;
+      if(data.status==='configuration_required'){
+       unavailable='A integração com a API do YouTube está indisponível. Abra a transmissão oficial.';
+       continue;
       }
+      const age=Date.now()-Date.parse(data.checked_at);
+      if(!Number.isFinite(age)||age < -300000||age > 45*60000||!Array.isArray(data.videos))continue;
+      ids=data.videos.map(v=>v?.id).filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id));
+      break;
+     }catch(e){
+      // Tenta a outra origem antes de considerar a descoberta indisponível.
      }
     }
-   }catch(e){
-    // Keep a working player when discovery temporarily fails.
    }finally{
-    clearTimeout(timeout);
     if(querying===request)querying=null;
    }
    if(!opened||run!==epoch||!navigator.onLine)return;
    const now=Date.now();
    for(const [id,until] of rejected)if(until<=now)rejected.delete(id);
    const stalled=stalledAt&&now-stalledAt>45000&&!paused;
-   if(stalled&&videoId===channelLive)rejected.set(channelLive,now+5*60000);
-   const id=ids===null?(!rejected.has(channelLive)&&channelLive):ids.find(id=>!rejected.has(id));
+   const id=ids?.find(id=>!rejected.has(id));
    if(videoId&&!stalled&&(ids===null||ids.includes(videoId)))return;
    if(id){await playLive(id,run);return;}
    if(ids===null&&stalled){stopPlayer();nextRetry=now+30000;}
