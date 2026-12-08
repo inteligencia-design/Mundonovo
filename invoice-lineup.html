@@ -146,7 +146,6 @@ function supplier(doc){
  return [doc.fornecedor,doc.supplier,number(doc),...origins].some(value=>
   /golden[ .-]+agri|^gais20\d{2}\//i.test(String(value??'')))?'golden':'icof';
 }
-const months2026=Array.from({length:12},(_,i)=>'2026-'+String(i+1).padStart(2,'0'));
 function renderFilterRows(months,counts){
  for(const button of node('supplier-filters').querySelectorAll('button')){
   button.setAttribute('aria-pressed',String(button.dataset.supplier===filters.supplier));
@@ -175,8 +174,6 @@ function render(){
   filters.supplier==='icof'?'Sales Contract No. (IUK)':'Sales Contract No. (IUK) / Invoice No.';
  const q=norm(node('query').value), t=filters.types;
  const scoped=docs.filter(d=>!filters.supplier||supplier(d)===filters.supplier);
- const m=filters.month;
- const months=[...new Set([...months2026,...docs.filter(iso).map(month)])].sort();
  const searched=scoped.filter(d=>[number(d),contract(d),name(d),product(d)].some(x=>norm(x).includes(q)));
  const counts=new Map();
  for(const d of searched){
@@ -184,6 +181,9 @@ function render(){
   const key=month(d);
   counts.set(key,(counts.get(key)||0)+1);
  }
+ const months=[...counts.keys()].sort();
+ if(filters.month&&!counts.has(filters.month))filters.month='';
+ const m=filters.month;
  renderFilterRows(months,counts);
  const source=m?searched.filter(d=>month(d)===m):searched;
  const visible=t?source.filter(d=>kind(d)===t):source;
