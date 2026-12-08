@@ -18,9 +18,14 @@ function amountWithWords(n,currency){
  return amount(n,currency)+" ("+words+")";
 }
 const months=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function todayInBrazil(now=new Date()){
+ const parts=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+ const get=type=>parts.find(part=>part.type===type)?.value;
+ return [get("year"),get("month"),get("day")].join("-");
+}
 function printedDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!m||!months[Number(m[2])-1]||new Date(s+"T12:00:00Z").toISOString().slice(0,10)!==s)throw Error("Data de emissão inválida");return Number(m[3])+" de "+months[Number(m[2])-1]+" de "+m[1]}
 function check(b){
- const v={model_id:clean(b.model_id,40),operation:clean(b.operation,15),name:clean(b.name,200),tax_id:clean(b.tax_id,35),email:clean(b.email,180),address:clean(b.address,450),state_registration:clean(b.state_registration,75),representative:clean(b.representative,180),representative_cpf:clean(b.representative_cpf,40),product:clean(b.product,20),other:clean(b.other,150),quantity:b.quantity===''||b.quantity===undefined||b.quantity===null?null:Number(b.quantity),unit_price:b.unit_price===''||b.unit_price===undefined||b.unit_price===null?null:Number(b.unit_price),net_price:null,currency:clean(b.currency,6),issue_date:clean(b.issue_date,12),delivery:clean(b.delivery,250),payment:clean(b.payment,250),payment_method:clean(b.payment_method,150),location:clean(b.location,150),tax_treatment:clean(b.tax_treatment,600),reference:clean(b.reference,70),notes:clean(b.notes,1700)};
+ const v={model_id:clean(b.model_id,40),operation:clean(b.operation,15),name:clean(b.name,200),tax_id:clean(b.tax_id,35),email:clean(b.email,180),address:clean(b.address,450),state_registration:clean(b.state_registration,75),representative:clean(b.representative,180),representative_cpf:clean(b.representative_cpf,40),product:clean(b.product,20),other:clean(b.other,150),quantity:b.quantity===''||b.quantity===undefined||b.quantity===null?null:Number(b.quantity),unit_price:b.unit_price===''||b.unit_price===undefined||b.unit_price===null?null:Number(b.unit_price),net_price:null,currency:clean(b.currency,6),issue_date:clean(b.issue_date,12)||todayInBrazil(),delivery:clean(b.delivery,250),payment:clean(b.payment,250),payment_method:clean(b.payment_method,150),location:clean(b.location,150),tax_treatment:clean(b.tax_treatment,600),reference:clean(b.reference,70),notes:clean(b.notes,1700)};
  if(!uuid.test(v.model_id))throw Error("Selecione o modelo Word");
  if(v.operation!=="sale")throw Error("Os modelos disponíveis são de VENDA. Selecione Venda");
  if(!v.product)throw Error("Selecione um produto para encontrar o modelo Word correspondente");
@@ -129,6 +134,12 @@ function replaceModel(original,v,model){
  // separadamente à interface de conferência.
  return {document:result,warnings,replaced};
 }
+function updateFooterDate(xml,issueDate){
+ const displayDate=issueDate.split("-").reverse().join("/");
+ return xml.replace(/(<w:t(?:\s[^>]*)?>)([\s\S]*?)(<\/w:t>)/g,(_,open,value,close)=>
+  open+value.replace(/(F\.COM\.02\s*-\s*rev\d+\s*-\s*)\d{2}\/\d{2}\/\d{4}\b/gi,(_match,label)=>label+displayDate)+close
+ );
+}
 async function produce(v){
  const found=await db.from("contract_templates").select("id,name,version,approved,storage_path").eq("id",v.model_id).maybeSingle();
  const row=found.data;
@@ -142,6 +153,18 @@ async function produce(v){
  if(!original)throw Error("O modelo não contém Word editável");
  const prepared=replaceModel(original,v,row);
  zip.file("word/document.xml",prepared.document);
+ const footerPaths=Object.keys(zip.files).filter(path=>/^word\/footer\d+\.xml$/.test(path));
+ let foundFooterDate=false;
+ for(const path of footerPaths){
+  const originalFooter=await zip.file(path)?.async("string");
+  if(!originalFooter)continue;
+  const updatedFooter=updateFooterDate(originalFooter,v.issue_date);
+  if(updatedFooter!==originalFooter)zip.file(path,updatedFooter);
+  const expectedDate=v.issue_date.split("-").reverse().join("/");
+  if(/F\.COM\.02\s*-\s*rev\d+\s*-\s*/i.test(plain(updatedFooter))
+    &&plain(updatedFooter).includes(expectedDate))foundFooterDate=true;
+ }
+ if(!foundFooterDate)throw Error("Não foi possível inserir a data de emissão no rodapé do modelo");
  const bytes=await zip.generateAsync({type:"uint8array",compression:"DEFLATE",compressionOptions:{level:6}});
  const tested=await JSZip.loadAsync(bytes);
  if(!(await tested.file("word/document.xml")?.async("string"))?.includes(esc(v.name)))throw Error("Arquivo Word não passou na verificação");
@@ -176,6 +199,7 @@ Deno.serve(async req=>{
      &&items.some(x=>x==="4.2. Forma de pagamento: Boleto bancário.")
      &&items.some(x=>x.startsWith("6.1.1. A previsão de entrega/disponibilização desta operação é 30 dias."))
      &&items.includes("Patricia Pepato Camara")
+     &&items.includes("Maringá/PR, 30 de novembro de 2026.")
      &&items.includes("3.4. Alíquota de ICMS, incidência e tratamento fiscal: ICMS de 12% sobre a base prevista.")
      &&!res.warnings.includes("Confirmar ICMS e condições tributárias")
      &&!items.some(x=>x.startsWith("COMPRADOR:")&&x.includes(", CPF "))
@@ -234,7 +258,7 @@ Deno.serve(async req=>{
     throw Error("Informe o fornecedor ou parceiro e o produto para numerar o contrato");
    const suppliedDate=clean(v.issue_date,12);
    const year=suppliedDate?(printedDate(suppliedDate),Number(suppliedDate.slice(0,4))):
-     Number(new Intl.DateTimeFormat("en",{year:"numeric",timeZone:"America/Sao_Paulo"}).format(new Date()));
+     Number(todayInBrazil().slice(0,4));
    const assigned=await db.rpc("mn_contract_word_number",{
     p_owner:uid,p_request:body.number_request_id,p_year:year,
     p_product:v.product,p_reserve:body.action==="generate"
