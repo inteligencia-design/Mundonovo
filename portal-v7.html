@@ -2200,6 +2200,7 @@ if(newsExpansionTest)void prepareNewsPreview();
   const sound=document.createElement('button');sound.type='button';sound.textContent='Ativar som';sound.hidden=true;
   const source='https://raw.githubusercontent.com/inteligencia-design/mundonovo-v7-homologacao/main/data/cnn-money-live.json';
   const channelId='UCqfm5IQhpMlfeAWMmVL_uNg';
+  const channelLive='live_stream';
   let player=null,playerFrame=null,apiPromise=null,opened=false,epoch=0,querying=null,videoId='',timer=null,stalledAt=0,nextRetry=0,muted=true,paused=false;
   const rejected=new Map();
   const fallback=document.createElement('aside');
@@ -2210,7 +2211,10 @@ if(newsExpansionTest)void prepareNewsPreview();
   const fallbackLink=official.cloneNode(true);
   fallbackLink.textContent='Abrir transmissão oficial';
 
-  fallback.append(fallbackMessage,fallbackLink,link.cloneNode(true));
+  const fallbackLinks=document.createElement('div');
+  fallbackLinks.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
+  fallbackLinks.append(fallbackLink,link.cloneNode(true));
+  fallback.append(fallbackMessage,fallbackLinks);
   function showFallback(message){
    status.textContent=message;
    fallbackMessage.textContent=message;
@@ -2253,7 +2257,8 @@ if(newsExpansionTest)void prepareNewsPreview();
    const el=document.createElement('iframe');playerFrame=el;
    el.title='CNN Money — player oficial do YouTube';el.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin';
    el.style.cssText='position:fixed;right:12px;bottom:58px;width:356px;height:200px;min-width:200px;min-height:200px;border:1px solid #806a32;z-index:10000;background:#111;max-width:90vw';
-   el.src='https://www.youtube.com/embed/'+id+'?'+'enablejsapi=1&playsinline=1&autoplay=0&origin='+encodeURIComponent(location.origin);
+   const channelParam=id===channelLive?'&channel='+channelId:'';
+   el.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&autoplay=0&origin='+encodeURIComponent(location.origin)+channelParam;
    controls.append(el);stalledAt=Date.now();
    function isCurrent(){return opened&&run===epoch&&playerFrame===el;}
    try{player=new YT.Player(el,{events:{
@@ -2270,7 +2275,7 @@ if(newsExpansionTest)void prepareNewsPreview();
     onError:function(e){
      if(!isCurrent())return;
      const blocked=[101,150].includes(e.data);
-     if(blocked||[2,100].includes(e.data))rejected.set(id,Date.now()+5*60000);
+     if(id===channelLive||blocked||[2,100].includes(e.data))rejected.set(id,Date.now()+5*60000);
      stopPlayer();
      nextRetry=Date.now()+([101,150,2,100].includes(e.data)?0:15000);
      showFallback(blocked?'O YouTube restringiu a reprodução no portal. Abra a transmissão oficial.':
@@ -2291,7 +2296,7 @@ if(newsExpansionTest)void prepareNewsPreview();
    querying=request;
    const timeout=setTimeout(()=>request.abort(),12000);
    let ids=null;
-   let unavailable='Não foi possível confirmar a transmissão. Tentaremos novamente.';
+   let unavailable='Sinal ao vivo indisponível no player. Abra a transmissão oficial.';
    try{
     const response=await fetch(source+'?t='+Math.floor(Date.now()/30000),{cache:'no-store',signal:request.signal});
     if(response.ok){
@@ -2314,7 +2319,8 @@ if(newsExpansionTest)void prepareNewsPreview();
    const now=Date.now();
    for(const [id,until] of rejected)if(until<=now)rejected.delete(id);
    const stalled=stalledAt&&now-stalledAt>45000&&!paused;
-   const id=ids?.find(id=>!rejected.has(id));
+   if(stalled&&videoId===channelLive)rejected.set(channelLive,now+5*60000);
+   const id=ids===null?(!rejected.has(channelLive)&&channelLive):ids.find(id=>!rejected.has(id));
    if(videoId&&!stalled&&(ids===null||ids.includes(videoId)))return;
    if(id){await playLive(id,run);return;}
    if(ids===null&&stalled){stopPlayer();nextRetry=now+30000;}
