@@ -573,7 +573,7 @@ async function offerContractsLogin(){
    }
  };
 }
-function mountOverviewMarketPanel(dataRoot) {
+function mountOverviewMarketPanel(dataRoot, compareEnabled) {
  const panel=document.getElementById('mn-market-panel');
  if(!panel)return;
  const find=name=>panel.querySelector('[data-market="'+name+'"]');
@@ -609,6 +609,25 @@ function mountOverviewMarketPanel(dataRoot) {
  const names=new Map(assets.flatMap(([,items])=>items));
  let epoch=0;
  const historical=new Map();
+ const localFeeds={
+  'Soja':['soy-maringa-history.json','DERAL/SEAB-PR · Maringá','BRL/saca'],
+  'Farelo de soja':['usda-soybean-meal.json','USDA AMS · referência semanal','USD/ton curta'],
+  'Óleo de soja':['usda-soybean-oil.json','USDA AMS · referência semanal','US¢/lb'],
+  'Óleo de palma bruto (CPO / FCPO)':['cpo-history.json','Bursa Malaysia · ajuste do contrato mais líquido','MYR/t'],
+  'Petróleo Brent':['brent-open-history.json','EIA/FRED · preço à vista','USD/barril'],
+  'Petróleo WTI':['wti-open-history.json','EIA/FRED · preço à vista','USD/barril']
+ };
+ const comparisonFields=compareEnabled?[2,3].map(index=>{
+  const label=document.createElement('label');
+  label.textContent='Ativo '+index;
+  const field=document.createElement('select');
+  field.add(new Option('Sem comparação',''));
+  for(const [name] of Object.entries(localFeeds))field.add(new Option(name,name));
+  label.append(field);
+  range.closest('label').parentElement.append(label);
+  field.addEventListener('change',refresh);
+  return field;
+ }):[];
  const defaultAsset='Óleo de palma bruto (CPO / FCPO)';
  function fillAssets(preferred){
   const selectedExchange=exchange.value;
@@ -617,6 +636,11 @@ function mountOverviewMarketPanel(dataRoot) {
   )]).filter(([,items])=>items.length);
   asset.replaceChildren();
   selectOptions(asset,available,title=>title);
+  if(compareEnabled)for(const option of asset.options){
+   const name=option.value;
+   const modes=[localFeeds[name]?'Histórico':'',contracts[name]?'TradingView':''].filter(Boolean);
+   option.textContent=name+' · '+(modes.join(' / ')||'Sem série integrada');
+  }
   if(!asset.options.length)asset.add(new Option('Nenhum ativo associado',''));
   asset.disabled=!asset.value;
   if([...asset.options].some(option=>option.value===preferred))asset.value=preferred;
@@ -646,29 +670,34 @@ function mountOverviewMarketPanel(dataRoot) {
   stage.append(wrapper);
   wrapper.append(script);
  }
+ async function loadHistory(file){
+  if(!historical.has(file)){
+   const response=await fetch(new URL('data/'+file,dataRoot),{signal:AbortSignal.timeout(12000)});
+   if(!response.ok)throw Error('Histórico indisponível');
+   historical.set(file,await response.json());
+  }
+  const data=historical.get(file);
+  const rows=file==='cpo-history.json'?(data.observations||[]).map(row=>({date:row.date,value:row.selected?.settlement_myr_per_tonne})):(data.history||[]);
+  return rows.map(row=>({date:row.date||row.period_end,value:Number(row.value??row.price??row.close)}))
+   .filter(point=>typeof point.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(point.date)&&Number.isFinite(point.value)&&point.value>0)
+   .sort((a,b)=>a.date.localeCompare(b.date));
+ }
  async function renderHistorical(file,ticket){
   message.textContent='Carregando histórico…';
+  const primary=asset.value;
+  const comparisonNames=[...new Set(comparisonFields.map(field=>field.value))].filter(name=>name&&name!==primary);
   try{
-   if(!historical.has(file)){
-    const response=await fetch(new URL('data/'+file,dataRoot),{signal:AbortSignal.timeout(12000)});
-    if(!response.ok)throw Error('Histórico indisponível');
-    historical.set(file,await response.json());
-   }
+   const [points,extras]=await Promise.all([loadHistory(file),Promise.allSettled(comparisonNames.map(name=>loadHistory(localFeeds[name][0])))]);
    if(ticket!==epoch)return;
-   const data=historical.get(file);
-   const palm=file==='cpo-history.json';
-   const points=(palm?(data.observations||[]).map(row=>({date:row.date,value:row.selected?.settlement_myr_per_tonne})):(data.history||[]))
-    .filter(point=>/^\d{4}-\d{2}-\d{2}$/.test(point.date)&&Number.isFinite(point.value))
-    .sort((a,b)=>a.date.localeCompare(b.date));
    if(points.length<2)throw Error('Histórico insuficiente');
    const latest=points.at(-1);
    const end=Date.parse(latest.date);
    const visible=points.filter(point=>Date.parse(point.date)>=end-Number(range.value)*86400000);
    if(visible.length<2)throw Error('Histórico insuficiente para o período');
-   const currency=palm?'MYR/t':'USD/barril';
+   const currency=localFeeds[primary]?.[2]||(file==='cpo-history.json'?'MYR/t':'USD/barril');
    const date=value=>value.split('-').reverse().join('/');
    const number=value=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(value);
-   const source=palm?'Bursa Malaysia · ajuste do contrato mais líquido':'EIA/FRED · preço à vista';
+   const source=localFeeds[primary]?.[1]||'Histórico do portal';
    const summary=document.createElement('div');
    summary.className='mn-market-value';
    summary.textContent=number(latest.value)+' '+currency;
@@ -676,22 +705,39 @@ function mountOverviewMarketPanel(dataRoot) {
    svg.setAttribute('viewBox','0 0 720 240');
    svg.setAttribute('role','img');
    svg.setAttribute('aria-label',source+', de '+date(visible[0].date)+' a '+date(latest.date));
-   const series=visible.map(point=>point.value);
-   const low=Math.min(...series), high=Math.max(...series);
+   const compared=extras.map((result,i)=>({
+    name:comparisonNames[i],
+    points:result.status==='fulfilled'?result.value.filter(point=>point.date>=visible[0].date&&point.date<=latest.date):[]
+   }));
+   const available=compared.filter(item=>item.points.length>=2);
+   const primarySeries={name:primary,points:visible,color:'#edc35e'};
+   const colors=['#69d9ee','#b6ef60'];
+   const lines=[primarySeries,...available.map((item,i)=>({...item,color:colors[i]}))];
+   const normalized=available.length>0;
    const first=Date.parse(visible[0].date);
-   const line=visible.map(point=>[
-    10+700*(Date.parse(point.date)-first)/(end-first||1),
-    214-190*(point.value-low)/(high-low||1)
-   ]);
+   const x=point=>(Date.parse(point.date)-first)/(end-first||1);
+   const values=item=>item.points.map(point=>normalized?point.value/item.points[0].value*100:point.value);
+   const primaryValues=values(primarySeries);
+   const xs=visible.map(x);
+   const mean=array=>array.reduce((sum,value)=>sum+value,0)/array.length;
+   const mx=mean(xs),my=mean(primaryValues);
+   const denom=xs.reduce((sum,value)=>sum+(value-mx)**2,0);
+   const slope=denom?xs.reduce((sum,value,i)=>sum+(value-mx)*(primaryValues[i]-my),0)/denom:0;
+   const trend=[my-slope*mx,my+slope*(1-mx)];
+   const plotted=lines.flatMap(values);
+   if(compareEnabled)plotted.push(...trend);
+   const low=Math.min(...plotted),high=Math.max(...plotted);
+   const y=value=>214-190*(value-low)/(high-low||1);
+   const coords=item=>values(item).map((value,i)=>[10+700*x(item.points[i]),y(value)].join(',')).join(' ');
    const make=(tag,attrs)=>{
     const element=document.createElementNS(svg.namespaceURI,tag);
     for(const [key,value] of Object.entries(attrs))element.setAttribute(key,value);
     svg.append(element);
    };
    for(const y of [24,87,151,214])make('line',{x1:10,y1:y,x2:710,y2:y,stroke:'#30372f'});
-   const coords=line.map(point=>point.join(',')).join(' ');
-   make('polygon',{points:'10,214 '+coords+' 710,214',fill:'#d4af3722'});
-   make('polyline',{points:coords,fill:'none',stroke:'#edc35e','stroke-width':3,'stroke-linejoin':'round'});
+   if(!normalized)make('polygon',{points:'10,214 '+coords(primarySeries)+' 710,214',fill:'#d4af3722'});
+   for(const item of lines)make('polyline',{points:coords(item),fill:'none',stroke:item.color,'stroke-width':3,'stroke-linejoin':'round'});
+   if(compareEnabled)make('line',{x1:10,y1:y(trend[0]),x2:710,y2:y(trend[1]),stroke:'#eee','stroke-dasharray':'5 4','stroke-width':2});
    const labels=document.createElement('div');
    labels.className='mn-market-axis';
    for(const label of [date(visible[0].date),date(latest.date)]){
@@ -699,9 +745,18 @@ function mountOverviewMarketPanel(dataRoot) {
    }
    const metrics=document.createElement('p');
    metrics.className='mn-market-metrics';
-   metrics.textContent='Mínima '+number(low)+' · Máxima '+number(high)+' '+currency;
+   metrics.textContent='Mínima '+number(Math.min(...visible.map(point=>point.value)))+' · Máxima '+number(Math.max(...visible.map(point=>point.value)))+' '+currency;
+   if(normalized)for(const item of lines){
+    const legend=document.createElement('span');
+    const change=values(item).at(-1)-100;
+    legend.style.color=item.color;
+    legend.textContent=' · '+item.name+' '+(change>0?'+':'')+number(change)+'% ('+date(item.points[0].date)+' a '+date(item.points.at(-1).date)+')';
+    metrics.append(legend);
+   }
    stage.append(summary,svg,labels,metrics);
-   message.textContent=source+' · referência em '+date(latest.date)+'.';
+   message.textContent=source+' · referência em '+date(latest.date)+'.'+
+    (compareEnabled?' Tendência: '+primary+'.':'')+(normalized?' Comparação em base 100.':'')+
+    compared.filter(item=>item.points.length<2).map(item=>' Histórico insuficiente: '+item.name+'.').join('');
   }catch{
    if(ticket===epoch)message.textContent='Histórico indisponível para este período. Selecione TradingView para consultar o contrato.';
   }
@@ -712,7 +767,8 @@ function mountOverviewMarketPanel(dataRoot) {
   const name=asset.value;
   const market=exchange.value;
   const matching=contracts[name]?.find(([code])=>!market||code===market);
-  const [venue,symbol,file]=matching||[];
+  const [venue,symbol,contractFile]=matching||[];
+  const file=(compareEnabled?localFeeds[name]?.[0]:null)||contractFile;
   const previousView=view.value;
   view.replaceChildren();
   if(file)view.add(new Option('Histórico do portal','local'));
@@ -720,8 +776,13 @@ function mountOverviewMarketPanel(dataRoot) {
   if([...view.options].some(option=>option.value===previousView))view.value=previousView;
   const useLocal=view.value==='local';
   stage.replaceChildren();
-  stage.hidden=!symbol;
-  view.disabled=!symbol;
+  stage.hidden=!(symbol||file);
+  view.disabled=!(symbol||file);
+  for(const field of comparisonFields){
+   if(field.value===name)field.value='';
+   field.disabled=!useLocal;
+   for(const option of field.options)option.disabled=!!option.value&&(option.value===name||comparisonFields.some(other=>other!==field&&other.value===option.value));
+  }
   interval.closest('label').hidden=useLocal||!symbol;
   range.closest('label').hidden=!useLocal;
   external.hidden=!symbol;
@@ -729,7 +790,7 @@ function mountOverviewMarketPanel(dataRoot) {
   find('instrument').textContent=name||exchange.selectedOptions[0].textContent;
   find('reference').textContent=symbol?venue+' · '+symbol:names.get(name)||'Mercado selecionado no catálogo.';
   for(const tab of shortcuts)tab.setAttribute('aria-pressed',String(!market&&tab.dataset.contract===name));
-  if(!symbol){message.textContent='Sem gráfico integrado para esta seleção.';return;}
+  if(!symbol&&!file){message.textContent='Sem gráfico integrado para esta seleção. Consulte a referência no catálogo.';return;}
   if(!entered){message.textContent='O gráfico carrega ao chegar ao painel.';return;}
   message.textContent='TradingView · a disponibilidade e o atraso dos dados dependem da bolsa.';
   if(useLocal)renderHistorical(file,ticket);
@@ -1872,7 +1933,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  if(newsAnchor)newsAnchor.after(marketPanel.content);
  else (marketScreen||doc.body).append(marketPanel.content);
  const marketScript=doc.createElement('script');
- marketScript.textContent='('+mountOverviewMarketPanel.toString()+')('+JSON.stringify(publishedAssets)+');';
+ marketScript.textContent='('+mountOverviewMarketPanel.toString()+')('+JSON.stringify(publishedAssets)+','+JSON.stringify(screen==='stocks')+');';
  doc.body.append(marketScript);
  stocksStyle.textContent+="\n#mn-market-panel{--market-gold:#edc35e;--market-border:#564525;box-sizing:border-box;margin:12px 0;padding:clamp(12px,2vw,24px);border:1px solid var(--market-border);border-radius:13px;color:#f7f7f5;background:linear-gradient(130deg,#231e12,#111619 40%);font:15px/1.4 system-ui,sans-serif}\n#mn-market-panel [hidden],.market-tv #mn-market-panel{display:none!important}\n#mn-market-panel .mn-market-heading,#mn-market-panel .mn-market-presets,#mn-market-panel .mn-market-instrument{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}\n#mn-market-panel .mn-market-heading{justify-content:space-between}\n#mn-market-panel h2{color:#fff;font-size:clamp(21px,2vw,29px);margin:0}\n#mn-market-panel [data-market=\"external\"]{color:var(--market-gold);font-weight:650}\n#mn-market-panel .mn-market-presets{margin:13px 0}\n#mn-market-panel button,#mn-market-panel select{min-height:38px;box-sizing:border-box;border:1px solid var(--market-border);color:#f7f7f5;background:#181b1c;border-radius:7px;padding:6px 10px;font:inherit}\n#mn-market-panel button{cursor:pointer;font-weight:650}\n#mn-market-panel button[aria-pressed=\"true\"]{background:var(--market-gold);border-color:var(--market-gold);color:#19130a}\n#mn-market-panel :is(button,select,a,summary):focus-visible{outline:2px solid var(--market-gold);outline-offset:2px}\n#mn-market-panel .mn-market-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px}\n#mn-market-panel label{display:grid;gap:4px;min-width:0;color:#d4d8d7;font-size:13px}\n#mn-market-panel select{display:block;width:100%;min-width:0}\n#mn-market-panel .mn-market-instrument{margin:14px 0 7px;overflow-wrap:anywhere}\n#mn-market-panel .mn-market-instrument strong{font-size:18px}\n#mn-market-panel .mn-market-instrument span,#mn-market-panel [data-market=\"status\"],#mn-market-panel .mn-market-metrics{color:#c8cdcb;font-size:13px}\n#mn-market-panel [data-market=\"status\"]{margin:8px 0}\n#mn-market-panel .mn-market-stage{border:1px solid #383e3b;border-radius:9px;overflow:hidden;background:#111619;min-width:0}\n#mn-market-panel .mn-market-widget{height:clamp(350px,54vw,560px)}\n#mn-market-panel .tradingview-widget-container__widget{height:100%;width:100%}\n#mn-market-panel .mn-market-stage svg{display:block;width:100%;height:auto;max-height:340px}\n#mn-market-panel .mn-market-value{font-size:clamp(24px,3vw,36px);font-weight:750;color:var(--market-gold);padding:10px 15px 0}\n#mn-market-panel .mn-market-axis{display:flex;justify-content:space-between;padding:0 12px 7px;color:#d4d8d7;font-size:12px}\n#mn-market-panel .mn-market-metrics{margin:0;padding:0 12px 10px}";
  stocksStyle.textContent+="\n#mn-approved-catalog {color:#fff;margin:10px 0;display:grid;gap:6px;font:14px/1.4 system-ui,sans-serif}\n#mn-approved-catalog details {border:1px solid #66532a;border-radius:10px;background:#0d1010;padding:0 12px}\n#mn-approved-catalog summary {cursor:pointer;color:#f4ca71;font-weight:750;padding:10px 0}\n#mn-approved-catalog summary span {color:#c7ccca;font-size:12px;margin-inline-start:8px}\n#mn-approved-catalog p,#mn-approved-catalog h3 {margin:6px 0;color:#e1e5e2;font-size:13px}\n#mn-approved-catalog ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px;padding:0;margin:0 0 10px;list-style:none}\n#mn-approved-catalog li {background:#171b1b;border:1px solid #403a29;border-radius:7px;padding:7px 9px;overflow-wrap:anywhere}\n#mn-approved-catalog small {display:block;color:#c7ccca;margin-top:3px}";
