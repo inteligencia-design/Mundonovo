@@ -54,6 +54,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :is(.metric,.lane,.deal):hover,:is(.metric,.lane,.deal):focus-visible{background:#000}
 @media(prefers-reduced-motion:no-preference){:is(.metric,.lane,.deal){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}}
 .demo-switch{margin-left:auto;padding:9px 13px;border:1px solid #a88448;border-radius:8px;background:#141413;color:var(--gold);font-weight:700;text-decoration:none}.demo-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 14px;border:1px solid #e7bf64;border-radius:8px;background:#292115;color:#f6e4b4;font-weight:700;flex-wrap:wrap}
+.metrics{grid-template-columns:repeat(6,minmax(0,1fr))}.proposal-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-block:1px solid #493c29;padding:6px 0;margin:5px 0}.proposal-pair span{min-width:0;overflow-wrap:anywhere}.margin-warn{color:#facc15}.proposal-card .amount{display:block;font-size:15px}@media(max-width:1200px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:690px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <body>
 <div class="shell">
@@ -101,7 +102,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <label>Data de envio da proposta<input name="sent_on" type="date"></label>
         <label class="wide">Estudo do fornecedor<textarea name="notes" maxlength="1200" placeholder="Ex. Condição, prazo, disponibilidade ou comparação com outra origem"></textarea></label>
         <p class="wide legend">O fornecedor, os CNPJs e as notas ficam no CRM. O PNG usa o formato da calculadora oficial.</p>
-        <div class="wide"><button type="submit" class="primary">Salvar cálculo</button></div>
+        <div class="wide"><button type="submit" class="primary">Salvar cálculo</button> <button type="submit" id="saveProposal" value="proposal">Salvar como proposta</button></div>
         <p class="wide" id="quoteStatus" role="status"></p>
       </form>
     </div>
@@ -152,13 +153,18 @@ function seedDemo(){
  const products=['Óleo de palma','Óleo de palmiste','Estearina de palma','Estearina de palmiste','Óleo de soja','Óleo de coco','Glicerina','Ácido esteárico','Metanol','Óleo de girassol'];
  const actions=['Agendar reunião','Validar consumo mensal','Enviar amostra','Enviar proposta','Revisar condições'];
  deals=stages.flatMap((stage,j)=>companies.map((co,i)=>withCompany({id:'demo-'+j+'-'+i,company_id:co.id,product:products[i]+' · '+(20+i*5)+' t',contact:'Contato fictício '+(i+1),owner:['Consultor A','Consultor B','Consultor C'][i%3],value:35000+i*12500+j*18000,forecast:day(15+i+j),stage,outcome:j?'Avanço confirmado':'Continuação',next:actions[j],due:day(i-2+j),evidence:'Simulação: cliente confirmou interesse e próxima etapa.',s:'Compra mensal para produção industrial.',p:'Variação de preço e disponibilidade.',i:'Risco de atraso e aumento de custo.',n:'Entrega programada e preço competitivo.',version:1,history:stages.slice(0,j+1).map((s,k)=>({stage:s,date:day(-20+k*3),label:'Exemplo · '+s}))})));
- canWrite=true;loaded=true;quoteRows=[];$('#create').hidden=false;$('#connection').textContent='DEMONSTRAÇÃO · 50 oportunidades fictícias · alterações somente nesta sessão, sem gravação no CRM.';render();
+ canWrite=true;loaded=true;quoteRows=deals.filter(d=>d.stage==='Proposta').map((d,i)=>{const qty=28000+i*2000,net=8.5+i*.35,margin=5+i*1.5;d.value=qty*net;return {id:'demo-quote-'+i,opportunity_id:d.id,supplier:'Fornecedor fictício '+(i+1),created_at:day(-i)+'T12:00:00Z',sent_on:i%2?day(-i):'',version:1,snapshot:{inputs:{client:d.company,product:['PO','PKO','PS','PKS'][i%4],qty:String(qty)},results:{'Preço de venda / kg':exactMoney.format(net/.96),'NET / kg':exactMoney.format(net),'Faturamento total':exactMoney.format(qty*net/.96),'Margem':margin.toFixed(2).replace('.',',')+'%'}}}});$('#create').hidden=false;$('#connection').textContent='DEMONSTRAÇÃO · 50 oportunidades fictícias · alterações somente nesta sessão, sem gravação no CRM.';render();
 }
 function redirectLogin(){
  location.replace('index.html?next=portal-v7.html&page=pipeline');
 }
 async function request(action,record){
  if(demoMode){
+  if(action==='quotes-list')return {quotes:quoteRows};
+  if(action==='quotes-save'){
+   const previous=quoteRows.find(q=>q.id===record.id);
+   return {quote:{...record,created_at:previous?.created_at||new Date().toISOString(),version:(previous?.version||0)+1}};
+  }
   if(action==='save'){
    const prior=deals.find(d=>d.id===record.id);
    const history=[...(prior?.history||[])];
@@ -204,16 +210,24 @@ const stageOptions=allStages.map(stage=>'<option>'+stage+'</option>').join('');
 $('#dealForm').elements.stage.innerHTML=stageOptions;
 const openDeals=()=>deals.filter(d=>stages.includes(d.stage));
 const total=list=>list.reduce((sum,d)=>sum+Number(d.value),0);
+function currentQuote(d){return quoteRows.filter(q=>q.opportunity_id===d.id).sort((a,b)=>String(b.updated_at||b.created_at).localeCompare(String(a.updated_at||a.created_at)))[0]}
+function quoteNumber(v){const s=String(v??'').replace(/[^0-9,.-]/g,'');return s.includes(',')?Number(s.replace(/\./g,'').replace(',','.')):Number(s)}
+function proposalValue(q){return quoteNumber(q?.snapshot?.results?.['Faturamento total'])}
+function proposalMargin(q){return quoteNumber(q?.snapshot?.results?.Margem)}
 function renderMetrics(){
  const open=openDeals(),won=deals.filter(d=>d.stage==='Ganha'),lost=deals.filter(d=>d.stage==='Perdida');
  const late=open.filter(d=>d.due&&d.due<day()).length;
  const ratio=won.length+lost.length?Math.round(100*won.length/(won.length+lost.length))+'%':'—';
  const metrics=[['Oportunidades abertas',open.length, companies.length+' empresas na carteira',''],['Pipeline aberto',money.format(total(open)),'Soma dos valores estimados',''],['Taxa de ganho',ratio,won.length+' ganha(s) · '+lost.length+' perdida(s)',won.length?'up':''],['Ações vencidas',late,late?'Aguardam retorno':'Carteira em dia',late?'down':'up']];
+ const proposals=open.filter(d=>d.stage==='Proposta').map(currentQuote).filter(Boolean);
+ const pv=proposals.reduce((s,q)=>s+proposalValue(q),0);
+ const weighted=pv?proposals.reduce((s,q)=>s+proposalValue(q)*proposalMargin(q),0)/pv:0;
+ metrics.splice(3,0,['Margem média ponderada',pv?weighted.toFixed(2).replace('.',',')+'%':'—','Propostas vigentes','up'],['Valor em propostas',money.format(pv),'Faturamento das versões vigentes','']);
  $('#metrics').innerHTML=metrics.map(([label,value,caption,style])=>'<div class="metric"><span>'+label+'</span><b class="'+style+'">'+value+'</b><small>'+caption+'</small></div>').join('');
 }
 function filtered(){const q=key($('#search').value);return deals.filter(d=>key([d.company,d.product,d.owner,d.contact].join(' ')).includes(q))}
 function nextLabel(d){return d.next?text(d.next)+' · '+dateLabel(d.due):'Sem próxima ação'}
-function card(d){return '<button type="button" class="deal" data-id="'+text(d.id)+'"><strong>'+text(d.company)+'</strong><small>'+text(d.product)+'</small><span class="amount">'+money.format(d.value)+'</span><small class="next '+(d.due&&d.due<day()?'down':'')+'">'+nextLabel(d)+'</small></button>'}
+function card(d){const q=d.stage==='Proposta'?currentQuote(d):null;if(q){const m=proposalMargin(q),s=q.snapshot;return '<button type="button" class="deal proposal-card" data-id="'+text(d.id)+'"><strong>'+text(d.company)+'</strong><small>Proposta '+text(q.id.slice(-8))+' · V'+text(q.version||1)+' · '+dateLabel(String(q.created_at).slice(0,10))+'</small><small>Fornecedor: '+text(q.supplier||'—')+'</small><small>'+text(quoteProducts[s.inputs.product]||s.inputs.product)+' · '+text(s.inputs.qty)+' kg</small><div class="proposal-pair"><span><small>NET/kg</small>'+text(s.results['NET / kg'])+'</span><span><small>Margem</small><b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+text(s.results.Margem)+'</b></span></div><small>Valor total</small><span class="amount">'+text(s.results['Faturamento total'])+'</span><small>'+text(d.owner)+' · '+(q.sent_on?'Enviada':'Aguardando envio')+'</small></button>'}return '<button type="button" class="deal" data-id="'+text(d.id)+'"><strong>'+text(d.company)+'</strong><small>'+text(d.product)+'</small><span class="amount">'+money.format(d.value)+'</span><small class="next '+(d.due&&d.due<day()?'down':'')+'">'+nextLabel(d)+'</small></button>'}
 function table(headers,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">Nenhum registro nesta visão.</p>'}
 function dealLink(d,label=d.product){return '<button type="button" class="plain" data-id="'+text(d.id)+'">'+text(label)+'</button>'}
 function renderClients(){
@@ -254,7 +268,7 @@ function showView(view){
  for(const el of document.querySelectorAll('[data-view]'))el.setAttribute('aria-pressed',String(el.dataset.view===view));
  for(const id of views)$('#'+id).hidden=id!==view;
  $('#metrics').hidden=view!=='clientes';
- if(view==='calculadora'&&!demoMode)openCalculator();
+ if(view==='calculadora')openCalculator();
 }
 document.querySelector('nav').addEventListener('click',event=>{
  const btn=event.target.closest('[data-view]');if(btn)showView(btn.dataset.view);
@@ -384,7 +398,7 @@ function showQuote(snapshot,saved=null){
  }
  $('#quoteHeading').textContent=saved?'Proposta salva':'Resultado para salvar';
  $('#quoteStatus').textContent='';
- quoteSubmit.textContent=saved?'Atualizar registro':'Salvar cálculo';
+ quoteSubmit.textContent=saved?'Atualizar registro':'Salvar cálculo';$('#saveProposal').hidden=!demoMode;
  $('#quoteEditor').hidden=false;
  quoteForm.hidden=!canWrite;
 }
@@ -455,6 +469,12 @@ function mountOfficialCalculator(){
  bind();
 }
 function openCalculator(){
+ if(demoMode){
+  $('#officialCalculator').hidden=true;
+  $('#calculatorStatus').innerHTML='<b>Simulador de demonstração</b> · valores fictícios, sem gravação no CRM.<div class="form-grid"><label>Cliente<select id="demoClient">'+companies.map(c=>'<option>'+text(c.name)+'</option>').join('')+'</select></label><label>Produto<select id="demoProduct">'+Object.entries(quoteProducts).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label><label>Quantidade (kg)<input id="demoQty" type="number" min="1" value="28000"></label><label>Preço NET/kg (R$)<input id="demoNet" type="number" min=".01" step=".01" value="8.50"></label><label>Margem (%)<input id="demoMargin" type="number" min="0" max="100" step=".01" value="12.5"></label><button type="button" id="demoCalc">Calcular</button></div>';
+  $('#demoCalc').onclick=()=>{const qty=Number($('#demoQty').value),net=Number($('#demoNet').value),margin=Number($('#demoMargin').value);if(!(qty>0&&net>0&&margin>=0&&margin<=100))return;showQuote({inputs:{client:$('#demoClient').value,product:$('#demoProduct').value,qty:String(qty)},results:{'Preço de venda / kg':exactMoney.format(net/.96),'NET / kg':exactMoney.format(net),'Faturamento total':exactMoney.format(qty*net/.96),'Margem':margin.toFixed(2).replace('.',',')+'%'}})};
+  $('#quoteHistory').hidden=false;renderQuotes();return;
+ }
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
@@ -472,6 +492,9 @@ quoteForm.addEventListener('submit',async event=>{
  event.preventDefault();
  if(!quoteDraft||quoteSubmit.disabled)return;
  const data=Object.fromEntries(new FormData(quoteForm));
+ const asProposal=demoMode&&event.submitter?.id==='saveProposal';
+ if(asProposal&&!data.opportunity_id){$('#quoteStatus').textContent='Selecione a oportunidade para publicar a proposta.';return;}
+ if(asProposal&&closed.includes(deals.find(d=>d.id===data.opportunity_id)?.stage)){$('#quoteStatus').textContent='Selecione uma oportunidade aberta.';return;}
  for(const key of ['supplier_cnpj','customer_cnpj']){
   data[key]=data[key].replace(/[.\s/-]/g,'');
   if(!/^(?:\d{14})?$/.test(data[key])){
@@ -488,15 +511,16 @@ quoteForm.addEventListener('submit',async event=>{
   const {quote:saved}=await request('quotes-save',quote);
   const index=quoteRows.findIndex(q=>q.id===saved.id);
   if(index===-1)quoteRows.unshift(saved);else quoteRows[index]=saved;
-  renderQuotes();showQuote(saved.snapshot,saved);
-  $('#quoteStatus').textContent=saved.sent_on?'Envio da proposta registrado.':'Cálculo salvo no CRM.';
+  if(asProposal){const d=deals.find(d=>d.id===saved.opportunity_id);if(d){d.value=proposalValue(saved);if(d.stage!=='Proposta'){d.stage='Proposta';d.history.push({stage:'Proposta',date:day(),label:'Proposta criada pela calculadora de demonstração'});}saved.updated_at=new Date().toISOString();}}
+  renderQuotes();showQuote(saved.snapshot,saved);render();
+  $('#quoteStatus').textContent=asProposal?'Proposta publicada no funil de demonstração.':demoMode?'Cálculo salvo nesta sessão.':saved.sent_on?'Envio da proposta registrado.':'Cálculo salvo no CRM.';
  }catch(error){$('#quoteStatus').textContent=error.message}
  finally{quoteSubmit.disabled=false}
 });
 
 if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=demo-20261208':'clientes-comercial.html?v=demo-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
- if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);document.querySelector('[data-view="calculadora"]').hidden=true;seedDemo();}else void loadPortfolio();
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=proposal-demo-20261208':'clientes-comercial.html?v=proposal-demo-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes();}else void loadPortfolio();
 }else redirectLogin();
 </script>
 </body>
