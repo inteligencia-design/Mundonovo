@@ -12,9 +12,9 @@ const plain=x=>[...x.matchAll(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/g)].map(m=>m[1
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const number=(n,dec=3)=>new Intl.NumberFormat("pt-BR",{maximumFractionDigits:dec}).format(n);
 const amount=(n,c)=>new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+" "+c;
-const decimalPrice=new Intl.NumberFormat("en-US",{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2});
-function unitPrice(n,currency){
- const words=extenso(decimalPrice.format(n),{mode:"currency",locale:"br",currency:{code:currency}});
+const decimalAmount=new Intl.NumberFormat("en-US",{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2});
+function amountWithWords(n,currency){
+ const words=extenso(decimalAmount.format(n),{mode:"currency",locale:"br",currency:{code:currency}});
  return amount(n,currency)+" ("+words+")";
 }
 const months=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
@@ -75,8 +75,8 @@ function replaceModel(original,v,model){
   if(n===1&&/^CONTRATO N/i.test(old))next="CONTRATO Nº "+pending(v.reference);
   if(n===5&&/^COMPRADOR:/i.test(old))next="COMPRADOR: "+pending(v.name)+", pessoa jurídica estabelecida em "+pending(v.address)+", CNPJ/documento fiscal "+pending(v.tax_id)+", inscrição estadual "+pending(v.state_registration)+", e-mail "+pending(v.email)+", representada por "+pending(v.representative)+(v.representative_cpf?", CPF "+v.representative_cpf:"")+", doravante denominada COMPRADOR.";
   if(n===13&&/toneladas métricas/i.test(old))next=v.quantity===null?"[QUANTIDADE PENDENTE DE CONFERÊNCIA]":number(v.quantity/1000,4)+" toneladas métricas (total: "+number(v.quantity)+" kg)";
-  if(n===20&&/Preço unitário bruto/i.test(old))next="CLÁUSULA 3 – PREÇO E FATURAMENTO 3.1. Preço unitário bruto: "+(v.unit_price===null?"[PREÇO BRUTO PENDENTE]":unitPrice(v.unit_price,v.currency))+" por kg.";
-  if(n===21&&/Valor total estimado bruto/i.test(old))next="3.2. Preço NET: "+(v.net_price===null?"[PENDENTE DE CONFERÊNCIA]":unitPrice(v.net_price,v.currency))+" por kg. 3.3. Valor total estimado bruto da operação: "+(v.quantity===null||v.unit_price===null?"[VALOR BRUTO PENDENTE]":amount(v.quantity*v.unit_price,v.currency))+".";
+  if(n===20&&/Preço unitário bruto/i.test(old))next="CLÁUSULA 3 – PREÇO E FATURAMENTO 3.1. Preço unitário bruto: "+(v.unit_price===null?"[PREÇO BRUTO PENDENTE]":amountWithWords(v.unit_price,v.currency))+" por kg.";
+  if(n===21&&/Valor total estimado bruto/i.test(old))next="3.2. Preço NET: "+(v.net_price===null?"[PENDENTE DE CONFERÊNCIA]":amountWithWords(v.net_price,v.currency))+" por kg. 3.3. Valor total estimado bruto da operação: "+(v.quantity===null||v.unit_price===null?"[VALOR BRUTO PENDENTE]":amountWithWords(v.quantity*v.unit_price,v.currency))+".";
   if(n===22&&/ICMS/i.test(old))next="3.4. Alíquota de ICMS, incidência e tratamento fiscal: [SUJEITOS À CONFERÊNCIA PELA CONTROLADORIA ANTES DA ASSINATURA].";
   if(n===23&&/CONDIÇÕES DE PAGAMENTO/i.test(old)){
    const suffix=/4\.3\.\s*([\s\S]+)$/.exec(old);
@@ -164,11 +164,11 @@ Deno.serve(async req=>{
   const checks=[];
   for(const [product,model_id] of models){
    try{
-    const v=check({model_id,operation:"sale",name:"EMPRESA TESTE "+product+" LTDA",tax_id:"00.000.000/0001-00",address:"Rua Exemplo, 123",product,quantity:100000,unit_price:7.58,net_price:999.99,currency:"BRL",issue_date:"2026-11-30",reference:"TEST-"+product+"-2026",delivery:"30 dias",payment:"14/21/28/35/42/49 · Boleto Bancário",location:"FOB"});
+    const v=check({model_id,operation:"sale",name:"EMPRESA TESTE "+product+" LTDA",tax_id:"00.000.000/0001-00",address:"Rua Exemplo, 123",product,quantity:200000,unit_price:7.58,net_price:999.99,currency:"BRL",issue_date:"2026-11-30",reference:"TEST-"+product+"-2026",delivery:"30 dias",payment:"14/21/28/35/42/49 · Boleto Bancário",location:"FOB"});
     const res=await produce(v);
     const items=[...res.xml.matchAll(/<w:p(?:\s[^>]*)?>[\s\S]*?<\/w:p>/g)].map(x=>plain(x[0]));
     const separate=items.some(x=>x==="CLÁUSULA 3 – PREÇO E FATURAMENTO")&&items.some(x=>x.startsWith("3.1. Preço unitário bruto:"))&&items.some(x=>x.startsWith("3.2. Preço NET:"))&&items.some(x=>x.startsWith("3.3. Valor total estimado"))&&items.some(x=>x==="CLÁUSULA 4 – CONDIÇÕES DE PAGAMENTO")&&items.some(x=>x.startsWith("4.1. Condições de pagamento:"))&&items.some(x=>x.startsWith("4.2. Forma de pagamento:"))&&items.some(x=>x.startsWith("4.3. Em caso de atraso"));
-    const ok=res.changed===13&&res.bytes[0]===0x50&&res.bytes[1]===0x4b&&res.xml.includes("7,58 BRL (sete reais e cinquenta e oito centavos)")&&res.xml.includes("7,28 BRL (sete reais e vinte e oito centavos)")&&!res.xml.includes("MUNDO NOVO TRADE — CONTRATO COMPLETO PARA CONFERÊNCIA")&&plain(res.xml.match(/<w:p(?:\s[^>]*)?>[\s\S]*?<\/w:p>/)?.[0]||"")==="CONTRATO DE VENDA"&&separate
+    const ok=res.changed===13&&res.bytes[0]===0x50&&res.bytes[1]===0x4b&&res.xml.includes("7,58 BRL (sete reais e cinquenta e oito centavos)")&&res.xml.includes("7,28 BRL (sete reais e vinte e oito centavos)")&&res.xml.includes("1.516.000,00 BRL (um milhão quinhentos e dezesseis mil reais)")&&!res.xml.includes("MUNDO NOVO TRADE — CONTRATO COMPLETO PARA CONFERÊNCIA")&&plain(res.xml.match(/<w:p(?:\s[^>]*)?>[\s\S]*?<\/w:p>/)?.[0]||"")==="CONTRATO DE VENDA"&&separate
      &&items.some(x=>x==="4.2. Forma de pagamento: Boleto bancário.")
      &&items.some(x=>x.startsWith("6.1.1. A previsão de entrega/disponibilização desta operação é 30 dias."))
      &&items.includes("Patricia Pepato Camara")
