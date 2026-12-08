@@ -30,6 +30,24 @@ dialog{width:min(640px,calc(100% - 24px));max-height:90vh;margin:auto;padding:22
 #officialCalculator{display:block;width:100%;height:760px;max-width:100%;border:0;background:#090909;border-radius:8px}
 #quoteEditor{scroll-margin-top:14px}
 @media(max-width:690px){.shell{display:block}.rail{align-items:start;flex-direction:row;padding:8px 14px;gap:8px}.rail nav{display:flex;gap:3px}.rail nav button,.rail-home{height:43px;width:43px}.hero{min-height:122px;align-items:start;justify-content:center}.hero p{font-size:12px}.hero-divider{height:38px}.tools input{width:100%}}
+
+/* O fundo pertence ao Pipeline. Os módulos e a calculadora deixam essa camada visível. */
+body{position:relative;isolation:isolate;background:#080b10}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ linear-gradient(115deg,rgba(7,10,15,.66),rgba(8,11,16,.25) 54%,rgba(7,10,15,.57)),
+ url("./assets/card11-earth.webp") center center/cover no-repeat}
+.rail{background:rgba(12,15,20,.56);border-color:#b48e425c}
+.hero,.metric,.box,.lane{background:rgba(16,19,24,.56);border-color:#a884485e}
+.hero{box-shadow:0 12px 34px #07090d73}
+.deal{background:rgba(27,24,21,.58);border-color:#b491545e}
+#calculadora>.box:first-child{background:transparent}
+#officialCalculator{background:transparent;color-scheme:normal}
+#connection{display:inline-block;padding:4px 7px;border-radius:5px;background:#1013199c;color:#e1ddd4}
+.board{padding:7px;margin:-7px -7px 0}
+:is(.hero,.metric,.box,.lane,.deal,.rail nav button,.rail-home){transition:border-color .18s ease,box-shadow .18s ease}
+:is(.hero,.metric,.box,.lane,.deal,.rail nav button,.rail-home):is(:hover,:focus-visible){border-color:#f5c769;box-shadow:0 0 0 1px #f2be514f,0 0 18px #f2b74565,inset 0 0 15px #c78b2527}
+#calculadora>.box:first-child:hover{border-color:#a884485e;box-shadow:none}
+@media(prefers-reduced-motion:reduce){:is(.hero,.metric,.box,.lane,.deal,.rail nav button,.rail-home){transition:none}}
 </style>
 <body>
 <div class="shell">
@@ -373,9 +391,18 @@ function mountOfficialCalculator(){
    if(!form||!results||d===selectedCalculatorDocument)return;
    selectedCalculatorDocument=d;
    const styled=d.createElement('style');
-   styled.textContent='.pricing-hero,#monthly-curve-banner{display:none!important}';
+   styled.textContent=`
+    .pricing-hero,#monthly-curve-banner{display:none!important}
+    html,body,main,form{background:transparent!important}
+    html,body{min-height:0!important;height:auto!important;color-scheme:normal}
+    html::before,html::after,body::before,body::after{display:none!important}
+    main{padding-inline:7px!important}
+    main section,#results .kpi,main details{background:rgba(16,19,24,.54)!important;border-color:#a884486e!important;transition:border-color .18s ease,box-shadow .18s ease}
+    main :is(section,#results .kpi,details):is(:hover,:focus-within){border-color:#f5c769!important;box-shadow:0 0 0 1px #f2be514f,0 0 18px #f2b74565,inset 0 0 15px #c78b2527!important}
+    @media(prefers-reduced-motion:reduce){main :is(section,#results .kpi,details){transition:none}}
+   `;
    d.head.append(styled);
-   const shellStyle=portal.createElement('style');shellStyle.textContent='body{display:block!important}iframe{display:block;width:100%;}';
+   const shellStyle=portal.createElement('style');shellStyle.textContent='html,body{background:transparent!important;color-scheme:normal}html::before,html::after,body::before,body::after{display:none!important}body{display:block!important}iframe{display:block;width:100%;background:transparent!important;color-scheme:normal}';
    portal.head.append(shellStyle);
    resizeCalculator?.disconnect();
    resizeCalculator=new ResizeObserver(()=>{
