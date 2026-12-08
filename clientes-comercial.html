@@ -48,6 +48,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :is(.hero,.metric,.box,.lane,.deal,.rail nav button,.rail-home):is(:hover,:focus-visible){border-color:#f5c769;box-shadow:0 0 0 1px #f2be514f,0 0 18px #f2b74565,inset 0 0 15px #c78b2527}
 #calculadora>.box:first-child:hover{border-color:#a884485e;box-shadow:none}
 @media(prefers-reduced-motion:reduce){:is(.hero,.metric,.box,.lane,.deal,.rail nav button,.rail-home){transition:none}}
+/* Pipeline: contraste reforçado nos indicadores e colunas do funil. */
+.metric,.lane{background:rgba(16,19,24,.90);border-color:#a884488c}
+.deal{background:rgba(27,24,21,.94)}
+:is(.metric,.lane,.deal):hover,:is(.metric,.lane,.deal):focus-visible{background:#000}
+@media(prefers-reduced-motion:no-preference){:is(.metric,.lane,.deal){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}}
 </style>
 <body>
 <div class="shell">
