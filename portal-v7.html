@@ -1105,13 +1105,58 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    const refreshAnchor=" function refresh(){const q=Number(qty.value),u=Number(unit.value);";
    if(!html.includes(refreshAnchor))throw Error('Cálculo da tela de Contratos incompatível');
    html=html.replace(refreshAnchor," function refresh(){const gross=Number(unit.value);net.value=unit.value.trim()!==''&&Number.isFinite(gross)&&gross>0?(Math.round((gross*0.96+Number.EPSILON)*100)/100).toFixed(2):'';const q=Number(qty.value),u=Number(unit.value);");
-   html=html.replace(netField, "\n const [forecastLabel,forecast]=inputControl('Previsão de entrega / disponibilização','text');\n const [sellerLabel,seller]=inputControl('Representante legal da Mundo Novo (vendedora)','text');\n seller.value='Patricia Pepato Camara';seller.readOnly=true;\n form.insertBefore(sellerLabel,fl);\n form.insertBefore(forecastLabel,locl);\n payment.placeholder='Ex.: Boleto bancário';\n let numberingKey='', numberingId='', numberingTimer;\n function updateContractNumber(){\n   const enabled=typ.value==='sale'&&['PO','PKO','PKS','PS'].includes(product.value);\n   number.readOnly=enabled;\n   const key=enabled&&name.value.trim()?JSON.stringify([name.value.trim(),tax.value,product.value,date.value]):'';\n   if(key===numberingKey)return;\n   clearTimeout(numberingTimer);\n   numberingKey=key;\n   numberingId=key?crypto.randomUUID():'';\n   number.value='';\n   number.placeholder=enabled?'Preencha parceiro e produto':'Informe a referência';\n   if(!key)return;\n   number.placeholder='Consultando sequência…';\n   const id=numberingId;\n   numberingTimer=setTimeout(async()=>{\n     try{\n       await renew();\n       const result=await request('mn-contract-word',{action:'next-number',number_request_id:id,name:name.value,product:product.value,issue_date:date.value},session.access_token);\n       if(id===numberingId&&!number.value)number.value=result.contract_number||'';\n     }catch{\n       if(id===numberingId&&!number.value)number.placeholder='Sequência disponível ao gerar o Word';\n     }\n   },250);\n }\n for(const field of [name,tax,date,product,partner,branch,typ]){\n   field.addEventListener('input',()=>queueMicrotask(updateContractNumber));\n   field.addEventListener('change',()=>queueMicrotask(updateContractNumber));\n }\n"+netField);
+   html=html.replace(netField, "\n const [forecastLabel,forecast]=inputControl('Previsão de entrega / disponibilização','text');\n const [sellerLabel,seller]=inputControl('Representante legal da Mundo Novo (vendedora)','text');\n seller.value='Patricia Pepato Camara';seller.readOnly=true;\n form.insertBefore(sellerLabel,fl);\n form.insertBefore(forecastLabel,locl);\n payment.placeholder='Ex.: Boleto bancário';\n let numberingKey='', numberingId='', numberingTimer;\n function updateContractNumber(){\n   const enabled=typ.value==='sale'&&['PO','PKO','PKS','PS'].includes(product.value);\n   number.readOnly=enabled;\n   const key=enabled&&name.value.trim()?JSON.stringify([name.value.trim(),tax.value,product.value,date.value]):'';\n   if(key===numberingKey)return;\n   clearTimeout(numberingTimer);\n   numberingKey=key;\n   numberingId=key?crypto.randomUUID():'';\n   number.value='';\n   number.placeholder=enabled?'Preencha parceiro e produto':'Informe a referência';\n   if(!key)return;\n   number.placeholder='Consultando sequência…';\n   const id=numberingId;\n   numberingTimer=setTimeout(async()=>{\n     try{\n       await renew();\n       const result=await request('mn-contract-word',{action:'next-number',number_request_id:id,name:name.value,product:product.value,issue_date:date.value},session.access_token);\n       if(id===numberingId&&!number.value)number.value=result.contract_number||'';\n     }catch{\n       if(id===numberingId&&!number.value)number.placeholder='Sequência disponível ao gerar o Word';\n     }\n   },250);\n }\n for(const field of [name,tax,date,product,partner,typ]){\n   field.addEventListener('input',()=>queueMicrotask(updateContractNumber));\n   field.addEventListener('change',()=>queueMicrotask(updateContractNumber));\n }\n"+netField);
    html=html.replace("function clearTerms(){for(const f of [product,","function clearTerms(){for(const f of [forecast,product,");
    html=html.replace("location,number,notes,date])f.value=", "location,notes,date])f.value=");
    html=html.replace("function refresh(){const gross=", "function refresh(){queueMicrotask(updateContractNumber);const gross=");
    html=html.replace("'CPF: '+(cpf.value||'Pendente'),","...(cpf.value.trim()?['CPF: '+cpf.value]:[]),");
    html=html.replace("+'CPF não cadastrado.'","");
    html=html.replace("'Local / modalidade: '+(location.value||'Pendente'),","'Previsão de entrega: '+(forecast.value||'Pendente'),'Local / modalidade: '+(location.value||'Pendente'),");
+
+   const profileChoiceStart="branch.replaceChildren();if(!profileRows.length)";
+   const profileChoiceEnd="references(true);fillProfile()}";
+   const nameChangeStart="name.onchange=()=>{clearTerms();";
+   const profileStart=html.indexOf(profileChoiceStart);
+   const profileEnd=html.indexOf(profileChoiceEnd,profileStart);
+   if(profileStart<0||profileEnd<0||!html.includes(nameChangeStart))
+     throw Error('Cadastro de parceiros do formulário incompatível');
+   const selectProfile=`branch.replaceChildren();
+   const units=new Map();
+   for(const row of profileRows){
+     const cnpj=String(row.buyer_profile.tax_id||'').replace(/\\D/g,'');
+     if(cnpj&&!units.has(cnpj))units.set(cnpj,row);
+   }
+   if(units.size!==1){
+     const option=element('option',units.size?'Confirme a unidade / CNPJ':'Sem unidade documental');
+     option.value='';branch.append(option);
+   }
+   for(const row of units.values()){
+     const v=row.buyer_profile, option=element('option',v.tax_id+' · '+v.address+' · '+(v.source_date||'Data pendente'));
+     option.value=String(row.id);branch.append(option);
+   }
+   const known=units.get(String(x?.tax_id||'').replace(/\\D/g,''));
+   if(known)branch.value=String(known.id);
+   else if(units.size===1)branch.value=String(units.values().next().value.id);
+   `;
+   html=html.slice(0,profileStart)+selectProfile+html.slice(profileEnd);
+   html=html.replace("let choices=[];function populate()",`const partnerNames=element('datalist');
+   partnerNames.id='mn-contract-partner-names';
+   nl.append(partnerNames);
+   name.setAttribute('list',partnerNames.id);
+   let choices=[];function populate()`);
+   html=html.replace("partner.replaceChildren();for(const [v,t]",`partner.replaceChildren();partnerNames.replaceChildren();
+   for(const choice of choices){
+     const item=element('option');
+     item.value=choice.legal_name;partnerNames.append(item);
+   }
+   for(const [v,t]`);
+   html=html.replace("['','Preencher manualmente'],...choices.map", "[ '',choices.length?'Selecione um parceiro':'Sem parceiros cadastrados para esta operação'],...choices.map");
+   html=html.replace(nameChangeStart,`name.onchange=()=>{
+   const matches=choices.map((choice,index)=>({choice,index})).filter(({choice})=>norm(choice.legal_name)===norm(name.value.trim()));
+   if(matches.length===1){partner.value=String(matches[0].index);fill();return}
+   partner.value='';
+   clearTerms();`);
+   html=html.replace("branch.onchange=()=>{fillProfile();};","branch.onchange=()=>{fillProfile();updateContractNumber();};");
    html=html.replace(buttonAnchor,buttonSource+buttonAnchor);
  }
 
