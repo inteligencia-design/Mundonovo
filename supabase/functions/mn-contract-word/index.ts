@@ -20,7 +20,7 @@ function amountWithWords(n,currency){
 const months=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 function printedDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!m||!months[Number(m[2])-1]||new Date(s+"T12:00:00Z").toISOString().slice(0,10)!==s)throw Error("Data de emissão inválida");return Number(m[3])+" de "+months[Number(m[2])-1]+" de "+m[1]}
 function check(b){
- const v={model_id:clean(b.model_id,40),operation:clean(b.operation,15),name:clean(b.name,200),tax_id:clean(b.tax_id,35),email:clean(b.email,180),address:clean(b.address,450),state_registration:clean(b.state_registration,75),representative:clean(b.representative,180),representative_cpf:clean(b.representative_cpf,40),product:clean(b.product,20),other:clean(b.other,150),quantity:b.quantity===''||b.quantity===undefined||b.quantity===null?null:Number(b.quantity),unit_price:b.unit_price===''||b.unit_price===undefined||b.unit_price===null?null:Number(b.unit_price),net_price:null,currency:clean(b.currency,6),issue_date:clean(b.issue_date,12),delivery:clean(b.delivery,250),payment:clean(b.payment,250),payment_method:clean(b.payment_method,150),location:clean(b.location,150),reference:clean(b.reference,70),notes:clean(b.notes,1700)};
+ const v={model_id:clean(b.model_id,40),operation:clean(b.operation,15),name:clean(b.name,200),tax_id:clean(b.tax_id,35),email:clean(b.email,180),address:clean(b.address,450),state_registration:clean(b.state_registration,75),representative:clean(b.representative,180),representative_cpf:clean(b.representative_cpf,40),product:clean(b.product,20),other:clean(b.other,150),quantity:b.quantity===''||b.quantity===undefined||b.quantity===null?null:Number(b.quantity),unit_price:b.unit_price===''||b.unit_price===undefined||b.unit_price===null?null:Number(b.unit_price),net_price:null,currency:clean(b.currency,6),issue_date:clean(b.issue_date,12),delivery:clean(b.delivery,250),payment:clean(b.payment,250),payment_method:clean(b.payment_method,150),location:clean(b.location,150),tax_treatment:clean(b.tax_treatment,600),reference:clean(b.reference,70),notes:clean(b.notes,1700)};
  if(!uuid.test(v.model_id))throw Error("Selecione o modelo Word");
  if(v.operation!=="sale")throw Error("Os modelos disponíveis são de VENDA. Selecione Venda");
  if(!v.product)throw Error("Selecione um produto para encontrar o modelo Word correspondente");
@@ -65,7 +65,8 @@ function replaceModel(original,v,model){
  if(v.quantity===null)warnings.push("Quantidade pendente");
  if(v.unit_price===null)warnings.push("Preço bruto/kg pendente");
  if(v.net_price===null)warnings.push("Preço NET/kg pendente");
- warnings.push("Confirmar ICMS e condições tributárias","Confirmar cláusulas jurídicas");
+ if(!v.tax_treatment)warnings.push("Confirmar ICMS e condições tributárias");
+ warnings.push("Confirmar cláusulas jurídicas");
  if(!model.approved)warnings.push("Modelo ainda não homologado; proibido enviar para assinatura");
  const pending=v=>v||"[PENDENTE DE CONFERÊNCIA]";
  let index=0,replaced=0;
@@ -77,7 +78,10 @@ function replaceModel(original,v,model){
   if(n===13&&/toneladas métricas/i.test(old))next=v.quantity===null?"[QUANTIDADE PENDENTE DE CONFERÊNCIA]":number(v.quantity/1000,4)+" toneladas métricas (total: "+number(v.quantity)+" kg)";
   if(n===20&&/Preço unitário bruto/i.test(old))next="CLÁUSULA 3 – PREÇO E FATURAMENTO 3.1. Preço unitário bruto: "+(v.unit_price===null?"[PREÇO BRUTO PENDENTE]":amountWithWords(v.unit_price,v.currency))+" por kg.";
   if(n===21&&/Valor total estimado bruto/i.test(old))next="3.2. Preço NET: "+(v.net_price===null?"[PENDENTE DE CONFERÊNCIA]":amountWithWords(v.net_price,v.currency))+" por kg. 3.3. Valor total estimado bruto da operação: "+(v.quantity===null||v.unit_price===null?"[VALOR BRUTO PENDENTE]":amountWithWords(v.quantity*v.unit_price,v.currency))+".";
-  if(n===22&&/ICMS/i.test(old))next="3.4. Alíquota de ICMS, incidência e tratamento fiscal: [SUJEITOS À CONFERÊNCIA PELA CONTROLADORIA ANTES DA ASSINATURA].";
+  if(n===22&&/ICMS/i.test(old)){
+   const tax=v.tax_treatment||"[SUJEITOS À CONFERÊNCIA PELA CONTROLADORIA ANTES DA ASSINATURA]";
+   next="3.4. Alíquota de ICMS, incidência e tratamento fiscal: "+tax+(/[.!?]$/.test(tax)?"":".");
+  }
   if(n===23&&/CONDIÇÕES DE PAGAMENTO/i.test(old)){
    const suffix=/4\.3\.\s*([\s\S]+)$/.exec(old);
    if(!suffix)throw Error("Modelo sem cláusula de mora 4.3");
@@ -164,7 +168,7 @@ Deno.serve(async req=>{
   const checks=[];
   for(const [product,model_id] of models){
    try{
-    const v=check({model_id,operation:"sale",name:"EMPRESA TESTE "+product+" LTDA",tax_id:"00.000.000/0001-00",address:"Rua Exemplo, 123",product,quantity:200000,unit_price:7.58,net_price:999.99,currency:"BRL",issue_date:"2026-11-30",reference:"TEST-"+product+"-2026",delivery:"30 dias",payment:"14/21/28/35/42/49 · Boleto Bancário",location:"FOB"});
+    const v=check({model_id,operation:"sale",name:"EMPRESA TESTE "+product+" LTDA",tax_id:"00.000.000/0001-00",address:"Rua Exemplo, 123",product,quantity:200000,unit_price:7.58,net_price:999.99,currency:"BRL",issue_date:"2026-11-30",reference:"TEST-"+product+"-2026",delivery:"30 dias",payment:"14/21/28/35/42/49 · Boleto Bancário",location:"FOB",tax_treatment:"ICMS de 12% sobre a base prevista."});
     const res=await produce(v);
     const items=[...res.xml.matchAll(/<w:p(?:\s[^>]*)?>[\s\S]*?<\/w:p>/g)].map(x=>plain(x[0]));
     const separate=items.some(x=>x==="CLÁUSULA 3 – PREÇO E FATURAMENTO")&&items.some(x=>x.startsWith("3.1. Preço unitário bruto:"))&&items.some(x=>x.startsWith("3.2. Preço NET:"))&&items.some(x=>x.startsWith("3.3. Valor total estimado"))&&items.some(x=>x==="CLÁUSULA 4 – CONDIÇÕES DE PAGAMENTO")&&items.some(x=>x.startsWith("4.1. Condições de pagamento:"))&&items.some(x=>x.startsWith("4.2. Forma de pagamento:"))&&items.some(x=>x.startsWith("4.3. Em caso de atraso"));
@@ -172,6 +176,8 @@ Deno.serve(async req=>{
      &&items.some(x=>x==="4.2. Forma de pagamento: Boleto bancário.")
      &&items.some(x=>x.startsWith("6.1.1. A previsão de entrega/disponibilização desta operação é 30 dias."))
      &&items.includes("Patricia Pepato Camara")
+     &&items.includes("3.4. Alíquota de ICMS, incidência e tratamento fiscal: ICMS de 12% sobre a base prevista.")
+     &&!res.warnings.includes("Confirmar ICMS e condições tributárias")
      &&!items.some(x=>x.startsWith("COMPRADOR:")&&x.includes(", CPF "))
      &&!res.warnings.some(x=>x.startsWith("CPF"));
     checks.push({product,ok,changed:res.changed,size:res.bytes.length,review_only:true,warnings:res.warnings.length});
