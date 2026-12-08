@@ -1172,7 +1172,8 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    html=html.replace("function refresh(){const gross=", "function refresh(){queueMicrotask(updateContractNumber);const gross=");
    html=html.replace("'CPF: '+(cpf.value||'Pendente'),","...(cpf.value.trim()?['CPF: '+cpf.value]:[]),");
    html=html.replace("+'CPF não cadastrado.'","");
-   html=html.replace("'Local / modalidade: '+(location.value||'Pendente'),","'ICMS: '+(taxTreatment.value||'Pendente de conferência pela Controladoria'),'Previsão de entrega: '+(forecast.value||'Pendente'),'Local / modalidade: '+(location.value||'Pendente'),");
+   html=html.replace("'Local / modalidade: '+(location.value||'Pendente'),","'ICMS: '+(taxTreatment.value||'Pendente de conferência pela Controladoria'),'Previsão de entrega: '+(forecast.value||'Pendente'),'Modalidade de entrega: '+(location.value||'Pendente'),");
+   html=html.replace("inputControl('Local / modalidade de entrega','text')","inputControl('Modalidade de entrega','text')");
 
    const profileChoiceStart="branch.replaceChildren();if(!profileRows.length)";
    const profileChoiceEnd="references(true);fillProfile()}";
