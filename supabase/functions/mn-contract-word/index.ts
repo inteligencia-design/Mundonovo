@@ -66,7 +66,7 @@ function replaceModel(original,v,model){
  if(!kind)throw Error("Escolha um modelo específico F.COM.02 (PO, PKO, PKS ou PS) para gerar o contrato preenchido");
  if(kind!==v.product)throw Error("O modelo Word é para "+kind+", mas o produto informado é "+v.product+". Corrija antes de baixar");
  const warnings=[];
- for(const [key,label] of [["name","Razão social do comprador"],["tax_id","CNPJ/documento fiscal"],["address","Endereço"],["email","E-mail"],["state_registration","Inscrição estadual"],["representative","Representante legal"],["issue_date","Data de emissão"],["reference","Número do contrato"],["delivery","Prazo de entrega"],["payment","Pagamento"],["location","Modalidade/local de entrega"]])if(!v[key])warnings.push(label+" pendente");
+ for(const [key,label] of [["name","Razão social do comprador"],["tax_id","CNPJ/documento fiscal"],["address","Endereço"],["email","E-mail"],["state_registration","Inscrição estadual"],["representative","Representante legal"],["issue_date","Data de emissão"],["reference","Número do contrato"],["delivery","Prazo de entrega"],["payment","Pagamento"],["location","Modalidade de entrega"]])if(!v[key])warnings.push(label+" pendente");
  if(v.quantity===null)warnings.push("Quantidade pendente");
  if(v.unit_price===null)warnings.push("Preço bruto/kg pendente");
  if(v.net_price===null)warnings.push("Preço NET/kg pendente");
@@ -99,7 +99,7 @@ function replaceModel(original,v,model){
    replaced++;
    return separateClauseParagraph(block,parts[1].trim())+separateClauseParagraph(block,clause);
   }
-  if(n===28&&/^Modalidade:/i.test(old))next="Modalidade / local: "+pending(v.location)+".";
+  if(n===28&&/^Modalidade:/i.test(old))next="Modalidade de entrega: "+pending(v.location);
   if(n===46&&/Maringá\/PR,/i.test(old))next="Maringá/PR, "+(v.issue_date?printedDate(v.issue_date):"[DATA DE EMISSÃO PENDENTE]")+".";
   if(n===48&&old.length>3)next="Patricia Pepato Camara";
   if(n===50&&old.length>3)next=pending(v.name);
