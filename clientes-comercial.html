@@ -56,6 +56,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .demo-switch{margin-left:auto;padding:9px 13px;border:1px solid #a88448;border-radius:8px;background:#141413;color:var(--gold);font-weight:700;text-decoration:none}.demo-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 14px;border:1px solid #e7bf64;border-radius:8px;background:#292115;color:#f6e4b4;font-weight:700;flex-wrap:wrap}
 .metrics{grid-template-columns:repeat(6,minmax(0,1fr))}.proposal-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-block:1px solid #493c29;padding:6px 0;margin:5px 0}.proposal-pair span{min-width:0;overflow-wrap:anywhere}.margin-warn{color:#facc15}.proposal-card .amount{display:block;font-size:15px}@media(max-width:1200px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:690px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bar:has(#viewLabel[hidden]){justify-content:flex-end}
+.deal{position:relative}.deal-progress{position:absolute;top:9px;right:10px;color:#e7bf64;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.deal>strong{padding-right:47px;min-height:16px}
 </style>
 <body>
 <div class="shell">
@@ -122,7 +123,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <label>Responsável<input name="owner" maxlength="80" required></label>
       <label>Valor estimado em R$<input name="value" type="number" min="0" step=".01" required></label>
       <label>Previsão de fechamento<input name="forecast" type="date"></label>
-      <label>Etapa ou desfecho<select name="stage"></select></label>
+      <label>Etapa ou desfecho<select name="stage"></select></label><label>Percentual de execução (%)<input name="progress" type="number" min="0" max="100" step="1" required></label>
       <label>Resultado do último contato<select name="outcome"><option value="">Ainda sem registro</option><option>Continuação</option><option>Avanço confirmado</option></select></label>
       <label>Próxima ação<input name="next" maxlength="150"></label><label>Prazo<input name="due" type="date"></label>
       <label class="wide">Evidência comercial ou motivo do encerramento<textarea name="evidence" maxlength="650" placeholder="Ex. Compras confirmou a revisão da cotação na próxima terça-feira."></textarea></label>
@@ -134,6 +135,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </dialog>
 <script>
 const stages=['Primeira conversa','Diagnóstico SPIN','Solução validada','Proposta','Negociação'];
+const stageProgress={'Primeira conversa':20,'Diagnóstico SPIN':40,'Solução validada':60,'Proposta':80,'Negociação':100,'Ganha':100,'Perdida':0};
+function dealProgress(d){return d.progress!=null&&d.progress!==''&&Number.isFinite(Number(d.progress))?Math.min(100,Math.max(0,Number(d.progress))):(stageProgress[d.stage]??0)}
+function progressLabel(d){return '<span class="deal-progress">'+dealProgress(d)+'%</span>'}
 const closed=['Ganha','Perdida'];
 const allStages=[...stages,...closed];
 const $=selector=>document.querySelector(selector);
@@ -209,6 +213,7 @@ async function loadPortfolio(){
 let tab='board',editing=null;
 const stageOptions=allStages.map(stage=>'<option>'+stage+'</option>').join('');
 $('#dealForm').elements.stage.innerHTML=stageOptions;
+$('#dealForm').elements.stage.addEventListener('change',()=>{const f=$('#dealForm').elements;f.progress.value=stageProgress[f.stage.value]??0;});
 const openDeals=()=>deals.filter(d=>stages.includes(d.stage));
 const total=list=>list.reduce((sum,d)=>sum+Number(d.value),0);
 function currentQuote(d){return quoteRows.filter(q=>q.opportunity_id===d.id&&(!demoMode||q.published)).sort((a,b)=>String(b.updated_at||b.created_at).localeCompare(String(a.updated_at||a.created_at)))[0]}
@@ -228,7 +233,7 @@ function renderMetrics(){
 }
 function filtered(){const q=key($('#search').value);return deals.filter(d=>key([d.company,d.product,d.owner,d.contact].join(' ')).includes(q))}
 function nextLabel(d){return d.next?text(d.next)+' · '+dateLabel(d.due):'Sem próxima ação'}
-function card(d){const q=d.stage==='Proposta'?currentQuote(d):null;if(q){const m=proposalMargin(q),s=q.snapshot;return '<button type="button" class="deal proposal-card" data-id="'+text(d.id)+'"><strong>'+text(d.company)+'</strong><small>Proposta '+text(q.id.slice(-8))+' · V'+text(q.version||1)+' · '+dateLabel(String(q.created_at).slice(0,10))+'</small><small>Fornecedor: '+text(q.supplier||'—')+'</small><small>'+text(quoteProducts[s.inputs.product]||s.inputs.product)+' · '+text(s.inputs.qty)+' kg</small><div class="proposal-pair"><span><small>NET/kg</small>'+text(s.results['NET / kg'])+'</span><span><small>Margem</small><b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+text(s.results.Margem)+'</b></span></div><small>Valor total</small><span class="amount">'+text(s.results['Faturamento total'])+'</span><small>'+text(d.owner)+' · '+(q.sent_on?'Enviada':'Aguardando envio')+'</small></button>'}return '<button type="button" class="deal" data-id="'+text(d.id)+'"><strong>'+text(d.company)+'</strong><small>'+text(d.product)+'</small><span class="amount">'+money.format(d.value)+'</span><small class="next '+(d.due&&d.due<day()?'down':'')+'">'+nextLabel(d)+'</small></button>'}
+function card(d){const q=d.stage==='Proposta'?currentQuote(d):null;if(q){const m=proposalMargin(q),s=q.snapshot;return '<button type="button" class="deal proposal-card" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>Proposta '+text(q.id.slice(-8))+' · V'+text(q.version||1)+' · '+dateLabel(String(q.created_at).slice(0,10))+'</small><small>Fornecedor: '+text(q.supplier||'—')+'</small><small>'+text(quoteProducts[s.inputs.product]||s.inputs.product)+' · '+text(s.inputs.qty)+' kg</small><div class="proposal-pair"><span><small>NET/kg</small>'+text(s.results['NET / kg'])+'</span><span><small>Margem</small><b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+text(s.results.Margem)+'</b></span></div><small>Valor total</small><span class="amount">'+text(s.results['Faturamento total'])+'</span><small>'+text(d.owner)+' · '+(q.sent_on?'Enviada':'Aguardando envio')+'</small></button>'}return '<button type="button" class="deal" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>'+text(d.product)+'</small><span class="amount">'+money.format(d.value)+'</span><small class="next '+(d.due&&d.due<day()?'down':'')+'">'+nextLabel(d)+'</small></button>'}
 function table(headers,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">Nenhum registro nesta visão.</p>'}
 function dealLink(d,label=d.product){return '<button type="button" class="plain" data-id="'+text(d.id)+'">'+text(label)+'</button>'}
 function renderClients(){
@@ -310,7 +315,7 @@ function showEditor(d){
  $('#editorTitle').textContent=d?'Editar oportunidade':'Nova oportunidade';
  form.elements.company_id.innerHTML='<option value="">Selecione uma empresa</option>'+companies.map(c=>'<option value="'+text(c.id)+'">'+text(c.name)+'</option>').join('');
  for(const field of form.elements)if(field.name&&d&&field.name in d)field.value=d[field.name];
- $('#editor').showModal();
+ form.elements.progress.value=d?dealProgress(d):stageProgress[form.elements.stage.value]??0;form.elements.progress.disabled=!demoMode;$('#editor').showModal();
 }
 $('#create').onclick=()=>showEditor();
 const editor=$('#editor');
@@ -338,7 +343,7 @@ form.addEventListener('submit',async event=>{
  entry.id=editing?.id??crypto.randomUUID();
  entry.version=editing?.version??null;
  entry.company_id=Number(entry.company_id);
- entry.value=Number(entry.value);
+ entry.value=Number(entry.value);if(demoMode){entry.progress=Number(entry.progress);if(!Number.isInteger(entry.progress)||entry.progress<0||entry.progress>100){$('#validation').textContent='Informe um percentual inteiro entre 0 e 100.';return;}}
  submit.disabled=true;
  $('#validation').textContent='';
  try{
@@ -512,7 +517,7 @@ quoteForm.addEventListener('submit',async event=>{
   const {quote:saved}=await request('quotes-save',quote);
   const index=quoteRows.findIndex(q=>q.id===saved.id);
   if(index===-1)quoteRows.unshift(saved);else quoteRows[index]=saved;
-  if(demoMode&&saved.published){const d=deals.find(d=>d.id===saved.opportunity_id);if(d){d.value=proposalValue(saved);if(asProposal&&d.stage!=='Proposta'){d.stage='Proposta';d.history.push({stage:'Proposta',date:day(),label:'Proposta criada pela calculadora de demonstração'});}saved.updated_at=new Date().toISOString();}}
+  if(demoMode&&saved.published){const d=deals.find(d=>d.id===saved.opportunity_id);if(d){d.value=proposalValue(saved);if(asProposal&&d.stage!=='Proposta'){d.stage='Proposta';d.progress=80;d.history.push({stage:'Proposta',date:day(),label:'Proposta criada pela calculadora de demonstração'});}saved.updated_at=new Date().toISOString();}}
   renderQuotes();showQuote(saved.snapshot,saved);render();
   $('#quoteStatus').textContent=asProposal?'Proposta publicada no funil de demonstração.':demoMode?'Cálculo salvo nesta sessão.':saved.sent_on?'Envio da proposta registrado.':'Cálculo salvo no CRM.';
  }catch(error){$('#quoteStatus').textContent=error.message}
@@ -520,7 +525,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-clean-20261208':'clientes-comercial.html?v=pipeline-clean-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-progress-20261208':'clientes-comercial.html?v=pipeline-progress-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes();}else void loadPortfolio();
 }else redirectLogin();
 </script>
