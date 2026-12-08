@@ -1217,6 +1217,39 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    if(matches.length===1){partner.value=String(matches[0].index);fill();return}
    partner.value='';
    clearTerms();`);
+
+   const profileFillStart=html.indexOf(' function fillProfile(){');
+   const profileFillEnd=html.indexOf(' function fill(){',profileFillStart);
+   if(profileFillStart<0||profileFillEnd<0)throw Error('Preenchimento cadastral incompatível');
+   const profileFill=` function fillProfile(){
+   const selected=profileRows.find(row=>String(row.id)===branch.value);
+   const registered=activePartner;
+   const digits=value=>String(value||'').replace(/\\D/g,'');
+   const cnpj=digits(selected?.buyer_profile.tax_id||registered?.tax_id);
+   const sameRegistration=cnpj&&digits(registered?.tax_id)===cnpj;
+   const documents=cnpj?history.filter(row=>digits(row.buyer_profile?.tax_id)===cnpj)
+     .sort((a,b)=>String(b.buyer_profile.source_date||'').localeCompare(String(a.buyer_profile.source_date||''))):[];
+   const valueFromHistory=field=>documents.map(row=>String(row.buyer_profile[field]||'').trim()).find(Boolean)||'';
+   name.value=valueFromHistory('legal_name')||registered?.legal_name||'';
+   tax.value=selected?.buyer_profile.tax_id||registered?.tax_id||'';
+   email.value=(sameRegistration?registered.email:'')||valueFromHistory('email')||'';
+   address.value=valueFromHistory('address')||(sameRegistration?registered.address:'')||'';
+   ie.value=valueFromHistory('state_registration');
+   const lastRep=representativeHistory(selected?.buyer_profile,selected,registered);
+   rep.value=valueFromHistory('representative')||lastRep.name;
+   cpf.value='';
+   const missing=[['Inscrição estadual',ie],['Endereço',address],['Representante legal',rep]].filter(([,field])=>!field.value).map(([label])=>label);
+   if(!selected&&branch.options.length>1){
+     profileInfo.textContent='Selecione a unidade / CNPJ para preencher os dados cadastrais.';
+   }else if(cnpj){
+     profileInfo.textContent=missing.length?'Complete os dados que faltam para este CNPJ: '+missing.join(', ')+'.':'Dados preenchidos para este CNPJ. Confira os dados e os poderes de assinatura.';
+   }else{
+     profileInfo.textContent='Preencha os dados cadastrais do parceiro.';
+   }
+   output.value='';
+ }
+`;
+   html=html.slice(0,profileFillStart)+profileFill+html.slice(profileFillEnd);
    html=html.replace("branch.onchange=()=>{fillProfile();};","branch.onchange=()=>{fillProfile();updateContractNumber();};");
    html=html.replace(buttonAnchor,buttonSource+buttonAnchor);
  }
