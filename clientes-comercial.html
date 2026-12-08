@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clientes | Plano Comercial · Mundo Novo Trade</title>
+<style>
+:root{color-scheme:dark;--gold:#e7bf64;--line:#514126;--muted:#b9b4aa;--ink:#f6f2e8;--up:#8cdfac;--down:#ff9d98;--panel:#141413}
+*{box-sizing:border-box}body{margin:0;background:#080909;color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}button,input,select,textarea{font:inherit}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;background:#171715;color:inherit;padding:9px 12px}button{cursor:pointer}button:hover,button:focus-visible,a:focus-visible{border-color:var(--gold);box-shadow:0 0 17px #e7bf6440}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button.primary{background:var(--gold);color:#1b1306;font-weight:750;border-color:var(--gold)}button[aria-pressed=true]{color:var(--gold);background:#292115;border-color:#957940}a{color:var(--gold)}[hidden]{display:none!important}
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}.rail{padding:25px 18px;background:#10100f;border-right:1px solid #342a1b;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:64px;height:46px;object-fit:contain;background:#f2f2ef;border-radius:6px}.brand strong{line-height:1.2}.rail nav{display:grid;gap:7px}.rail nav button{text-align:left;background:transparent;border-color:transparent}.rail nav button[aria-pressed=true]{background:#2b2216;border-color:#634d2b}.rail nav span{display:inline-block;width:24px;color:var(--gold);font-size:16px}.rail small{margin-top:auto;color:var(--muted)}
+main{min-width:0;padding:25px clamp(16px,3.25vw,54px) 28px;max-width:1750px;width:100%;margin:0 auto}.hero{min-height:211px;display:flex;align-items:end;justify-content:space-between;gap:16px;padding:26px clamp(17px,3vw,35px);border:1px solid #6a542e;border-radius:15px;background:linear-gradient(90deg,#0d0c0bf5 0%,#0d0c0bd9 34%,#0a0a0b20 100%),url("./assets/card11-earth.webp") center 51%/cover no-repeat;box-shadow:0 12px 40px #0008}.crumb{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(34px,4vw,58px);line-height:1.04;margin:7px 0 9px;letter-spacing:-.05em}.hero p{margin:0;color:#ddd7ca}.hero button{white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0 22px}.metric,.box,.lane{background:var(--panel);border:1px solid #3c3223;border-radius:11px}.metric{padding:13px 15px;min-width:0}.metric span,.muted,small{color:var(--muted)}.metric b{display:block;font-size:clamp(17px,2.35vw,29px);letter-spacing:-.035em;margin:4px 0;overflow-wrap:anywhere}.metric small{display:block}.up{color:var(--up)!important}.down{color:var(--down)!important}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}.bar h2,.box h2{font-size:22px;margin:0;letter-spacing:-.035em}.tools{display:flex;gap:7px;flex-wrap:wrap;width:max-content;max-width:100%}.tools input{width:220px;max-width:100%}.board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:9px;overflow-x:auto;padding-bottom:9px}.lane{padding:9px;min-height:200px}.lane h3{font-size:13px;margin:0 0 9px;display:flex;justify-content:space-between;gap:4px}.lane h3 span{color:var(--gold);font-variant-numeric:tabular-nums}.deal{display:block;text-align:left;width:100%;padding:10px;background:#211e18;border-color:#493c29;margin:0 0 7px}.deal strong,.deal small{display:block;overflow-wrap:anywhere}.deal small{margin:3px 0}.deal .amount{color:var(--gold);font-weight:650}.deal .next{padding-top:5px;margin-top:5px;border-top:1px solid #493c29}.empty{color:var(--muted);font-size:12px;margin:8px 3px}.box{padding:18px;margin-bottom:13px}.box h2{margin-bottom:10px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:11px;border-bottom:1px solid #3c3223}th{color:var(--gold);font-size:12px;white-space:nowrap}.plain{padding:0;border:0;background:none;color:var(--gold);text-align:left}.legend{color:var(--muted);font-size:12px}
+dialog{width:min(640px,calc(100% - 24px));max-height:90vh;margin:auto;padding:22px;background:#141413;border:1px solid #8a6a37;color:var(--ink);border-radius:14px;box-shadow:0 0 44px #000c}dialog::backdrop{background:#000b}.dialog-head{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:14px}.dialog-head h2{margin:0;font-size:23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .wide{grid-column:1/-1}label{display:grid;gap:5px;color:var(--muted);min-width:0}label input,label select,label textarea{width:100%}textarea{resize:vertical;min-height:62px}.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}.result{white-space:pre-line}.timeline{padding-left:19px}.timeline li{margin:5px 0}.d-flex{display:flex;gap:8px;flex-wrap:wrap}.spin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.spin-grid p{margin:0;padding:10px;border:1px solid #493c29;border-radius:8px}.spin-grid b{display:block;color:var(--gold);margin-bottom:4px}.progress{height:6px;background:#352b1a;border-radius:8px;overflow:hidden;margin-top:4px}.progress span{display:block;height:100%;background:var(--gold)}
+@media(max-width:1000px){.shell{grid-template-columns:178px minmax(0,1fr)}.rail{padding-inline:12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:690px){.shell{display:block}.rail{padding:12px 14px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.rail nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.rail nav button{white-space:nowrap}.tools input{width:100%}.rail small{display:none}main{padding-top:12px}.hero{align-items:start;flex-direction:column;justify-content:end;min-height:187px}.form-grid,.spin-grid{grid-template-columns:1fr}}
+</style>
+<body>
+<div class="shell">
+<aside class="rail">
+  <div class="brand"><img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade"><strong>Plano<br>Comercial</strong></div>
+  <nav aria-label="Ferramentas do Plano Comercial">
+    <button type="button" data-view="clientes" aria-pressed="true"><span aria-hidden="true">◎</span>Clientes</button>
+    <button type="button" data-view="agenda" aria-pressed="false"><span aria-hidden="true">▤</span>Próximas ações</button>
+    <button type="button" data-view="evolucao" aria-pressed="false"><span aria-hidden="true">↗</span>Evolução</button>
+    <button type="button" data-view="calculadora" aria-pressed="false"><span aria-hidden="true">▦</span>Calculadora</button>
+  </nav>
+  <a href="portal-v7.html?page=home">← Central de Inteligência</a>
+</aside>
+<main>
+  <header class="hero"><div><div class="crumb">Plano Comercial</div><h1 id="heading">Clientes</h1><p id="subtitle">Da primeira conversa ao fechamento.</p></div><button id="create" class="primary" type="button" hidden>+ Nova oportunidade</button></header>
+  <section class="metrics" id="metrics" aria-label="Indicadores da carteira"></section>
+  <section id="clientes">
+    <div class="bar"><h2 id="viewLabel">Pipeline comercial</h2><div class="tools">
+      <input id="search" type="search" placeholder="Buscar na carteira" aria-label="Buscar na carteira">
+      <button type="button" data-tab="board" aria-pressed="true">Funil</button><button type="button" data-tab="accounts" aria-pressed="false">Carteira</button><button type="button" data-tab="closed" aria-pressed="false">Encerradas</button>
+    </div></div>
+    <div id="clientContent"></div>
+  </section>
+  <section id="agenda" hidden class="box"><h2>Próximas ações</h2><div id="agendaContent"></div></section>
+  <section id="evolucao" hidden class="box"><h2>Conversão entre etapas</h2><div id="evolutionContent"></div></section>
+  <section id="calculadora" hidden class="box"><h2>Simulação de receita</h2><form id="calc" class="form-grid">
+    <label>Volume em toneladas<input name="volume" type="number" min="0" step="any" required></label>
+    <label>Preço por tonelada em R$<input name="price" type="number" min="0" step="any" required></label>
+    <div class="wide"><button class="primary" type="submit">Calcular</button></div><output class="wide" id="calcResult" aria-live="polite"></output>
+  </form></section>
+  <p class="legend" id="connection" role="status">Carregando carteira comercial…</p>
+</main>
+</div>
+<dialog id="detail"><div class="dialog-head"><div><div class="crumb" id="detailStage"></div><h2 id="detailTitle"></h2></div><button type="button" data-dismiss aria-label="Fechar detalhes">×</button></div><div id="detailContent"></div></dialog>
+<dialog id="editor"><div class="dialog-head"><h2 id="editorTitle">Nova oportunidade</h2><button type="button" data-dismiss aria-label="Fechar formulário">×</button></div>
+  <form id="dealForm">
+    <div class="form-grid">
+      <label>Empresa<select name="company_id" required></select></label>
+      <label>Oportunidade<input name="product" maxlength="100" placeholder="Ex. Óleo de soja · contrato trimestral" required></label>
+      <label>Contato principal<input name="contact" maxlength="100"></label>
+      <label>Responsável<input name="owner" maxlength="80" required></label>
+      <label>Valor estimado em R$<input name="value" type="number" min="0" step=".01" required></label>
+      <label>Previsão de fechamento<input name="forecast" type="date"></label>
+      <label>Etapa ou desfecho<select name="stage"></select></label>
+      <label>Resultado do último contato<select name="outcome"><option value="">Ainda sem registro</option><option>Continuação</option><option>Avanço confirmado</option></select></label>
+      <label>Próxima ação<input name="next" maxlength="150"></label><label>Prazo<input name="due" type="date"></label>
+      <label class="wide">Evidência comercial ou motivo do encerramento<textarea name="evidence" maxlength="650" placeholder="Ex. Compras confirmou a revisão da cotação na próxima terça-feira."></textarea></label>
+      <label>S · Situação<textarea name="s" maxlength="650"></textarea></label><label>P · Problema<textarea name="p" maxlength="650"></textarea></label>
+      <label>I · Implicação<textarea name="i" maxlength="650"></textarea></label><label>N · Necessidade de solução<textarea name="n" maxlength="650"></textarea></label>
+    </div>
+    <p id="validation" class="down" role="alert"></p><div class="form-actions"><button type="button" data-dismiss>Cancelar</button><button class="primary" type="submit">Salvar oportunidade</button></div>
+  </form>
+</dialog>
+<script>
+const stages=['Primeira conversa','Diagnóstico SPIN','Solução validada','Proposta','Negociação'];
+const closed=['Ganha','Perdida'];
+const allStages=[...stages,...closed];
+const $=selector=>document.querySelector(selector);
+const money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const exactMoney=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const text=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const key=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+function day(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const dateLabel=value=>value?value.split('-').reverse().join('/'):'—';
+const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-crm-clientes';
+const sessionKey='mundonovo.v7.homologacao.session';
+const canLoad=()=>Boolean(localStorage.getItem(sessionKey));
+let companies=[],deals=[],canWrite=false,loaded=false;
+function redirectLogin(){
+ location.replace('index.html?next=portal-v7.html&page=pipeline');
+}
+async function request(action,deal){
+ const token=localStorage.getItem(sessionKey);
+ if(!token){redirectLogin();throw Error('Entre novamente no portal.')}
+ const response=await fetch(endpoint,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(25000),
+  headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,deal})});
+ if(response.status===401){
+  if(localStorage.getItem(sessionKey)===token)localStorage.removeItem(sessionKey);
+  redirectLogin();throw Error('Entre novamente no portal.');
+ }
+ if(response.status===403)throw Error('Sua conta não tem autorização para esta operação no Plano Comercial.');
+ if(response.status===409)throw Error('Este registro já foi alterado. Feche o formulário e atualize o CRM antes de editar novamente.');
+ const payload=await response.json().catch(()=>null);
+ if(!response.ok||!payload)throw Error(payload?.error||'Não foi possível acessar o CRM. Tente novamente.');
+ return payload;
+}
+const withCompany=d=>({...d,company:companies.find(c=>c.id===d.company_id)?.name||'Empresa da carteira'});
+async function loadPortfolio(){
+ const state=$('#connection');
+ try{
+  const result=await request('list');
+  companies=result.companies;deals=result.deals.map(withCompany);canWrite=result.canWrite;loaded=true;
+  $('#create').hidden=!canWrite;
+  state.textContent=canWrite?'Carteira compartilhada · alterações salvas no CRM.':'Carteira compartilhada · acesso de consulta.';
+  render();
+ }catch(error){
+  state.textContent=error.message+' ';
+  const retry=document.createElement('button');retry.type='button';retry.textContent='Tentar novamente';
+  retry.onclick=()=>{state.textContent='Carregando carteira comercial…';void loadPortfolio()};
+  state.append(retry);
+ }
+}
+let tab='board',editing=null;
+const stageOptions=allStages.map(stage=>'<option>'+stage+'</option>').join('');
+$('#dealForm').elements.stage.innerHTML=stageOptions;
+const openDeals=()=>deals.filter(d=>stages.includes(d.stage));
+const total=list=>list.reduce((sum,d)=>sum+Number(d.value),0);
+function renderMetrics(){
+ const open=openDeals(),won=deals.filter(d=>d.stage==='Ganha'),lost=deals.filter(d=>d.stage==='Perdida');
+ const late=open.filter(d=>d.due&&d.due<day()).length;
+ const ratio=won.length+lost.length?Math.round(100*won.length/(won.length+lost.length))+'%':'—';
+ const metrics=[['Oportunidades abertas',open.length, companies.length+' empresas na carteira',''],['Pipeline aberto',money.format(total(open)),'Soma dos valores estimados',''],['Taxa de ganho',ratio,won.length+' ganha(s) · '+lost.length+' perdida(s)',won.length?'up':''],['Ações vencidas',late,late?'Aguardam retorno':'Carteira em dia',late?'down':'up']];
+ $('#metrics').innerHTML=metrics.map(([label,value,caption,style])=>'<div class="metric"><span>'+label+'</span><b class="'+style+'">'+value+'</b><small>'+caption+'</small></div>').join('');
+}
+function filtered(){const q=key($('#search').value);return deals.filter(d=>key([d.company,d.product,d.owner,d.contact].join(' ')).includes(q))}
+function nextLabel(d){return d.next?text(d.next)+' · '+dateLabel(d.due):'Sem próxima ação'}
+function card(d){return '<button type="button" class="deal" data-id="'+text(d.id)+'"><strong>'+text(d.company)+'</strong><small>'+text(d.product)+'</small><span class="amount">'+money.format(d.value)+'</span><small class="next '+(d.due&&d.due<day()?'down':'')+'">'+nextLabel(d)+'</small></button>'}
+function table(headers,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">Nenhum registro nesta visão.</p>'}
+function dealLink(d,label=d.product){return '<button type="button" class="plain" data-id="'+text(d.id)+'">'+text(label)+'</button>'}
+function renderClients(){
+ const list=filtered(),host=$('#clientContent');if(!loaded)return;
+ $('#viewLabel').textContent={board:'Pipeline comercial',accounts:'Carteira de empresas',closed:'Oportunidades encerradas'}[tab];
+ if(tab==='board'){
+  host.innerHTML='<div class="board" tabindex="0" aria-label="Etapas do funil">'+stages.map(stage=>{
+   const items=list.filter(d=>d.stage===stage);
+   return '<section class="lane"><h3>'+stage+' <span>'+items.length+'</span></h3>'+(items.map(card).join('')||'<p class="empty">Sem oportunidades</p>')+'</section>';
+  }).join('')+'</div>';return;
+ }
+ if(tab==='closed'){
+  host.innerHTML='<div class="box">'+table(['Empresa','Oportunidade','Desfecho','Valor','Motivo ou evidência'],list.filter(d=>closed.includes(d.stage)).map(d=>[text(d.company),dealLink(d),'<b class="'+(d.stage==='Ganha'?'up':'down')+'">'+d.stage+'</b>',money.format(d.value),text(d.evidence)]))+'</div>';return;
+ }
+ const query=key($('#search').value);
+ const groups=new Map();
+ for(const d of list){if(!groups.has(d.company_id))groups.set(d.company_id,[]);groups.get(d.company_id).push(d)}
+ const rows=companies.filter(c=>key(c.name).includes(query)||groups.has(c.id)).map(c=>{
+  const group=groups.get(c.id)||[];
+  return [text(c.name),group.map(d=>dealLink(d)).join('<br>')||'Sem oportunidades',text([...new Set(group.map(d=>d.owner))].join(', '))||'—',money.format(total(group.filter(d=>stages.includes(d.stage))))];
+ });
+ host.innerHTML='<div class="box">'+table(['Empresa','Oportunidades','Responsáveis','Em aberto'],rows)+'</div>';
+
+}
+function render(){
+ renderMetrics();renderClients();
+ $('#agendaContent').innerHTML=table(['Prazo','Empresa','Oportunidade','Próxima ação','Responsável'],openDeals().filter(d=>d.next&&d.due).sort((a,b)=>a.due.localeCompare(b.due)).map(d=>['<span class="'+(d.due<day()?'down':'')+'">'+dateLabel(d.due)+(d.due<day()?' · vencida':'')+'</span>',text(d.company),dealLink(d),text(d.next),text(d.owner)]));
+ $('#evolutionContent').innerHTML='<p class="muted">Histórico registrado no CRM. Cada oportunidade conta uma vez por par de etapas, na ordem em que avançou.</p>'+table(['Transição','Base','Avançaram','Conversão'],stages.map((stage,j)=>{
+  const target=stages[j+1]||'Ganha';
+  const base=deals.filter(d=>d.history.some(h=>h.stage===stage));
+  const count=base.filter(d=>d.history.slice(d.history.findIndex(h=>h.stage===stage)+1).some(h=>h.stage===target)).length;
+  const ratio=base.length?Math.round(count*100/base.length):0;
+  return [stage+' → '+target,base.length,count,base.length?ratio+'%<div class="progress" aria-hidden="true"><span style="width:'+ratio+'%"></span></div>':'—'];
+ }));
+}
+const viewCopy={clientes:['Clientes','Da primeira conversa ao fechamento.'],agenda:['Próximas ações','Compromissos comerciais por ordem de prazo.'],evolucao:['Evolução','Acompanhe os avanços registrados ao longo do funil.'],calculadora:['Calculadora','Estime a receita de uma operação por volume e preço.']};
+document.querySelector('nav').addEventListener('click',event=>{
+ const btn=event.target.closest('[data-view]');if(!btn)return;
+ const view=btn.dataset.view;
+ for(const el of document.querySelectorAll('[data-view]'))el.setAttribute('aria-pressed',String(el===btn));
+ for(const [id] of Object.entries(viewCopy))$('#'+id).hidden=id!==view;
+ [$('#heading').textContent,$('#subtitle').textContent]=viewCopy[view];
+});
+document.querySelector('.tools').addEventListener('click',event=>{
+ const btn=event.target.closest('[data-tab]');if(!btn)return;
+ tab=btn.dataset.tab;for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el===btn));renderClients();
+});
+$('#search').addEventListener('input',renderClients);
+function showDetail(d){
+ $('#detailTitle').textContent=d.company;$('#detailStage').textContent=d.stage;
+ const labels={s:'Situação · Como vocês programam as compras hoje?',p:'Problema · Onde ocorrem atrasos ou rupturas?',i:'Implicação · O que acontece com a produção se a entrega atrasar?',n:'Necessidade de solução · O que mudaria com uma janela de entrega previsível?'};
+ $('#detailContent').innerHTML='<p><strong>'+text(d.product)+'</strong> · '+money.format(d.value)+'</p><p class="muted">Responsável: '+text(d.owner)+' · Contato: '+text(d.contact||'A definir')+' · Previsão: '+dateLabel(d.forecast)+'</p><p><b>Próxima ação</b> '+nextLabel(d)+'</p><p class="result"><b>Registro comercial</b> '+text(d.outcome||'')+(d.outcome&&d.evidence?' · ':'')+text(d.evidence||'')+'</p><h3>Diagnóstico SPIN</h3><div class="spin-grid">'+Object.entries(labels).map(([k,label])=>'<p class="result"><b>'+label+'</b>'+text(d[k]||'A investigar')+'</p>').join('')+'</div><h3>Histórico</h3><ul class="timeline">'+[...d.history].reverse().map(h=>'<li>'+dateLabel(h.date)+' · '+text(h.label)+'</li>').join('')+'</ul>'+(canWrite?'<button type="button" class="primary" id="editDeal">Editar oportunidade</button>':'');
+ if(canWrite)$('#editDeal').onclick=()=>{$('#detail').close();showEditor(d)};
+ $('#detail').showModal();
+}
+for(const id of ['clientContent','agendaContent'])$('#'+id).addEventListener('click',event=>{
+ const button=event.target.closest('[data-id]');if(button)showDetail(deals.find(d=>d.id===button.dataset.id));
+});
+const form=$('#dealForm');
+function showEditor(d){
+ editing=d??null;form.reset();$('#validation').textContent='';
+ $('#editorTitle').textContent=d?'Editar oportunidade':'Nova oportunidade';
+ form.elements.company_id.innerHTML='<option value="">Selecione uma empresa</option>'+companies.map(c=>'<option value="'+text(c.id)+'">'+text(c.name)+'</option>').join('');
+ for(const field of form.elements)if(field.name&&d&&field.name in d)field.value=d[field.name];
+ $('#editor').showModal();
+}
+$('#create').onclick=()=>showEditor();
+const editor=$('#editor');
+const saving=()=>editor.querySelector('[type="submit"]').disabled;
+editor.addEventListener('cancel',event=>{if(saving())event.preventDefault()});
+for(const button of document.querySelectorAll('[data-dismiss]'))button.onclick=()=>{
+ const dialog=button.closest('dialog');
+ if(dialog!==editor||!saving())dialog.close();
+};
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const entry=Object.fromEntries([...new FormData(form)].map(([name,value])=>[name,value.trim()]));
+ if(!entry.company_id||!entry.product||!entry.owner){$('#validation').textContent='Preencha empresa, oportunidade e responsável.';return}
+ const isClosed=closed.includes(entry.stage);
+ const moved=entry.stage!==editing?.stage;
+ const advanced=moved&&stages.indexOf(entry.stage)>Math.max(stages.indexOf(editing?.stage),0);
+ let error='';
+ if(isClosed&&!entry.evidence)error='Registre a evidência de ganho ou o motivo da perda.';
+ else if(!isClosed&&Boolean(entry.next)!==Boolean(entry.due))error='Informe a próxima ação e seu prazo juntos.';
+ else if(!isClosed&&(advanced||entry.outcome==='Avanço confirmado')&&(!entry.evidence||!entry.next||!entry.due||entry.outcome!=='Avanço confirmado'))error='Para confirmar o avanço, informe o compromisso do cliente, a próxima ação e seu prazo.';
+ else if(moved&&['Proposta','Negociação'].includes(entry.stage)&&!entry.n)error='Registre a necessidade validada pelo cliente no campo N.';
+ if(error){$('#validation').textContent=error;return}
+ const submit=form.querySelector('[type="submit"]');
+ if(submit.disabled)return;
+ entry.id=editing?.id??crypto.randomUUID();
+ entry.version=editing?.version??null;
+ entry.company_id=Number(entry.company_id);
+ entry.value=Number(entry.value);
+ submit.disabled=true;
+ $('#validation').textContent='';
+ try{
+  const {deal}=await request('save',entry);
+  const saved=withCompany(deal);
+  deals=editing?deals.map(d=>d.id===saved.id?saved:d):[...deals,saved];
+  $('#editor').close();render();
+ }catch(error){$('#validation').textContent=error.message}
+ finally{submit.disabled=false}
+
+});
+$('#calc').addEventListener('submit',event=>{
+ event.preventDefault();
+ const fields=event.currentTarget.elements;
+ $('#calcResult').textContent='Receita estimada: '+exactMoney.format(Number(fields.volume.value)*Number(fields.price.value));
+});
+if(canLoad())void loadPortfolio();else redirectLogin();
+</script>
+</body>
+</html>
