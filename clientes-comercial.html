@@ -55,6 +55,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(prefers-reduced-motion:no-preference){:is(.metric,.lane,.deal){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}}
 .demo-switch{margin-left:auto;padding:9px 13px;border:1px solid #a88448;border-radius:8px;background:#141413;color:var(--gold);font-weight:700;text-decoration:none}.demo-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 14px;border:1px solid #e7bf64;border-radius:8px;background:#292115;color:#f6e4b4;font-weight:700;flex-wrap:wrap}
 .metrics{grid-template-columns:repeat(6,minmax(0,1fr))}.proposal-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-block:1px solid #493c29;padding:6px 0;margin:5px 0}.proposal-pair span{min-width:0;overflow-wrap:anywhere}.margin-warn{color:#facc15}.proposal-card .amount{display:block;font-size:15px}@media(max-width:1200px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:690px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar:has(#viewLabel[hidden]){justify-content:flex-end}
 </style>
 <body>
 <div class="shell">
@@ -77,7 +78,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </header>
   <section class="metrics" id="metrics" aria-label="Indicadores da carteira"></section>
   <section id="clientes">
-    <div class="bar"><h2 id="viewLabel">Pipeline comercial</h2><div class="tools">
+    <div class="bar"><h2 id="viewLabel" hidden>Pipeline comercial</h2><div class="tools">
       <button id="create" class="primary" type="button" hidden>+ Nova oportunidade</button>
       <input id="search" type="search" placeholder="Buscar na carteira" aria-label="Buscar na carteira">
       <button type="button" data-tab="board" aria-pressed="true">Funil</button><button type="button" data-tab="accounts" aria-pressed="false">Carteira</button><button type="button" data-tab="closed" aria-pressed="false">Encerradas</button>
@@ -232,7 +233,7 @@ function table(headers,rows){return rows.length?'<div class="table-wrap"><table>
 function dealLink(d,label=d.product){return '<button type="button" class="plain" data-id="'+text(d.id)+'">'+text(label)+'</button>'}
 function renderClients(){
  const list=filtered(),host=$('#clientContent');if(!loaded)return;
- $('#viewLabel').textContent={board:'Pipeline comercial',accounts:'Carteira de empresas',closed:'Oportunidades encerradas'}[tab];
+ $('#viewLabel').hidden=tab==='board'; $('#viewLabel').textContent={board:'',accounts:'Carteira de empresas',closed:'Oportunidades encerradas'}[tab];
  if(tab==='board'){
   host.innerHTML='<div class="board" tabindex="0" aria-label="Etapas do funil">'+stages.map(stage=>{
    const items=list.filter(d=>d.stage===stage);
@@ -519,7 +520,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=proposal-demo-20261208':'clientes-comercial.html?v=proposal-demo-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-clean-20261208':'clientes-comercial.html?v=pipeline-clean-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes();}else void loadPortfolio();
 }else redirectLogin();
 </script>
