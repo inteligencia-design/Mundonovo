@@ -1567,7 +1567,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   pipelineCredit.href='https://pixabay.com/photos/entrepreneur-startup-start-up-man-593362/';
   pipelineCredit.target='_blank';pipelineCredit.rel='noopener noreferrer';
   pipelineCredit.textContent='StartupStockPhotos / Pixabay';
-  creditTarget.append(doc.createTextNode(' · Pipeline Comercial: '),pipelineCredit);
+  creditTarget.append(doc.createTextNode(' · Plano Comercial: '),pipelineCredit);
  if(!creditTarget.querySelector('[data-mn-expenses-credit]')){
   const credit=doc.createElement('span');credit.setAttribute('data-mn-expenses-credit','');credit.append(doc.createTextNode(' · Despesas ADM: '));
   const creditLink=doc.createElement('a');creditLink.href='https://pixabay.com/photos/new-year-calculator-calculation-1680905/';creditLink.target='_blank';creditLink.rel='noopener noreferrer';creditLink.textContent='stevepb / Pixabay';
@@ -1577,7 +1577,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   for(const card of doc.querySelectorAll('a.portal-card[href]')){
    const target=new URL(card.getAttribute('href'),location.href);
    const name=target.searchParams.get('page')||paths[target.pathname.split('/').pop()];
-   if(!selectedModules.includes(name==='commercial'?'contracts':name))card.remove();
+   if(!selectedModules.includes(name==='commercial'?'contracts':name==='pipeline'?'portfolio':name))card.remove();
   }
  }
  
