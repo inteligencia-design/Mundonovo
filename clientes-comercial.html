@@ -170,7 +170,7 @@ async function request(action,record){
   if(action==='quotes-list')return {quotes:quoteRows};
   if(action==='quotes-save'){
    const previous=quoteRows.find(q=>q.id===record.id);
-   return {quote:{...record,created_at:previous?.created_at||new Date().toISOString(),version:(previous?.version||0)+1}};
+   return {quote:{...record,created_at:previous?.created_at||new Date().toISOString(),updated_at:new Date().toISOString(),version:(previous?.version||0)+1}};
   }
   if(action==='save'){
    const prior=deals.find(d=>d.id===record.id);
@@ -235,7 +235,7 @@ function renderMetrics(){
 }
 function filtered(){const q=key($('#search').value);return deals.filter(d=>key([d.company,d.product,d.owner,d.contact].join(' ')).includes(q))}
 function nextLabel(d){return d.next?text(d.next)+' · '+dateLabel(d.due):'Sem próxima ação'}
-function card(d){const q=d.stage==='Proposta'?currentQuote(d):null;if(q){const m=proposalMargin(q),s=q.snapshot;return '<button type="button" class="deal proposal-card" draggable="'+String(canWrite)+'" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>Proposta '+text(q.id.slice(-8))+' · V'+text(q.version||1)+' · '+dateLabel(String(q.created_at).slice(0,10))+'</small><small>Fornecedor: '+text(q.supplier||'—')+'</small><small>'+text(quoteProducts[s.inputs.product]||s.inputs.product)+' · '+text(s.inputs.qty)+' kg</small><div class="proposal-pair"><span><small>NET/kg</small>'+text(s.results['NET / kg'])+'</span><span><small>Margem</small><b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+text(s.results.Margem)+'</b></span></div><small>Valor total</small><span class="amount">'+text(s.results['Faturamento total'])+'</span><small>'+text(d.owner)+' · '+(q.sent_on?'Enviada':'Aguardando envio')+'</small></button>'}return '<button type="button" class="deal" draggable="'+String(canWrite)+'" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>'+text(d.product)+'</small><span class="amount">'+money.format(d.value)+'</span><small class="next '+(d.due&&d.due<day()?'down':'')+'">'+nextLabel(d)+'</small></button>'}
+function card(d){const q=d.stage==='Proposta'?currentQuote(d):null;if(q){const m=proposalMargin(q),s=q.snapshot;return '<button type="button" class="deal proposal-card" draggable="'+String(canWrite)+'" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>Proposta '+text(proposalCode(q))+' · '+dateLabel(String(q.created_at).slice(0,10))+'</small><small>Fornecedor: '+text(q.supplier||'—')+'</small><small>'+text(quoteProducts[s.inputs.product]||s.inputs.product)+' · '+text(s.inputs.qty)+' kg</small><div class="proposal-pair"><span><small>NET/kg</small>'+text(s.results['NET / kg'])+'</span><span><small>Margem</small><b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+text(s.results.Margem)+'</b></span></div><small>Valor total</small><span class="amount">'+text(s.results['Faturamento total'])+'</span><small>'+text(d.owner)+' · '+(q.sent_on?'Enviada':'Aguardando envio')+'</small></button>'}return '<button type="button" class="deal" draggable="'+String(canWrite)+'" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>'+text(d.product)+'</small><span class="amount">'+money.format(d.value)+'</span><small class="next '+(d.due&&d.due<day()?'down':'')+'">'+nextLabel(d)+'</small></button>'}
 function table(headers,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">Nenhum registro nesta visão.</p>'}
 function dealLink(d,label=d.product){return '<button type="button" class="plain" data-id="'+text(d.id)+'">'+text(label)+'</button>'}
 const accountSort={key:'company',dir:1};
@@ -407,13 +407,28 @@ function quoteSummary(snapshot){
  return [quoteProducts[snapshot.inputs.product]||snapshot.inputs.product,text(snapshot.inputs.qty)+' kg',
   text(metrics['Preço de venda / kg']),text(metrics['NET / kg']),text(metrics['Faturamento total']),text(metrics.Margem)];
 }
+function proposalCode(q){return 'MN-'+String(q.id).toUpperCase()+'-R'+String(q.version||1).padStart(2,'0')}
+function exportProposal(q){
+ const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=850;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#101318';ctx.fillRect(0,0,1400,850);ctx.strokeStyle='#d4af37';ctx.lineWidth=3;ctx.strokeRect(24,24,1352,802);
+ const write=(value,x,y,size=30,color='#ffffff',bold=false)=>{ctx.font=(bold?'bold ':'')+size+'px Arial';ctx.fillStyle=color;ctx.fillText(String(value??'—'),x,y,1280-x+60)};
+ write('MUNDO NOVO TRADE',65,95,38,'#d4af37',true);write('PROPOSTA COMERCIAL',65,155,42,'#ffffff',true);
+ write(proposalCode(q),65,202,24,'#d4af37');write('Data: '+dateLabel(String(q.updated_at||q.created_at).slice(0,10)),65,245,26);
+ const s=q.snapshot;write('Cliente: '+s.inputs.client,65,310,32,'#ffffff',true);
+ write('Produto: '+(quoteProducts[s.inputs.product]||s.inputs.product),65,385,30);
+ write('Quantidade: '+s.inputs.qty+' kg',65,450,30);
+ write('Preço de venda / kg: '+s.results['Preço de venda / kg'],65,515,30);
+ write('Valor total: '+s.results['Faturamento total'],65,605,42,'#d4af37',true);
+ write(demoMode?'DEMONSTRAÇÃO — NÃO ENVIAR AO CLIENTE':'Proposta comercial · condições sujeitas à confirmação',65,760,24,'#b9b4aa');
+ const a=document.createElement('a');a.download=proposalCode(q)+'.png';a.href=canvas.toDataURL('image/png');a.click();
+}
 function renderQuotes(){
- $('#quoteList').innerHTML=table(['Data','Indicação','Produto','Venda/kg','Fornecedor','Vínculo / situação',''],quoteRows.map(q=>{
+ $('#quoteList').innerHTML=table(['Nº / revisão','Data','Indicação','Produto','Venda/kg','Fornecedor','Vínculo / situação',''],quoteRows.map(q=>{
   const d=deals.find(d=>d.id===q.opportunity_id);
-  return [new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(q.created_at)),
+  return [text(proposalCode(q)),new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(q.updated_at||q.created_at)),
    text(q.snapshot.inputs.client),text(quoteProducts[q.snapshot.inputs.product]),text(q.snapshot.results['Preço de venda / kg']),
    text(q.supplier)||'—',(d?text(d.company+' · '+d.product)+'<br>':'')+(q.sent_on?'Enviada · '+dateLabel(q.sent_on):'Cálculo salvo'),
-   '<button type="button" class="plain" data-quote="'+text(q.id)+'">Abrir registro</button>'];
+   '<button type="button" class="plain" data-quote="'+text(q.id)+'">Editar proposta</button> <button type="button" class="plain" data-export-quote="'+text(q.id)+'">Gerar imagem</button>'];
  }));
 }
 async function loadQuotes(){
@@ -423,13 +438,13 @@ async function loadQuotes(){
   renderQuotes();
  }catch(error){$('#quoteHistoryStatus').textContent=error.message}
 }
-function showQuote(snapshot,saved=null){
+function showQuote(snapshot,saved=null,metadata=saved){
  quoteDraft=snapshot;
  editingQuote=saved;
  quoteRequestId=saved?.id||crypto.randomUUID();
  quoteForm.reset();
- selectQuoteOpportunity(saved?.opportunity_id||'');
- for(const key of ['supplier','supplier_cnpj','customer_cnpj','notes','sent_on'])quoteForm.elements[key].value=saved?.[key]||'';
+ selectQuoteOpportunity(metadata?.opportunity_id||'');
+ for(const key of ['supplier','supplier_cnpj','customer_cnpj','notes','sent_on'])quoteForm.elements[key].value=metadata?.[key]||'';
  $('#quoteSummary').innerHTML=table(['Produto','Quantidade','Venda/kg','NET/kg','Faturamento','Margem'],[quoteSummary(snapshot)]);
  if(saved){
   const i=snapshot.inputs;
@@ -437,9 +452,9 @@ function showQuote(snapshot,saved=null){
    table(['Indicação','Originação (USD/t)','Câmbio','Frete (R$/kg)','Retirada','Pagamento (dias)'],[[i.client,i.orig,i.fx,i.freight,i.pickup,i.payment].map(text)])+
    table(['Indicador','Valor'],Object.entries(snapshot.results).map(([label,value])=>[text(label),text(value)]))+'</details>');
  }
- $('#quoteHeading').textContent=saved?'Proposta salva':'Resultado para salvar';
+ $('#quoteHeading').textContent=saved?'Proposta '+proposalCode(saved):'Resultado para salvar';
  $('#quoteStatus').textContent='';
- quoteSubmit.textContent=saved?'Atualizar registro':'Salvar cálculo';$('#saveProposal').hidden=!demoMode;
+ quoteSubmit.textContent=saved?'Atualizar proposta':'Salvar cálculo';$('#saveProposal').hidden=!demoMode;
  $('#quoteEditor').hidden=false;
  quoteForm.hidden=!canWrite;
 }
@@ -513,7 +528,7 @@ function openCalculator(){
  if(demoMode){
   $('#officialCalculator').hidden=true;
   $('#calculatorStatus').innerHTML='<b>Simulador de demonstração</b> · valores fictícios, sem gravação no CRM.<div class="form-grid"><label>Cliente<select id="demoClient">'+companies.map(c=>'<option>'+text(c.name)+'</option>').join('')+'</select></label><label>Produto<select id="demoProduct">'+Object.entries(quoteProducts).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label><label>Quantidade (kg)<input id="demoQty" type="number" min="1" value="28000"></label><label>Preço NET/kg (R$)<input id="demoNet" type="number" min=".01" step=".01" value="8.50"></label><label>Margem (%)<input id="demoMargin" type="number" min="0" max="100" step=".01" value="12.5"></label><button type="button" id="demoCalc">Calcular</button></div>';
-  $('#demoCalc').onclick=()=>{const qty=Number($('#demoQty').value),net=Number($('#demoNet').value),margin=Number($('#demoMargin').value);if(!(qty>0&&net>0&&margin>=0&&margin<=100))return;showQuote({inputs:{client:$('#demoClient').value,product:$('#demoProduct').value,qty:String(qty)},results:{'Preço de venda / kg':exactMoney.format(net/.96),'NET / kg':exactMoney.format(net),'Faturamento total':exactMoney.format(qty*net/.96),'Margem':margin.toFixed(2).replace('.',',')+'%'}})};
+  $('#demoCalc').onclick=()=>{const qty=Number($('#demoQty').value),net=Number($('#demoNet').value),margin=Number($('#demoMargin').value);if(!(qty>0&&net>0&&margin>=0&&margin<=100))return;const revision=editingQuote,metadata=Object.fromEntries(new FormData(quoteForm));showQuote({inputs:{client:$('#demoClient').value,product:$('#demoProduct').value,qty:String(qty)},results:{'Preço de venda / kg':exactMoney.format(net/.96),'NET / kg':exactMoney.format(net),'Faturamento total':exactMoney.format(qty*net/.96),'Margem':margin.toFixed(2).replace('.',',')+'%'}},revision,metadata)};
   $('#quoteHistory').hidden=false;renderQuotes();return;
  }
  const outer=$('#officialCalculator');
@@ -524,10 +539,10 @@ function openCalculator(){
  if(canWrite)void loadQuotes();
 }
 $('#quoteList').addEventListener('click',event=>{
- const button=event.target.closest('[data-quote]');
+ const exp=event.target.closest('[data-export-quote]');if(exp){const q=quoteRows.find(x=>x.id===exp.dataset.exportQuote);if(q)exportProposal(q);return;}const button=event.target.closest('[data-quote]');
  if(!button)return;
  const row=quoteRows.find(q=>q.id===button.dataset.quote);
- if(row){showQuote(row.snapshot,row);$('#quoteEditor').scrollIntoView({block:'start'});}
+ if(row){showQuote(row.snapshot,row);if(demoMode){$('#demoClient').value=row.snapshot.inputs.client;$('#demoProduct').value=row.snapshot.inputs.product;$('#demoQty').value=row.snapshot.inputs.qty;$('#demoNet').value=quoteNumber(row.snapshot.results['NET / kg']);$('#demoMargin').value=proposalMargin(row);$('#calculatorStatus').scrollIntoView({block:'start'});}else $('#quoteEditor').scrollIntoView({block:'start'});}
 });
 quoteForm.addEventListener('submit',async event=>{
  event.preventDefault();
@@ -560,7 +575,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-carteira-20261208':'clientes-comercial.html?v=pipeline-carteira-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-revisoes-20261208':'clientes-comercial.html?v=pipeline-revisoes-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes();}else void loadPortfolio();
 }else redirectLogin();
 </script>
