@@ -59,6 +59,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .deal{position:relative}.deal-progress{position:absolute;top:9px;right:10px;color:#e7bf64;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.deal>strong{padding-right:47px;min-height:16px}
 .deal[draggable=true]{cursor:grab}.deal.dragging{opacity:.45;cursor:grabbing}.lane.drop-target{border-color:#f5c769!important;background:#000!important;box-shadow:0 0 0 2px #d4af37,0 0 22px #e7bf6480!important;outline:1px dashed #e7bf64;outline-offset:-5px}
 .account-sort{background:none;border:0;padding:0;color:inherit;font-weight:700;white-space:nowrap}.account-stage{min-width:125px}.account-progress{display:flex;align-items:center;gap:7px}.account-progress .progress{flex:1;margin:0}.account-progress b,.account-value{color:#e7bf64;white-space:nowrap}.account-action{min-width:130px}.account-action small{display:block;margin-top:3px}
+#calculadora>.box:first-child,#quoteHistory{background:rgba(16,19,24,.94)}
 </style>
 <body>
 <div class="shell">
@@ -585,7 +586,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-aprovacao-20261208':'clientes-comercial.html?v=pipeline-aprovacao-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-contraste-20261208':'clientes-comercial.html?v=pipeline-contraste-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes();}else void loadPortfolio();
 }else redirectLogin();
 </script>
