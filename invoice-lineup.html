@@ -113,7 +113,7 @@ html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,
 </div>
 <div class="bar"><h2>Documentos</h2><label>Buscar por invoice, proforma ou IUK<input id="query" type="search"></label></div>
 <div class="filter-bar"><p id="count" role="status"></p><button id="clear" class="secondary" hidden>Limpar filtros</button></div>
-<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Invoice / Proforma</th><th>Sales Contract No. (IUK)</th><th>Emissão</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Invoice / Proforma</th><th id="invoice-reference-heading" scope="col">Sales Contract No. (IUK) / Invoice No.</th><th>Emissão</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="details" class="meta" hidden></div>
 </section>
 </main>
@@ -131,7 +131,8 @@ const value=(d,...keys)=>d.campos?.find(f=>keys.includes(f.campo)&&f.valor!=null
 const kind=d=>d.tipo||'A classificar';
 const isInvoice=d=>/^(?:commercial|proforma) invoice$/i.test(kind(d));
 const contract=d=>value(d,'Sales Contract No.','Contract No. (IUK)');
-const number=d=>value(d,'Invoice Number','Número');
+const number=d=>value(d,'Invoice Number','Invoice No.','Número');
+const invoiceReference=d=>supplier(d)==='golden'?number(d):contract(d);
 const issued=d=>String(value(d,'Invoice Date','Emissão'));
 const name=d=>d.origens?.[0]?.arquivo||d.arquivo;
 const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(issued(d));
@@ -174,6 +175,8 @@ function charts(id,key,categories,source){
  node(id).innerHTML=counts.map(([label,n])=>'<button class="chart-row" data-key="'+esc(label)+'" aria-pressed="'+(label===filters[id])+'"><span>'+esc(label)+'</span><strong>'+n+'</strong><span class="track" aria-hidden="true"><span style="width:'+100*n/max+'%"></span></span></button>').join('');
 }
 function render(){
+ node('invoice-reference-heading').textContent=filters.supplier==='golden'?'Invoice No.':
+  filters.supplier==='icof'?'Sales Contract No. (IUK)':'Sales Contract No. (IUK) / Invoice No.';
  const q=norm(node('query').value), t=filters.types;
  const scoped=docs.filter(d=>!filters.supplier||supplier(d)===filters.supplier);
  const months=invoiceMonths(scoped);
@@ -185,7 +188,7 @@ function render(){
  charts('types',kind,[...new Set(scoped.map(kind))].sort(),source);
  node('clear').hidden=!(filters.supplier||m||q||t);
  node('count').textContent=visible.length+' de '+scoped.length+' documentos';
- node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc(contract(d)||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td></tr>').join('')||'<tr><td colspan="6">Nenhum documento encontrado.</td></tr>';
+ node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc(invoiceReference(d)||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td></tr>').join('')||'<tr><td colspan="6">Nenhum documento encontrado.</td></tr>';
 }
 function openDetail(d){
  active=d.sha256;
