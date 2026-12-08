@@ -12,24 +12,48 @@ main{min-width:0;padding:25px clamp(16px,3.25vw,54px) 28px;max-width:1750px;widt
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}.bar h2,.box h2{font-size:22px;margin:0;letter-spacing:-.035em}.tools{display:flex;gap:7px;flex-wrap:wrap;width:max-content;max-width:100%}.tools input{width:220px;max-width:100%}.board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:9px;overflow-x:auto;padding-bottom:9px}.lane{padding:9px;min-height:200px}.lane h3{font-size:13px;margin:0 0 9px;display:flex;justify-content:space-between;gap:4px}.lane h3 span{color:var(--gold);font-variant-numeric:tabular-nums}.deal{display:block;text-align:left;width:100%;padding:10px;background:#211e18;border-color:#493c29;margin:0 0 7px}.deal strong,.deal small{display:block;overflow-wrap:anywhere}.deal small{margin:3px 0}.deal .amount{color:var(--gold);font-weight:650}.deal .next{padding-top:5px;margin-top:5px;border-top:1px solid #493c29}.empty{color:var(--muted);font-size:12px;margin:8px 3px}.box{padding:18px;margin-bottom:13px}.box h2{margin-bottom:10px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:11px;border-bottom:1px solid #3c3223}th{color:var(--gold);font-size:12px;white-space:nowrap}.plain{padding:0;border:0;background:none;color:var(--gold);text-align:left}.legend{color:var(--muted);font-size:12px}
 dialog{width:min(640px,calc(100% - 24px));max-height:90vh;margin:auto;padding:22px;background:#141413;border:1px solid #8a6a37;color:var(--ink);border-radius:14px;box-shadow:0 0 44px #000c}dialog::backdrop{background:#000b}.dialog-head{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:14px}.dialog-head h2{margin:0;font-size:23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .wide{grid-column:1/-1}label{display:grid;gap:5px;color:var(--muted);min-width:0}label input,label select,label textarea{width:100%}textarea{resize:vertical;min-height:62px}.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}.result{white-space:pre-line}.timeline{padding-left:19px}.timeline li{margin:5px 0}.d-flex{display:flex;gap:8px;flex-wrap:wrap}.spin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.spin-grid p{margin:0;padding:10px;border:1px solid #493c29;border-radius:8px}.spin-grid b{display:block;color:var(--gold);margin-bottom:4px}.progress{height:6px;background:#352b1a;border-radius:8px;overflow:hidden;margin-top:4px}.progress span{display:block;height:100%;background:var(--gold)}
 @media(max-width:1000px){.shell{grid-template-columns:178px minmax(0,1fr)}.rail{padding-inline:12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:690px){.shell{display:block}.rail{padding:12px 14px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.rail nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.rail nav button{white-space:nowrap}.tools input{width:100%}.rail small{display:none}main{padding-top:12px}.hero{align-items:start;flex-direction:column;justify-content:end;min-height:187px}.form-grid,.spin-grid{grid-template-columns:1fr}}
+
+.shell{grid-template-columns:76px minmax(0,1fr)}
+.rail{padding:19px 10px;gap:16px;align-items:center}
+.rail nav{display:grid;grid-template-columns:1fr;gap:7px}
+.rail nav button,.rail-home{display:grid;place-items:center;width:49px;height:49px;padding:0;border:1px solid transparent;border-radius:9px;color:var(--gold);background:transparent}
+.rail nav button:hover,.rail-home:hover{border-color:var(--gold);box-shadow:0 0 17px #e7bf6440}
+.rail nav svg,.rail-home svg{width:25px;height:25px}
+.hero{min-height:156px;align-items:center;justify-content:start;background:linear-gradient(90deg,#0c0b09f2 0%,#0c0b09d4 42%,#0a0a0b38 100%),url("https://cdn.pixabay.com/photo/2015/01/08/18/29/entrepreneur-593362_1280.jpg") center 54%/cover no-repeat #141413}
+.hero-brand{display:flex;gap:clamp(12px,2vw,25px);align-items:center}
+.hero-logo{display:grid;place-items:center;width:clamp(88px,11vw,160px);height:clamp(60px,7vw,82px);flex:none;padding:5px;background:#f4f5f2;border:1px solid #d8dcda;border-radius:9px}
+.hero-logo:hover{box-shadow:0 0 17px #e7bf6440}
+.hero-logo img{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
+.hero-divider{height:49px;width:1px;background:#e7bf6490;flex:none}
+.hero h1{font-size:clamp(25px,4vw,46px);margin:0 0 6px;letter-spacing:-.035em}
+.tools input{width:190px}
+#officialCalculator{display:block;width:100%;height:760px;max-width:100%;border:0;background:#090909;border-radius:8px}
+#quoteEditor{scroll-margin-top:14px}
+@media(max-width:690px){.shell{display:block}.rail{align-items:start;flex-direction:row;padding:8px 14px;gap:8px}.rail nav{display:flex;gap:3px}.rail nav button,.rail-home{height:43px;width:43px}.hero{min-height:122px;align-items:start;justify-content:center}.hero p{font-size:12px}.hero-divider{height:38px}.tools input{width:100%}}
 </style>
 <body>
 <div class="shell">
 <aside class="rail">
-  <div class="brand"><img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade"><strong>Plano<br>Comercial</strong></div>
   <nav aria-label="Ferramentas do Plano Comercial">
-    <button type="button" data-view="clientes" aria-pressed="true"><span aria-hidden="true">◎</span>Clientes</button>
-    <button type="button" data-view="agenda" aria-pressed="false"><span aria-hidden="true">▤</span>Próximas ações</button>
-    <button type="button" data-view="evolucao" aria-pressed="false"><span aria-hidden="true">↗</span>Evolução</button>
-    <button type="button" data-view="calculadora" aria-pressed="false"><span aria-hidden="true">▦</span>Calculadora</button>
+    <button type="button" data-view="clientes" aria-pressed="true" aria-label="Clientes" title="Clientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.87"/></svg></button>
+    <button type="button" data-view="agenda" aria-pressed="false" aria-label="Próximas ações" title="Próximas ações"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5"/></svg></button>
+    <button type="button" data-view="evolucao" aria-pressed="false" aria-label="Evolução" title="Evolução"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 15l5-5 4 3 5-7m-5 0h5v5"/></svg></button>
+    <button type="button" data-view="calculadora" aria-pressed="false" aria-label="Calculadora" title="Calculadora"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></button>
   </nav>
-  <a href="portal-v7.html?page=home">← Central de Inteligência</a>
+  <a class="rail-home" href="portal-v7.html?page=home" aria-label="Central de Inteligência" title="Central de Inteligência"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8m-16-2v12h14V9M10 21v-7h4v7"/></svg></a>
 </aside>
 <main>
-  <header class="hero"><div><div class="crumb">Plano Comercial</div><h1 id="heading">Clientes</h1><p id="subtitle">Da primeira conversa ao fechamento.</p></div><button id="create" class="primary" type="button" hidden>+ Nova oportunidade</button></header>
+  <header class="hero">
+    <div class="hero-brand">
+      <a href="portal-v7.html?page=home" class="hero-logo" aria-label="Mundo Novo Trade · Central de Inteligência"><img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade"></a>
+      <span class="hero-divider" aria-hidden="true"></span>
+      <div><h1>Pipeline Comercial</h1><p>Da primeira conversa ao fechamento.</p></div>
+    </div>
+  </header>
   <section class="metrics" id="metrics" aria-label="Indicadores da carteira"></section>
   <section id="clientes">
     <div class="bar"><h2 id="viewLabel">Pipeline comercial</h2><div class="tools">
+      <button id="create" class="primary" type="button" hidden>+ Nova oportunidade</button>
       <input id="search" type="search" placeholder="Buscar na carteira" aria-label="Buscar na carteira">
       <button type="button" data-tab="board" aria-pressed="true">Funil</button><button type="button" data-tab="accounts" aria-pressed="false">Carteira</button><button type="button" data-tab="closed" aria-pressed="false">Encerradas</button>
     </div></div>
@@ -37,11 +61,28 @@ dialog{width:min(640px,calc(100% - 24px));max-height:90vh;margin:auto;padding:22
   </section>
   <section id="agenda" hidden class="box"><h2>Próximas ações</h2><div id="agendaContent"></div></section>
   <section id="evolucao" hidden class="box"><h2>Conversão entre etapas</h2><div id="evolutionContent"></div></section>
-  <section id="calculadora" hidden class="box"><h2>Simulação de receita</h2><form id="calc" class="form-grid">
-    <label>Volume em toneladas<input name="volume" type="number" min="0" step="any" required></label>
-    <label>Preço por tonelada em R$<input name="price" type="number" min="0" step="any" required></label>
-    <div class="wide"><button class="primary" type="submit">Calcular</button></div><output class="wide" id="calcResult" aria-live="polite"></output>
-  </form></section>
+  <section id="calculadora" hidden aria-label="Calculadora">
+    <div class="box"><h2>Calculadora</h2>
+      <p id="calculatorStatus" class="legend" role="status">Carregando a calculadora oficial…</p>
+      <iframe id="officialCalculator" title="Calculadora oficial de cotações"></iframe>
+    </div>
+    <div id="quoteEditor" class="box" hidden>
+      <h2 id="quoteHeading">Resultado para salvar</h2><div id="quoteSummary"></div>
+      <h3>Fornecedor e proposta comercial</h3>
+      <form id="quoteForm" class="form-grid">
+        <label>Fornecedor<input name="supplier" placeholder="Ex. Propalma" maxlength="140"></label>
+        <label>CNPJ do fornecedor<input name="supplier_cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"></label>
+        <label>CNPJ do cliente<input name="customer_cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"></label>
+        <label>Oportunidade do Pipeline<select name="opportunity_id"></select></label>
+        <label>Data de envio da proposta<input name="sent_on" type="date"></label>
+        <label class="wide">Estudo do fornecedor<textarea name="notes" maxlength="1200" placeholder="Ex. Condição, prazo, disponibilidade ou comparação com outra origem"></textarea></label>
+        <p class="wide legend">O fornecedor, os CNPJs e as notas ficam no CRM. O PNG usa o formato da calculadora oficial.</p>
+        <div class="wide"><button type="submit" class="primary">Salvar cálculo</button></div>
+        <p class="wide" id="quoteStatus" role="status"></p>
+      </form>
+    </div>
+    <div id="quoteHistory" class="box" hidden><h2>Cálculos e propostas salvos</h2><p id="quoteHistoryStatus" role="status"></p><div id="quoteList"></div></div>
+  </section>
   <p class="legend" id="connection" role="status">Carregando carteira comercial…</p>
 </main>
 </div>
@@ -83,11 +124,11 @@ let companies=[],deals=[],canWrite=false,loaded=false;
 function redirectLogin(){
  location.replace('index.html?next=portal-v7.html&page=pipeline');
 }
-async function request(action,deal){
+async function request(action,record){
  const token=localStorage.getItem(sessionKey);
  if(!token){redirectLogin();throw Error('Entre novamente no portal.')}
  const response=await fetch(endpoint,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(25000),
-  headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,deal})});
+  headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...(action.startsWith("quotes-")?{quote:record}:{deal:record})})});
  if(response.status===401){
   if(localStorage.getItem(sessionKey)===token)localStorage.removeItem(sessionKey);
   redirectLogin();throw Error('Entre novamente no portal.');
@@ -105,6 +146,8 @@ async function loadPortfolio(){
   const result=await request('list');
   companies=result.companies;deals=result.deals.map(withCompany);canWrite=result.canWrite;loaded=true;
   $('#create').hidden=!canWrite;
+  $('#quoteHistory').hidden=!canWrite;
+  if(canWrite)void loadQuotes();
   state.textContent=canWrite?'Carteira compartilhada · alterações salvas no CRM.':'Carteira compartilhada · acesso de consulta.';
   render();
  }catch(error){
@@ -164,13 +207,15 @@ function render(){
   return [stage+' → '+target,base.length,count,base.length?ratio+'%<div class="progress" aria-hidden="true"><span style="width:'+ratio+'%"></span></div>':'—'];
  }));
 }
-const viewCopy={clientes:['Clientes','Da primeira conversa ao fechamento.'],agenda:['Próximas ações','Compromissos comerciais por ordem de prazo.'],evolucao:['Evolução','Acompanhe os avanços registrados ao longo do funil.'],calculadora:['Calculadora','Estime a receita de uma operação por volume e preço.']};
+const views=['clientes','agenda','evolucao','calculadora'];
+function showView(view){
+ for(const el of document.querySelectorAll('[data-view]'))el.setAttribute('aria-pressed',String(el.dataset.view===view));
+ for(const id of views)$('#'+id).hidden=id!==view;
+ $('#metrics').hidden=view!=='clientes';
+ if(view==='calculadora')openCalculator();
+}
 document.querySelector('nav').addEventListener('click',event=>{
- const btn=event.target.closest('[data-view]');if(!btn)return;
- const view=btn.dataset.view;
- for(const el of document.querySelectorAll('[data-view]'))el.setAttribute('aria-pressed',String(el===btn));
- for(const [id] of Object.entries(viewCopy))$('#'+id).hidden=id!==view;
- [$('#heading').textContent,$('#subtitle').textContent]=viewCopy[view];
+ const btn=event.target.closest('[data-view]');if(btn)showView(btn.dataset.view);
 });
 document.querySelector('.tools').addEventListener('click',event=>{
  const btn=event.target.closest('[data-tab]');if(!btn)return;
@@ -181,12 +226,27 @@ function showDetail(d){
  $('#detailTitle').textContent=d.company;$('#detailStage').textContent=d.stage;
  const labels={s:'Situação · Como vocês programam as compras hoje?',p:'Problema · Onde ocorrem atrasos ou rupturas?',i:'Implicação · O que acontece com a produção se a entrega atrasar?',n:'Necessidade de solução · O que mudaria com uma janela de entrega previsível?'};
  $('#detailContent').innerHTML='<p><strong>'+text(d.product)+'</strong> · '+money.format(d.value)+'</p><p class="muted">Responsável: '+text(d.owner)+' · Contato: '+text(d.contact||'A definir')+' · Previsão: '+dateLabel(d.forecast)+'</p><p><b>Próxima ação</b> '+nextLabel(d)+'</p><p class="result"><b>Registro comercial</b> '+text(d.outcome||'')+(d.outcome&&d.evidence?' · ':'')+text(d.evidence||'')+'</p><h3>Diagnóstico SPIN</h3><div class="spin-grid">'+Object.entries(labels).map(([k,label])=>'<p class="result"><b>'+label+'</b>'+text(d[k]||'A investigar')+'</p>').join('')+'</div><h3>Histórico</h3><ul class="timeline">'+[...d.history].reverse().map(h=>'<li>'+dateLabel(h.date)+' · '+text(h.label)+'</li>').join('')+'</ul>'+(canWrite?'<button type="button" class="primary" id="editDeal">Editar oportunidade</button>':'');
+ $('#detailContent').insertAdjacentHTML('beforeend',linkedQuotes(d));
  if(canWrite)$('#editDeal').onclick=()=>{$('#detail').close();showEditor(d)};
  $('#detail').showModal();
 }
 for(const id of ['clientContent','agendaContent'])$('#'+id).addEventListener('click',event=>{
  const button=event.target.closest('[data-id]');if(button)showDetail(deals.find(d=>d.id===button.dataset.id));
 });
+$('#detailContent').addEventListener('click',event=>{
+ const button=event.target.closest('[data-linked-quote]');
+ if(!button)return;
+ const row=quoteRows.find(q=>q.id===button.dataset.linkedQuote);
+ if(row){$('#detail').close();showView('calculadora');showQuote(row.snapshot,row);$('#quoteEditor').scrollIntoView({block:'start'});}
+});
+function linkedQuotes(deal){
+ if(!canWrite)return '';
+ const rows=quoteRows.filter(q=>q.opportunity_id===deal.id);
+ return rows.length?'<h3>Propostas e cálculos vinculados</h3>'+table(['Indicação','Fornecedor','Situação'],rows.map(q=>[
+  '<button class="plain" type="button" data-linked-quote="'+text(q.id)+'">'+text(q.snapshot.inputs.client)+'</button>',
+  text(q.supplier)||'—',q.sent_on?'Enviada · '+dateLabel(q.sent_on):'Cálculo salvo'
+ ])):'';
+}
 const form=$('#dealForm');
 function showEditor(d){
  editing=d??null;form.reset();$('#validation').textContent='';
@@ -233,12 +293,158 @@ form.addEventListener('submit',async event=>{
  finally{submit.disabled=false}
 
 });
-$('#calc').addEventListener('submit',event=>{
- event.preventDefault();
- const fields=event.currentTarget.elements;
- $('#calcResult').textContent='Receita estimada: '+exactMoney.format(Number(fields.volume.value)*Number(fields.price.value));
+const quoteInputs=['client','product','orig','qty','fx','days','freight','pickup','payment','taxDisplay','imp','broker','tank','mode','margin','manual','sis','afr','sind','pisC','cofC','desp','icms','tankRate','anvisa','pisV','cofV','fin'];
+const quoteProducts={PO:'Óleo de palma',PS:'Estearina de palma',PKO:'Óleo de palmiste',PKS:'Estearina de palmiste'};
+const quoteForm=$('#quoteForm');
+const quoteSubmit=quoteForm.querySelector('[type=submit]');
+let quoteRows=[],quoteDraft=null,editingQuote=null,quoteRequestId=null;
+let calculatorObserver,resizeCalculator,selectedCalculatorDocument;
+function selectQuoteOpportunity(selected=''){
+ const select=quoteForm.elements.opportunity_id;
+ select.innerHTML='<option value="">Sem vínculo por enquanto</option>'+deals.map(d=>
+  '<option value="'+text(d.id)+'">'+text(d.company+' · '+d.product)+'</option>').join('');
+ select.value=selected;
+}
+function quoteSummary(snapshot){
+ const metrics=snapshot.results;
+ return [quoteProducts[snapshot.inputs.product]||snapshot.inputs.product,text(snapshot.inputs.qty)+' kg',
+  text(metrics['Preço de venda / kg']),text(metrics['NET / kg']),text(metrics['Faturamento total']),text(metrics.Margem)];
+}
+function renderQuotes(){
+ $('#quoteList').innerHTML=table(['Data','Indicação','Produto','Venda/kg','Fornecedor','Vínculo / situação',''],quoteRows.map(q=>{
+  const d=deals.find(d=>d.id===q.opportunity_id);
+  return [new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(q.created_at)),
+   text(q.snapshot.inputs.client),text(quoteProducts[q.snapshot.inputs.product]),text(q.snapshot.results['Preço de venda / kg']),
+   text(q.supplier)||'—',(d?text(d.company+' · '+d.product)+'<br>':'')+(q.sent_on?'Enviada · '+dateLabel(q.sent_on):'Cálculo salvo'),
+   '<button type="button" class="plain" data-quote="'+text(q.id)+'">Abrir registro</button>'];
+ }));
+}
+async function loadQuotes(){
+ if(!canWrite)return;
+ try{
+  quoteRows=(await request('quotes-list')).quotes;
+  renderQuotes();
+ }catch(error){$('#quoteHistoryStatus').textContent=error.message}
+}
+function showQuote(snapshot,saved=null){
+ quoteDraft=snapshot;
+ editingQuote=saved;
+ quoteRequestId=saved?.id||crypto.randomUUID();
+ quoteForm.reset();
+ selectQuoteOpportunity(saved?.opportunity_id||'');
+ for(const key of ['supplier','supplier_cnpj','customer_cnpj','notes','sent_on'])quoteForm.elements[key].value=saved?.[key]||'';
+ $('#quoteSummary').innerHTML=table(['Produto','Quantidade','Venda/kg','NET/kg','Faturamento','Margem'],[quoteSummary(snapshot)]);
+ if(saved){
+  const i=snapshot.inputs;
+  $('#quoteSummary').insertAdjacentHTML('beforeend','<details><summary>Conferir parâmetros e indicadores</summary>'+
+   table(['Indicação','Originação (USD/t)','Câmbio','Frete (R$/kg)','Retirada','Pagamento (dias)'],[[i.client,i.orig,i.fx,i.freight,i.pickup,i.payment].map(text)])+
+   table(['Indicador','Valor'],Object.entries(snapshot.results).map(([label,value])=>[text(label),text(value)]))+'</details>');
+ }
+ $('#quoteHeading').textContent=saved?'Proposta salva':'Resultado para salvar';
+ $('#quoteStatus').textContent='';
+ quoteSubmit.textContent=saved?'Atualizar registro':'Salvar cálculo';
+ $('#quoteEditor').hidden=false;
+ quoteForm.hidden=!canWrite;
+}
+function readResult(doc){
+ const inputs={};
+ for(const id of quoteInputs)inputs[id]=doc.getElementById(id)?.value??'';
+ const results={};
+ for(const row of doc.querySelectorAll('#results .kpi')){
+  const number=row.querySelector('strong');
+  const label=row.firstChild?.textContent.trim();
+  if(label&&number)results[label]=number.textContent.trim();
+ }
+ return results['Preço de venda / kg']?{inputs,results}:null;
+}
+function mountOfficialCalculator(){
+ const outer=$('#officialCalculator');
+ let portal;
+ try{portal=outer.contentDocument}catch{return}
+ if(!portal?.body)return;
+ function bind(){
+  const inner=portal.querySelector('iframe');
+  if(!inner||inner.dataset.mnCrmBound==='1')return;
+  inner.dataset.mnCrmBound='1';
+  function attach(){
+   let d;
+   try{d=inner.contentDocument}catch{return}
+   const form=d?.getElementById('form'),results=d?.getElementById('results');
+   if(!form||!results||d===selectedCalculatorDocument)return;
+   selectedCalculatorDocument=d;
+   const styled=d.createElement('style');
+   styled.textContent='.pricing-hero,#monthly-curve-banner{display:none!important}';
+   d.head.append(styled);
+   const shellStyle=portal.createElement('style');shellStyle.textContent='body{display:block!important}iframe{display:block;width:100%;}';
+   portal.head.append(shellStyle);
+   resizeCalculator?.disconnect();
+   resizeCalculator=new ResizeObserver(()=>{
+    const height=Math.ceil(d.body.getBoundingClientRect().height+24);
+    if(height<120)return;
+    inner.style.height=height+'px';outer.style.height=(height+12)+'px';
+   });
+   resizeCalculator.observe(d.body);
+   let before;
+   form.addEventListener('submit',()=>{
+    before=results.firstElementChild;
+    setTimeout(()=>{
+     if(d.getElementById('error')?.textContent.trim()||!results.firstElementChild||
+         before===results.firstElementChild||d.getElementById('exportPng')?.disabled)return;
+     const snapshot=readResult(d);
+     if(snapshot&&canWrite&&!quoteSubmit.disabled)showQuote(snapshot);
+    });
+   },true);
+   $('#calculatorStatus').textContent='';
+  }
+  inner.addEventListener('load',attach);attach();
+ }
+ calculatorObserver?.disconnect();
+ calculatorObserver=new MutationObserver(bind);
+ calculatorObserver.observe(portal.body,{childList:true});
+ bind();
+}
+function openCalculator(){
+ const outer=$('#officialCalculator');
+ if(!outer.getAttribute('src')){
+  outer.addEventListener('load',mountOfficialCalculator);
+  outer.src='portal-v7.html?v=crm-cotacoes-20261208&page=calculator';
+ }
+ if(canWrite)void loadQuotes();
+}
+$('#quoteList').addEventListener('click',event=>{
+ const button=event.target.closest('[data-quote]');
+ if(!button)return;
+ const row=quoteRows.find(q=>q.id===button.dataset.quote);
+ if(row){showQuote(row.snapshot,row);$('#quoteEditor').scrollIntoView({block:'start'});}
 });
+quoteForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!quoteDraft||quoteSubmit.disabled)return;
+ const data=Object.fromEntries(new FormData(quoteForm));
+ for(const key of ['supplier_cnpj','customer_cnpj']){
+  data[key]=data[key].replace(/[.\s/-]/g,'');
+  if(!/^(?:\d{14})?$/.test(data[key])){
+   $('#quoteStatus').textContent='Informe o CNPJ com 14 dígitos ou deixe o campo em branco.';return;
+  }
+ }
+ if(data.sent_on&&!data.opportunity_id){
+  $('#quoteStatus').textContent='Vincule uma oportunidade para registrar o envio.';return;
+ }
+ const quote={...data,id:quoteRequestId,opportunity_id:data.opportunity_id||null,
+  snapshot:quoteDraft,version:editingQuote?.version??null};
+ quoteSubmit.disabled=true;
+ try{
+  const {quote:saved}=await request('quotes-save',quote);
+  const index=quoteRows.findIndex(q=>q.id===saved.id);
+  if(index===-1)quoteRows.unshift(saved);else quoteRows[index]=saved;
+  renderQuotes();showQuote(saved.snapshot,saved);
+  $('#quoteStatus').textContent=saved.sent_on?'Envio da proposta registrado.':'Cálculo salvo no CRM.';
+ }catch(error){$('#quoteStatus').textContent=error.message}
+ finally{quoteSubmit.disabled=false}
+});
+
 if(canLoad())void loadPortfolio();else redirectLogin();
 </script>
 </body>
 </html>
+
