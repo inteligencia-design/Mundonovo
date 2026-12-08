@@ -57,6 +57,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .metrics{grid-template-columns:repeat(6,minmax(0,1fr))}.proposal-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-block:1px solid #493c29;padding:6px 0;margin:5px 0}.proposal-pair span{min-width:0;overflow-wrap:anywhere}.margin-warn{color:#facc15}.proposal-card .amount{display:block;font-size:15px}@media(max-width:1200px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:690px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bar:has(#viewLabel[hidden]){justify-content:flex-end}
 .deal{position:relative}.deal-progress{position:absolute;top:9px;right:10px;color:#e7bf64;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.deal>strong{padding-right:47px;min-height:16px}
+.deal[draggable=true]{cursor:grab}.deal.dragging{opacity:.45;cursor:grabbing}.lane.drop-target{border-color:#f5c769!important;background:#000!important;box-shadow:0 0 0 2px #d4af37,0 0 22px #e7bf6480!important;outline:1px dashed #e7bf64;outline-offset:-5px}
 </style>
 <body>
 <div class="shell">
@@ -233,7 +234,7 @@ function renderMetrics(){
 }
 function filtered(){const q=key($('#search').value);return deals.filter(d=>key([d.company,d.product,d.owner,d.contact].join(' ')).includes(q))}
 function nextLabel(d){return d.next?text(d.next)+' · '+dateLabel(d.due):'Sem próxima ação'}
-function card(d){const q=d.stage==='Proposta'?currentQuote(d):null;if(q){const m=proposalMargin(q),s=q.snapshot;return '<button type="button" class="deal proposal-card" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>Proposta '+text(q.id.slice(-8))+' · V'+text(q.version||1)+' · '+dateLabel(String(q.created_at).slice(0,10))+'</small><small>Fornecedor: '+text(q.supplier||'—')+'</small><small>'+text(quoteProducts[s.inputs.product]||s.inputs.product)+' · '+text(s.inputs.qty)+' kg</small><div class="proposal-pair"><span><small>NET/kg</small>'+text(s.results['NET / kg'])+'</span><span><small>Margem</small><b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+text(s.results.Margem)+'</b></span></div><small>Valor total</small><span class="amount">'+text(s.results['Faturamento total'])+'</span><small>'+text(d.owner)+' · '+(q.sent_on?'Enviada':'Aguardando envio')+'</small></button>'}return '<button type="button" class="deal" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>'+text(d.product)+'</small><span class="amount">'+money.format(d.value)+'</span><small class="next '+(d.due&&d.due<day()?'down':'')+'">'+nextLabel(d)+'</small></button>'}
+function card(d){const q=d.stage==='Proposta'?currentQuote(d):null;if(q){const m=proposalMargin(q),s=q.snapshot;return '<button type="button" class="deal proposal-card" draggable="'+String(canWrite)+'" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>Proposta '+text(q.id.slice(-8))+' · V'+text(q.version||1)+' · '+dateLabel(String(q.created_at).slice(0,10))+'</small><small>Fornecedor: '+text(q.supplier||'—')+'</small><small>'+text(quoteProducts[s.inputs.product]||s.inputs.product)+' · '+text(s.inputs.qty)+' kg</small><div class="proposal-pair"><span><small>NET/kg</small>'+text(s.results['NET / kg'])+'</span><span><small>Margem</small><b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+text(s.results.Margem)+'</b></span></div><small>Valor total</small><span class="amount">'+text(s.results['Faturamento total'])+'</span><small>'+text(d.owner)+' · '+(q.sent_on?'Enviada':'Aguardando envio')+'</small></button>'}return '<button type="button" class="deal" draggable="'+String(canWrite)+'" data-id="'+text(d.id)+'">'+progressLabel(d)+'<strong>'+text(d.company)+'</strong><small>'+text(d.product)+'</small><span class="amount">'+money.format(d.value)+'</span><small class="next '+(d.due&&d.due<day()?'down':'')+'">'+nextLabel(d)+'</small></button>'}
 function table(headers,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">Nenhum registro nesta visão.</p>'}
 function dealLink(d,label=d.product){return '<button type="button" class="plain" data-id="'+text(d.id)+'">'+text(label)+'</button>'}
 function renderClients(){
@@ -242,7 +243,7 @@ function renderClients(){
  if(tab==='board'){
   host.innerHTML='<div class="board" tabindex="0" aria-label="Etapas do funil">'+stages.map(stage=>{
    const items=list.filter(d=>d.stage===stage);
-   return '<section class="lane"><h3>'+stage+' <span>'+items.length+'</span></h3>'+(items.map(card).join('')||'<p class="empty">Sem oportunidades</p>')+'</section>';
+   return '<section class="lane" data-stage="'+text(stage)+'"><h3>'+stage+' <span>'+items.length+'</span></h3>'+(items.map(card).join('')||'<p class="empty">Sem oportunidades</p>')+'</section>';
   }).join('')+'</div>';return;
  }
  if(tab==='closed'){
@@ -309,6 +310,27 @@ function linkedQuotes(deal){
   text(q.supplier)||'—',q.sent_on?'Enviada · '+dateLabel(q.sent_on):'Cálculo salvo'
  ])):'';
 }
+let draggedDealId=null;
+const dragHost=$('#clientContent');
+function clearDrag(){draggedDealId=null;dragHost.querySelectorAll('.dragging,.drop-target').forEach(el=>el.classList.remove('dragging','drop-target'));}
+dragHost.addEventListener('dragstart',event=>{
+ const card=event.target.closest('.deal[data-id]');if(!canWrite||!card||!event.dataTransfer){event.preventDefault();return;}
+ draggedDealId=card.dataset.id;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',draggedDealId);card.classList.add('dragging');
+});
+dragHost.addEventListener('dragover',event=>{
+ const lane=event.target.closest('.lane[data-stage]');if(!draggedDealId||!lane||!canWrite)return;
+ event.preventDefault();event.dataTransfer.dropEffect='move';dragHost.querySelectorAll('.drop-target').forEach(el=>{if(el!==lane)el.classList.remove('drop-target')});lane.classList.add('drop-target');
+});
+dragHost.addEventListener('dragleave',event=>{const lane=event.target.closest('.lane[data-stage]');if(lane&&!lane.contains(event.relatedTarget))lane.classList.remove('drop-target');});
+dragHost.addEventListener('dragend',clearDrag);
+dragHost.addEventListener('drop',event=>{
+ const lane=event.target.closest('.lane[data-stage]');if(!lane||!draggedDealId||!canWrite)return;
+ event.preventDefault();const d=deals.find(x=>x.id===draggedDealId),stage=lane.dataset.stage;clearDrag();
+ if(!d||!stages.includes(stage)||d.stage===stage)return;
+ showEditor(d);form.elements.stage.value=stage;form.elements.stage.dispatchEvent(new Event('change'));
+ $('#editorTitle').textContent='Evoluir oportunidade · '+stage;
+ $('#validation').textContent='Confirme os dados e salve para mover a oportunidade.';
+});
 const form=$('#dealForm');
 function showEditor(d){
  editing=d??null;form.reset();$('#validation').textContent='';
@@ -525,7 +547,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-progress-20261208':'clientes-comercial.html?v=pipeline-progress-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-drag-20261208':'clientes-comercial.html?v=pipeline-drag-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes();}else void loadPortfolio();
 }else redirectLogin();
 </script>
