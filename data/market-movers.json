@@ -1,97 +1,75 @@
 {
-  "updated_at": "2026-12-04T22:32:35.736153+00:00",
+  "updated_at": "2026-12-08T04:24:11.398190+00:00",
   "source": "Finnhub / TradingView (gráficos)",
   "coverage": "163 ações com cotação válida; últimos preços disponíveis, não ranking mundial",
   "commodity-down": [
     {
+      "name": "FCX",
+      "tv": "NYSE:FCX",
+      "price": 52.54,
+      "change": -2.811690714021464,
+      "timestamp": 1796677200
+    },
+    {
       "name": "MOS",
       "tv": "NYSE:MOS",
-      "price": 21.41,
-      "change": -2.1480804387568497,
-      "timestamp": 1796418000
+      "price": 20.81,
+      "change": -2.8024287716020613,
+      "timestamp": 1796677200
     },
     {
-      "name": "ADM",
-      "tv": "NYSE:ADM",
-      "price": 66.02,
-      "change": -1.7997917596311308,
-      "timestamp": 1796418000
-    },
-    {
-      "name": "BG",
-      "tv": "NYSE:BG",
-      "price": 91.01,
-      "change": -1.7488934470473838,
-      "timestamp": 1796418000
+      "name": "SLB",
+      "tv": "NYSE:SLB",
+      "price": 47.35,
+      "change": -2.230022713194302,
+      "timestamp": 1796677200
     }
   ],
-  "commodity-up": [
-    {
-      "name": "NEM",
-      "tv": "NYSE:NEM",
-      "price": 114.43,
-      "change": 3.2389029231324473,
-      "timestamp": 1796418000
-    },
-    {
-      "name": "DE",
-      "tv": "NYSE:DE",
-      "price": 670.16,
-      "change": 0.6563631174995033,
-      "timestamp": 1796418000
-    },
-    {
-      "name": "XOM",
-      "tv": "NYSE:XOM",
-      "price": 162.3,
-      "change": 0.5763153002416921,
-      "timestamp": 1796418000
-    }
-  ],
+  "commodity-up": [],
   "general-down": [
     {
-      "name": "ARM",
-      "tv": "NASDAQ:ARM",
-      "price": 161.39,
-      "change": -10.154205867616772,
-      "timestamp": 1796418000
+      "name": "TSLA",
+      "tv": "NASDAQ:TSLA",
+      "price": 368.12,
+      "change": -10.356751491537796,
+      "timestamp": 1796677200
     },
     {
-      "name": "ORCL",
-      "tv": "NYSE:ORCL",
-      "price": 97.52,
-      "change": -9.443773795152755,
-      "timestamp": 1796418000
+      "name": "ZS",
+      "tv": "NASDAQ:ZS",
+      "price": 273.85,
+      "change": -7.775981679800625,
+      "timestamp": 1796677200
     },
     {
-      "name": "AMD",
-      "tv": "NASDAQ:AMD",
-      "price": 451.14,
-      "change": -8.011336989988383,
-      "timestamp": 1796418000
+      "name": "MU",
+      "tv": "NASDAQ:MU",
+      "price": 678.12,
+      "change": -6.733784452880021,
+      "timestamp": 1796677200
     }
   ],
   "general-up": [
     {
-      "name": "F",
-      "tv": "NYSE:F",
-      "price": 11.98,
-      "change": 5.830388692579502,
-      "timestamp": 1796418000
+      "name": "CHTR",
+      "tv": "NASDAQ:CHTR",
+      "price": 160.02,
+      "change": 6.474149976711696,
+      "timestamp": 1796677200
     },
     {
-      "name": "CCI",
-      "tv": "NYSE:CCI",
-      "price": 85.9,
-      "change": 3.7439613526570215,
-      "timestamp": 1796418000
+      "name": "DASH",
+      "tv": "NASDAQ:DASH",
+      "price": 180.59,
+      "change": 5.36787443841531,
+      "timestamp": 1796677200
     },
     {
-      "name": "GM",
-      "tv": "NYSE:GM",
-      "price": 84.39,
-      "change": 3.4444716842363388,
-      "timestamp": 1796418000
+      "name": "DXCM",
+      "tv": "NASDAQ:DXCM",
+      "price": 76.23,
+      "change": 5.115830115830122,
+      "timestamp": 1796677200
     }
   ]
 }
