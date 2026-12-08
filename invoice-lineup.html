@@ -106,7 +106,6 @@ html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,
     <button class="secondary" type="button" data-supplier="golden" aria-pressed="false">Golden Agri</button>
   </div>
   <div class="invoice-filter-row" id="month-filters" role="group" aria-label="Mês de emissão"></div>
-  <p id="month-empty" hidden>Sem invoices com mês de emissão cadastrado para este fornecedor.</p>
 </div>
 <div class="dashboard">
 <section class="chart"><h3>Documentos por tipo</h3><div id="types"></div></section>
@@ -147,20 +146,15 @@ function supplier(doc){
  return [doc.fornecedor,doc.supplier,number(doc),...origins].some(value=>
   /golden[ .-]+agri|^gais20\d{2}\//i.test(String(value??'')))?'golden':'icof';
 }
-function invoiceMonths(documents){
- return [...new Set(documents.filter(iso)
-  .map(month))].sort();
-}
-function renderFilterRows(months){
+const months2026=Array.from({length:12},(_,i)=>'2026-'+String(i+1).padStart(2,'0'));
+function renderFilterRows(months,counts){
  for(const button of node('supplier-filters').querySelectorAll('button')){
   button.setAttribute('aria-pressed',String(button.dataset.supplier===filters.supplier));
  }
  const strip=node('month-filters'), offset=strip.scrollLeft;
- strip.hidden=!months.length;
- node('month-empty').hidden=!!months.length;
- strip.innerHTML=months.length?['',...months].map(key=>
+ strip.innerHTML=['',...months].map(key=>
   '<button type="button" class="secondary" data-month="'+esc(key)+'" aria-pressed="'+
-  (key===filters.month)+'">'+esc(key?monthLabel(key):'Todos os meses')+'</button>').join(''):'';
+  (key===filters.month)+'">'+esc(key?monthLabel(key)+' ('+(counts.get(key)||0)+')':'Todos os meses')+'</button>').join('');
  strip.scrollLeft=offset;
 }
 async function api(action,sha256){
@@ -181,11 +175,17 @@ function render(){
   filters.supplier==='icof'?'Sales Contract No. (IUK)':'Sales Contract No. (IUK) / Invoice No.';
  const q=norm(node('query').value), t=filters.types;
  const scoped=docs.filter(d=>!filters.supplier||supplier(d)===filters.supplier);
- const months=invoiceMonths(scoped);
- if(filters.month&&!months.includes(filters.month))filters.month='';
  const m=filters.month;
- renderFilterRows(months);
- const source=scoped.filter(d=>(!m||month(d)===m)&&[number(d),contract(d),name(d)].some(x=>norm(x).includes(q)));
+ const months=[...new Set([...months2026,...docs.filter(iso).map(month)])].sort();
+ const searched=scoped.filter(d=>[number(d),contract(d),name(d),product(d)].some(x=>norm(x).includes(q)));
+ const counts=new Map();
+ for(const d of searched){
+  if(!iso(d)||(t&&kind(d)!==t))continue;
+  const key=month(d);
+  counts.set(key,(counts.get(key)||0)+1);
+ }
+ renderFilterRows(months,counts);
+ const source=m?searched.filter(d=>month(d)===m):searched;
  const visible=t?source.filter(d=>kind(d)===t):source;
  charts('types',kind,[...new Set(scoped.map(kind))].sort(),source);
  node('clear').hidden=!(filters.supplier||m||q||t);
@@ -223,7 +223,7 @@ node('types').addEventListener('click',e=>{const b=e.target.closest('button[data
 node('supplier-filters').addEventListener('click',event=>{
  const button=event.target.closest('button[data-supplier]');
  if(!button||button.dataset.supplier===filters.supplier)return;
- filters={...filterDefaults(),supplier:button.dataset.supplier};
+ filters.supplier=button.dataset.supplier;
  render();
 });
 node('month-filters').addEventListener('click',event=>{
