@@ -134,12 +134,6 @@ function replaceModel(original,v,model){
  // separadamente à interface de conferência.
  return {document:result,warnings,replaced};
 }
-function updateFooterDate(xml,issueDate){
- const displayDate=issueDate.split("-").reverse().join("/");
- return xml.replace(/(<w:t(?:\s[^>]*)?>)([\s\S]*?)(<\/w:t>)/g,(_,open,value,close)=>
-  open+value.replace(/(F\.COM\.02\s*-\s*rev\d+\s*-\s*)\d{2}\/\d{2}\/\d{4}\b/gi,(_match,label)=>label+displayDate)+close
- );
-}
 async function produce(v){
  const found=await db.from("contract_templates").select("id,name,version,approved,storage_path").eq("id",v.model_id).maybeSingle();
  const row=found.data;
@@ -153,24 +147,31 @@ async function produce(v){
  if(!original)throw Error("O modelo não contém Word editável");
  const prepared=replaceModel(original,v,row);
  zip.file("word/document.xml",prepared.document);
- const footerPaths=Object.keys(zip.files).filter(path=>/^word\/footer\d+\.xml$/.test(path));
- let foundFooterDate=false;
- for(const path of footerPaths){
-  const originalFooter=await zip.file(path)?.async("string");
-  if(!originalFooter)continue;
-  const updatedFooter=updateFooterDate(originalFooter,v.issue_date);
-  if(updatedFooter!==originalFooter)zip.file(path,updatedFooter);
-  const expectedDate=v.issue_date.split("-").reverse().join("/");
-  if(/F\.COM\.02\s*-\s*rev\d+\s*-\s*/i.test(plain(updatedFooter))
-    &&plain(updatedFooter).includes(expectedDate))foundFooterDate=true;
- }
- if(!foundFooterDate)throw Error("Não foi possível inserir a data de emissão no rodapé do modelo");
  const bytes=await zip.generateAsync({type:"uint8array",compression:"DEFLATE",compressionOptions:{level:6}});
  const tested=await JSZip.loadAsync(bytes);
  if(!(await tested.file("word/document.xml")?.async("string"))?.includes(esc(v.name)))throw Error("Arquivo Word não passou na verificação");
  return {bytes,name:"MINUTA-CONFERENCIA-"+(v.reference||"SEM-REFERENCIA").replace(/[^A-Za-z0-9_-]/g,"-").slice(0,32)+"-"+v.product+".docx",warnings:prepared.warnings,approved:row.approved,model:row.name,changed:prepared.replaced,xml:prepared.document};
 }
 function base64(bytes){let out="";for(let i=0;i<bytes.length;i+=32768)out+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(out)}
+const reviewTable="mn_contract_word_review";
+const reviewColumns="id,request_id,contract_number,buyer_name,product,issue_date,filename,status,created_at,reviewed_at";
+const wordType="application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+async function storedWord(row){
+ const download=await db.storage.from("contract-private").download(row.storage_path);
+ if(download.error||!download.data)throw Error("O Word arquivado está indisponível");
+ return {document_base64:base64(new Uint8Array(await download.data.arrayBuffer())),filename:row.filename,
+  contract_number:row.contract_number,review_id:row.id,review_only:true,warnings:row.warnings||[],source_template:row.template_name};
+}
+async function requestReview(owner,requestId){
+ const result=await db.from(reviewTable).select("*").eq("owner_id",owner).eq("request_id",requestId).maybeSingle();
+ if(result.error)throw Error("Não foi possível consultar a minuta");
+ return result.data;
+}
+async function fingerprint(fields){
+ const input=new TextEncoder().encode(JSON.stringify({...fields,reference:undefined}));
+ const digest=await crypto.subtle.digest("SHA-256",input);
+ return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+}
 Deno.serve(async req=>{
  if(req.headers.get("Origin")&&req.headers.get("Origin")!==origin)return out(403,{error:"Origem inválida"});
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:h});
@@ -230,7 +231,7 @@ Deno.serve(async req=>{
   return out(checks.every(x=>x.ok)?200:422,{ok:checks.every(x=>x.ok),checks});
  }
 
- if(!["generate","list","next-number"].includes(body?.action))return out(400,{error:"Ação inválida"});
+ if(!["generate","list","next-number","review-list","review-download","review-decide"].includes(body?.action))return out(400,{error:"Ação inválida"});
  const jwt=/^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(req.headers.get("Authorization")||"")?.[1];
  if(!jwt||jwt.length>8192)return out(401,{error:"Faça login em Contratos"});
  try{
@@ -241,7 +242,7 @@ Deno.serve(async req=>{
   const uid=u.data.user.id,sid=claims.session_id;
   if(claims.sub!==uid||claims.aal!=="aal2"||!uuid.test(sid||""))return out(403,{error:"Confirme o Google Authenticator"});
   const [member,live,approval]=await Promise.all([
-   db.from("contract_members").select("user_id").eq("user_id",uid).eq("active",true).maybeSingle(),
+   db.from("contract_members").select("user_id,role").eq("user_id",uid).eq("active",true).maybeSingle(),
    db.rpc("contract_live_session",{p_user:uid,p_session:sid}),
    db.rpc("mn_contract_stepup_approved",{p_user:uid,p_session:sid})
   ]);
@@ -252,22 +253,73 @@ Deno.serve(async req=>{
    const models=(listed.data||[]).filter(x=>typeof x.storage_path==="string"&&/RBD(?:PO|KO|PKS|PS)\.docx$/i.test(x.storage_path)).map(x=>({id:x.id,name:x.name,version:x.version,approved:x.approved}));
    return out(200,{models,review_only:true});
   }
-  const v=body.action==="next-number"?body:check(body);
-  if(body.action==="next-number"||body.number_request_id){
-   if(!clean(v.name,200)||!uuid.test(body.number_request_id||""))
-    throw Error("Informe o fornecedor ou parceiro e o produto para numerar o contrato");
-   const suppliedDate=clean(v.issue_date,12);
-   const year=suppliedDate?(printedDate(suppliedDate),Number(suppliedDate.slice(0,4))):
-     Number(todayInBrazil().slice(0,4));
-   const assigned=await db.rpc("mn_contract_word_number",{
-    p_owner:uid,p_request:body.number_request_id,p_year:year,
-    p_product:v.product,p_reserve:body.action==="generate"
-   });
-   if(assigned.error||!assigned.data)throw Error("Não foi possível consultar a sequência de contratos");
-   if(body.action==="next-number")return out(200,{contract_number:assigned.data});
-   v.reference=assigned.data;
+  if(body.action.startsWith("review-")){
+   const canReviewAll=["admin","director"].includes(member.data.role);
+   if(body.action==="review-list"){
+    const page=body.page??0;
+    if(!Number.isSafeInteger(page)||page<0||page>10000)return out(400,{error:"Página inválida"});
+    let rows=db.from(reviewTable).select(reviewColumns,{count:"exact"});
+    if(!canReviewAll)rows=rows.eq("owner_id",uid);
+    const result=await rows.order("created_at",{ascending:false}).order("id",{ascending:false}).range(page*20,page*20+19);
+    if(result.error)return out(503,{error:"Não foi possível carregar a tabela de minutas"});
+    return out(200,{reviews:result.data,total:result.count});
+   }
+   if(!uuid.test(body.review_id||""))return out(400,{error:"Minuta inválida"});
+   if(body.action==="review-decide"){
+    if(!["approved","rejected"].includes(body.status))return out(400,{error:"Decisão inválida"});
+    const decision=await db.rpc("mn_contract_word_review_decide",{p_actor:uid,p_id:body.review_id,p_status:body.status});
+    if(decision.error)return out(409,{error:"Não foi possível registrar a decisão. Atualize a tabela para conferir o status da minuta"});
+    return out(200,{status:decision.data});
+   }
+   let rows=db.from(reviewTable).select("id,filename,storage_path,contract_number,warnings,template_name,status").eq("id",body.review_id);
+   if(!canReviewAll)rows=rows.eq("owner_id",uid);
+   const stored=await rows.maybeSingle();
+   if(stored.error||!stored.data)return out(404,{error:"Minuta indisponível"});
+   const result=await storedWord(stored.data);
+   if(stored.data.status==="rejected")result.filename="REPROVADA-"+result.filename;
+   return out(200,result);
   }
+  const v=body.action==="next-number"?body:check(body);
+  const requestId=body.number_request_id||(body.action==="generate"?crypto.randomUUID():"");
+  if(!clean(v.name,200)||!uuid.test(requestId))
+   throw Error("Informe o fornecedor ou parceiro e o produto para numerar o contrato");
+  const submitted=body.action==="generate"?await fingerprint(v):"";
+  const previous=body.action==="generate"?await requestReview(uid,requestId):null;
+  if(previous){
+   if(previous.status==="rejected")return out(409,{error:"A minuta foi reprovada. Gere uma nova minuta"});
+   if(previous.fingerprint!==submitted)return out(409,{error:"Os dados da minuta mudaram. Consulte a tabela e gere uma nova minuta"});
+   return out(200,await storedWord(previous));
+  }
+  const suppliedDate=clean(v.issue_date,12);
+  const issueDate=suppliedDate||todayInBrazil();
+  printedDate(issueDate);
+  const year=Number(issueDate.slice(0,4));
+  const assigned=await db.rpc("mn_contract_word_number",{
+   p_owner:uid,p_request:requestId,p_year:year,
+   p_product:v.product,p_reserve:body.action==="generate"
+  });
+  if(assigned.error||!assigned.data)throw Error("Não foi possível consultar a sequência de contratos");
+  if(body.action==="next-number")return out(200,{contract_number:assigned.data});
+  v.reference=assigned.data;
   const result=await produce(v);
-  return out(200,{document_base64:base64(result.bytes),filename:result.name,contract_number:v.reference,review_only:true,source_template:result.model,source_approved:result.approved,warnings:result.warnings});
+  const id=crypto.randomUUID();
+  const storagePath="minutas/"+uid+"/"+id+".docx";
+  const bucket=db.storage.from("contract-private");
+  const upload=await bucket.upload(storagePath,result.bytes,{contentType:wordType,upsert:false});
+  if(upload.error)throw Error("Não foi possível arquivar o Word");
+  const saved=await db.from(reviewTable).insert({
+   id,owner_id:uid,request_id:requestId,issue_year:year,product:v.product,
+   serial:Number(v.reference.split("-")[0]),contract_number:v.reference,buyer_name:v.name,
+   issue_date:issueDate,template_name:result.model,filename:result.name,storage_path:storagePath,
+   fingerprint:submitted,warnings:result.warnings
+  });
+  if(saved.error){
+   const existing=await requestReview(uid,requestId);
+   if(existing?.storage_path!==storagePath)await bucket.remove([storagePath]);
+   if(existing&&existing.fingerprint===submitted&&existing.status!=="rejected")return out(200,await storedWord(existing));
+   throw Error("Não foi possível registrar a minuta na tabela");
+  }
+  return out(200,{document_base64:base64(result.bytes),filename:result.name,contract_number:v.reference,
+   review_id:id,review_only:true,source_template:result.model,source_approved:result.approved,warnings:result.warnings});
  }catch(e){console.error("mn-contract-word",e instanceof Error?e.name:"unexpected");return out(422,{error:e instanceof Error?e.message:"Não foi possível gerar o Word"})}
 });
