@@ -1097,30 +1097,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
   history.replaceState(history.state,'',url.href);
  }
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
- if(screen==='pipeline'){
-  const pipelineEndpoint = new URL('mn-pipeline-homologacao', endpoint);
-  const response = await fetch(pipelineEndpoint, {method:'POST', cache:'no-store', headers:{Authorization:'Bearer '+token}});
-  if(response.status===401){if(localStorage.getItem(key)===token)localStorage.removeItem(key);login();return}
-  if(response.status===403){notice.textContent='Sua conta não tem acesso ao Pipeline Comercial.';return}
-  if(!response.ok)throw Error();
-  const {companies}=await response.json();
-  const panel=document.createElement('main');
-  panel.className='mn-pipeline';
-  panel.innerHTML='<a href="?page=home">Voltar à Central de Inteligência</a><h1>Pipeline Comercial</h1><h2>Carteira de clientes com contrato</h2><p id="mn-pipeline-count"></p><ul aria-label="Empresas cadastradas"></ul>';
-  const companyList=panel.querySelector('ul');
-  for(const company of companies){
-   const item=document.createElement('li');
-   item.textContent=company.name;
-   companyList.append(item);
-  }
-  panel.querySelector('#mn-pipeline-count').textContent=companies.length===1?'1 empresa cadastrada':companies.length+' empresas cadastradas';
-  const style=document.createElement('style');
-  style.textContent='.mn-pipeline{width:min(100% - 2rem,64rem);margin:2rem auto;padding-bottom:2rem}.mn-pipeline>a{display:inline-block;margin-bottom:1.25rem}.mn-pipeline h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 1.25rem}.mn-pipeline h2{font-size:1.3rem;margin:0;color:#e9ca78}.mn-pipeline p{color:#d0d0d0}.mn-pipeline ul{list-style:none;padding:0;display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}.mn-pipeline li{background:#191919;border:1px solid #806a32;border-radius:8px;padding:1rem;overflow-wrap:anywhere}.mn-pipeline a:focus-visible{outline:2px solid #e9ca78;outline-offset:3px}';
-  document.head.append(style);
-  document.body.append(panel);
-  notice.textContent='';
-  return;
- }
+ if(screen==='pipeline'){location.replace('./clientes-comercial.html?v=crm-clientes-20261208');return;}
  if(screen==='expenses'){location.replace('./despesas-adm.html');return}
  if(screen==='users'||screen==='portfolio'||screen==='comex'){
   const validation=await api('validate');
@@ -1564,7 +1541,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  const card11=buildIntelligenceCard('mn-comex-card11','comex','11 / COMÉRCIO EXTERIOR','MUNDO COMEX','Inteligência Global de Comércio Exterior e Commodities','ACESSAR MUNDO COMEX →','<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="35"/><path d="M15 50H85M50 15V85M22 32H78M22 68H78M50 15C26 34 26 66 50 85M50 15C74 34 74 66 50 85"/></svg>');
  const card12=buildIntelligenceCard('mn-portfolio-card12','portfolio','12 / EXPANSÃO COMERCIAL','INTELIGÊNCIA DE PORTFÓLIO','Inteligência Comercial e Expansão de Portfólio','ACESSAR INTELIGÊNCIA DE PORTFÓLIO →','<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="36" y="12" width="28" height="20" rx="2"/><path d="M50 32V47M20 47H80M20 47V64M50 47V64M80 47V64"/><rect x="7" y="64" width="26" height="22" rx="2"/><rect x="37" y="64" width="26" height="22" rx="2"/><rect x="67" y="64" width="26" height="22" rx="2"/></svg>');
  const card13=buildIntelligenceCard('mn-expenses-card13','expenses',null,'DESPESAS ADM','Inteligência Financeira e Controladoria','ACESSAR DESPESAS ADM →','<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 18v64h64M31 69V54h9v15M49 69V43h9v26M67 69V32h9v37M31 42l17-12 10 3 18-15"/></svg>');
- const pipelineCard=buildIntelligenceCard('mn-pipeline-card','pipeline',null,'PIPELINE COMERCIAL','Carteira de clientes com contrato','ACESSAR PIPELINE COMERCIAL →','<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="23" width="70" height="54" rx="7"/><circle cx="37" cy="44" r="7"/><path d="M25 64c0-13 24-13 24 0m9-22h16m-16 13h16"/></svg>');
+ const pipelineCard=buildIntelligenceCard('mn-pipeline-card','pipeline',null,'PLANO COMERCIAL','CRM de clientes, funil de conversão e próximas ações','ACESSAR PLANO COMERCIAL →','<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="23" width="70" height="54" rx="7"/><circle cx="37" cy="44" r="7"/><path d="M25 64c0-13 24-13 24 0m9-22h16m-16 13h16"/></svg>');
  pipelineCard.style.setProperty('--banner','url("https://cdn.pixabay.com/photo/2015/01/08/18/29/entrepreneur-593362_1280.jpg")');
  const expensesPoster=new URL('./assets/card13-financas.webp',location.href).href;
  card13.style.setProperty('--banner','url("'+expensesPoster+'")');
