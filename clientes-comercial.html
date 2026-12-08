@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clientes | Plano Comercial · Mundo Novo Trade</title>
+<title>Clientes | Pipeline Comercial · Mundo Novo Trade</title>
 <style>
 :root{color-scheme:dark;--gold:#e7bf64;--line:#514126;--muted:#b9b4aa;--ink:#f6f2e8;--up:#8cdfac;--down:#ff9d98;--panel:#141413}
 *{box-sizing:border-box}body{margin:0;background:#080909;color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}button,input,select,textarea{font:inherit}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;background:#171715;color:inherit;padding:9px 12px}button{cursor:pointer}button:hover,button:focus-visible,a:focus-visible{border-color:var(--gold);box-shadow:0 0 17px #e7bf6440}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button.primary{background:var(--gold);color:#1b1306;font-weight:750;border-color:var(--gold)}button[aria-pressed=true]{color:var(--gold);background:#292115;border-color:#957940}a{color:var(--gold)}[hidden]{display:none!important}
@@ -19,7 +19,7 @@ dialog{width:min(640px,calc(100% - 24px));max-height:90vh;margin:auto;padding:22
 .rail nav button,.rail-home{display:grid;place-items:center;width:49px;height:49px;padding:0;border:1px solid transparent;border-radius:9px;color:var(--gold);background:transparent}
 .rail nav button:hover,.rail-home:hover{border-color:var(--gold);box-shadow:0 0 17px #e7bf6440}
 .rail nav svg,.rail-home svg{width:25px;height:25px}
-.hero{min-height:156px;align-items:center;justify-content:start;background:linear-gradient(90deg,#0c0b09f2 0%,#0c0b09d4 42%,#0a0a0b38 100%),url("https://cdn.pixabay.com/photo/2015/01/08/18/29/entrepreneur-593362_1280.jpg") center 54%/cover no-repeat #141413}
+.hero{min-height:156px;align-items:center;justify-content:start;background:linear-gradient(90deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.85) 33%,rgba(0,0,0,.33) 64%,rgba(0,0,0,.11) 100%),url("https://images.unsplash.com/photo-1775163024488-e88e4a71179f?auto=format&fit=max&w=1800&q=85") center 43%/cover no-repeat #141413}
 .hero-brand{display:flex;gap:clamp(12px,2vw,25px);align-items:center}
 .hero-logo{display:grid;place-items:center;width:clamp(88px,11vw,160px);height:clamp(60px,7vw,82px);flex:none;padding:5px;background:#f4f5f2;border:1px solid #d8dcda;border-radius:9px}
 .hero-logo:hover{box-shadow:0 0 17px #e7bf6440}
@@ -52,7 +52,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <body>
 <div class="shell">
 <aside class="rail">
-  <nav aria-label="Ferramentas do Plano Comercial">
+  <nav aria-label="Ferramentas do Pipeline Comercial">
     <button type="button" data-view="clientes" aria-pressed="true" aria-label="Clientes" title="Clientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.87"/></svg></button>
     <button type="button" data-view="agenda" aria-pressed="false" aria-label="Próximas ações" title="Próximas ações"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5"/></svg></button>
     <button type="button" data-view="evolucao" aria-pressed="false" aria-label="Evolução" title="Evolução"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 15l5-5 4 3 5-7m-5 0h5v5"/></svg></button>
@@ -65,7 +65,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="hero-brand">
       <a href="portal-v7.html?page=home" class="hero-logo" aria-label="Mundo Novo Trade · Central de Inteligência"><img src="./assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trade"></a>
       <span class="hero-divider" aria-hidden="true"></span>
-      <div><h1>Pipeline Comercial</h1><p>Da primeira conversa ao fechamento.</p></div>
+      <div><h1>Pipeline Comercial</h1><p>CRM de clientes, funil de conversão e próximas ações</p></div>
     </div>
   </header>
   <section class="metrics" id="metrics" aria-label="Indicadores da carteira"></section>
@@ -151,7 +151,7 @@ async function request(action,record){
   if(localStorage.getItem(sessionKey)===token)localStorage.removeItem(sessionKey);
   redirectLogin();throw Error('Entre novamente no portal.');
  }
- if(response.status===403)throw Error('Sua conta não tem autorização para esta operação no Plano Comercial.');
+ if(response.status===403)throw Error('Sua conta não tem autorização para esta operação no Pipeline Comercial.');
  if(response.status===409)throw Error('Este registro já foi alterado. Feche o formulário e atualize o CRM antes de editar novamente.');
  const payload=await response.json().catch(()=>null);
  if(!response.ok||!payload)throw Error(payload?.error||'Não foi possível acessar o CRM. Tente novamente.');
