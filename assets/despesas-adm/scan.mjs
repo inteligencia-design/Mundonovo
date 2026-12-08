@@ -226,23 +226,48 @@ async function readImage(file) {
   } finally {
     URL.revokeObjectURL(url);
   }
-  if (fiscal) {
-    return offerKey(fiscal, 'Imagem') ? 'Chave fiscal extraída da imagem.' : 'Chave divergente. Confira antes de usar.';
+  if (fiscal && !offerKey(fiscal, 'Imagem')) {
+    return 'Chave divergente. Confira antes de usar.';
   }
 
-  say('scan-status', 'Preparando OCR em português…');
-  const canvas = await preparePhoto(file);
-  const {confidence, text} = await recognize(canvas, progress => say('scan-status', 'Lendo imagem · ' + progress + '%…'));
-  if (confidence < 65) {
-    return 'Não foi possível obter dados confiáveis da imagem. Use outra foto, o XML ou o preenchimento manual.';
+  let result;
+  try {
+    say('scan-status', 'Preparando OCR em português…');
+    const canvas = await preparePhoto(file);
+    result = await recognize(canvas, progress => say('scan-status', 'Lendo imagem · ' + progress + '%…'));
+  } catch (error) {
+    if (!fiscal) throw error;
+    return 'Chave fiscal extraída. A leitura do texto falhou. Confira e preencha os campos restantes.';
   }
+
+  const {confidence, text} = result;
   const data = readFiscalText(text);
-  const source = 'OCR · ' + confidence + '% · Confira este campo';
-  if (!offerDocument(data, source)) return 'Imagem com chave divergente. Confira o documento.';
-  if (!data.fiscal && !Object.values(data.fields).some(Boolean)) {
-    return 'Nenhum campo fiscal identificado na imagem. Preencha os dados manualmente.';
+  if (fiscal && data.fiscal && fiscal.key !== data.fiscal.key) {
+    noteConflict('Chave de acesso', fiscal.key, data.fiscal.key, 'OCR');
+    return 'A chave lida no texto diverge do código fiscal. Confira a foto.';
   }
-  return 'Dados extraídos por OCR · confiança geral ' + confidence + '%. Confira os campos.';
+
+  if (!(confidence >= 65)) {
+    if (!fiscal && data.fiscal && !offerKey(data.fiscal, 'OCR · Confira a chave')) {
+      return 'Imagem com chave divergente. Confira o documento.';
+    }
+    if (fiscal || data.fiscal) {
+      return 'Chave fiscal extraída. O texto ficou pouco legível. Confira e preencha os campos restantes.';
+    }
+    return 'Não foi possível ler a nota. Fotografe o papel de frente, com boa luz e sem cortar o código ou o valor total.';
+  }
+
+  const source = 'OCR · ' + confidence + '% · Confira este campo';
+  if (!offerDocument({...data, fiscal: fiscal ? null : data.fiscal}, source)) {
+    return 'Imagem com chave divergente. Confira o documento.';
+  }
+  if (Object.values(data.fields).some(Boolean)) {
+    return 'Dados extraídos da foto. Confira os campos preenchidos.';
+  }
+  if (fiscal || data.fiscal) {
+    return 'Chave fiscal extraída. Confira e preencha os campos restantes.';
+  }
+  return 'Nenhum campo fiscal identificado na imagem. Fotografe a nota inteira ou preencha os dados manualmente.';
 }
 
 async function readPdf(file) {
