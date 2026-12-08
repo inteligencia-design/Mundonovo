@@ -8,8 +8,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://hdsjwbgnlfqgnlidthrc.supabase.co https://brasilapi.com.br; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Despesas ADM | Mundo Novo Trade</title>
   <link rel="stylesheet" href="./assets/css/mn-earth-background.css">
-  <link rel="stylesheet" href="./assets/despesas-adm/scan.css?v=centro-de-custo">
-  <script type="module" src="./assets/despesas-adm/scan.mjs"></script>
+  <link rel="stylesheet" href="./assets/despesas-adm/scan.css?v=lancamentos">
+  <script type="module" src="./assets/despesas-adm/scan.mjs?v=lancamentos"></script>
+  <script type="module" src="./assets/despesas-adm/ledger.mjs"></script>
 </head>
 <body>
   <p id="session-status" role="status">Validando sessão do portal…</p>
@@ -50,10 +51,11 @@
         </div>
         <p id="key-help" class="muted">A chave identifica o documento. Importe XML ou PDF para preencher os dados disponíveis.</p>
         <p id="key-status" role="status"></p>
-        <p class="muted">Dados em conferência nesta sessão. Gravação financeira indisponível.</p>
+        <p class="muted">O lançamento é salvo durante o preenchimento.</p>
         <div class="fields">
           <div class="fields-stack">
             <label>Fornecedor<input name="supplier" data-field autocomplete="off" maxlength="160"><small></small></label>
+            <div class="assignment">
             <label>Centro de custo
               <select name="cost-center" data-field autocomplete="off" aria-describedby="cost-center-source">
                 <option value="">Selecione o centro de custo</option>
@@ -66,6 +68,8 @@
               </select>
               <small id="cost-center-source"></small>
             </label>
+            <label>Responsável<input name="responsible" data-field autocomplete="off" maxlength="120"><small></small></label>
+            </div>
           </div>
           <label>CNPJ<input name="cnpj" data-field autocomplete="off" spellcheck="false" maxlength="20" aria-describedby="cnpj-source"><small id="cnpj-source"></small></label>
           <label>Emissão<input name="issued" data-field autocomplete="off" type="date"><small></small></label>
@@ -85,8 +89,39 @@
             <table><thead><tr><th scope="col">Descrição</th><th scope="col">Quantidade</th><th scope="col">Valor unitário (R$)</th></tr></thead><tbody></tbody></table>
           </div>
         </div>
-        <p><button id="reset" type="button">Limpar conferência</button></p>
+        <label class="attachment-label">Comprovante <input type="file" id="ledger-attachment" accept="image/jpeg,image/png,image/webp,application/pdf"></label>
+        <p id="ledger-filename" class="muted"></p>
+        <div class="actions">
+          <button id="ledger-save" class="primary" type="button">Salvar lançamento</button>
+          <button id="reset" type="button">Novo lançamento</button>
+        </div>
+        <p id="ledger-save-status" role="status"></p>
         <details id="conflicts" hidden><summary>Divergências para conferência</summary><ul></ul></details>
+      </section>
+      <section aria-labelledby="ledger-title">
+        <h2 id="ledger-title">Lançamentos</h2>
+        <div class="actions">
+          <label>Mês <input id="ledger-month" type="month"></label>
+          <label>CNPJ <input id="ledger-cnpj" type="search" maxlength="20"></label>
+          <button id="ledger-filter" type="button">Filtrar</button>
+        </div>
+        <p id="ledger-list-status" role="status"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de lançamentos">
+          <table><thead><tr><th>Mês</th><th>Fornecedor</th><th>CNPJ</th><th>Emissão</th><th>Valor</th><th>Finalidade</th><th>Centro de custo</th><th>Responsável</th><th>Chave de acesso</th><th>Comprovante</th></tr></thead><tbody id="ledger-rows"></tbody></table>
+        </div>
+        <div class="actions ledger-pages"><button id="ledger-prev" type="button" hidden>Anterior</button><button id="ledger-next" type="button" hidden>Próxima</button></div>
+        <dialog id="ledger-dialog" aria-labelledby="ledger-dialog-title"><h3 id="ledger-dialog-title">Comprovante</h3><img id="ledger-image" alt="Comprovante da despesa" hidden><p id="ledger-preview-status" role="status"></p><div class="actions"><a id="ledger-download" hidden>Baixar comprovante</a><button id="ledger-close" type="button">Fechar</button></div></dialog>
+      </section>
+      <section aria-labelledby="budget-title">
+        <h2 id="budget-title">Orçamento e despesas por centro de custo</h2>
+        <form id="ledger-budget" class="actions">
+          <label>Orçamento<select id="ledger-budget-center"><option value="">Total geral</option></select></label>
+          <label>Valor (R$)<input id="ledger-budget-amount" type="number" min="0" max="999999999999.99" step="0.01" required></label>
+          <button type="submit">Salvar orçamento</button>
+        </form>
+        <p id="ledger-budget-status" role="status"></p>
+        <p id="ledger-totals"></p>
+        <div class="ledger-chart"><svg id="ledger-pie" viewBox="0 0 100 100" aria-hidden="true"></svg><ul id="ledger-legend"></ul></div>
       </section>
     </main>
   </div>

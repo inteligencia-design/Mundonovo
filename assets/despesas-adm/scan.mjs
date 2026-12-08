@@ -64,6 +64,7 @@ async function validateSession() {
     }
     byId('workspace').hidden = false;
     byId('session-status').hidden = true;
+    document.dispatchEvent(new Event('despesas:ready'));
   } catch {
     stopCamera();
     byId('workspace').hidden = true;
@@ -180,6 +181,7 @@ start.addEventListener('click', async () => {
       scan.controls = activeControls;
       stopCamera();
       const accepted = offerKey(fiscal, 'Câmera');
+      document.dispatchEvent(new Event('despesas:change'));
       say('scan-status', accepted ? 'Chave fiscal capturada.' : 'Chave divergente. Confira antes de usar.');
       keyInput.focus();
     });
@@ -283,6 +285,7 @@ for (const [id, read, limit] of [['image', readImage, 15], ['photo', readImage, 
   });
   input.addEventListener('change', async () => {
     const file = input.files[0];
+    if (file && id !== 'xml') document.dispatchEvent(new CustomEvent('despesas:attachment',{detail:file}));
     input.value = '';
     if (!file || busy) return;
     if (file.size > limit * 1024 * 1024) {
@@ -301,6 +304,7 @@ for (const [id, read, limit] of [['image', readImage, 15], ['photo', readImage, 
       }[id] ?? 'Não foi possível obter uma chave fiscal da imagem.';
       say('scan-status', message + ' Digite a chave ou importe outro arquivo.', true);
     } finally {
+      document.dispatchEvent(new Event('despesas:change'));
       busy = false;
       actionButtons.forEach(button => { button.disabled = false; });
     }
@@ -404,6 +408,7 @@ byId('supplier-check').addEventListener('click', lookupSupplier);
 
 byId('reset').addEventListener('click', () => {
   if (busy || (dirty && !window.confirm('Limpar os dados em conferência?'))) return;
+  document.dispatchEvent(new Event('despesas:flush'));
   stopCamera();
   acceptedKey = undefined;
   clearSupplier();
@@ -421,6 +426,7 @@ byId('reset').addEventListener('click', () => {
   conflicts.open = false;
   dirty = false;
   say('key-status', '');
+  document.dispatchEvent(new Event('despesas:reset'));
   say('scan-status', 'Conferência limpa. Você pode ler outro documento.');
   start.focus();
 });
