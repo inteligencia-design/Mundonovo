@@ -1251,6 +1251,15 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
 `;
    html=html.slice(0,profileFillStart)+profileFill+html.slice(profileFillEnd);
    html=html.replace("branch.onchange=()=>{fillProfile();};","branch.onchange=()=>{fillProfile();updateContractNumber();};");
+
+   const historyLabel="x.buyer_label+' · histórico (dados fiscais pendentes)'";
+   html=html.replace(historyLabel,`x.buyer_label+(() => {
+     const units=new Set(history.filter(row=>norm(row.buyer_label)===norm(x.buyer_label))
+       .map(row=>String(row.buyer_profile?.tax_id||'').replace(/\\D/g,'')).filter(Boolean));
+     if(units.size>1)return ' · selecione a unidade / CNPJ';
+     if(units.size===1)return ' · dados fiscais disponíveis';
+     return ' · dados fiscais pendentes';
+   })()`);
    html=html.replace(buttonAnchor,buttonSource+buttonAnchor);
  }
 
