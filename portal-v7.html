@@ -1542,13 +1542,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  const card12=buildIntelligenceCard('mn-portfolio-card12','portfolio','12 / EXPANSÃO COMERCIAL','INTELIGÊNCIA DE PORTFÓLIO','Inteligência Comercial e Expansão de Portfólio','ACESSAR INTELIGÊNCIA DE PORTFÓLIO →','<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="36" y="12" width="28" height="20" rx="2"/><path d="M50 32V47M20 47H80M20 47V64M50 47V64M80 47V64"/><rect x="7" y="64" width="26" height="22" rx="2"/><rect x="37" y="64" width="26" height="22" rx="2"/><rect x="67" y="64" width="26" height="22" rx="2"/></svg>');
  const card13=buildIntelligenceCard('mn-expenses-card13','expenses',null,'DESPESAS ADM','Inteligência Financeira e Controladoria','ACESSAR DESPESAS ADM →','<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 18v64h64M31 69V54h9v15M49 69V43h9v26M67 69V32h9v37M31 42l17-12 10 3 18-15"/></svg>');
  const pipelineCard=buildIntelligenceCard('mn-pipeline-card','pipeline',null,'PLANO COMERCIAL','CRM de clientes, funil de conversão e próximas ações','ACESSAR PLANO COMERCIAL →','<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="23" width="70" height="54" rx="7"/><circle cx="37" cy="44" r="7"/><path d="M25 64c0-13 24-13 24 0m9-22h16m-16 13h16"/></svg>');
- pipelineCard.style.setProperty('--banner','url("https://cdn.pixabay.com/photo/2015/01/08/18/29/entrepreneur-593362_1280.jpg")');
+ pipelineCard.style.setProperty('--banner','url("https://images.unsplash.com/photo-1775163024488-e88e4a71179f?auto=format&fit=max&w=1800&q=85")');
  const expensesPoster=new URL('./assets/card13-financas.webp',location.href).href;
  card13.style.setProperty('--banner','url("'+expensesPoster+'")');
  card11.style.setProperty('--banner','url("'+earthPoster+'")');
  card12.style.setProperty('--banner','url("'+portfolioPoster+'")');
  const cs=doc.createElement('style');cs.id='mn-comex-portfolio-banners';
  cs.textContent='body[data-portal-page="home"] :is(#mn-comex-card11,#mn-portfolio-card12,#mn-expenses-card13,#mn-pipeline-card)::after{background-image:linear-gradient(90deg,rgba(0,0,0,.93) 0%,rgba(0,0,0,.80) 38%,rgba(0,0,0,.42) 72%,rgba(0,0,0,.24) 100%),var(--banner);background-size:cover;background-position:center 54%}body[data-portal-page="home"] :is(#mn-comex-card11,#mn-portfolio-card12,#mn-expenses-card13,#mn-pipeline-card){min-width:0;box-sizing:border-box}body[data-portal-page="home"] :is(#mn-comex-card11,#mn-portfolio-card12,#mn-expenses-card13,#mn-pipeline-card) :is(.portal-card-num,.portal-card-title,.portal-card-description,.portal-card-action){white-space:normal;overflow-wrap:anywhere;min-width:0}';
+ cs.textContent+='body[data-portal-page="home"] #mn-pipeline-card::after{background-image:linear-gradient(90deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.85) 33%,rgba(0,0,0,.33) 64%,rgba(0,0,0,.11) 100%),var(--banner);background-position:center 43%}';
  doc.head.append(cs);
  if(credits&&credits.parentElement===cardGrid){cardGrid.insertBefore(card11,credits);cardGrid.insertBefore(card12,credits);cardGrid.insertBefore(card13,credits)}
  else if(preceding&&preceding.parentElement===cardGrid){preceding.after(card11,card12,card13)}
@@ -1564,9 +1565,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   credit.append(creditLink,doc.createTextNode(' (imagem ilustrativa)'));creditTarget.append(credit);
  }
   const pipelineCredit=doc.createElement('a');
-  pipelineCredit.href='https://pixabay.com/photos/entrepreneur-startup-start-up-man-593362/';
+  pipelineCredit.href='https://unsplash.com/photos/two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw';
   pipelineCredit.target='_blank';pipelineCredit.rel='noopener noreferrer';
-  pipelineCredit.textContent='StartupStockPhotos / Pixabay';
+  pipelineCredit.textContent='Olena Kholina / Unsplash';
   creditTarget.append(doc.createTextNode(' · Plano Comercial: '),pipelineCredit);
  if(!creditTarget.querySelector('[data-mn-expenses-credit]')){
   const credit=doc.createElement('span');credit.setAttribute('data-mn-expenses-credit','');credit.append(doc.createTextNode(' · Despesas ADM: '));
