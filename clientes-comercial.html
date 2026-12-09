@@ -614,12 +614,16 @@ async function exportProposal(q,status=$('#quoteHistoryStatus')){
   status.textContent='Imagem comercial gerada.';
  }catch(error){status.textContent='Falha ao gerar a imagem. '+error.message;}
 }
+const quoteTonnage=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:6});
 function renderQuotes(){
- $('#quoteList').innerHTML=table(['Nº / revisão','Data','Indicação','Produto','Venda/kg','Fornecedor','Vínculo / situação','Aprovação',''],quoteRows.map(q=>{
+ $('#quoteList').innerHTML=table(['Nº / revisão','Data','Indicação','Produto','Quantidade','Venda/kg','Fornecedor','Vínculo / situação','Aprovação',''],quoteRows.map(q=>{
   const d=deals.find(d=>d.id===q.opportunity_id);
+  const kg=quoteNumber(q.snapshot.inputs.qty);
+  const quantity=Number.isFinite(kg)&&kg>0?quoteTonnage.format(kg/1000)+' t':'—';
+  const opportunity=d?.product.replace(/\s+·\s+\d[\d.,]*\s*t\s*$/i,'');
   return [text(proposalCode(q))+'<small> · R'+text(q.version||1)+'</small>',new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(q.updated_at||q.created_at)),
-   text(q.snapshot.inputs.client),text(quoteProducts[q.snapshot.inputs.product]),text(q.snapshot.results['Preço de venda / kg']),
-   text(q.supplier)||'—',(d?text(d.company+' · '+d.product)+'<br>':'')+(q.sent_on?'Enviada · '+dateLabel(q.sent_on):'Cálculo salvo'),
+   text(q.snapshot.inputs.client),text(quoteProducts[q.snapshot.inputs.product]),text(quantity),text(q.snapshot.results['Preço de venda / kg']),
+   text(q.supplier)||'—',(d?text(d.company+(opportunity?' · '+opportunity:''))+'<br>':'')+(q.sent_on?'Enviada · '+dateLabel(q.sent_on):'Cálculo salvo'),
    demoMode?(quoteLocked(q)?'<b>'+text(q.approval)+'</b>':'<select data-approval="'+text(q.id)+'">'+approvalStatuses.map(s=>'<option'+(s===q.approval?' selected':'')+'>'+s+'</option>').join('')+'</select>'):'—',
    '<button type="button" class="plain" data-quote="'+text(q.id)+'">'+(quoteLocked(q)?'Consultar':'Revisar proposta')+'</button> <button type="button" class="plain" data-export-quote="'+text(q.id)+'">Gerar imagem</button>'];
  }));
@@ -772,7 +776,7 @@ function openCalculator(){
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
-  outer.src='portal-v7.html?v=pipeline-revisao-20261209&page=calculator';
+  outer.src='portal-v7.html?v=pipeline-quantidade-20261209&page=calculator';
   if(demoMode)setTimeout(()=>{
    if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='A calculadora oficial ainda não carregou. Confira a sessão e o acesso à calculadora na janela abaixo.';
   },15000);
@@ -832,7 +836,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-revisao-20261209':'clientes-comercial.html?v=pipeline-revisao-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-quantidade-20261209':'clientes-comercial.html?v=pipeline-quantidade-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
