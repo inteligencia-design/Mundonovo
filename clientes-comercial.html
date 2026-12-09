@@ -102,6 +102,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:850px){.intel-funnel-layout{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.intel-layer,.intel-layer::after{transition:none}.intel-step[aria-pressed=true] .intel-layer{transform:none}}
 .rail-divider{display:block;width:34px;height:1px;background:#8a713d;flex:none}.rail-home{margin-top:0}#strategyStale .table-wrap{max-height:400px}#strategyStale small{display:block}#estrategia .intel-summary .up{color:#a3e635}#estrategia .intel-summary .down{color:#ff7777}@media(max-width:690px){.rail-divider{height:34px;width:1px;align-self:center}.rail nav{flex-wrap:wrap}}
+#ofertas>.box+.box{margin-top:12px}.offer-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.offer-toolbar label{display:grid;gap:4px}.offer-toolbar input,.offer-toolbar select{max-width:100%}#offerTable .table-wrap{max-height:570px;overflow:auto}#offerTable th{position:sticky;top:0;background:#191a20}#offerSummary:empty{display:none}
+@media(max-width:500px){.rail nav button,.rail-home{width:clamp(30px,9vw,43px)}.rail nav{gap:2px}.offer-toolbar label{max-width:100%}}
 </style>
 <body>
 <div class="shell">
@@ -112,7 +114,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button type="button" data-view="evolucao" aria-pressed="false" aria-label="Evolução" title="Evolução"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 15l5-5 4 3 5-7m-5 0h5v5"/></svg></button>
     <button type="button" data-view="calculadora" aria-pressed="false" aria-label="Calculadora" title="Calculadora"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></button>
   <button type="button" data-view="inteligencia" aria-pressed="false" aria-label="Inteligência Comercial" title="Inteligência Comercial"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15v-4m5 4V7m5 8V4"/><circle cx="7" cy="8" r="1"/><circle cx="12" cy="4" r="1"/></svg></button>
-<button type="button" data-view="estrategia" aria-pressed="false" aria-label="Análise Estratégica" title="Análise Estratégica"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M12 3v3M3 12h3"/></svg></button></nav><span class="rail-divider" aria-hidden="true"></span>
+<button type="button" data-view="estrategia" aria-pressed="false" aria-label="Análise Estratégica" title="Análise Estratégica"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M12 3v3M3 12h3"/></svg></button><button type="button" data-view="ofertas" aria-pressed="false" aria-label="Sugestão de Oferta de Preços" title="Sugestão de Oferta de Preços"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16l4-5 4 2 5-7m-4 0h4v4"/></svg></button></nav><span class="rail-divider" aria-hidden="true"></span>
   <a class="rail-home" href="portal-v7.html?page=home" aria-label="Central de Inteligência" title="Central de Inteligência"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8m-16-2v12h14V9M10 21v-7h4v7"/></svg></a>
 </aside>
 <main>
@@ -135,7 +137,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <section id="agenda" hidden class="box"><h2>Próximas ações</h2><div id="agendaContent"></div></section>
   <section id="evolucao" hidden class="box"><h2>Conversão entre etapas</h2><div id="evolutionContent"></div></section>
   <section id="inteligencia" hidden aria-label="Inteligência Comercial"><div class="bar"><h2>Inteligência Comercial</h2><span id="intelMode" class="muted"></span></div><div class="intel-grid"><article class="box intel-funnel"><h2>Conversão comercial</h2><p class="muted">Oportunidades que alcançaram cada etapa · clique para detalhar.</p><div class="intel-funnel-layout"><div id="intelFunnel" role="group" aria-label="Etapas da conversão comercial"></div><div id="intelStage"></div></div></article><article class="box intel-profitability"><h2>Valor × rentabilidade</h2><p class="muted">Propostas vigentes em oportunidades abertas.</p><div id="intelScatter"></div></article><article class="box intel-month"><h2>Desempenho comercial mensal</h2><div id="intelMonthly"></div></article></div></section>
-<section id="estrategia" hidden aria-label="Análise Estratégica"><div class="bar"><h2>Análise Estratégica</h2><span id="strategyMode" class="muted"></span></div><div class="intel-grid"><article class="box"><h2>Previsão ponderada de faturamento</h2><div id="strategyForecast"></div></article><article class="box"><h2>Radar de negociações paradas</h2><div id="strategyStale"></div></article><article class="box intel-month"><h2>Rentabilidade por produto</h2><div id="strategyProduct"></div></article></div></section><section id="calculadora" hidden aria-label="Calculadora">
+<section id="estrategia" hidden aria-label="Análise Estratégica"><div class="bar"><h2>Análise Estratégica</h2><span id="strategyMode" class="muted"></span></div><div class="intel-grid"><article class="box"><h2>Previsão ponderada de faturamento</h2><div id="strategyForecast"></div></article><article class="box"><h2>Radar de negociações paradas</h2><div id="strategyStale"></div></article><article class="box intel-month"><h2>Rentabilidade por produto</h2><div id="strategyProduct"></div></article></div></section><section id="ofertas" hidden aria-labelledby="offerTitle">
+ <div class="box">
+  <h2 id="offerTitle">Sugestão de Oferta de Preços</h2>
+  <div class="offer-toolbar">
+   <label>Importar dados da planilha<input id="offerFile" type="file" accept=".json,application/json"></label>
+   <label>Data da oferta<select id="offerDate" disabled></select></label>
+   <label>Produto<select id="offerProduct" disabled></select></label>
+   <label>Fornecedor<select id="offerSupplier" disabled></select></label>
+  </div>
+  <p id="offerStatus" class="legend" role="status">Selecione um arquivo de dados para consultar as ofertas.</p>
+  <div id="offerSummary" class="intel-summary"></div>
+ </div>
+ <div class="box">
+  <h3>Ofertas de preços</h3>
+  <div id="offerTable"><p class="empty">Nenhuma oferta carregada.</p></div>
+ </div>
+</section>
+<section id="calculadora" hidden aria-label="Calculadora">
     <div class="box"><h2>Calculadora</h2>
       <p id="calculatorStatus" class="legend" role="status">Carregando a calculadora oficial…</p>
       <button type="button" id="newDemoCalculation" hidden>Novo cálculo de demonstração</button>
@@ -426,7 +445,48 @@ function renderStrategy(){
  $('#strategyProduct').innerHTML='<p class="muted">Propostas vigentes vinculadas a oportunidades abertas · margem ponderada pelo faturamento, não lucro realizado.</p>'+table(['Produto','Propostas','Volume (t)','Valor comercial','Margem ponderada'],products.map(([k,a])=>{const m=a.marginBase?a.margin/a.marginBase:null;return [text(k+' · '+(quoteProducts[k]||k)),a.n,(a.qty/1000).toLocaleString('pt-BR',{maximumFractionDigits:2}),money.format(a.v),m==null?'—':'<b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+m.toFixed(2).replace('.',',')+'%</b>']})); 
 }
 $('#estrategia').addEventListener('click',event=>{const b=event.target.closest('[data-id]');if(b){const d=deals.find(x=>x.id===b.dataset.id);if(d)showDetail(d);}});
-const views=['clientes','agenda','evolucao','calculadora','inteligencia','estrategia'];
+const offerNumber=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:4});
+const offerPercent=new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:2,signDisplay:'exceptZero'});
+const offerSelects=[$('#offerDate'),$('#offerProduct'),$('#offerSupplier')];
+let offerData=[];
+function offerOptions(select,values,all){
+ select.replaceChildren();
+ if(all)select.add(new Option(all,''));
+ for(const value of values)select.add(new Option(select.id==='offerDate'?dateLabel(value):value,value));
+ select.disabled=false;
+}
+function renderOffers(){
+ const [date,product,supplier]=offerSelects.map(select=>select.value);
+ const rows=offerData.filter(row=>row[0]===date&&(!product||row[2]===product)&&(!supplier||row[1]===supplier));
+ const compared=rows.filter(row=>row[5]!=null), increases=compared.filter(row=>row[4]>row[5]).length, decreases=compared.filter(row=>row[4]<row[5]).length;
+ $('#offerSummary').innerHTML=[['Ofertas com preço',rows.length],['Fornecedores',new Set(rows.map(row=>row[1])).size],['Altas frente à referência',increases],['Quedas frente à referência',decreases]].map(([name,value])=>'<div><small>'+name+'</small><b>'+value+'</b></div>').join('');
+ $('#offerTable').innerHTML=table(['Data','Fornecedor','Produto','Mês de entrega','Preço informado','Preço de referência','Data da referência','Variação'],rows.map(([date,supplier,product,period,price,prior,priorDate])=>[
+  dateLabel(date),text(supplier),text(product),text(period),offerNumber.format(price),prior==null?'—':offerNumber.format(prior),priorDate?dateLabel(priorDate):'—',prior==null?'—':offerPercent.format(price/prior-1)
+ ]));
+}
+for(const select of offerSelects)select.addEventListener('change',renderOffers);
+$('#offerFile').addEventListener('change', async event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ const status=$('#offerStatus');
+ try{
+  if(file.size>5_000_000)throw Error('O arquivo de dados excede 5 MB.');
+  const snapshot=JSON.parse(await file.text());
+  if(snapshot?.format!=='mundo-novo-ofertas-v1'||!Array.isArray(snapshot.rows))throw Error('Selecione o arquivo de dados de Sugestão de Oferta de Preços.');
+  const date=/^\d{4}-\d{2}-\d{2}$/;
+  const rows=snapshot.rows.filter(row=>Array.isArray(row)&&row.length===7&&date.test(row[0])&&row.slice(1,4).every(v=>typeof v==='string'&&v.trim())&&Number.isFinite(row[4])&&row[4]>0&&(row[5]===null||Number.isFinite(row[5])&&row[5]>0)&&(row[6]===null||date.test(row[6])));
+  if(!rows.length||rows.length!==snapshot.rows.length)throw Error('O arquivo contém registros incompletos ou inválidos.');
+  offerData=rows;
+  const values=column=>[...new Set(rows.map(row=>row[column]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  offerOptions(offerSelects[0],values(0).reverse());
+  offerOptions(offerSelects[1],values(2),'Todos os produtos');
+  offerOptions(offerSelects[2],values(1),'Todos os fornecedores');
+  renderOffers();
+  status.textContent=offerNumber.format(rows.length)+' ofertas carregadas de '+String(snapshot.source||file.name)+'. Consulta nesta sessão.';
+ }catch(error){status.textContent='Falha na importação. '+error.message;}
+ finally{event.target.value='';}
+});
+const views=['clientes','agenda','evolucao','calculadora','inteligencia','estrategia','ofertas'];
 function showView(view){
  if(!views.includes(view))view='clientes';activeView=view;saveNavigation();
  for(const el of document.querySelectorAll('[data-view]'))el.setAttribute('aria-pressed',String(el.dataset.view===view));
@@ -776,7 +836,7 @@ function openCalculator(){
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
-  outer.src='portal-v7.html?v=pipeline-quantidade-20261209&page=calculator';
+  outer.src='portal-v7.html?v=pipeline-ofertas-20261209&page=calculator';
   if(demoMode)setTimeout(()=>{
    if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='A calculadora oficial ainda não carregou. Confira a sessão e o acesso à calculadora na janela abaixo.';
   },15000);
@@ -836,7 +896,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-quantidade-20261209':'clientes-comercial.html?v=pipeline-quantidade-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-20261209':'clientes-comercial.html?v=pipeline-ofertas-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
