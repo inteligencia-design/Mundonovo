@@ -292,7 +292,7 @@ function renderClients(){
 
 }
 function render(){
- renderMetrics();renderClients();renderIntelligence();renderStrategy();
+ renderMetrics();renderClients();if(activeView==='inteligencia')renderIntelligence();if(activeView==='estrategia')renderStrategy();
  $('#agendaContent').innerHTML=table(['Prazo','Empresa','Oportunidade','Próxima ação','Responsável'],openDeals().filter(d=>d.next&&d.due).sort((a,b)=>a.due.localeCompare(b.due)).map(d=>['<span class="'+(d.due<day()?'down':'')+'">'+dateLabel(d.due)+(d.due<day()?' · vencida':'')+'</span>',text(d.company),dealLink(d),text(d.next),text(d.owner)]));
  $('#evolutionContent').innerHTML='<p class="muted">Histórico registrado no CRM. Cada oportunidade conta uma vez por par de etapas, na ordem em que avançou.</p>'+table(['Transição','Base','Avançaram','Conversão'],stages.map((stage,j)=>{
   const target=stages[j+1]||'Ganha';
@@ -647,12 +647,12 @@ quoteForm.addEventListener('submit',async event=>{
  finally{quoteSubmit.disabled=false}
 });
 
-if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-estavel-20261208':'clientes-comercial.html?v=pipeline-estavel-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+try{if(canLoad()){
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-fix-20261208-2':'clientes-comercial.html?v=pipeline-fix-20261208-2&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
-}else redirectLogin();
+}else redirectLogin();}catch(error){console.error(error);$('#connection').textContent='Falha ao iniciar o Pipeline: '+error.message;const retry=document.createElement('button');retry.textContent='Recarregar';retry.onclick=()=>location.reload();$('#connection').append(retry);}
 </script>
 </body>
 </html>
