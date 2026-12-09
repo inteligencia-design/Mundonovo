@@ -226,8 +226,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <label>Resultado do último contato<select name="outcome"><option value="">Ainda sem registro</option><option>Continuação</option><option>Avanço confirmado</option></select></label>
       <label>Próxima ação<input name="next" maxlength="150"></label><label>Prazo<input name="due" type="date"></label>
       <label class="wide">Evidência comercial ou motivo do encerramento<textarea name="evidence" maxlength="650" placeholder="Ex. Compras confirmou a revisão da cotação na próxima terça-feira."></textarea></label>
-      <label>S · Situação<textarea name="s" maxlength="650"></textarea></label><label>P · Problema<textarea name="p" maxlength="650"></textarea></label>
-      <label>I · Implicação<textarea name="i" maxlength="650"></textarea></label><label>N · Necessidade de solução<textarea name="n" maxlength="650"></textarea></label>
+      <label>S · Situação (opcional)<textarea name="s" maxlength="650"></textarea></label><label>P · Problema (opcional)<textarea name="p" maxlength="650"></textarea></label>
+      <label>I · Implicação (opcional)<textarea name="i" maxlength="650"></textarea></label><label>N · Necessidade de solução (opcional)<textarea name="n" maxlength="650"></textarea></label>
     </div>
     <p id="validation" class="down" role="alert"></p><div class="form-actions"><button type="button" data-dismiss>Cancelar</button><button class="primary" type="submit">Salvar oportunidade</button></div>
   </form>
@@ -863,12 +863,8 @@ form.addEventListener('submit',async event=>{
  if(!entry.company_id||!entry.product||!entry.owner){$('#validation').textContent='Preencha empresa, oportunidade e responsável.';return}
  const isClosed=closed.includes(entry.stage);
  const moved=entry.stage!==editing?.stage;
- const advanced=moved&&stages.indexOf(entry.stage)>Math.max(stages.indexOf(editing?.stage),0);
  let error='';
- if(isClosed&&!entry.evidence)error='Registre a evidência de ganho ou o motivo da perda.';
- else if(!isClosed&&Boolean(entry.next)!==Boolean(entry.due))error='Informe a próxima ação e seu prazo juntos.';
- else if(!isClosed&&(advanced||entry.outcome==='Avanço confirmado')&&(!entry.evidence||!entry.next||!entry.due||entry.outcome!=='Avanço confirmado'))error='Para confirmar o avanço, informe o compromisso do cliente, a próxima ação e seu prazo.';
- else if(moved&&['Proposta','Negociação'].includes(entry.stage)&&!entry.n)error='Registre a necessidade validada pelo cliente no campo N.';
+ if(isClosed&&!entry.evidence)error='Registre a evidência de ganho ou o motivo do encerramento.';
  if(error){$('#validation').textContent=error;return}
  const submit=form.querySelector('[type="submit"]');
  if(submit.disabled)return;
