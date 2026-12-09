@@ -222,7 +222,12 @@ async function loadPortfolio(){
   state.append(retry);
  }
 }
-let tab='board',editing=null;
+const initialNavigation=new URLSearchParams(location.search);
+const initialTab=initialNavigation.get('tab');
+let tab=['board','accounts','closed'].includes(initialTab)?initialTab:'board',editing=null;
+let activeView='clientes';
+function saveNavigation(){const url=new URL(location.href);url.searchParams.set('view',activeView);url.searchParams.set('tab',tab);history.replaceState(history.state,'',url);}
+
 const stageOptions=allStages.map(stage=>'<option>'+stage+'</option>').join('');
 $('#dealForm').elements.stage.innerHTML=stageOptions;
 $('#dealForm').elements.stage.addEventListener('change',()=>{const f=$('#dealForm').elements;f.progress.value=stageProgress[f.stage.value]??0;});
@@ -295,6 +300,7 @@ function render(){
 }
 const views=['clientes','agenda','evolucao','calculadora'];
 function showView(view){
+ if(!views.includes(view))view='clientes';activeView=view;saveNavigation();
  for(const el of document.querySelectorAll('[data-view]'))el.setAttribute('aria-pressed',String(el.dataset.view===view));
  for(const id of views)$('#'+id).hidden=id!==view;
  $('#metrics').hidden=view!=='clientes';
@@ -305,7 +311,7 @@ document.querySelector('nav').addEventListener('click',event=>{
 });
 document.querySelector('.tools').addEventListener('click',event=>{
  const btn=event.target.closest('[data-tab]');if(!btn)return;
- tab=btn.dataset.tab;for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el===btn));renderClients();
+ tab=btn.dataset.tab;saveNavigation();for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el===btn));renderClients();
 });
 $('#search').addEventListener('input',renderClients);
 function showDetail(d){
@@ -593,8 +599,10 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-hover-20261208':'clientes-comercial.html?v=pipeline-hover-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
- if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes();}else void loadPortfolio();
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-navegacao-20261208':'clientes-comercial.html?v=pipeline-navegacao-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
+ for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
+ showView(initialNavigation.get('view')||'clientes');
 }else redirectLogin();
 </script>
 </body>
