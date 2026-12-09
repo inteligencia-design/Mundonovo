@@ -107,7 +107,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .offer-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.offer-charts[hidden]{display:none}.offer-charts article{min-width:0;border-top:1px solid #a884486e;padding-top:8px}.offer-charts h3{margin-bottom:4px}.offer-charts canvas[hidden]{display:none}.offer-charts canvas{width:100%;height:auto;display:block;background:#101318;border-radius:8px}.offer-icof{color:#e7bf64;margin-right:10px}.offer-golden{color:#89d5ff}#offerDailyTables .box{margin-top:12px}#offerDailyTables .table-wrap{max-height:420px;overflow:auto}@media(max-width:880px){.offer-charts{grid-template-columns:1fr}}
 #offerImport[hidden],#offerEntry[hidden]{display:none!important}#offerEntry{margin-top:12px}#offerEntry table{min-width:550px}#offerEntry th,#offerEntry td{text-align:center}#offerEntry th:first-child,#offerEntry td:first-child{text-align:left}#offerEntry input{width:100%;min-width:95px;text-align:right}#offerEntry button{margin-top:10px}#offerEntryStatus:empty{display:none}
 #offerAnnual{margin:14px 0 18px;padding:12px;border:1px solid #a884486e;border-radius:8px;background:#101318b8}#offerAnnual h3{margin:0 auto 4px 0}#offerAnnual .intel-summary{margin-top:10px}#offerAnnualChart table{min-width:520px}#offerAnnualChart th,#offerAnnualChart td{padding-block:5px}.offer-month-bar{display:flex;min-width:90px;height:7px;overflow:hidden;border-radius:3px;background:#494b53}.offer-month-bar span:first-child{background:#e7bf64}.offer-month-bar span:nth-child(2){background:#89d5ff}.offer-month-current{font-weight:700;color:#e7bf64}
-#offerAnnualMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.offer-annual-line{margin:12px 0}.offer-annual-line h4{margin:0 0 6px}.offer-annual-line canvas{width:100%;max-width:1020px;height:auto;display:block;background:#101318;border-radius:8px}.offer-annual-line canvas[hidden]{display:none}
+#offerAnnualMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.offer-annual-line{margin:12px 0}.offer-annual-line h4{margin:0 0 6px}.offer-annual-line canvas{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px}.offer-annual-line canvas[hidden]{display:none}
+#offerAnnualStage{position:relative;width:100%}#offerAnnualTooltip{position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}#offerAnnualTooltip strong{display:block;color:#f5d18c}#offerAnnualLine:focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
 </style>
 <body>
 <div class="shell">
@@ -157,8 +158,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <p id="offerAnnualNote" class="legend"></p>
    <div class="offer-annual-line">
     <h4>Preço médio mensal por fornecedor</h4>
-    <p class="legend"><span class="offer-icof">● ICOF</span><span class="offer-golden">● Golden (GAR)</span></p>
-    <canvas id="offerAnnualLine" width="900" height="290" role="img" aria-label="Linha do tempo do preço médio mensal da ICOF e da Golden"></canvas>
+    <p class="legend"><span class="offer-icof">● ICOF</span><span class="offer-golden">● Golden (GAR)</span> · Traços indicam tendência linear</p>
+    <div id="offerAnnualStage">
+     <canvas id="offerAnnualLine" width="900" height="290" role="img" tabindex="0" aria-label="Linha do tempo dos preços médios mensais. Use as setas para consultar o mês."></canvas>
+     <div id="offerAnnualTooltip" role="status" hidden></div>
+    </div>
     <p id="offerAnnualLineNote" class="legend"></p>
    </div>
    <div id="offerAnnualChart" class="table-wrap"></div>
@@ -493,8 +497,9 @@ function refreshOfferPeriods(){
  periods.sort((a,b)=>series(b).length-series(a).length||a.localeCompare(b,'pt-BR'));
  offerOptions(offerPeriod,periods);
 }
-function drawOfferChart(canvas,series,dates,{zero=false,monthAxis=false,highlight=-1}={}){
- const ctx=canvas.getContext('2d'), width=canvas.width,height=canvas.height;
+function drawOfferChart(canvas,series,dates,{zero=false,monthAxis=false,highlight=-1,pixelRatio=1}={}){
+ const ctx=canvas.getContext('2d'),width=canvas.width/pixelRatio,height=canvas.height/pixelRatio;
+ ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
  ctx.clearRect(0,0,width,height);
  const points=series.flatMap(line=>line.values.filter(Number.isFinite));
  canvas.hidden=!points.length;
@@ -508,7 +513,7 @@ function drawOfferChart(canvas,series,dates,{zero=false,monthAxis=false,highligh
  const time=date=>Date.parse(date+'T00:00:00Z');
  const first=time(dates[0]),span=time(dates.at(-1))-first;
  const x=index=>span?left+(time(dates[index])-first)/span*(right-left):(left+right)/2;
- ctx.font='17px system-ui';ctx.fillStyle='#d4d4d8';ctx.strokeStyle='#343740';ctx.lineWidth=1;
+ ctx.font=(monthAxis?(width<470?11:13):17)+'px system-ui';ctx.fillStyle='#d4d4d8';ctx.strokeStyle='#343740';ctx.lineWidth=1;
  for(let i=0;i<5;i++){
   const value=low+(high-low)*i/4;
   ctx.beginPath();ctx.moveTo(left,y(value));ctx.lineTo(right,y(value));ctx.stroke();
@@ -516,19 +521,20 @@ function drawOfferChart(canvas,series,dates,{zero=false,monthAxis=false,highligh
  }
  if(zero){ctx.strokeStyle='#bdbdc7';ctx.beginPath();ctx.moveTo(left,y(0));ctx.lineTo(right,y(0));ctx.stroke();}
  if(highlight>=0){ctx.strokeStyle='#a88448';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x(highlight),top);ctx.lineTo(x(highlight),bottom);ctx.stroke();ctx.setLineDash([]);}
- const labels=monthAxis?dates.map((_,i)=>i):[...new Set([0,Math.floor((dates.length-1)/2),dates.length-1])];
+ const labels=monthAxis?dates.map((_,i)=>i).filter(i=>width>=470||i%2===0||i===dates.length-1):[...new Set([0,Math.floor((dates.length-1)/2),dates.length-1])];
  for(const i of labels){
   ctx.textAlign=i===0?'left':i===dates.length-1?'right':'center';
   ctx.fillText(monthAxis?offerMonthNames[i].slice(0,3):dateLabel(dates[i]),x(i),height-13);
  }
  for(const line of series){
-  ctx.strokeStyle=line.color;ctx.fillStyle=line.color;ctx.lineWidth=2;
+  ctx.strokeStyle=line.color;ctx.fillStyle=line.color;ctx.lineWidth=line.dashed?1.8:2;
+  ctx.setLineDash(line.dashed?[6,5]:[]);
   line.values.forEach((value,i)=>{
    if(!Number.isFinite(value))return;
    if(i>0&&Number.isFinite(line.values[i-1])){
     ctx.beginPath();ctx.moveTo(x(i-1),y(line.values[i-1]));ctx.lineTo(x(i),y(value));ctx.stroke();
    }
-   ctx.beginPath();ctx.arc(x(i),y(value),2.8,0,Math.PI*2);ctx.fill();
+   if(!line.dashed){ctx.beginPath();ctx.arc(x(i),y(value),2.8,0,Math.PI*2);ctx.fill();}
   });
  }
 }
@@ -607,6 +613,71 @@ function offerPairStats(pairs){
  const mean=i=>pairs.length?pairs.reduce((sum,pair)=>sum+pair[i],0)/pairs.length:null;
  return {total:pairs.length,icof,golden,meanIcof:mean(0),meanGolden:mean(1),ties:pairs.length-icof-golden,average:pairs.length?pairs.reduce((sum,[a,b])=>sum+(a/b-1),0)/pairs.length:null};
 }
+const offerAnnualLine=$('#offerAnnualLine'),offerAnnualStage=$('#offerAnnualStage'),offerAnnualTooltip=$('#offerAnnualTooltip');
+let annualPlot,annualHover=-1;
+function offerTrend(values){
+ const points=values.flatMap((value,i)=>Number.isFinite(value)?[[i,value]]:[]);
+ if(points.length<2)return values.map(()=>null);
+ const avg=i=>points.reduce((sum,point)=>sum+point[i],0)/points.length;
+ const mx=avg(0),my=avg(1);
+ const slope=points.reduce((sum,[x,y])=>sum+(x-mx)*(y-my),0)/points.reduce((sum,[x])=>sum+(x-mx)**2,0);
+ return values.map((_,i)=>i>=points[0][0]&&i<=points.at(-1)[0]?my+slope*(i-mx):null);
+}
+function paintAnnualPlot(){
+ if(!annualPlot||!offerAnnualStage.clientWidth)return;
+ const width=offerAnnualStage.clientWidth,height=parseFloat(getComputedStyle(offerAnnualLine).height)||290;
+ const pixelRatio=Math.min(devicePixelRatio||1,2);
+ const physicalWidth=Math.round(width*pixelRatio),physicalHeight=Math.round(height*pixelRatio);
+ if(offerAnnualLine.width!==physicalWidth)offerAnnualLine.width=physicalWidth;
+ if(offerAnnualLine.height!==physicalHeight)offerAnnualLine.height=physicalHeight;
+ drawOfferChart(offerAnnualLine,annualPlot.series,annualPlot.dates,{monthAxis:true,highlight:annualHover>=0?annualHover:annualPlot.selected,pixelRatio});
+}
+new ResizeObserver(paintAnnualPlot).observe(offerAnnualStage);
+function showAnnualMonth(index){
+ if(!annualPlot||index===annualHover)return;
+ annualHover=index;
+ const summary=annualPlot.monthly[index];
+ const format=value=>value==null?'—':offerNumber.format(value);
+ const title=document.createElement('strong');
+ title.textContent=offerMonthNames[index]+' · '+annualPlot.dates[index].slice(0,4);
+ offerAnnualTooltip.replaceChildren(title);
+ const body=document.createElement('div');
+ body.textContent=summary.total?'ICOF '+format(summary.meanIcof)+' · Golden '+format(summary.meanGolden)+' · '+summary.total+(summary.total===1?' par':' pares'):'Sem cotações comparáveis.';
+ offerAnnualTooltip.append(body);
+ offerAnnualTooltip.hidden=false;
+ const width=offerAnnualStage.clientWidth, time=date=>Date.parse(date+'T00:00:00Z');
+ const dates=annualPlot.dates, fraction=(time(dates[index])-time(dates[0]))/(time(dates.at(-1))-time(dates[0]));
+ const x=76+fraction*(width-110);
+ offerAnnualTooltip.style.left=Math.max(8,Math.min(x+12,width-offerAnnualTooltip.offsetWidth-8))+'px';
+ paintAnnualPlot();
+}
+function hideAnnualMonth(){
+ if(annualHover<0)return;
+ annualHover=-1;
+ offerAnnualTooltip.hidden=true;
+ paintAnnualPlot();
+}
+function locateAnnualMonth(event){
+ if(!annualPlot)return;
+ const rect=offerAnnualLine.getBoundingClientRect();
+ const fraction=(event.clientX-rect.left-76)/Math.max(1,rect.width-110);
+ const time=date=>Date.parse(date+'T00:00:00Z');
+ const dates=annualPlot.dates, target=time(dates[0])+fraction*(time(dates.at(-1))-time(dates[0]));
+ const index=dates.reduce((best,date,i)=>Math.abs(time(date)-target)<Math.abs(time(dates[best])-target)?i:best,0);
+ showAnnualMonth(index);
+}
+offerAnnualLine.addEventListener('pointermove',locateAnnualMonth);
+offerAnnualLine.addEventListener('pointerdown',locateAnnualMonth);
+offerAnnualLine.addEventListener('pointerleave',hideAnnualMonth);
+offerAnnualLine.addEventListener('blur',hideAnnualMonth);
+offerAnnualLine.addEventListener('keydown',event=>{
+ if(!annualPlot)return;
+ if(event.key==='Escape'){hideAnnualMonth();return;}
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+ event.preventDefault();
+ const next=event.key==='Home'?0:event.key==='End'?11:annualHover<0?Math.max(0,annualPlot.selected):Math.max(0,Math.min(11,annualHover+(event.key==='ArrowRight'?1:-1)));
+ showAnnualMonth(next);
+});
 function renderOfferAnnual(){
  if(!offerData.length)return;
  const year=offerData.reduce((latest,row)=>row[0].slice(0,4)>latest?row[0].slice(0,4):latest,'');
@@ -639,7 +710,13 @@ function renderOfferAnnual(){
  $('#offerAnnualMetrics').innerHTML=[['Pares comparáveis',total],['Preço médio ICOF',price(meanIcof)],['Preço médio Golden',price(meanGolden)],['Diferença média · ICOF vs. Golden',average==null?'—':offerPercent.format(average)],['ICOF com menor preço',share(icof)],['Golden com menor preço',share(gar)]].map(([name,value])=>'<div><small>'+name+'</small><b>'+value+'</b></div>').join('');
  $('#offerAnnualNote').textContent=(total?'ICOF: '+icof+' · Golden: '+gar+' · empates: '+ties+'. ':'Sem pares comparáveis no período selecionado. ')+'Mesmo dia, produto e período de entrega. Diferença média = média de (ICOF ÷ Golden − 1).';
  const monthly=periods.map(period=>offerPairStats(byMonth.get(period)));
- drawOfferChart($('#offerAnnualLine'),[{values:monthly.map(m=>m.meanIcof),color:'#e7bf64'},{values:monthly.map(m=>m.meanGolden),color:'#89d5ff'}],periods.map(period=>period+'-01'),{monthAxis:true,highlight:month?Number(month)-1:-1});
+ const icofValues=monthly.map(m=>m.meanIcof),goldenValues=monthly.map(m=>m.meanGolden);
+ annualHover=-1;
+ offerAnnualTooltip.hidden=true;
+ annualPlot={monthly,dates:periods.map(period=>period+'-01'),selected:month?Number(month)-1:-1,series:[
+  {values:offerTrend(icofValues),color:'#e7bf649c',dashed:true},{values:offerTrend(goldenValues),color:'#89d5ff9c',dashed:true},
+  {values:icofValues,color:'#e7bf64'},{values:goldenValues,color:'#89d5ff'}
+ ]};
  $('#offerAnnualLineNote').textContent=monthly.some(m=>m.total)?'Média dos preços informados nos mesmos pares. Sem pares, o mês fica em branco.'+(offerAnnualProduct.value?'':' Selecione um produto para comparar sem misturar produtos.'):'Sem preços comparáveis para desenhar a linha do tempo.';
  $('#offerAnnualChart').innerHTML=table(['Mês da cotação','Pares','Preço médio ICOF','Preço médio Golden','Média ICOF vs. Golden','Menor preço · ICOF / Golden / empate'],periods.map((period,i)=>{
   const n=monthly[i];
@@ -648,6 +725,7 @@ function renderOfferAnnual(){
   return [selected?'<span class="offer-month-current">'+offerMonthNames[i]+'</span>':offerMonthNames[i],n.total,price(n.meanIcof),price(n.meanGolden),n.average==null?'—':offerPercent.format(n.average),bar+(n.total?n.icof+' / '+n.golden+' / '+n.ties:'Sem comparação')];
  }));
  $('#offerAnnual').hidden=false;
+ paintAnnualPlot();
 }
 offerAnnualMonth.addEventListener('change',renderOfferAnnual);
 offerAnnualProduct.addEventListener('change',renderOfferAnnual);
@@ -1143,7 +1221,7 @@ function openCalculator(){
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
-  outer.src='portal-v7.html?v=pipeline-ofertas-linha-media-20261209&page=calculator';
+  outer.src='portal-v7.html?v=pipeline-ofertas-tendencia-20261209&page=calculator';
   if(demoMode)setTimeout(()=>{
    if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='A calculadora oficial ainda não carregou. Confira a sessão e o acesso à calculadora na janela abaixo.';
   },15000);
@@ -1203,7 +1281,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-linha-media-20261209':'clientes-comercial.html?v=pipeline-ofertas-linha-media-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-tendencia-20261209':'clientes-comercial.html?v=pipeline-ofertas-tendencia-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
