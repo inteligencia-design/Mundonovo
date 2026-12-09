@@ -563,33 +563,68 @@ async function readOfferOds(file){
  const doc=new DOMParser().parseFromString(xml,'application/xml');
  if(doc.querySelector('parsererror'))throw Error('XML da planilha inválido.');
  const T='urn:oasis:names:tc:opendocument:xmlns:table:1.0',O='urn:oasis:names:tc:opendocument:xmlns:office:1.0';
- const months={jan:'01',fev:'02',feb:'02',mar:'03',abr:'04',apr:'04',mai:'05',may:'05',jun:'06',jul:'07',ago:'08',aug:'08',set:'09',sep:'09',out:'10',oct:'10',nov:'11',dez:'12',dec:'12'};
- const names=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
- const period=s=>{const parts=s.trim().toLowerCase().split(/\s*[-/–]\s*/);return parts.length&&parts.every(x=>months[x])?parts.map(x=>names[Number(months[x])-1]).join(' / '):null;};
- const price=cell=>{if(!cell||cell.getAttributeNS(O,'value-type')==='string')return null;const val=cell.getAttributeNS(O,'value');const n=val===null?NaN:Number(val);return Number.isFinite(n)&&n>0?n:null;};
- const products=new Set(['RBDPOIL','RBDPS','RBDPKO','RBDPKS']);
- const result=new Map();
- for(const sheet of doc.getElementsByTagNameNS(T,'table')){
-  const match=/^(\d{2})-(\d{2})$/.exec(sheet.getAttributeNS(T,'name')||'');if(!match)continue;
-  const day='2026-'+match[2]+'-'+match[1];if(Number.isNaN(Date.parse(day))||new Date(day).toISOString().slice(0,10)!==day)continue;
-  const blocks=[{col:2,vendor:'ICOF'},{col:8,vendor:'Golden (GAR)'}];
-  for(const row of sheet.getElementsByTagNameNS(T,'table-row')){
-   const cells=[];for(const cell of row.children){if(cell.namespaceURI!==T||!['table-cell','covered-table-cell'].includes(cell.localName))continue;const repeat=Math.min(13,Number(cell.getAttributeNS(T,'number-columns-repeated')||1));for(let j=0;j<repeat&&cells.length<13;j++)cells.push(cell);if(cells.length>=13)break;}
-   const str=i=>(cells[i]?.textContent||'').trim();
-   for(const b of blocks){
-    const k=b.col, left=str(k), right=str(k+2), code=left.toUpperCase();
-    if(products.has(code)){b.product=code;continue;}
-    const ref=/^(\d{1,2})\/([a-z]{3})$/i.exec(left);
-    if(ref&&months[ref[2].toLowerCase()]){const m=months[ref[2].toLowerCase()], y=Number(m)>Number(match[2])?2025:2026;b.ref=y+'-'+m+'-'+ref[1].padStart(2,'0');}
-    const delivery=period(right), current=price(cells[k+3]);if(!b.product||!delivery||current===null)continue;
-    const prior=period(left)===delivery&&b.ref&&b.ref<day?price(cells[k+1]):null;
-    const record=[day,b.vendor,b.product,delivery,current,prior,prior===null?null:b.ref];
-    const key=record.slice(0,4).join('|');if(!result.has(key))result.set(key,record);
-    else if(result.get(key)[4]!==current)throw Error('Preços divergentes para '+day+' / '+b.vendor+' / '+b.product+' / '+delivery+'.');
+ const sheets=Array.from(doc.getElementsByTagNameNS(T,'table'),sheet=>({
+  rows:Array.from(sheet.getElementsByTagNameNS(T,'table-row'),row=>{
+   const values=[];
+   for(const cell of row.children){
+    if(cell.namespaceURI!==T||!['table-cell','covered-table-cell'].includes(cell.localName))continue;
+    const count=Math.min(24-values.length,Number(cell.getAttributeNS(T,'number-columns-repeated')||1));
+    const value=cell.getAttributeNS(O,'date-value')||cell.getAttributeNS(O,'value')||(cell.textContent||'').trim();
+    for(let i=0;i<count;i++)values.push(value);
+    if(values.length>=24)break;
    }
+   return values;
+  })
+ }));
+const months={jan:'Jan',january:'Jan',janeiro:'Jan',fev:'Fev',feb:'Fev',february:'Fev',fevereiro:'Fev',mar:'Mar',march:'Mar',marco:'Mar',abr:'Abr',apr:'Abr',april:'Abr',abril:'Abr',mai:'Mai',may:'Mai',maio:'Mai',jun:'Jun',june:'Jun',junho:'Jun',jul:'Jul',july:'Jul',julho:'Jul',ago:'Ago',aug:'Ago',agosto:'Ago',august:'Ago',agos:'Ago',set:'Set',sep:'Set',sept:'Set',september:'Set',setembro:'Set',out:'Out',oct:'Out',october:'Out',outubro:'Out',nov:'Nov',november:'Nov',novembro:'Nov',dez:'Dez',dec:'Dez',december:'Dez',dezembro:'Dez'};
+const flat=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const month=v=>flat(v).replace(/\b[a-z]+\b/g,s=>months[s]||s).replace(/\s*[-–]\s*/g,'–');
+const products={rbdpoil:'RBDPO',rbdpo:'RBDPO',rbdps:'RBDPS',rbdpko:'RBDPKO',rbdpks:'RBDPKS'};
+const vendor=v=>({icof:'ICOF',gar:'Golden (GAR)',golden:'Golden (GAR)','golden agri':'Golden (GAR)'})[flat(v)];
+const day=v=>String(v??'').match(/^\d{4}-\d\d-\d\d/)?.[0];
+const price=v=>{const n=Number(v);return Number.isFinite(n)&&n>0?n:null;};
+const records=new Map();
+let conflicts=0;
+for(const s of sheets){
+ let data=s.rows.find(row=>flat(row[1])==='data');
+ let vendors=s.rows.find(row=>flat(row[1])==='fornecedor');
+ let start=s.rows.findIndex(row=>flat(row[1])==='produto');
+ if(!vendors){
+  const vendorIndex=s.rows.findIndex(row=>vendor(row[2])==='ICOF'&&vendor(row[8])==='Golden (GAR)');
+  if(vendorIndex>=0){
+   vendors=s.rows[vendorIndex];
+   data=s.rows.slice(0,vendorIndex).find(row=>day(row[4])&&day(row[10]));
+   start=vendorIndex+1;
   }
  }
- return {format:'mundo-novo-ofertas-v1',source:file.name,rows:[...result.values()]};
+ if(!data||!vendors||start<0)continue;
+ for(let col=2;col<vendors.length;col++){
+  const supplier=vendor(vendors[col]);
+  if(!supplier)continue;
+  const priorDate=day(data[col]),currentDate=day(data[col+2]);
+  if(!priorDate&&!currentDate)continue;
+  let product=products[flat(s.rows[start][col])];
+  for(const row of s.rows.slice(start+1)){
+   const mark=products[flat(row[col])];
+   if(mark){product=mark;continue;}
+   if(!product)continue;
+   const priorMonth=month(row[col]),currentMonth=month(row[col+2]);
+   const prior=price(row[col+1]),current=price(row[col+3]);
+   function keep(date,period,value,priority,reference=null,refDate=null){
+    if(!date||!period||value==null||!Object.values(months).some(m=>period.includes(m)))return;
+    const k=[date,supplier,product,period].join('|');
+    const old=records.get(k);
+    if(old&&old.row[4]!==value)conflicts++;
+    if(!old||priority>=old.priority)records.set(k,{priority,row:[date,supplier,product,period,value,reference,refDate]});
+   }
+   if(!currentDate||priorDate<=currentDate)keep(priorDate,priorMonth,prior,1);
+   const compare=priorDate&&currentDate&&priorDate<currentDate&&priorMonth===currentMonth&&prior!=null;
+   keep(currentDate,currentMonth,current,2,compare?prior:null,compare?priorDate:null);
+  }
+ }
+}
+
+ return {format:'mundo-novo-ofertas-v1',source:file.name,rows:[...records.values()].map(entry=>entry.row),conflicts};
 }
 
 $('#offerFile').addEventListener('change',async event=>{
@@ -610,7 +645,7 @@ $('#offerFile').addEventListener('change',async event=>{
   offerOptions(offerProduct,[...new Set(rows.map(row=>row[2]))].sort());
   refreshOfferPeriods();
   renderOffers();
-  status.textContent=offerNumber.format(rows.length)+' ofertas carregadas de '+String(snapshot.source||file.name)+'. Consulta nesta sessão.';
+  status.textContent=offerNumber.format(rows.length)+' ofertas carregadas de '+String(snapshot.source||file.name)+'. Consulta nesta sessão.'+(snapshot.conflicts?' '+snapshot.conflicts+' ocorrências de preços divergentes foram consolidadas, com prioridade para a cotação do dia.':'');
  }catch(error){status.textContent='Falha na importação. '+error.message;}
  finally{event.target.value='';}
 });
@@ -964,7 +999,7 @@ function openCalculator(){
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
-  outer.src='portal-v7.html?v=pipeline-ofertas-historico-20261209&page=calculator';
+  outer.src='portal-v7.html?v=pipeline-ofertas-ods-20261209&page=calculator';
   if(demoMode)setTimeout(()=>{
    if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='A calculadora oficial ainda não carregou. Confira a sessão e o acesso à calculadora na janela abaixo.';
   },15000);
@@ -1024,7 +1059,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-historico-20261209':'clientes-comercial.html?v=pipeline-ofertas-historico-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-ods-20261209':'clientes-comercial.html?v=pipeline-ofertas-ods-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
