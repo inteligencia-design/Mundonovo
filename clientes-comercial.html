@@ -184,11 +184,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <form id="offerEntryForm"><fieldset id="offerEntryFields"><div id="offerEntryGrid"></div><button type="submit" class="primary">Salvar preços do dia</button></fieldset></form>
   <p id="offerEntryStatus" role="status"></p>
  </section>
- <div id="offerDailyTables" hidden>
-  <h3>Histórico de cotações por fornecedor</h3><div class="box" id="offerCompare"><h4>Comparativo por mês de entrega</h4><p class="legend">Selecione as datas da ICOF e da Golden abaixo. A comparação não altera os preços salvos.</p><div id="offerCompareTable"></div></div>
-  <div class="box"><div class="offer-toolbar offer-history-toolbar"><h4 class="offer-icof">ICOF</h4><label>Histórico da ICOF<select id="offerHistoryIcof"></select></label></div><p id="offerHistoryNoteIcof" class="legend"></p><div id="offerTableIcof"></div></div>
-  <div class="box"><div class="offer-toolbar offer-history-toolbar"><h4 class="offer-golden">Golden (GAR)</h4><label>Histórico da Golden<select id="offerHistoryGolden"></select></label></div><p id="offerHistoryNoteGolden" class="legend"></p><div id="offerTableGolden"></div></div>
- </div>
+
 </section>
 <section id="calculadora" hidden aria-label="Calculadora">
     <div class="box"><h2>Calculadora</h2>
@@ -675,36 +671,7 @@ function renderOfferAnnual(){
 }
 offerAnnualMonth.addEventListener('change',renderOfferAnnual);
 offerAnnualProduct.addEventListener('change',renderOfferAnnual);
-const offerHistory=[
- {select:$('#offerHistoryIcof'),note:$('#offerHistoryNoteIcof'),target:$('#offerTableIcof'),vendor:offerVendors[0]},
- {select:$('#offerHistoryGolden'),note:$('#offerHistoryNoteGolden'),target:$('#offerTableGolden'),vendor:offerVendors[1]}
-];
-function renderOfferHistory({select,note,target,vendor}){
- const product=offerProduct.value;
- const records=offerData.filter(row=>row[2]===product&&row[1]===vendor);
- const dates=[...new Set(records.map(row=>row[0]))].sort().reverse();
- const previous=select.dataset.product===product?select.value:undefined;
- select.dataset.product=product;
- select.replaceChildren(new Option('Dia do lançamento',''),...dates.map(day=>new Option(dateLabel(day),day)));
- if(previous===''||dates.includes(previous))select.value=previous;
- else if(dates.length)select.value=dates.includes(offerDate.value)?offerDate.value:dates[0];
- select.disabled=!dates.length;
- const day=select.value||offerDate.value;
- const rows=records.filter(row=>row[0]===day);
- note.textContent=dates.length?dateLabel(day)+' · '+product+' · '+(rows.length===1?'1 cotação':rows.length+' cotações'):'Sem histórico de cotações deste fornecedor para '+product+'.';
- target.innerHTML=rows.length?table(['Data','Produto','Entrega','Preço informado','Referência anterior','Data da referência','Variação'],rows.map(([date,,code,month,price,prior,priorDate])=>[
-  dateLabel(date),text(code),text(month),offerNumber.format(price),prior==null?'—':offerNumber.format(prior),priorDate?dateLabel(priorDate):'—',prior==null?'—':offerPercent.format(price/prior-1)
- ])):'<p class="empty">Sem cotação neste dia para o produto selecionado.</p>';
-}
-function renderOfferComparison(){
- const dates=offerHistory.map(h=>h.select.value||offerDate.value);
- const maps=offerHistory.map((h,i)=>new Map(offerData.filter(r=>r[0]===dates[i]&&r[1]===h.vendor&&r[2]===offerProduct.value).map(r=>[r[3],r[4]])));
- $('#offerCompareTable').innerHTML=table(['Entrega','ICOF · '+dateLabel(dates[0]),'Golden · '+dateLabel(dates[1]),'Golden − ICOF'],offerEntryMonths.map(month=>{
- const a=maps[0].get(month),b=maps[1].get(month);
- return [month,a==null?'—':offerNumber.format(a),b==null?'—':offerNumber.format(b),a==null||b==null?'—':offerNumber.format(b-a)];
- }));
-}
-for(const history of offerHistory)history.select.addEventListener('change',()=>{renderOfferHistory(history);renderOfferComparison();});
+
 $('#offerProductButtons').addEventListener('click',event=>{
  const button=event.target.closest('[data-offer-product]');
  if(!button||offerProduct.disabled||button.dataset.offerProduct===offerProduct.value)return;
@@ -715,10 +682,7 @@ function renderOffers(){
  const date=offerDate.value,product=offerProduct.value;
  const daily=offerData.filter(row=>row[0]===date&&row[2]===product);
  renderOfferEntries(daily);
- for(const history of offerHistory)renderOfferHistory(history);
- renderOfferComparison();
  for(const button of $('#offerProductButtons').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.offerProduct===product));
- $('#offerDailyTables').hidden=true;
 }
 for(const select of [offerDate,offerProduct])select.addEventListener('change',()=>{
  if(!offerData.length||!offerDate.value||!offerDate.reportValidity())return;
