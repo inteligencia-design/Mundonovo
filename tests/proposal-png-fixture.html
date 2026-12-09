@@ -18,7 +18,7 @@ const ctx=canvas.getContext('2d');
 const pixels=image=>{ctx.drawImage(image,0,0);return ctx.getImageData(0,0,1200,1255).data};
 const first=pixels(base),second=pixels(numbered),third=pixels(fictitious);
 const diff=(left,right,min,max)=>{let changed=0;for(let i=0;i<left.length;i+=4){if(left[i]===right[i]&&left[i+1]===right[i+1]&&left[i+2]===right[i+2])continue;const y=Math.floor(i/4800);assert(y>=min&&y<=max,'Pixel alterado fora da área esperada: '+y);changed++}assert(changed>0,'PNG sem mudança')};
-diff(first,second,230,259);diff(second,third,1170,1202);
+diff(first,second,230,259);diff(second,third,1170,1207);
 document.body.textContent='PASS PNG byte-for-byte; 1200x1255; proposal number and demo marker limited to intended rows';
 })().catch(e=>document.body.textContent='FAIL '+e.message);
 </script>

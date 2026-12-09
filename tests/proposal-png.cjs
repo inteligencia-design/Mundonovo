@@ -7,7 +7,8 @@ const { chromium } = require('playwright');
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:8000/tests/proposal-png-fixture.html');
   await page.waitForFunction(()=>/^(PASS|FAIL)/.test(document.body.innerText));
-  assert.match(await page.locator('body').innerText(),/^PASS/);
+  const parity=await page.locator('body').innerText();
+  assert.match(parity,/^PASS/); console.log(parity);
   for(const viewport of [{width:1366,height:768},{width:390,height:844}]){
    await page.setViewportSize(viewport);
    await page.addInitScript(()=>localStorage.setItem('mundonovo.v7.homologacao.session','demo-fixture'));
