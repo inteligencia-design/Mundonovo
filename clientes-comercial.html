@@ -181,7 +181,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p id="validation" class="down" role="alert"></p><div class="form-actions"><button type="button" data-dismiss>Cancelar</button><button class="primary" type="submit">Salvar oportunidade</button></div>
   </form>
 </dialog>
-<script src="./assets/js/proposal-png.js?v=20261209"></script>
+<script src="./assets/js/proposal-png.js?v=20261209-orcamento"></script>
 <script>
 const stages=['Primeira conversa','Diagnóstico SPIN','Solução validada','Proposta','Negociação'];
 const stageProgress={'Primeira conversa':20,'Diagnóstico SPIN':40,'Solução validada':60,'Proposta':80,'Negociação':100,'Ganha':100,'Perdida':0};
@@ -540,6 +540,16 @@ const quoteSubmit=quoteForm.querySelector('[type=submit]');
 let quoteRows=[],quoteDraft=null,editingQuote=null,quoteRequestId=null;
 let calculatorObserver,resizeCalculator,selectedCalculatorDocument;
 let demoCalculatorDefaults;
+function newBudgetReference(){
+ const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
+ return 'ORC-'+date+'-'+crypto.randomUUID().slice(0,8).toUpperCase();
+}
+function demoBudgetReference(doc){
+ const field=doc?.getElementById('budgetReference');
+ if(!field)return '';
+ field.value=field.value.trim()||newBudgetReference();
+ return field.value;
+}
 function setDemoCalculatorInputs(inputs={}){
  const doc=selectedCalculatorDocument;
  if(!doc||!demoCalculatorDefaults)return;
@@ -547,6 +557,7 @@ function setDemoCalculatorInputs(inputs={}){
   const field=doc.getElementById(id);
   if(field)field.value=inputs[id]??demoCalculatorDefaults[id];
  }
+ doc.getElementById('budgetReference').value=inputs.budgetReference||newBudgetReference();
  const product=doc.getElementById('product');
  if(!Object.hasOwn(inputs,'imp'))product.dispatchEvent(new Event('change',{bubbles:true}));
  doc.getElementById('mode').dispatchEvent(new Event('change',{bubbles:true}));
@@ -583,7 +594,7 @@ async function exportProposal(q,status=$('#quoteHistoryStatus')){
   const qty=quoteNumber(inputs.qty);
   if(![p,net,qty].every(value=>Number.isFinite(value)&&value>0))throw Error('A cotação precisa ter quantidade e preços válidos.');
   const date=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(q.updated_at||q.created_at));
-  const data={number:q.number,date,client:inputs.client,product:inputs.product+' — '+(quoteProducts[inputs.product]||inputs.product),
+  const data={number:q.number,budgetReference:demoMode?(inputs.budgetReference||q.number):'',date,client:inputs.client,product:inputs.product+' — '+(quoteProducts[inputs.product]||inputs.product),
    qty,p,net:net*1000,payment:inputs.payment?inputs.payment+' dias':'—',pickup:inputs.pickup||'—',tax:inputs.taxDisplay||'—',demo:demoMode};
   downloadProposalPng(await renderProposalPng(data),data);
   status.textContent='Imagem comercial gerada.';
@@ -629,6 +640,7 @@ function showQuote(snapshot,saved=null,metadata=saved){
 function readResult(doc){
  const inputs={};
  for(const id of quoteInputs)inputs[id]=doc.getElementById(id)?.value??'';
+ if(demoMode)inputs.budgetReference=demoBudgetReference(doc);
  const results={};
  for(const row of doc.querySelectorAll('#results .kpi')){
   const number=row.querySelector('strong');
@@ -675,9 +687,19 @@ function mountOfficialCalculator(){
    });
    resizeCalculator.observe(d.body);
    if(demoMode){
+    const budgetLabel=d.createElement('label');
+    budgetLabel.textContent='Nº de Orçamento';
+    const budget=d.createElement('input');
+    budget.id='budgetReference';
+    budget.maxLength=40;
+    budget.autocomplete='off';
+    budget.addEventListener('input',event=>event.stopPropagation());
+    budget.addEventListener('change',event=>event.stopPropagation());
+    budgetLabel.append(budget);
+    (d.getElementById('taxDisplay')?.closest('.grid')||form).append(budgetLabel);
     demoCalculatorDefaults=Object.fromEntries(quoteInputs.map(id=>[id,d.getElementById(id)?.value??'']));
     Object.assign(demoCalculatorDefaults,{client:companies[0]?.name||'Cliente fictício',orig:'1200',qty:'28000',fx:'5,50',margin:'12,5'});
-    setDemoCalculatorInputs(editingQuote?.snapshot.inputs);
+    setDemoCalculatorInputs(editingQuote?{...editingQuote.snapshot.inputs,budgetReference:editingQuote.snapshot.inputs.budgetReference||editingQuote.number}:undefined);
     $('#newDemoCalculation').hidden=false;
     const invalidateDraft=()=>{quoteDraft=null;};
     form.addEventListener('input',invalidateDraft);
@@ -721,7 +743,7 @@ function openCalculator(){
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
-  outer.src='portal-v7.html?v=pipeline-calculadora-demo-20261209&page=calculator';
+  outer.src='portal-v7.html?v=pipeline-orcamento-20261209&page=calculator';
   if(demoMode)setTimeout(()=>{
    if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='A calculadora oficial ainda não carregou. Confira a sessão e o acesso à calculadora na janela abaixo.';
   },15000);
@@ -736,7 +758,7 @@ $('#quoteList').addEventListener('click',event=>{
  if(row){
   showQuote(row.snapshot,row);
   if(demoMode&&!quoteLocked(row)){
-   setDemoCalculatorInputs(row.snapshot.inputs);
+   setDemoCalculatorInputs({...row.snapshot.inputs,budgetReference:row.snapshot.inputs.budgetReference||row.number});
    quoteDraft=null;
    $('#quoteStatus').textContent='Calcule novamente para salvar a revisão.';
    $('#calculatorStatus').scrollIntoView({block:'start'});
@@ -761,7 +783,7 @@ quoteForm.addEventListener('submit',async event=>{
   $('#quoteStatus').textContent='Vincule uma oportunidade para registrar o envio.';return;
  }
  const quote={...data,...(demoMode?{published:asProposal||Boolean(editingQuote?.published)}:{}),id:quoteRequestId,opportunity_id:data.opportunity_id||null,
-  snapshot:quoteDraft,version:editingQuote?.version??null};
+  snapshot:demoMode?{...quoteDraft,inputs:{...quoteDraft.inputs,budgetReference:demoBudgetReference(selectedCalculatorDocument)}}:quoteDraft,version:editingQuote?.version??null};
  quoteSubmit.disabled=true;
  try{
   const {quote:saved}=await request('quotes-save',quote);
@@ -775,7 +797,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-calculadora-demo-20261209':'clientes-comercial.html?v=pipeline-calculadora-demo-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-orcamento-20261209':'clientes-comercial.html?v=pipeline-orcamento-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
