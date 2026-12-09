@@ -207,7 +207,9 @@ async function load(){
  node('sync').textContent='Consultando acervo privado…';
  try{
   const data=await api('list');
-  docs=data.documentos.filter(isInvoice);
+  // Referências descartadas na conferência documental: não são commercial invoices.
+  const excludedCommercial=new Set(['PLM26/1826','PLM26/1825','PLM26/1824']);
+  docs=data.documentos.filter(d=>isInvoice(d)&&!(/^commercial invoice$/i.test(kind(d))&&excludedCommercial.has(String(number(d)||name(d)||'').trim().toUpperCase())));
   const stamp=Date.parse(data.gerado_em);
   node('stamp').textContent=Number.isFinite(stamp)?'Última importação · '+new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(stamp)+' (Brasília)':'Última importação · data indisponível';
   node('sync').textContent=docs.length+' documentos · '+docs.filter(d=>!d.leitura).length+' pendências';
