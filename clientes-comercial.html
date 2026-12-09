@@ -66,7 +66,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .table-wrap tbody tr:is(:hover,:focus-within)>td:first-child{box-shadow:inset 3px 0 #e7bf64,inset 0 1px #d4af37,inset 0 -1px #d4af37}
 .table-wrap tbody tr:is(:hover,:focus-within)>td:last-child{border-right:1px solid #d4af37}
 @media(prefers-reduced-motion:reduce){.table-wrap tbody tr>td{transition:none}}
-.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.intel-grid>.box{background:rgba(16,19,24,.94);min-width:0;margin:0}.intel-month{grid-column:1/-1}.intel-step{display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--step-width);margin:7px auto;background:#3a3020;border-color:#826735;color:#fff}.intel-step[aria-pressed=true]{background:#000;border-color:#e7bf64;box-shadow:0 0 14px #d4af3750}.intel-step b{color:#e7bf64}.intel-step small{font-size:10px}.intel-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.intel-summary>div{padding:10px;border:1px solid #58482b;border-radius:8px}.intel-summary b{display:block;color:#e7bf64;font-size:17px}.intel-grid svg{width:100%;height:auto}.intel-funnel .table-wrap,#intelScatter .table-wrap{max-height:260px}.rail-home{margin-top:12px}@media(max-width:1050px){.intel-grid{grid-template-columns:1fr}.intel-month{grid-column:auto}}
+.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.intel-grid>.box{background:rgba(16,19,24,.94);min-width:0;margin:0}.intel-month{grid-column:1/-1}.intel-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.intel-summary>div{padding:10px;border:1px solid #58482b;border-radius:8px}.intel-summary b{display:block;color:#e7bf64;font-size:17px}.intel-grid svg{width:100%;height:auto}.intel-funnel .table-wrap,#intelScatter .table-wrap{max-height:260px}.rail-home{margin-top:12px}@media(max-width:1050px){.intel-grid{grid-template-columns:1fr}.intel-month{grid-column:auto}}
+.intel-grid>.intel-funnel{grid-column:1/-1;padding:clamp(16px,3vw,30px);background:radial-gradient(ellipse at 45% 10%,#223349,#111923 65%,#101318)}
+.intel-funnel>p{margin:0 0 20px}
+.intel-funnel-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+#intelFunnel{display:grid;gap:2px}
+.intel-step{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1.7fr);gap:12px;align-items:center;min-height:62px;padding:5px 8px;text-align:left;background:transparent;border-color:transparent}
+.intel-step[aria-pressed=true]{background:#dfb76712;border-color:#957940}
+.intel-step-label{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.intel-step-label b{margin-inline-start:6px;color:var(--gold);font-variant-numeric:tabular-nums}
+.intel-step-label small{display:block;font-size:12px;margin-top:3px}
+.intel-layer-slot{display:grid;place-items:center;min-width:0}
+.intel-layer{width:var(--layer-width);height:clamp(28px,4.8vw,52px);position:relative;border:1px solid #c39a5799;border-radius:50%;background:radial-gradient(ellipse,#dfb76747,#dfb76712 72%);box-shadow:0 9px 0 -4px #a17b4577,inset 0 0 13px #dfb7672b;transition:transform .22s,box-shadow .22s,background .22s}
+.intel-step[aria-pressed=true] .intel-layer{transform:translateY(-3px);background:radial-gradient(ellipse,#f1c77680,#dfb7672b 75%);box-shadow:0 9px 0 -4px #b48a50,0 0 20px #efbe6466}
+.intel-layer::after{content:"";position:absolute;inset:12%;border-radius:inherit;background:radial-gradient(circle at 22% 48%,#ffe3a8 0 1px,transparent 3px),radial-gradient(circle at 41% 63%,#ffe3a8 0 1px,transparent 4px),radial-gradient(circle at 65% 33%,#ffe3a8 0 1px,transparent 4px),radial-gradient(circle at 79% 52%,#ffe3a8 0 1px,transparent 3px);opacity:0;transition:opacity .22s}
+.intel-step[aria-pressed=true] .intel-layer::after{opacity:1}
+#intelStage{min-width:0;padding:14px;background:#111923;border:1px solid #384653;border-radius:10px}
+#intelStage h3{margin:0}
+@media(max-width:850px){.intel-funnel-layout{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.intel-layer,.intel-layer::after{transition:none}.intel-step[aria-pressed=true] .intel-layer{transform:none}}
 .rail-divider{display:block;width:34px;height:1px;background:#8a713d;flex:none}.rail-home{margin-top:0}#strategyStale .table-wrap{max-height:400px}#strategyStale small{display:block}#estrategia .intel-summary .up{color:#a3e635}#estrategia .intel-summary .down{color:#ff7777}@media(max-width:690px){.rail-divider{height:34px;width:1px;align-self:center}.rail nav{flex-wrap:wrap}}
 </style>
 <body>
@@ -100,7 +118,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
   <section id="agenda" hidden class="box"><h2>Próximas ações</h2><div id="agendaContent"></div></section>
   <section id="evolucao" hidden class="box"><h2>Conversão entre etapas</h2><div id="evolutionContent"></div></section>
-  <section id="inteligencia" hidden aria-label="Inteligência Comercial"><div class="bar"><h2>Inteligência Comercial</h2><span id="intelMode" class="muted"></span></div><div class="intel-grid"><article class="box intel-funnel"><h2>Conversão comercial</h2><p class="muted">Oportunidades que alcançaram cada etapa · clique para detalhar.</p><div id="intelFunnel"></div><div id="intelStage"></div></article><article class="box"><h2>Valor × rentabilidade</h2><p class="muted">Propostas vigentes em oportunidades abertas.</p><div id="intelScatter"></div></article><article class="box intel-month"><h2>Desempenho comercial mensal</h2><div id="intelMonthly"></div></article></div></section>
+  <section id="inteligencia" hidden aria-label="Inteligência Comercial"><div class="bar"><h2>Inteligência Comercial</h2><span id="intelMode" class="muted"></span></div><div class="intel-grid"><article class="box intel-funnel"><h2>Conversão comercial</h2><p class="muted">Oportunidades que alcançaram cada etapa · clique para detalhar.</p><div class="intel-funnel-layout"><div id="intelFunnel" role="group" aria-label="Etapas da conversão comercial"></div><div id="intelStage"></div></div></article><article class="box"><h2>Valor × rentabilidade</h2><p class="muted">Propostas vigentes em oportunidades abertas.</p><div id="intelScatter"></div></article><article class="box intel-month"><h2>Desempenho comercial mensal</h2><div id="intelMonthly"></div></article></div></section>
 <section id="estrategia" hidden aria-label="Análise Estratégica"><div class="bar"><h2>Análise Estratégica</h2><span id="strategyMode" class="muted"></span></div><div class="intel-grid"><article class="box"><h2>Previsão ponderada de faturamento</h2><div id="strategyForecast"></div></article><article class="box"><h2>Radar de negociações paradas</h2><div id="strategyStale"></div></article><article class="box intel-month"><h2>Rentabilidade por produto</h2><div id="strategyProduct"></div></article></div></section><section id="calculadora" hidden aria-label="Calculadora">
     <div class="box"><h2>Calculadora</h2>
       <p id="calculatorStatus" class="legend" role="status">Carregando a calculadora oficial…</p>
@@ -306,12 +324,15 @@ let intelSelected=0;
 function renderIntelligence(){
  if(!loaded)return;
  $('#intelMode').textContent=demoMode?'DEMONSTRAÇÃO · dados fictícios':'Carteira comercial · dados disponíveis';
- const reached=stages.map(stage=>deals.filter(d=>d.stage===stage||(d.history||[]).some(h=>h.stage===stage)));
+ const reached=intelReachedStages();
  const base=reached[0].length;
- $('#intelFunnel').innerHTML=stages.map((s,i)=>{const count=reached[i].length,ratio=base?Math.round(count/base*100):0;return '<button type="button" class="intel-step" data-intel-stage="'+i+'" aria-pressed="'+(i===intelSelected)+'" style="--step-width:'+Math.max(36,100-i*12)+'%"><span>'+text(s)+'</span><b>'+count+'</b><small>'+ratio+'% da base inicial</small></button>'}).join('');
- const selected=reached[intelSelected],stage=stages[intelSelected],current=deals.filter(d=>d.stage===stage),previous=intelSelected?reached[intelSelected-1]:[];
- const advanced=intelSelected?previous.filter(d=>{const h=d.history||[],p=h.findIndex(x=>x.stage===stages[intelSelected-1]);return p>=0&&h.slice(p+1).some(x=>x.stage===stage)}).length:0;
- $('#intelStage').innerHTML='<h3>'+text(stage)+'</h3><div class="intel-summary"><div><small>Alcançaram</small><b>'+selected.length+'</b></div><div><small>Atualmente na etapa</small><b>'+current.length+'</b></div><div><small>Valor em aberto na etapa</small><b>'+money.format(total(current))+'</b></div><div><small>Conversão da etapa anterior</small><b>'+(intelSelected&&previous.length?Math.round(100*advanced/previous.length)+'%':'—')+'</b></div></div>'+table(['Empresa','Oportunidade','Etapa atual'],selected.map(d=>[text(d.company),dealLink(d),text(d.stage)]));
+ $('#intelFunnel').innerHTML=stages.map((stage,i)=>{
+   const count=reached[i].length,ratio=base?Math.round(count/base*100):0;
+   const width=100-i*14;
+   return '<button type="button" class="intel-step" data-intel-stage="'+i+'" aria-controls="intelStage" aria-pressed="'+(i===intelSelected)+'" style="--layer-width:'+width+'%"><span class="intel-step-label">'+text(stage)+'<b>'+count+'</b><small>'+ratio+'% da base inicial</small></span><span class="intel-layer-slot" aria-hidden="true"><span class="intel-layer"></span></span></button>';
+ }).join('');
+ renderIntelStage(reached);
+
  const pts=openDeals().map(d=>({d,q:currentQuote(d)})).filter(x=>x.q&&Number.isFinite(proposalMargin(x.q))&&proposalValue(x.q)>0);
  if(!pts.length){$('#intelScatter').innerHTML='<p class="empty">Nenhuma proposta com valor e margem disponível.</p>';}else{
  const max=Math.max(...pts.map(x=>proposalValue(x.q))),lo=Math.min(0,...pts.map(x=>proposalMargin(x.q))),hi=Math.max(15,...pts.map(x=>proposalMargin(x.q))),Y=v=>260-(v-lo)/(hi-lo)*220,X=v=>65+v/max*480;
@@ -329,7 +350,30 @@ function renderIntelligence(){
  if(demoMode)svg+='<polyline points="'+rows.map((m,i)=>X(i)+','+Y(m.goal)).join(' ')+'" fill="none" stroke="#d4af37" stroke-width="3"/>';
  svg+='</svg>';$('#intelMonthly').innerHTML='<p class="muted">'+(demoMode?'Realizado e metas ilustrativos; previsão é o valor aberto por mês de fechamento previsto.':'Realizado = oportunidades ganhas registradas; metas não cadastradas. Previsão = pipeline aberto por mês, sem ponderação.')+'</p>'+svg+'<p><span class="up">■ Realizado</span> · <span class="account-value">━ Meta</span> · <span class="muted">■ Pipeline previsto</span></p>'+table(['Mês','Meta','Realizado','Pipeline previsto'],rows.map(m=>[text(m.label),m.goal==null?'Não cadastrada':money.format(m.goal),money.format(m.actual),money.format(m.forecast)]));
 }
-$('#inteligencia').addEventListener('click',event=>{const b=event.target.closest('[data-intel-stage]');if(b){intelSelected=Number(b.dataset.intelStage);renderIntelligence();return;}const d=event.target.closest('[data-id]');if(d){const deal=deals.find(x=>x.id===d.dataset.id);if(deal)showDetail(deal);}});
+function intelReachedStages(){
+ return stages.map(stage=>deals.filter(d=>d.stage===stage||(d.history||[]).some(h=>h.stage===stage)));
+}
+function renderIntelStage(reached){
+ const selected=reached[intelSelected],stage=stages[intelSelected],current=deals.filter(d=>d.stage===stage),previous=intelSelected?reached[intelSelected-1]:[];
+ const advanced=intelSelected?previous.filter(d=>{const h=d.history||[],p=h.findIndex(x=>x.stage===stages[intelSelected-1]);return p>=0&&h.slice(p+1).some(x=>x.stage===stage)}).length:0;
+ $('#intelStage').innerHTML='<h3>'+text(stage)+'</h3><div class="intel-summary"><div><small>Alcançaram</small><b>'+selected.length+'</b></div><div><small>Atualmente na etapa</small><b>'+current.length+'</b></div><div><small>Valor em aberto na etapa</small><b>'+money.format(total(current))+'</b></div><div><small>Conversão da etapa anterior</small><b>'+(intelSelected&&previous.length?Math.round(100*advanced/previous.length)+'%':'—')+'</b></div></div>'+table(['Empresa','Oportunidade','Etapa atual'],selected.map(d=>[text(d.company),dealLink(d),text(d.stage)]));
+}
+$('#inteligencia').addEventListener('click',event=>{
+ const button=event.target.closest('[data-intel-stage]');
+ if(button){
+   if(button.getAttribute('aria-pressed')==='true')return;
+   $('#intelFunnel [aria-pressed="true"]').setAttribute('aria-pressed','false');
+   button.setAttribute('aria-pressed','true');
+   intelSelected=Number(button.dataset.intelStage);
+   renderIntelStage(intelReachedStages());
+   return;
+ }
+ const link=event.target.closest('[data-id]');
+ if(link){
+   const deal=deals.find(item=>item.id===link.dataset.id);
+   if(deal)showDetail(deal);
+ }
+});
 const demoProb=[.15,.30,.50,.70,.85];
 function renderStrategy(){
  if(!loaded)return;
