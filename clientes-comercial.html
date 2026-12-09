@@ -108,7 +108,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerImport[hidden],#offerEntry[hidden]{display:none!important}#offerEntry{margin-top:12px}#offerEntry table{min-width:550px}#offerEntry th,#offerEntry td{text-align:center}#offerEntry th:first-child,#offerEntry td:first-child{text-align:left}#offerEntry input{width:100%;min-width:95px;text-align:right}#offerEntry button{margin-top:10px}#offerEntryStatus:empty{display:none}
 #offerAnnual{margin:14px 0 18px;padding:12px;border:1px solid #a884486e;border-radius:8px;background:#101318b8}#offerAnnual h3{margin:0 auto 4px 0}#offerAnnual .intel-summary{margin-top:10px}#offerAnnualChart table{min-width:520px}#offerAnnualChart th,#offerAnnualChart td{padding-block:5px}.offer-month-bar{display:flex;min-width:90px;height:7px;overflow:hidden;border-radius:3px;background:#494b53}.offer-month-bar span:first-child{background:#e7bf64}.offer-month-bar span:nth-child(2){background:#89d5ff}.offer-month-current{font-weight:700;color:#e7bf64}
 #offerAnnualMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.offer-annual-line{margin:12px 0}.offer-annual-line h4{margin:0 0 6px}.offer-annual-line canvas{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px}.offer-annual-line canvas[hidden]{display:none}
-#offerAnnualStage{position:relative;width:100%}#offerAnnualTooltip{position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}#offerAnnualTooltip strong{display:block;color:#f5d18c}#offerAnnualLine:focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
+#offerAnnualStage{position:relative;width:100%;border-radius:8px;transition:box-shadow .18s ease}#offerAnnualStage:is(:hover,:focus-within){box-shadow:0 0 0 1px #e7bf6480,0 0 20px #e7bf6433}@media(prefers-reduced-motion:reduce){#offerAnnualStage{transition:none}}#offerAnnualTooltip{position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}#offerAnnualTooltip strong{display:block;color:#f5d18c}#offerAnnualLine:focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
 </style>
 <body>
 <div class="shell">
@@ -497,7 +497,7 @@ function refreshOfferPeriods(){
  periods.sort((a,b)=>series(b).length-series(a).length||a.localeCompare(b,'pt-BR'));
  offerOptions(offerPeriod,periods);
 }
-function drawOfferChart(canvas,series,dates,{zero=false,monthAxis=false,highlight=-1,pixelRatio=1}={}){
+function drawOfferChart(canvas,series,dates,{zero=false,monthAxis=false,highlight=-1,pixelRatio=1,grid=true,glow=false}={}){
  const ctx=canvas.getContext('2d'),width=canvas.width/pixelRatio,height=canvas.height/pixelRatio;
  ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
  ctx.clearRect(0,0,width,height);
@@ -516,11 +516,11 @@ function drawOfferChart(canvas,series,dates,{zero=false,monthAxis=false,highligh
  ctx.font=(monthAxis?(width<470?11:13):17)+'px system-ui';ctx.fillStyle='#d4d4d8';ctx.strokeStyle='#343740';ctx.lineWidth=1;
  for(let i=0;i<5;i++){
   const value=low+(high-low)*i/4;
-  ctx.beginPath();ctx.moveTo(left,y(value));ctx.lineTo(right,y(value));ctx.stroke();
+  if(grid){ctx.beginPath();ctx.moveTo(left,y(value));ctx.lineTo(right,y(value));ctx.stroke();}
   ctx.textAlign='right';ctx.fillText(offerNumber.format(Math.round(value*100)/100),left-7,y(value)+5);
  }
  if(zero){ctx.strokeStyle='#bdbdc7';ctx.beginPath();ctx.moveTo(left,y(0));ctx.lineTo(right,y(0));ctx.stroke();}
- if(highlight>=0){ctx.strokeStyle='#a88448';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x(highlight),top);ctx.lineTo(x(highlight),bottom);ctx.stroke();ctx.setLineDash([]);}
+ if(highlight>=0){ctx.save();ctx.strokeStyle=glow?'#e7bf64':'#a88448';ctx.setLineDash([4,4]);if(glow){ctx.shadowColor='#e7bf64';ctx.shadowBlur=9;}ctx.beginPath();ctx.moveTo(x(highlight),top);ctx.lineTo(x(highlight),bottom);ctx.stroke();ctx.restore();}
  const labels=monthAxis?dates.map((_,i)=>i).filter(i=>width>=470||i%2===0||i===dates.length-1):[...new Set([0,Math.floor((dates.length-1)/2),dates.length-1])];
  for(const i of labels){
   ctx.textAlign=i===0?'left':i===dates.length-1?'right':'center';
@@ -534,7 +534,13 @@ function drawOfferChart(canvas,series,dates,{zero=false,monthAxis=false,highligh
    if(i>0&&Number.isFinite(line.values[i-1])){
     ctx.beginPath();ctx.moveTo(x(i-1),y(line.values[i-1]));ctx.lineTo(x(i),y(value));ctx.stroke();
    }
-   if(!line.dashed){ctx.beginPath();ctx.arc(x(i),y(value),2.8,0,Math.PI*2);ctx.fill();}
+   if(!line.dashed){
+    const active=glow&&i===highlight;
+    ctx.save();
+    if(active){ctx.shadowColor='#e7bf64';ctx.shadowBlur=14;ctx.strokeStyle='#f5d18c';ctx.lineWidth=2;}
+    ctx.beginPath();ctx.arc(x(i),y(value),active?5:2.8,0,Math.PI*2);ctx.fill();if(active)ctx.stroke();
+    ctx.restore();
+   }
   });
  }
 }
@@ -630,7 +636,7 @@ function paintAnnualPlot(){
  const physicalWidth=Math.round(width*pixelRatio),physicalHeight=Math.round(height*pixelRatio);
  if(offerAnnualLine.width!==physicalWidth)offerAnnualLine.width=physicalWidth;
  if(offerAnnualLine.height!==physicalHeight)offerAnnualLine.height=physicalHeight;
- drawOfferChart(offerAnnualLine,annualPlot.series,annualPlot.dates,{monthAxis:true,highlight:annualHover>=0?annualHover:annualPlot.selected,pixelRatio});
+ drawOfferChart(offerAnnualLine,annualPlot.series,annualPlot.dates,{monthAxis:true,highlight:annualHover>=0?annualHover:annualPlot.selected,pixelRatio,grid:false,glow:annualHover>=0});
 }
 new ResizeObserver(paintAnnualPlot).observe(offerAnnualStage);
 function showAnnualMonth(index){
@@ -1221,7 +1227,7 @@ function openCalculator(){
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
-  outer.src='portal-v7.html?v=pipeline-ofertas-tendencia-20261209&page=calculator';
+  outer.src='portal-v7.html?v=pipeline-ofertas-destaque-20261209&page=calculator';
   if(demoMode)setTimeout(()=>{
    if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='A calculadora oficial ainda não carregou. Confira a sessão e o acesso à calculadora na janela abaixo.';
   },15000);
@@ -1281,7 +1287,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-tendencia-20261209':'clientes-comercial.html?v=pipeline-ofertas-tendencia-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-destaque-20261209':'clientes-comercial.html?v=pipeline-ofertas-destaque-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
