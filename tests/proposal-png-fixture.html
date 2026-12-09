@@ -11,7 +11,7 @@ const a=new Uint8Array(await original.arrayBuffer()),b=new Uint8Array(await reus
 assert(a.length===b.length&&a.every((byte,i)=>byte===b[i]),'PNG da calculadora e do exportador reutilizado diferem');
 const proposal=await renderProposalPng({...commercial,number:'01/PO/2026'});
 const demo=await renderProposalPng({...commercial,number:'01/PO/2026',demo:true});
-const [base, numbered, fictitious]=await Promise.all([reused,proposal,demo].map(createImageBitmap));
+const [base, numbered, fictitious]=await Promise.all([reused,proposal,demo].map(blob=>createImageBitmap(blob)));
 assert(numbered.width===1200&&numbered.height===1255,'Dimensões');
 const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1255;
 const ctx=canvas.getContext('2d');
