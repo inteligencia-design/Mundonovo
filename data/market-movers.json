@@ -1,75 +1,97 @@
 {
-  "updated_at": "2026-12-08T04:24:11.398190+00:00",
+  "updated_at": "2026-12-09T01:21:17.766945+00:00",
   "source": "Finnhub / TradingView (gráficos)",
   "coverage": "163 ações com cotação válida; últimos preços disponíveis, não ranking mundial",
   "commodity-down": [
     {
-      "name": "FCX",
-      "tv": "NYSE:FCX",
-      "price": 52.54,
-      "change": -2.811690714021464,
-      "timestamp": 1796677200
-    },
-    {
       "name": "MOS",
       "tv": "NYSE:MOS",
-      "price": 20.81,
-      "change": -2.8024287716020613,
-      "timestamp": 1796677200
+      "price": 20.16,
+      "change": -3.12349831811628,
+      "timestamp": 1796763600
     },
+    {
+      "name": "CTVA",
+      "tv": "NYSE:CTVA",
+      "price": 7.78,
+      "change": -2.871410736579272,
+      "timestamp": 1796763600
+    },
+    {
+      "name": "MPC",
+      "tv": "NYSE:MPC",
+      "price": 362.08,
+      "change": -2.219821766135577,
+      "timestamp": 1796763600
+    }
+  ],
+  "commodity-up": [
     {
       "name": "SLB",
       "tv": "NYSE:SLB",
-      "price": 47.35,
-      "change": -2.230022713194302,
-      "timestamp": 1796677200
+      "price": 48.12,
+      "change": 1.6261879619852149,
+      "timestamp": 1796763600
+    },
+    {
+      "name": "COP",
+      "tv": "NYSE:COP",
+      "price": 136.75,
+      "change": 0.544077641349916,
+      "timestamp": 1796763600
+    },
+    {
+      "name": "FCX",
+      "tv": "NYSE:FCX",
+      "price": 52.81,
+      "change": 0.5138941758660032,
+      "timestamp": 1796763600
     }
   ],
-  "commodity-up": [],
   "general-down": [
     {
-      "name": "TSLA",
-      "tv": "NASDAQ:TSLA",
-      "price": 368.12,
-      "change": -10.356751491537796,
-      "timestamp": 1796677200
+      "name": "BMY",
+      "tv": "NYSE:BMY",
+      "price": 62.08,
+      "change": -4.034626681094444,
+      "timestamp": 1796763600
     },
     {
-      "name": "ZS",
-      "tv": "NASDAQ:ZS",
-      "price": 273.85,
-      "change": -7.775981679800625,
-      "timestamp": 1796677200
+      "name": "DASH",
+      "tv": "NASDAQ:DASH",
+      "price": 174.04,
+      "change": -3.627000387618373,
+      "timestamp": 1796763600
     },
     {
-      "name": "MU",
-      "tv": "NASDAQ:MU",
-      "price": 678.12,
-      "change": -6.733784452880021,
-      "timestamp": 1796677200
+      "name": "MCHP",
+      "tv": "NASDAQ:MCHP",
+      "price": 58.6,
+      "change": -3.2364597093791247,
+      "timestamp": 1796763600
     }
   ],
   "general-up": [
     {
       "name": "CHTR",
       "tv": "NASDAQ:CHTR",
-      "price": 160.02,
-      "change": 6.474149976711696,
-      "timestamp": 1796677200
+      "price": 178.39,
+      "change": 11.479815023122097,
+      "timestamp": 1796763600
     },
     {
-      "name": "DASH",
-      "tv": "NASDAQ:DASH",
-      "price": 180.59,
-      "change": 5.36787443841531,
-      "timestamp": 1796677200
+      "name": "CMCSA",
+      "tv": "NASDAQ:CMCSA",
+      "price": 27.31,
+      "change": 8.545310015898245,
+      "timestamp": 1796763600
     },
     {
-      "name": "DXCM",
-      "tv": "NASDAQ:DXCM",
-      "price": 76.23,
-      "change": 5.115830115830122,
-      "timestamp": 1796677200
+      "name": "DDOG",
+      "tv": "NASDAQ:DDOG",
+      "price": 188.88,
+      "change": 8.153916628492897,
+      "timestamp": 1796763600
     }
   ]
 }
