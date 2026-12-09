@@ -67,7 +67,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .table-wrap tbody tr:is(:hover,:focus-within)>td:last-child{border-right:1px solid #d4af37}
 @media(prefers-reduced-motion:reduce){.table-wrap tbody tr>td{transition:none}}
 .intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.intel-grid>.box{background:rgba(16,19,24,.94);min-width:0;margin:0}.intel-month{grid-column:1/-1}.intel-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.intel-summary>div{padding:10px;border:1px solid #58482b;border-radius:8px}.intel-summary b{display:block;color:#e7bf64;font-size:17px}.intel-grid svg{width:100%;height:auto}.intel-funnel .table-wrap,#intelScatter .table-wrap{max-height:260px}.rail-home{margin-top:12px}@media(max-width:1050px){.intel-grid{grid-template-columns:1fr}.intel-month{grid-column:auto}}
-.intel-grid>.intel-funnel{grid-column:1/-1;padding:clamp(16px,3vw,30px);background:radial-gradient(ellipse at 45% 10%,#223349,#111923 65%,#101318)}
+.intel-grid>.intel-funnel,.intel-grid>.intel-profitability{grid-column:1/-1;padding:clamp(16px,3vw,30px);background:radial-gradient(ellipse at 45% 10%,#223349,#111923 65%,#101318)}
+.intel-profitability>p{margin:0 0 14px}
+.intel-scatter-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,32px)}
+#intelScatter{--margin-low:#e5a697;--margin-mid:var(--gold);--margin-high:#a8c9e6}
+.intel-scatter-chart,.intel-scatter-data{min-width:0}
+.intel-scatter-chart svg{display:block;max-width:620px;margin-inline:auto}
+.intel-scatter-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 13px;margin:4px 0 0;color:var(--muted);font-size:12px}
+.intel-scatter-legend b{color:var(--mark)}
+.intel-scatter-data{border:1px solid #384653;border-radius:10px;background:#111923;overflow:hidden}
+.intel-scatter-data th{position:sticky;top:0;background:#1a2534;z-index:1}
+.intel-scatter-data td,.intel-scatter-data th{padding:7px 10px;border-color:#384653}
+.intel-scatter-data :is(th,td):not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.intel-scatter-data td:first-child{overflow-wrap:anywhere}
+@media(max-width:850px){.intel-scatter-layout{grid-template-columns:minmax(0,1fr)}}
 .intel-funnel>p{margin:0 0 20px}
 .intel-funnel-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
 #intelFunnel{display:grid;gap:2px}
@@ -118,7 +131,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
   <section id="agenda" hidden class="box"><h2>Próximas ações</h2><div id="agendaContent"></div></section>
   <section id="evolucao" hidden class="box"><h2>Conversão entre etapas</h2><div id="evolutionContent"></div></section>
-  <section id="inteligencia" hidden aria-label="Inteligência Comercial"><div class="bar"><h2>Inteligência Comercial</h2><span id="intelMode" class="muted"></span></div><div class="intel-grid"><article class="box intel-funnel"><h2>Conversão comercial</h2><p class="muted">Oportunidades que alcançaram cada etapa · clique para detalhar.</p><div class="intel-funnel-layout"><div id="intelFunnel" role="group" aria-label="Etapas da conversão comercial"></div><div id="intelStage"></div></div></article><article class="box"><h2>Valor × rentabilidade</h2><p class="muted">Propostas vigentes em oportunidades abertas.</p><div id="intelScatter"></div></article><article class="box intel-month"><h2>Desempenho comercial mensal</h2><div id="intelMonthly"></div></article></div></section>
+  <section id="inteligencia" hidden aria-label="Inteligência Comercial"><div class="bar"><h2>Inteligência Comercial</h2><span id="intelMode" class="muted"></span></div><div class="intel-grid"><article class="box intel-funnel"><h2>Conversão comercial</h2><p class="muted">Oportunidades que alcançaram cada etapa · clique para detalhar.</p><div class="intel-funnel-layout"><div id="intelFunnel" role="group" aria-label="Etapas da conversão comercial"></div><div id="intelStage"></div></div></article><article class="box intel-profitability"><h2>Valor × rentabilidade</h2><p class="muted">Propostas vigentes em oportunidades abertas.</p><div id="intelScatter"></div></article><article class="box intel-month"><h2>Desempenho comercial mensal</h2><div id="intelMonthly"></div></article></div></section>
 <section id="estrategia" hidden aria-label="Análise Estratégica"><div class="bar"><h2>Análise Estratégica</h2><span id="strategyMode" class="muted"></span></div><div class="intel-grid"><article class="box"><h2>Previsão ponderada de faturamento</h2><div id="strategyForecast"></div></article><article class="box"><h2>Radar de negociações paradas</h2><div id="strategyStale"></div></article><article class="box intel-month"><h2>Rentabilidade por produto</h2><div id="strategyProduct"></div></article></div></section><section id="calculadora" hidden aria-label="Calculadora">
     <div class="box"><h2>Calculadora</h2>
       <p id="calculatorStatus" class="legend" role="status">Carregando a calculadora oficial…</p>
@@ -336,11 +349,13 @@ function renderIntelligence(){
  const pts=openDeals().map(d=>({d,q:currentQuote(d)})).filter(x=>x.q&&Number.isFinite(proposalMargin(x.q))&&proposalValue(x.q)>0);
  if(!pts.length){$('#intelScatter').innerHTML='<p class="empty">Nenhuma proposta com valor e margem disponível.</p>';}else{
  const max=Math.max(...pts.map(x=>proposalValue(x.q))),lo=Math.min(0,...pts.map(x=>proposalMargin(x.q))),hi=Math.max(15,...pts.map(x=>proposalMargin(x.q))),Y=v=>260-(v-lo)/(hi-lo)*220,X=v=>65+v/max*480;
- let svg='<svg viewBox="0 0 600 320" role="img" aria-label="Valor da proposta versus margem"><path d="M65 40V260H545" stroke="#95a2aa" fill="none"/>';
- for(const y of [...new Set([lo,5,10,hi])].filter(v=>v>=lo&&v<=hi)){svg+='<path d="M65 '+Y(y)+'H545" stroke="#534936" stroke-dasharray="4 4"/><text x="55" y="'+(Y(y)+4)+'" text-anchor="end" fill="#ddd" font-size="11">'+y+'%</text>'}
+ let svg='<svg viewBox="0 0 600 320" role="img" aria-label="Valor da proposta versus margem"><path d="M65 40V260H545" stroke="#8599ae" fill="none"/>';
+ for(const y of [...new Set([lo,5,10,hi])].filter(v=>v>=lo&&v<=hi)){svg+='<path d="M65 '+Y(y)+'H545" stroke="#536176" stroke-dasharray="4 4"/><text x="55" y="'+(Y(y)+4)+'" text-anchor="end" fill="#ddd" font-size="11">'+y+'%</text>'}
  for(let i=0;i<=4;i++){svg+='<text x="'+X(max*i/4)+'" y="280" text-anchor="middle" fill="#ddd" font-size="10">'+money.format(max*i/4)+'</text>'}
- for(const {d,q} of pts){const m=proposalMargin(q);svg+='<circle cx="'+X(proposalValue(q))+'" cy="'+Y(m)+'" r="7" fill="'+(m<5?'#ff7777':m<=10?'#e7bf64':'#a3e635')+'" stroke="#101318"><title>'+text(d.company+' · '+money.format(proposalValue(q))+' · '+m.toFixed(2)+'%')+'</title></circle>'}svg+='<text x="305" y="310" fill="#ddd" text-anchor="middle" font-size="12">Valor comercial da proposta</text></svg>';
- $('#intelScatter').innerHTML=svg+'<p class="muted">● Abaixo de 5% · 5–10% · acima de 10% (faixas demonstrativas)</p>'+table(['Empresa','Valor','Margem'],pts.map(({d,q})=>[dealLink(d,d.company),money.format(proposalValue(q)),proposalMargin(q).toFixed(2).replace('.',',')+'%']));
+ for(const {d,q} of pts){const m=proposalMargin(q);svg+='<circle cx="'+X(proposalValue(q))+'" cy="'+Y(m)+'" r="7" fill="'+(m<5?'var(--margin-low)':m<=10?'var(--margin-mid)':'var(--margin-high)')+'" stroke="#101318"><title>'+text(d.company+' · '+money.format(proposalValue(q))+' · '+m.toFixed(2)+'%')+'</title></circle>'}svg+='<text x="305" y="310" fill="#ddd" text-anchor="middle" font-size="12">Valor comercial da proposta</text></svg>';
+ const legend='<p class="intel-scatter-legend" aria-label="Faixas demonstrativas de margem"><span style="--mark:var(--margin-low)"><b aria-hidden="true">●</b> Abaixo de 5%</span><span style="--mark:var(--margin-mid)"><b aria-hidden="true">●</b> 5–10%</span><span style="--mark:var(--margin-high)"><b aria-hidden="true">●</b> Acima de 10%</span></p>';
+ const results=table(['Empresa','Valor','Margem'],pts.map(({d,q})=>[dealLink(d,d.company),money.format(proposalValue(q)),proposalMargin(q).toFixed(2).replace('.',',')+'%']));
+ $('#intelScatter').innerHTML='<div class="intel-scatter-layout"><div class="intel-scatter-chart">'+svg+legend+'</div><div class="intel-scatter-data">'+results+'</div></div>';
  }
  const months=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return {key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'})}});
  const rows=months.map((m,i)=>{const won=deals.filter(d=>d.stage==='Ganha'&&(d.history||[]).some(h=>h.stage==='Ganha'&&String(h.date).startsWith(m.key)));const forecast=openDeals().filter(d=>String(d.forecast||'').startsWith(m.key));return {...m,actual:demoMode?[1600000,1900000,2300000,2500000,2700000,2400000][i]:total(won),goal:demoMode?[2000000,2200000,2500000,2600000,2800000,3000000][i]:null,forecast:total(forecast)}});
