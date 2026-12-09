@@ -109,7 +109,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerAnnualMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.offer-annual-line{margin:12px 0}.offer-annual-line h4{margin:0 0 6px}.offer-annual-line canvas{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px}.offer-annual-line canvas[hidden]{display:none}
 #offerAnnualStage{position:relative;width:100%;border-radius:8px;transition:box-shadow .18s ease}#offerAnnualStage:is(:hover,:focus-within){box-shadow:0 0 0 1px #e7bf6480,0 0 20px #e7bf6433}@media(prefers-reduced-motion:reduce){#offerAnnualStage{transition:none}}#offerAnnualTooltip{position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}#offerAnnualTooltip strong{display:block;color:#f5d18c}#offerAnnualLine:focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
 #offerEntry{margin-top:12px}#offerEntryFields{min-width:0;margin:0;padding:0;border:0}#offerEntryGrid table{min-width:470px}#offerEntryGrid input{width:100%;min-width:86px;text-align:right}#offerEntryFields button{margin-top:12px}#offerEntryStatus:empty{display:none}#offerDailyTables>h3{margin:14px 0 8px}#offerMonthlyChange{color:#f5d18c;font-weight:600}
-.offer-entry-toolbar,.offer-history-toolbar{margin:8px 0 10px}.offer-history-toolbar h4{margin:0 auto 2px 0}.offer-history-toolbar select{min-width:165px}#offerDailyTables>.box+.box{margin-top:12px}</style>
+.offer-entry-toolbar,.offer-history-toolbar{margin:8px 0 10px}.offer-history-toolbar h4{margin:0 auto 2px 0}.offer-history-toolbar select{min-width:165px}#offerDailyTables>.box+.box{margin-top:12px}.offer-product-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.offer-product-buttons button{min-width:92px;border:1px solid #a88448;font-weight:700}.offer-product-buttons button[aria-pressed=true]{background:var(--gold);color:#1b1306}.offer-entry-toolbar label,.offer-history-toolbar label{color:var(--gold);font-weight:700}.offer-entry-toolbar select,.offer-entry-toolbar input,.offer-history-toolbar select{border-color:#a88448;min-height:40px}.offer-entry-toolbar{position:relative;z-index:1}#offerCompare{margin-bottom:12px}</style>
 <body>
 <div class="shell">
 <aside class="rail">
@@ -166,7 +166,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  <section id="offerEntry" class="box" hidden aria-labelledby="offerEntryTitle">
   <h3 id="offerEntryTitle">Lançamento de preços</h3>
   <div class="offer-toolbar offer-entry-toolbar">
-   <label>Produto<select id="offerProduct" disabled></select></label>
+   <label>Produto selecionado<select id="offerProduct" disabled></select></label><div id="offerProductButtons" role="group" aria-label="Selecionar produto" class="offer-product-buttons"></div>
    <label>Dia do lançamento<input type="date" id="offerDate" disabled></label>
   </div>
   <p class="legend">Os campos seguem o dia e o produto selecionados. Deixe em branco os meses sem cotação.</p>
@@ -174,7 +174,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <p id="offerEntryStatus" role="status"></p>
  </section>
  <div id="offerDailyTables" hidden>
-  <h3>Conferência dos preços salvos</h3>
+  <h3>Histórico de cotações por fornecedor</h3><div class="box" id="offerCompare"><h4>Comparativo por mês de entrega</h4><p class="legend">Selecione as datas da ICOF e da Golden abaixo. A comparação não altera os preços salvos.</p><div id="offerCompareTable"></div></div>
   <div class="box"><div class="offer-toolbar offer-history-toolbar"><h4 class="offer-icof">ICOF</h4><label>Histórico da ICOF<select id="offerHistoryIcof"></select></label></div><p id="offerHistoryNoteIcof" class="legend"></p><div id="offerTableIcof"></div></div>
   <div class="box"><div class="offer-toolbar offer-history-toolbar"><h4 class="offer-golden">Golden (GAR)</h4><label>Histórico da Golden<select id="offerHistoryGolden"></select></label></div><p id="offerHistoryNoteGolden" class="legend"></p><div id="offerTableGolden"></div></div>
  </div>
@@ -672,9 +672,11 @@ function renderOfferHistory({select,note,target,vendor}){
  const product=offerProduct.value;
  const records=offerData.filter(row=>row[2]===product&&row[1]===vendor);
  const dates=[...new Set(records.map(row=>row[0]))].sort().reverse();
- const previous=select.value;
+ const previous=select.dataset.product===product?select.value:undefined;
+ select.dataset.product=product;
  select.replaceChildren(new Option('Dia do lançamento',''),...dates.map(day=>new Option(dateLabel(day),day)));
- if(dates.includes(previous))select.value=previous;
+ if(previous===''||dates.includes(previous))select.value=previous;
+ else if(dates.length)select.value=dates.includes(offerDate.value)?offerDate.value:dates[0];
  select.disabled=!dates.length;
  const day=select.value||offerDate.value;
  const rows=records.filter(row=>row[0]===day);
@@ -683,13 +685,28 @@ function renderOfferHistory({select,note,target,vendor}){
   dateLabel(date),text(code),text(month),offerNumber.format(price),prior==null?'—':offerNumber.format(prior),priorDate?dateLabel(priorDate):'—',prior==null?'—':offerPercent.format(price/prior-1)
  ])):'<p class="empty">Sem cotação neste dia para o produto selecionado.</p>';
 }
-for(const history of offerHistory)history.select.addEventListener('change',()=>renderOfferHistory(history));
+function renderOfferComparison(){
+ const dates=offerHistory.map(h=>h.select.value||offerDate.value);
+ const maps=offerHistory.map((h,i)=>new Map(offerData.filter(r=>r[0]===dates[i]&&r[1]===h.vendor&&r[2]===offerProduct.value).map(r=>[r[3],r[4]])));
+ $('#offerCompareTable').innerHTML=table(['Entrega','ICOF · '+dateLabel(dates[0]),'Golden · '+dateLabel(dates[1]),'Golden − ICOF'],offerEntryMonths.map(month=>{
+ const a=maps[0].get(month),b=maps[1].get(month);
+ return [month,a==null?'—':offerNumber.format(a),b==null?'—':offerNumber.format(b),a==null||b==null?'—':offerNumber.format(b-a)];
+ }));
+}
+for(const history of offerHistory)history.select.addEventListener('change',()=>{renderOfferHistory(history);renderOfferComparison();});
+$('#offerProductButtons').addEventListener('click',event=>{
+ const button=event.target.closest('[data-offer-product]');
+ if(!button||offerProduct.disabled||button.dataset.offerProduct===offerProduct.value)return;
+ offerProduct.value=button.dataset.offerProduct;offerProduct.dispatchEvent(new Event('change'));
+});
 function renderOffers(){
  renderOfferAnnual();
  const date=offerDate.value,product=offerProduct.value;
  const daily=offerData.filter(row=>row[0]===date&&row[2]===product);
  renderOfferEntries(daily);
  for(const history of offerHistory)renderOfferHistory(history);
+ renderOfferComparison();
+ for(const button of $('#offerProductButtons').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.offerProduct===product));
  $('#offerDailyTables').hidden=false;
 }
 for(const select of [offerDate,offerProduct])select.addEventListener('change',()=>{
@@ -720,7 +737,9 @@ async function loadRealOffers({refresh=false}={}){
   offerDate.min=offerFrom;offerDate.max=offerThrough;offerDate.disabled=false;
   if(!offerDate.value)offerDate.value=latest;
   offerOptions(offerProduct,['RBDPO','RBDPS','RBDPKO','RBDPKS']);
-  for(const option of offerProduct.options)option.textContent=option.value+' — '+quoteProducts[option.value.slice(3)];
+  const productLabels={RBDPO:'RBDPOIL',RBDPS:'RBDPS',RBDPKO:'RBDOKI',RBDPKS:'RBDPKS'};
+  for(const option of offerProduct.options)option.textContent=productLabels[option.value]+' — '+quoteProducts[option.value.slice(3)];
+  $('#offerProductButtons').innerHTML=Array.from(offerProduct.options,o=>'<button type="button" data-offer-product="'+o.value+'" aria-pressed="false">'+productLabels[o.value]+'</button>').join('');
   renderOffers();
   status.textContent=offerNumber.format(data.length)+' cotações reais · período '+dateLabel(offerFrom)+' a '+dateLabel(offerThrough)+' · última cotação '+dateLabel(latest)+' · fonte F.COM.01 e lançamentos do Portal.';
   return true;
