@@ -995,7 +995,7 @@ function showQuote(snapshot,saved=null,metadata=saved){
  if(saved){
   const i=snapshot.inputs;
   $('#quoteSummary').insertAdjacentHTML('beforeend','<details><summary>Conferir parâmetros e indicadores</summary>'+
-   table(['Indicação','Originação (USD/t)','Câmbio','Frete (R$/kg)','Retirada','Pagamento (dias)'],[[i.client,i.orig,i.fx,i.freight,i.pickup,i.payment].map(text)])+
+   table(['Indicação','Originação (USD/t)','Câmbio','Frete (R$/kg)','Retirada','Pagamento (dias)'],[[text(i.client)+(canWrite&&!quoteLocked(saved)?' <button type="button" class="plain" id="editQuoteClient">Editar indicação</button>':''),... [i.orig,i.fx,i.freight,i.pickup,i.payment].map(text)]])+
    table(['Indicador','Valor'],Object.entries(snapshot.results).map(([label,value])=>[text(label),text(value)]))+'</details>');
  }
  $('#quoteHeading').textContent=saved?'Proposta '+proposalCode(saved):'Resultado para salvar';
@@ -1004,6 +1004,35 @@ function showQuote(snapshot,saved=null,metadata=saved){
  $('#quoteEditor').hidden=false;
  quoteForm.hidden=!canWrite||Boolean(demoMode&&quoteLocked(saved));
 }
+$('#quoteSummary').addEventListener('click',async event=>{
+ const button=event.target.closest('#editQuoteClient');
+ const previous=editingQuote;
+ if(!button||!canWrite||!previous||quoteLocked(previous)||quoteSubmit.disabled)return;
+ const entered=prompt('Novo nome da indicação:',previous.snapshot.inputs.client);
+ if(entered===null)return;
+ const client=entered.trim();
+ if(!client||client.length>140){setQuoteStatus('Informe uma indicação válida, com até 140 caracteres.');return;}
+ if(client===previous.snapshot.inputs.client)return;
+ const record={id:previous.id,version:previous.version,opportunity_id:previous.opportunity_id??null,
+  supplier:previous.supplier||'',supplier_cnpj:previous.supplier_cnpj||'',customer_cnpj:previous.customer_cnpj||'',notes:previous.notes||'',sent_on:previous.sent_on||'',
+  ...(demoMode?{published:Boolean(previous.published)}:{}),
+  snapshot:{...previous.snapshot,inputs:{...previous.snapshot.inputs,client}}};
+ button.disabled=true;quoteSubmit.disabled=true;setQuoteStatus('Salvando indicação…');
+ try{
+  const {quote:saved}=await request('quotes-save',record);
+  const index=quoteRows.findIndex(q=>q.id===saved.id);
+  if(index>=0)quoteRows[index]=saved;
+  else quoteRows.unshift(saved);
+  renderQuotes();render();
+  if(editingQuote?.id===previous.id){
+   if(demoMode){setDemoRevisionOpen(false);const field=selectedCalculatorDocument?.getElementById('client');if(field)field.value=client;}
+   showQuote(saved.snapshot,saved);
+   $('#quoteSummary details').open=true;
+   setQuoteStatus('Indicação atualizada. Valores da proposta preservados.');
+  }
+ }catch(error){setQuoteStatus(error.message);}
+ finally{button.disabled=false;quoteSubmit.disabled=false;}
+});
 function readResult(doc){
  const inputs={};
  for(const id of quoteInputs)inputs[id]=doc.getElementById(id)?.value??'';
