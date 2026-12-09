@@ -180,6 +180,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p id="validation" class="down" role="alert"></p><div class="form-actions"><button type="button" data-dismiss>Cancelar</button><button class="primary" type="submit">Salvar oportunidade</button></div>
   </form>
 </dialog>
+<script src="./assets/js/proposal-png.js?v=20261209"></script>
 <script>
 const stages=['Primeira conversa','Diagnóstico SPIN','Solução validada','Proposta','Negociação'];
 const stageProgress={'Primeira conversa':20,'Diagnóstico SPIN':40,'Solução validada':60,'Proposta':80,'Negociação':100,'Ganha':100,'Perdida':0};
@@ -550,19 +551,19 @@ const approvalStatuses=['Em elaboração','Aguardando aprovação','Em revisão'
 function quoteLocked(q){return ['Aprovada','Não aprovada'].includes(q?.approval)}
 function changeApproval(q,status){if(!demoMode||!q||quoteLocked(q)||!approvalStatuses.includes(status))return;if(status==='Aprovada'||status==='Não aprovada'){if(!confirm('Confirmar '+status+'? Esta versão ficará bloqueada.'))return;}q.approval=status;q.approvalDate=new Date().toISOString();renderQuotes();render();if(editingQuote?.id===q.id)showQuote(q.snapshot,q);}
 
-function exportProposal(q){
- const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=850;const ctx=canvas.getContext('2d');
- ctx.fillStyle='#101318';ctx.fillRect(0,0,1400,850);ctx.strokeStyle='#d4af37';ctx.lineWidth=3;ctx.strokeRect(24,24,1352,802);
- const write=(value,x,y,size=30,color='#ffffff',bold=false)=>{ctx.font=(bold?'bold ':'')+size+'px Arial';ctx.fillStyle=color;ctx.fillText(String(value??'—'),x,y,1280-x+60)};
- write('MUNDO NOVO TRADE',65,95,38,'#d4af37',true);write('PROPOSTA COMERCIAL',65,155,42,'#ffffff',true);
- write(proposalCode(q),65,202,24,'#d4af37');write('Data: '+dateLabel(String(q.updated_at||q.created_at).slice(0,10)),65,245,26);
- const s=q.snapshot;write('Cliente: '+s.inputs.client,65,310,32,'#ffffff',true);
- write('Produto: '+(quoteProducts[s.inputs.product]||s.inputs.product),65,385,30);
- write('Quantidade: '+s.inputs.qty+' kg',65,450,30);
- write('Preço de venda / kg: '+s.results['Preço de venda / kg'],65,515,30);
- write('Valor total: '+s.results['Faturamento total'],65,605,42,'#d4af37',true);
- write(demoMode?'DEMONSTRAÇÃO — NÃO ENVIAR AO CLIENTE':'Proposta comercial · condições sujeitas à confirmação',65,760,24,'#b9b4aa');
- const a=document.createElement('a');a.download=proposalCode(q).replaceAll('/','-')+'.png';a.href=canvas.toDataURL('image/png');a.click();
+async function exportProposal(q){
+ const status=$('#quoteHistoryStatus');
+ try{
+  const {inputs,results}=q.snapshot;
+  const p=quoteNumber(results['Preço de venda / kg']),net=quoteNumber(results['NET / kg']);
+  const qty=quoteNumber(inputs.qty);
+  if(![p,net,qty].every(value=>Number.isFinite(value)&&value>0))throw Error('A cotação precisa ter quantidade e preços válidos.');
+  const date=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(q.updated_at||q.created_at));
+  const data={number:q.number,date,client:inputs.client,product:inputs.product+' — '+(quoteProducts[inputs.product]||inputs.product),
+   qty,p,net:net*1000,payment:inputs.payment?inputs.payment+' dias':'—',pickup:inputs.pickup||'—',tax:inputs.taxDisplay||'—',demo:demoMode};
+  downloadProposalPng(await renderProposalPng(data),data);
+  status.textContent='Imagem comercial gerada.';
+ }catch(error){status.textContent='Falha ao gerar a imagem. '+error.message;}
 }
 function renderQuotes(){
  $('#quoteList').innerHTML=table(['Nº / revisão','Data','Indicação','Produto','Venda/kg','Fornecedor','Vínculo / situação','Aprovação',''],quoteRows.map(q=>{
@@ -720,7 +721,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-fix-20261208-2':'clientes-comercial.html?v=pipeline-fix-20261208-2&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-png-20261209':'clientes-comercial.html?v=pipeline-png-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
