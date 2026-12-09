@@ -108,6 +108,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerAnnual{margin:14px 0 18px;padding:12px;border:1px solid #a884486e;border-radius:8px;background:#101318b8}#offerAnnual h3{margin:0 auto 4px 0}#offerAnnual .intel-summary{margin-top:10px}#offerAnnualChart table{min-width:520px}#offerAnnualChart th,#offerAnnualChart td{padding-block:5px}.offer-month-bar{display:flex;min-width:90px;height:7px;overflow:hidden;border-radius:3px;background:#494b53}.offer-month-bar span:first-child{background:#e7bf64}.offer-month-bar span:nth-child(2){background:#89d5ff}.offer-month-current{font-weight:700;color:#e7bf64}
 #offerAnnualMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.offer-annual-line{margin:12px 0}.offer-annual-line h4{margin:0 0 6px}.offer-annual-line canvas{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px}.offer-annual-line canvas[hidden]{display:none}
 #offerAnnualStage{position:relative;width:100%;border-radius:8px;transition:box-shadow .18s ease}#offerAnnualStage:is(:hover,:focus-within){box-shadow:0 0 0 1px #e7bf6480,0 0 20px #e7bf6433}@media(prefers-reduced-motion:reduce){#offerAnnualStage{transition:none}}#offerAnnualTooltip{position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}#offerAnnualTooltip strong{display:block;color:#f5d18c}#offerAnnualLine:focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
+#offerEntry{margin-top:12px}#offerEntryFields{min-width:0;margin:0;padding:0;border:0}#offerEntryGrid table{min-width:470px}#offerEntryGrid input{width:100%;min-width:86px;text-align:right}#offerEntryFields button{margin-top:12px}#offerEntryStatus:empty{display:none}#offerDailyTables>h3{margin:14px 0 8px}#offerMonthlyChange{color:#f5d18c;font-weight:600}
 </style>
 <body>
 <div class="shell">
@@ -145,7 +146,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  <div class="box">
   <h2 id="offerTitle">Sugestão de Oferta de Preços</h2>
   <div class="offer-toolbar">
-   <label>Dia de consulta<select id="offerDate" disabled></select></label>
+   <label>Dia de consulta<input type="date" id="offerDate" disabled></label>
    <label>Produto<select id="offerProduct" disabled></select></label>
   </div>
   <p id="offerStatus" class="legend" role="status">Carregando histórico comercial…</p>
@@ -160,14 +161,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
      <canvas id="offerAnnualLine" width="900" height="290" role="img" tabindex="0" aria-label="Linha do tempo dos preços médios mensais. Use as setas para consultar o mês."></canvas>
      <div id="offerAnnualTooltip" role="status" hidden></div>
     </div>
+    <p id="offerMonthlyChange" class="legend" role="status"></p>
     <p id="offerAnnualLineNote" class="legend"></p>
    </div>
-   <div id="offerAnnualChart" class="table-wrap"></div>
   </section>
   <button type="button" id="offerRetry" hidden>Tentar novamente</button>
-  <div id="offerSummary" class="intel-summary"></div>
  </div>
+ <section id="offerEntry" class="box" hidden aria-labelledby="offerEntryTitle">
+  <h3 id="offerEntryTitle">Lançamento de preços</h3>
+  <p class="legend">Os campos seguem o dia e o produto selecionados. Deixe em branco os meses sem cotação.</p>
+  <form id="offerEntryForm"><fieldset id="offerEntryFields"><div id="offerEntryGrid"></div><button type="submit" class="primary">Salvar preços do dia</button></fieldset></form>
+  <p id="offerEntryStatus" role="status"></p>
+ </section>
  <div id="offerDailyTables" hidden>
+  <h3>Conferência dos preços salvos</h3>
   <div class="box"><h3>ICOF · ofertas do dia</h3><div id="offerTableIcof"></div></div>
   <div class="box"><h3>Golden (GAR) · ofertas do dia</h3><div id="offerTableGolden"></div></div>
  </div>
@@ -558,8 +565,10 @@ function showAnnualMonth(index){
  title.textContent=offerMonthNames[Number(annualPlot.dates[index].slice(5,7))-1]+' · '+annualPlot.dates[index].slice(0,4);
  offerAnnualTooltip.replaceChildren(title);
  const body=document.createElement('div');
- body.textContent='ICOF '+format(summary.meanIcof)+' · Golden '+format(summary.meanGolden)+' · '+(summary.total?summary.total+' pares comparáveis':'sem pares comparáveis');
- offerAnnualTooltip.append(body);
+ body.textContent='ICOF '+format(summary.meanIcof)+' · Golden '+format(summary.meanGolden);
+ const variation=document.createElement('div');
+ variation.textContent='Vs. mês anterior · '+annualVariationLabel(index);
+ offerAnnualTooltip.append(body,variation);
  offerAnnualTooltip.hidden=false;
  const width=offerAnnualStage.clientWidth, time=date=>Date.parse(date+'T00:00:00Z');
  const dates=annualPlot.dates, fraction=(time(dates[index])-time(dates[0]))/(time(dates.at(-1))-time(dates[0]));
@@ -595,6 +604,11 @@ offerAnnualLine.addEventListener('keydown',event=>{
  const next=event.key==='Home'?0:event.key==='End'?last:annualHover<0?Math.max(0,annualPlot.selected):Math.max(0,Math.min(last,annualHover+(event.key==='ArrowRight'?1:-1)));
  showAnnualMonth(next);
 });
+function annualVariationLabel(index){
+ const month=annualPlot.monthly[index],previous=annualPlot.monthly[index-1];
+ const delta=key=>month?.[key]!=null&&previous?.[key]>0?offerPercent.format(month[key]/previous[key]-1):'—';
+ return 'ICOF '+delta('meanIcof')+' · Golden '+delta('meanGolden');
+}
 function renderOfferAnnual(){
  if(!offerData.length)return;
  const year=offerData.reduce((latest,row)=>row[0].slice(0,4)>latest?row[0].slice(0,4):latest,'');
@@ -643,12 +657,8 @@ function renderOfferAnnual(){
   {values:icofValues,color:'#e7bf64'},{values:goldenValues,color:'#89d5ff'}
  ]};
  $('#offerAnnualLineNote').textContent='Cada linha usa as cotações disponíveis do fornecedor no mês. A comparação de preços exige cotações equivalentes dos dois fornecedores.';
- $('#offerAnnualChart').innerHTML=table(['Mês da cotação','Pares','Preço médio ICOF','Preço médio Golden','Média ICOF vs. Golden','Menor preço · ICOF / Golden / empate'],periods.map((period,i)=>{
-  const n=monthly[i];
-  const selected=month===period.slice(-2);
-  const bar=n.total?'<div class="offer-month-bar" aria-hidden="true"><span style="width:'+n.icof/n.total*100+'%"></span><span style="width:'+n.golden/n.total*100+'%"></span></div>':'';
-  return [selected?'<span class="offer-month-current">'+offerMonthNames[i+5]+'</span>':offerMonthNames[i+5],n.total,price(icofValues[i]),price(goldenValues[i]),n.average==null?'—':offerPercent.format(n.average),bar+(n.total?n.icof+' / '+n.golden+' / '+n.ties:'Sem comparação')];
- }));
+ const selected=month?Number(month)-6:annualPlot.monthly.findLastIndex(m=>m.meanIcof!=null||m.meanGolden!=null);
+ $('#offerMonthlyChange').textContent=selected<0?'':offerMonthNames[selected+5]+' vs. mês anterior · '+annualVariationLabel(selected);
  $('#offerAnnual').hidden=false;
  paintAnnualPlot();
 }
@@ -658,8 +668,8 @@ function renderOffers(){
  renderOfferAnnual();
  const date=offerDate.value,product=offerProduct.value;
  const daily=offerData.filter(row=>row[0]===date&&row[2]===product);
- $('#offerSummary').innerHTML=offerVendors.map(vendor=>'<div><small>Ofertas '+text(vendor)+' no dia</small><b>'+daily.filter(row=>row[1]===vendor).length+'</b></div>').join('');
  $('#offerDailyTables').hidden=false;
+ renderOfferEntries(daily);
  for(const [i,target] of ['#offerTableIcof','#offerTableGolden'].entries()){
   const rows=daily.filter(row=>row[1]===offerVendors[i]);
   $(target).innerHTML=rows.length?table(['Data','Produto','Entrega','Preço informado','Referência anterior','Data da referência','Variação'],rows.map(([day,,code,month,price,prior,priorDate])=>[
@@ -667,18 +677,22 @@ function renderOffers(){
   ])):'<p class="empty">Sem cotação neste dia para o produto selecionado.</p>';
  }
 }
-for(const select of [offerDate,offerProduct])select.addEventListener('change',renderOffers);
+for(const select of [offerDate,offerProduct])select.addEventListener('change',()=>{
+ if(!offerData.length||!offerDate.value||!offerDate.reportValidity())return;
+ $('#offerEntryStatus').textContent='';renderOffers();
+});
 
-const offerFrom='2026-06-01',offerThrough='2026-12-09';
+const offerFrom='2026-06-01',offerThrough=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
+const offerEndpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-ofertas-historico';
 let offersLoading=false;
-async function loadRealOffers(){
- if(offerData.length||offersLoading)return;
+async function loadRealOffers({refresh=false}={}){
+ if((offerData.length&&!refresh)||offersLoading)return false;
  const status=$('#offerStatus'),retry=$('#offerRetry');
  const token=localStorage.getItem(sessionKey);
  if(!token)return;
  offersLoading=true;retry.hidden=true;status.textContent='Carregando histórico comercial…';
  try{
-  const response=await fetch('https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-ofertas-historico',{
+  const response=await fetch(offerEndpoint,{
    headers:{Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.timeout(20000)
   });
   if(response.status===401||response.status===403)throw Error('A sessão comercial não tem acesso a este histórico. Verifique seu acesso ao Pipeline.');
@@ -687,14 +701,61 @@ async function loadRealOffers(){
   const data=rows.filter(row=>row[0]>=offerFrom&&row[0]<=offerThrough);
   if(!data.length)throw Error('Nenhuma cotação encontrada no período.');
   offerData=data;
-  offerOptions(offerDate,[...new Set(data.map(row=>row[0]))].sort().reverse());
+  const latest=data.reduce((date,row)=>row[0]>date?row[0]:date,'');
+  offerDate.min=offerFrom;offerDate.max=offerThrough;offerDate.disabled=false;
+  if(!offerDate.value)offerDate.value=latest;
   offerOptions(offerProduct,['RBDPO','RBDPS','RBDPKO','RBDPKS']);
   renderOffers();
-  status.textContent=offerNumber.format(data.length)+' cotações reais · período '+dateLabel(offerFrom)+' a '+dateLabel(offerThrough)+' · última cotação '+dateLabel(offerDate.options[0].value)+' · fonte F.COM.01.';
+  status.textContent=offerNumber.format(data.length)+' cotações reais · período '+dateLabel(offerFrom)+' a '+dateLabel(offerThrough)+' · última cotação '+dateLabel(latest)+' · fonte F.COM.01 e lançamentos do Portal.';
+  return true;
  }catch(error){status.textContent=error.message;retry.hidden=false;}
  finally{offersLoading=false;}
 }
-$('#offerRetry').addEventListener('click',loadRealOffers);
+$('#offerRetry').addEventListener('click',()=>loadRealOffers({refresh:true}));
+const offerEntryMonths=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+function renderOfferEntries(daily){
+ const saved=new Map(daily.map(row=>[row[1]+'|'+row[3],row[4]]));
+ const prior=new Map();
+ for(const row of offerData){
+  if(row[0]>=offerDate.value||row[2]!==offerProduct.value)continue;
+  const key=row[1]+'|'+row[3];
+  if(!prior.has(key)||row[0]>prior.get(key)[0])prior.set(key,row);
+ }
+ $('#offerEntryGrid').innerHTML=table(['Entrega','ICOF · anterior','ICOF · preço','Golden · anterior','Golden · preço'],offerEntryMonths.map(delivery=>[delivery,...offerVendors.flatMap((supplier,index)=>{
+  const key=supplier+'|'+delivery,price=saved.get(key),reference=prior.get(key)?.[4];
+  return [reference==null?'—':offerNumber.format(reference),'<input inputmode="decimal" maxlength="18" aria-label="'+text(supplier+' '+delivery)+'" data-supplier="'+index+'" data-delivery="'+delivery+'" value="'+(price==null?'':String(price).replace('.',','))+'" placeholder="—">'];
+ })]));
+ $('#offerEntry').hidden=false;
+}
+$('#offerEntryForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!offerDate.reportValidity())return;
+ const status=$('#offerEntryStatus'),fields=$('#offerEntryFields'),date=offerDate.value,product=offerProduct.value;
+ if(fields.disabled||!date||!product)return;
+ const daily=new Map(offerData.filter(r=>r[0]===date&&r[2]===product).map(r=>[r[1]+'|'+r[3],r[4]]));
+ const changes=[];
+ for(const input of fields.querySelectorAll('input')){
+  const supplier=offerVendors[Number(input.dataset.supplier)],delivery=input.dataset.delivery;
+  const value=input.value.trim(),price=value?Number(value.replace(',','.')):null;
+  if(value&&(!/^\d+(?:[,.]\d{1,4})?$/.test(value)||!Number.isFinite(price)||price<=0||price>1e9)){
+   status.textContent='Informe um preço positivo com até quatro casas decimais ou deixe em branco.';input.focus();return;
+  }
+  if(price!==(daily.get(supplier+'|'+delivery)??null))changes.push({supplier,delivery,price});
+ }
+ if(!changes.length){status.textContent='Nenhuma alteração para salvar.';return;}
+ const token=localStorage.getItem(sessionKey);
+ if(!token){status.textContent='Sua sessão expirou. Entre no Portal novamente.';return;}
+ fields.disabled=true;offerDate.disabled=true;offerProduct.disabled=true;status.textContent='Salvando preços…';
+ try{
+  const response=await fetch(offerEndpoint,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({date,product,changes}),signal:AbortSignal.timeout(20000)});
+  if(response.status===401||response.status===403)throw Error('Sua sessão comercial não tem permissão para salvar.');
+  if(!response.ok)throw Error('Não foi possível salvar os preços.');
+  const updated=await loadRealOffers({refresh:true});
+  status.textContent=updated?'Preços salvos. Confira os valores nas tabelas abaixo.':'Preços salvos. Recarregue para conferir a atualização.';
+ }catch(error){status.textContent=error.message;}
+ finally{fields.disabled=false;offerDate.disabled=false;offerProduct.disabled=false;}
+});
+
 const views=['clientes','agenda','evolucao','calculadora','inteligencia','estrategia','ofertas'];
 function showView(view){
  if(view==='ofertas'&&demoMode){const url=new URL(location.href);url.searchParams.delete('demo');url.searchParams.set('view','ofertas');location.replace(url);return;}
@@ -1047,7 +1108,7 @@ function openCalculator(){
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
-  outer.src='portal-v7.html?v=pipeline-ofertas-reais-20261209&page=calculator';
+  outer.src='portal-v7.html?v=pipeline-ofertas-lancamentos-20261209&page=calculator';
   if(demoMode)setTimeout(()=>{
    if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='A calculadora oficial ainda não carregou. Confira a sessão e o acesso à calculadora na janela abaixo.';
   },15000);
@@ -1107,7 +1168,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-reais-20261209':'clientes-comercial.html?v=pipeline-ofertas-reais-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-lancamentos-20261209':'clientes-comercial.html?v=pipeline-ofertas-lancamentos-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
