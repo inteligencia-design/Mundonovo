@@ -130,7 +130,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button type="button" data-view="evolucao" aria-pressed="false" aria-label="Evolução" title="Evolução"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 15l5-5 4 3 5-7m-5 0h5v5"/></svg></button>
     <button type="button" data-view="calculadora" aria-pressed="false" aria-label="Calculadora" title="Calculadora"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></button>
   <button type="button" data-view="inteligencia" aria-pressed="false" aria-label="Inteligência Comercial" title="Inteligência Comercial"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15v-4m5 4V7m5 8V4"/><circle cx="7" cy="8" r="1"/><circle cx="12" cy="4" r="1"/></svg></button>
-<button type="button" data-view="estrategia" aria-pressed="false" aria-label="Análise Estratégica" title="Análise Estratégica"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M12 3v3M3 12h3"/></svg></button><button type="button" data-view="ofertas" aria-pressed="false" aria-label="Sugestão de Oferta de Preços" title="Sugestão de Oferta de Preços"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16l4-5 4 2 5-7m-4 0h4v4"/></svg></button></nav><span class="rail-divider" aria-hidden="true"></span>
+<button type="button" data-view="estrategia" aria-pressed="false" aria-label="Análise Estratégica" title="Análise Estratégica"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M12 3v3M3 12h3"/></svg></button><button type="button" data-view="ofertas" aria-pressed="false" aria-label="Sugestão de Oferta de Preços" title="Sugestão de Oferta de Preços"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16l4-5 4 2 5-7m-4 0h4v4"/></svg></button><button type="button" data-view="invoice" aria-pressed="false" aria-label="Invoice" title="Invoice"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></button></nav><span class="rail-divider" aria-hidden="true"></span>
   <a class="rail-home" href="portal-v7.html?page=home" aria-label="Central de Inteligência" title="Central de Inteligência"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8m-16-2v12h14V9M10 21v-7h4v7"/></svg></a>
 </aside>
 <main>
@@ -186,7 +186,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  </section>
 
 </section>
-<section id="calculadora" hidden aria-label="Calculadora">
+<section id="invoice" hidden aria-label="Invoice e acompanhamento de pagamentos">
+ <div class="box" id="invoiceHub">
+ <div class="bar"><div><h2>INVOICE</h2><p class="legend">Operações internacionais · ICOF e Golden Agri</p></div><div class="offer-toolbar" role="group" aria-label="Visão de invoices"><button type="button" data-invoice-tab="documents" aria-pressed="true">Invoice</button><button type="button" data-invoice-tab="paid" aria-pressed="false">Invoice Paid</button></div></div>
+ <div id="invoiceDocuments"><iframe id="invoiceFrame" title="Invoices do Line Up" style="width:100%;min-height:75vh;border:0;background:transparent;display:block"></iframe></div>
+ <div id="invoicePaid" hidden><h3>Invoice Paid · acompanhamento de pagamentos</h3><p class="legend" id="invoicePaidStatus" role="status">Base financeira ainda não integrada. Nenhum pagamento será presumido com base na ausência de registros.</p><div class="intel-summary"><div><small>Pagamentos confirmados</small><b>—</b></div><div><small>Pagamentos parciais</small><b>—</b></div><div><small>Saldo conciliado (USD)</small><b>—</b></div></div><p>O histórico de pagamentos será disponibilizado somente após a importação privada e a validação das referências comerciais.</p></div>
+ </div></section>
+ <section id="calculadora" hidden aria-label="Calculadora">
     <div class="box"><h2>Calculadora</h2>
       <p id="calculatorStatus" class="legend" role="status">Carregando a calculadora oficial…</p>
       <button type="button" id="newDemoCalculation" hidden>Novo cálculo de demonstração</button>
@@ -776,14 +782,33 @@ $('#offerEntryForm').addEventListener('submit',async event=>{
  finally{fields.disabled=false;offerDate.disabled=false;offerProduct.disabled=false;}
 });
 
-const views=['clientes','agenda','evolucao','calculadora','inteligencia','estrategia','ofertas'];
+const views=['clientes','agenda','evolucao','calculadora','inteligencia','estrategia','ofertas','invoice'];
+let invoiceResizeObserver;
+function openInvoiceHub(){
+ const frame=$('#invoiceFrame');
+ if(!frame.getAttribute('src'))frame.src='invoice-lineup.html?v=invoice-pipeline-20261209';
+}
+$('#invoiceFrame').addEventListener('load',()=>{
+ const frame=$('#invoiceFrame');invoiceResizeObserver?.disconnect();
+ try{const main=frame.contentDocument?.querySelector('main');if(!main)return;
+ const resize=()=>{frame.style.height=Math.max(450,Math.ceil(main.getBoundingClientRect().height+30))+'px';};
+ invoiceResizeObserver=new ResizeObserver(resize);invoiceResizeObserver.observe(main);resize();}catch{}
+});
+$('#invoiceHub').addEventListener('click',event=>{
+ const button=event.target.closest('[data-invoice-tab]');if(!button)return;
+ const paid=button.dataset.invoiceTab==='paid';
+ for(const item of $('#invoiceHub').querySelectorAll('[data-invoice-tab]'))item.setAttribute('aria-pressed',String(item===button));
+ $('#invoiceDocuments').hidden=paid;$('#invoicePaid').hidden=!paid;
+ if(!paid)openInvoiceHub();
+});
 function showView(view){
- if(view==='ofertas'&&demoMode){const url=new URL(location.href);url.searchParams.delete('demo');url.searchParams.set('view','ofertas');location.replace(url);return;}
+ if((view==='ofertas'||view==='invoice')&&demoMode){const url=new URL(location.href);url.searchParams.delete('demo');url.searchParams.set('view',view);location.replace(url);return;}
  if(!views.includes(view))view='clientes';activeView=view;saveNavigation();
  for(const el of document.querySelectorAll('[data-view]'))el.setAttribute('aria-pressed',String(el.dataset.view===view));
  for(const id of views)$('#'+id).hidden=id!==view;
  $('#metrics').hidden=view!=='clientes';
  if(view==='ofertas')void loadRealOffers();
+ if(view==='invoice')openInvoiceHub();
  if(view==='calculadora')openCalculator();if(view==='inteligencia')renderIntelligence();if(view==='estrategia')renderStrategy();
 }
 document.querySelector('nav').addEventListener('click',event=>{
