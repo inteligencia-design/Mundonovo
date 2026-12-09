@@ -67,6 +67,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .table-wrap tbody tr:is(:hover,:focus-within)>td:last-child{border-right:1px solid #d4af37}
 @media(prefers-reduced-motion:reduce){.table-wrap tbody tr>td{transition:none}}
 .intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.intel-grid>.box{background:rgba(16,19,24,.94);min-width:0;margin:0}.intel-month{grid-column:1/-1}.intel-step{display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--step-width);margin:7px auto;background:#3a3020;border-color:#826735;color:#fff}.intel-step[aria-pressed=true]{background:#000;border-color:#e7bf64;box-shadow:0 0 14px #d4af3750}.intel-step b{color:#e7bf64}.intel-step small{font-size:10px}.intel-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.intel-summary>div{padding:10px;border:1px solid #58482b;border-radius:8px}.intel-summary b{display:block;color:#e7bf64;font-size:17px}.intel-grid svg{width:100%;height:auto}.intel-funnel .table-wrap,#intelScatter .table-wrap{max-height:260px}.rail-home{margin-top:12px}@media(max-width:1050px){.intel-grid{grid-template-columns:1fr}.intel-month{grid-column:auto}}
+.rail-divider{display:block;width:34px;height:1px;background:#8a713d;flex:none}.rail-home{margin-top:0}#strategyStale .table-wrap{max-height:400px}#strategyStale small{display:block}#estrategia .intel-summary .up{color:#a3e635}#estrategia .intel-summary .down{color:#ff7777}@media(max-width:690px){.rail-divider{height:34px;width:1px;align-self:center}.rail nav{flex-wrap:wrap}}
 </style>
 <body>
 <div class="shell">
@@ -77,7 +78,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button type="button" data-view="evolucao" aria-pressed="false" aria-label="Evolução" title="Evolução"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 15l5-5 4 3 5-7m-5 0h5v5"/></svg></button>
     <button type="button" data-view="calculadora" aria-pressed="false" aria-label="Calculadora" title="Calculadora"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></button>
   <button type="button" data-view="inteligencia" aria-pressed="false" aria-label="Inteligência Comercial" title="Inteligência Comercial"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15v-4m5 4V7m5 8V4"/><circle cx="7" cy="8" r="1"/><circle cx="12" cy="4" r="1"/></svg></button>
-</nav>
+<button type="button" data-view="estrategia" aria-pressed="false" aria-label="Análise Estratégica" title="Análise Estratégica"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M12 3v3M3 12h3"/></svg></button></nav><span class="rail-divider" aria-hidden="true"></span>
   <a class="rail-home" href="portal-v7.html?page=home" aria-label="Central de Inteligência" title="Central de Inteligência"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8m-16-2v12h14V9M10 21v-7h4v7"/></svg></a>
 </aside>
 <main>
@@ -100,7 +101,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <section id="agenda" hidden class="box"><h2>Próximas ações</h2><div id="agendaContent"></div></section>
   <section id="evolucao" hidden class="box"><h2>Conversão entre etapas</h2><div id="evolutionContent"></div></section>
   <section id="inteligencia" hidden aria-label="Inteligência Comercial"><div class="bar"><h2>Inteligência Comercial</h2><span id="intelMode" class="muted"></span></div><div class="intel-grid"><article class="box intel-funnel"><h2>Conversão comercial</h2><p class="muted">Oportunidades que alcançaram cada etapa · clique para detalhar.</p><div id="intelFunnel"></div><div id="intelStage"></div></article><article class="box"><h2>Valor × rentabilidade</h2><p class="muted">Propostas vigentes em oportunidades abertas.</p><div id="intelScatter"></div></article><article class="box intel-month"><h2>Desempenho comercial mensal</h2><div id="intelMonthly"></div></article></div></section>
-<section id="calculadora" hidden aria-label="Calculadora">
+<section id="estrategia" hidden aria-label="Análise Estratégica"><div class="bar"><h2>Análise Estratégica</h2><span id="strategyMode" class="muted"></span></div><div class="intel-grid"><article class="box"><h2>Previsão ponderada de faturamento</h2><div id="strategyForecast"></div></article><article class="box"><h2>Radar de negociações paradas</h2><div id="strategyStale"></div></article><article class="box intel-month"><h2>Rentabilidade por produto</h2><div id="strategyProduct"></div></article></div></section><section id="calculadora" hidden aria-label="Calculadora">
     <div class="box"><h2>Calculadora</h2>
       <p id="calculatorStatus" class="legend" role="status">Carregando a calculadora oficial…</p>
       <iframe id="officialCalculator" title="Calculadora oficial de cotações"></iframe>
@@ -291,7 +292,7 @@ function renderClients(){
 
 }
 function render(){
- renderMetrics();renderClients();renderIntelligence();
+ renderMetrics();renderClients();renderIntelligence();renderStrategy();
  $('#agendaContent').innerHTML=table(['Prazo','Empresa','Oportunidade','Próxima ação','Responsável'],openDeals().filter(d=>d.next&&d.due).sort((a,b)=>a.due.localeCompare(b.due)).map(d=>['<span class="'+(d.due<day()?'down':'')+'">'+dateLabel(d.due)+(d.due<day()?' · vencida':'')+'</span>',text(d.company),dealLink(d),text(d.next),text(d.owner)]));
  $('#evolutionContent').innerHTML='<p class="muted">Histórico registrado no CRM. Cada oportunidade conta uma vez por par de etapas, na ordem em que avançou.</p>'+table(['Transição','Base','Avançaram','Conversão'],stages.map((stage,j)=>{
   const target=stages[j+1]||'Ganha';
@@ -329,13 +330,30 @@ function renderIntelligence(){
  svg+='</svg>';$('#intelMonthly').innerHTML='<p class="muted">'+(demoMode?'Realizado e metas ilustrativos; previsão é o valor aberto por mês de fechamento previsto.':'Realizado = oportunidades ganhas registradas; metas não cadastradas. Previsão = pipeline aberto por mês, sem ponderação.')+'</p>'+svg+'<p><span class="up">■ Realizado</span> · <span class="account-value">━ Meta</span> · <span class="muted">■ Pipeline previsto</span></p>'+table(['Mês','Meta','Realizado','Pipeline previsto'],rows.map(m=>[text(m.label),m.goal==null?'Não cadastrada':money.format(m.goal),money.format(m.actual),money.format(m.forecast)]));
 }
 $('#inteligencia').addEventListener('click',event=>{const b=event.target.closest('[data-intel-stage]');if(b){intelSelected=Number(b.dataset.intelStage);renderIntelligence();return;}const d=event.target.closest('[data-id]');if(d){const deal=deals.find(x=>x.id===d.dataset.id);if(deal)showDetail(deal);}});
-const views=['clientes','agenda','evolucao','calculadora','inteligencia'];
+const demoProb=[.15,.30,.50,.70,.85];
+function renderStrategy(){
+ if(!loaded)return;
+ $('#strategyMode').textContent=demoMode?'DEMONSTRAÇÃO · dados fictícios':'Carteira comercial · dados disponíveis';
+ const open=openDeals(), gross=total(open);
+ const probabilities=stages.map((s,i)=>{if(demoMode)return demoProb[i];const resolved=deals.filter(d=>closed.includes(d.stage)&&(d.history||[]).some(h=>h.stage===s));return resolved.length?resolved.filter(d=>d.stage==='Ganha').length/resolved.length:null;});
+ const forecast=stages.map((s,i)=>{const ds=open.filter(d=>d.stage===s),v=total(ds),p=probabilities[i];return {s,v,p,w:p==null?null:v*p,count:ds.length}});
+ const covered=forecast.filter(x=>x.p!=null).reduce((a,x)=>a+x.v,0),weighted=forecast.reduce((a,x)=>a+(x.w??0),0);
+ $('#strategyForecast').innerHTML='<p class="muted">'+(demoMode?'Probabilidades ilustrativas, independentes do percentual de execução.':'Probabilidades estimadas pela proporção de ganhos entre oportunidades encerradas que passaram pela etapa. Sem histórico encerrado, não há estimativa.')+'</p><div class="intel-summary"><div><small>Pipeline aberto</small><b>'+money.format(gross)+'</b></div><div><small>Previsão ponderada '+(covered<gross?'(parcial)':'')+'</small><b class="up">'+(forecast.some(x=>x.count&&x.p!=null)?money.format(weighted):'—')+'</b></div><div><small>Cobertura por valor</small><b>'+(gross?Math.round(covered/gross*100):0)+'%</b></div><div><small>Oportunidades abertas</small><b>'+open.length+'</b></div></div>'+table(['Etapa','Em aberto','Probabilidade','Previsão'],forecast.map(x=>[text(x.s),money.format(x.v),x.p==null?'Sem histórico':Math.round(x.p*100)+'%',x.w==null?'—':money.format(x.w)]));
+ const now=day(),daysBetween=(a,b)=>Math.max(0,Math.floor((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/86400000));
+ const stale=open.map(d=>{const h=(d.history||[]).filter(x=>x.stage===d.stage&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date)));const date=h.length?h[h.length-1].date:null;return {d,date,days:date?daysBetween(now,date):null}}).sort((a,b)=>(b.days??-1)-(a.days??-1));
+ $('#strategyStale').innerHTML='<p class="muted">Dias desde a última entrada na etapa. Faixas iniciais: até 7 dias normal; 8–14 atenção; 15 ou mais crítico. Não mede ausência de contato.</p><div class="intel-summary"><div><small>Críticas</small><b class="down">'+stale.filter(x=>x.days!=null&&x.days>=15).length+'</b></div><div><small>Em atenção</small><b>'+stale.filter(x=>x.days!=null&&x.days>=8&&x.days<15).length+'</b></div></div>'+table(['Cliente / etapa','Dias','Próxima ação','Valor'],stale.map(({d,days})=>[dealLink(d,d.company)+'<small>'+text(d.stage)+'</small>','<b class="'+(days==null?'muted':days>=15?'down':days>=8?'margin-warn':'up')+'">'+(days==null?'Sem histórico':days+' dias')+'</b>',nextLabel(d),money.format(d.value)]));
+ const groups=new Map();for(const d of open){const q=currentQuote(d);if(!q||!q.snapshot?.inputs?.product||!(proposalValue(q)>0))continue;const k=q.snapshot.inputs.product,v=proposalValue(q),m=proposalMargin(q),qty=quoteNumber(q.snapshot.inputs.qty);const a=groups.get(k)||{n:0,v:0,qty:0,margin:0,marginBase:0};a.n++;a.v+=v;if(Number.isFinite(qty)&&qty>0)a.qty+=qty;if(q.snapshot.results?.Margem!=null&&q.snapshot.results.Margem!==''&&Number.isFinite(m)){a.margin+=v*m;a.marginBase+=v;}groups.set(k,a);}
+ const products=[...groups.entries()].sort((a,b)=>b[1].v-a[1].v);
+ $('#strategyProduct').innerHTML='<p class="muted">Propostas vigentes vinculadas a oportunidades abertas · margem ponderada pelo faturamento, não lucro realizado.</p>'+table(['Produto','Propostas','Volume (t)','Valor comercial','Margem ponderada'],products.map(([k,a])=>{const m=a.marginBase?a.margin/a.marginBase:null;return [text(k+' · '+(quoteProducts[k]||k)),a.n,(a.qty/1000).toLocaleString('pt-BR',{maximumFractionDigits:2}),money.format(a.v),m==null?'—':'<b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+m.toFixed(2).replace('.',',')+'%</b>']})); 
+}
+$('#estrategia').addEventListener('click',event=>{const b=event.target.closest('[data-id]');if(b){const d=deals.find(x=>x.id===b.dataset.id);if(d)showDetail(d);}});
+const views=['clientes','agenda','evolucao','calculadora','inteligencia','estrategia'];
 function showView(view){
  if(!views.includes(view))view='clientes';activeView=view;saveNavigation();
  for(const el of document.querySelectorAll('[data-view]'))el.setAttribute('aria-pressed',String(el.dataset.view===view));
  for(const id of views)$('#'+id).hidden=id!==view;
  $('#metrics').hidden=view!=='clientes';
- if(view==='calculadora')openCalculator();if(view==='inteligencia')renderIntelligence();
+ if(view==='calculadora')openCalculator();if(view==='inteligencia')renderIntelligence();if(view==='estrategia')renderStrategy();
 }
 document.querySelector('nav').addEventListener('click',event=>{
  const btn=event.target.closest('[data-view]');if(btn)showView(btn.dataset.view);
@@ -630,7 +648,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-inteligencia-20261208':'clientes-comercial.html?v=pipeline-inteligencia-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-estrategia-20261208':'clientes-comercial.html?v=pipeline-estrategia-20261208&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
