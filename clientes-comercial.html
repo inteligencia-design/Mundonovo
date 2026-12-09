@@ -599,7 +599,7 @@ function proposalCode(q){return q.number||('MN-'+String(q.id).toUpperCase())}
 function nextProposalNumber(product,year){const suffix='/'+product+'/'+year;const max=quoteRows.reduce((m,q)=>String(q.number||'').endsWith(suffix)?Math.max(m,Number(q.number.split('/')[0])||0):m,0);return String(max+1).padStart(2,'0')+suffix}
 const approvalStatuses=['Em elaboração','Aguardando aprovação','Em revisão','Aprovada','Não aprovada'];
 function quoteLocked(q){return ['Aprovada','Não aprovada'].includes(q?.approval)}
-function changeApproval(q,status){if(!demoMode||!q||quoteLocked(q)||!approvalStatuses.includes(status))return;if(status==='Aprovada'||status==='Não aprovada'){if(!confirm('Confirmar '+status+'? Esta versão ficará bloqueada.'))return;}q.approval=status;q.approvalDate=new Date().toISOString();renderQuotes();render();if(editingQuote?.id===q.id)showQuote(q.snapshot,q);}
+function changeApproval(q,status){if(!demoMode||!q||quoteLocked(q)||!approvalStatuses.includes(status))return;if(status==='Aprovada'||status==='Não aprovada'){if(!confirm('Confirmar '+status+'? Esta versão ficará bloqueada.'))return;}q.approval=status;q.approvalDate=new Date().toISOString();renderQuotes();render();if(editingQuote?.id===q.id&&(!demoRevisionOpen||quoteLocked(q)))showQuote(q.snapshot,q);}
 
 async function exportProposal(q,status=$('#quoteHistoryStatus')){
  try{
@@ -632,6 +632,7 @@ async function loadQuotes(){
  }catch(error){$('#quoteHistoryStatus').textContent=error.message}
 }
 function showQuote(snapshot,saved=null,metadata=saved){
+ if(demoMode&&quoteLocked(saved))setDemoRevisionOpen(false);
  quoteDraft=snapshot;
  editingQuote=saved;
  quoteRequestId=saved?.id||crypto.randomUUID();
