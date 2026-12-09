@@ -118,6 +118,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerEntry #offerEntryGrid th{font-size:16px;font-weight:700}
 #offerEntry #offerEntryGrid input{font-size:15px}
 #offerEntry #offerEntryForm button[type="submit"]{font-size:15px;font-weight:700}
+
+#offerEntry #offerEntryGrid table{min-width:850px}#offerEntryGrid [data-offer-variation]{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <body>
 <div class="shell">
@@ -178,7 +180,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <label>Produto selecionado<select id="offerProduct" disabled></select></label><div id="offerProductButtons" role="group" aria-label="Selecionar produto" class="offer-product-buttons"></div>
    <label>Dia do lançamento<input type="date" id="offerDate" disabled></label>
   </div>
-  <p class="legend">Os campos seguem o dia e o produto selecionados. Deixe em branco os meses sem cotação.</p>
+  <p class="legend">Os campos seguem o dia e o produto selecionados. A variação (%) compara o preço informado com a última cotação anterior do mesmo fornecedor e mês de entrega. Verde indica redução; vermelho, aumento. Deixe em branco os meses sem cotação.</p>
   <form id="offerEntryForm"><fieldset id="offerEntryFields"><div id="offerEntryGrid"></div><button type="submit" class="primary">Salvar preços do dia</button></fieldset></form>
   <p id="offerEntryStatus" role="status"></p>
  </section>
@@ -716,7 +718,7 @@ function renderOffers(){
  for(const history of offerHistory)renderOfferHistory(history);
  renderOfferComparison();
  for(const button of $('#offerProductButtons').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.offerProduct===product));
- $('#offerDailyTables').hidden=false;
+ $('#offerDailyTables').hidden=true;
 }
 for(const select of [offerDate,offerProduct])select.addEventListener('change',()=>{
  if(!offerData.length||!offerDate.value||!offerDate.reportValidity())return;
@@ -765,12 +767,22 @@ function renderOfferEntries(daily){
   const key=row[1]+'|'+row[3];
   if(!prior.has(key)||row[0]>prior.get(key)[0])prior.set(key,row);
  }
- $('#offerEntryGrid').innerHTML=table(['Entrega','ICOF · anterior','ICOF · preço','Golden · anterior','Golden · preço'],offerEntryMonths.map(delivery=>[delivery,...offerVendors.flatMap((supplier,index)=>{
+ $('#offerEntryGrid').innerHTML=table(['Entrega','ICOF · anterior','ICOF · preço','Variação ICOF','Golden · anterior','Golden · preço','Variação Golden'],offerEntryMonths.map(delivery=>[delivery,...offerVendors.flatMap((supplier,index)=>{
   const key=supplier+'|'+delivery,price=saved.get(key),reference=prior.get(key)?.[4];
-  return [reference==null?'—':offerNumber.format(reference),'<input inputmode="decimal" maxlength="18" aria-label="'+text(supplier+' '+delivery)+'" data-supplier="'+index+'" data-delivery="'+delivery+'" value="'+(price==null?'':String(price).replace('.',','))+'" placeholder="—">'];
+  return [reference==null?'—':offerNumber.format(reference),'<input inputmode="decimal" maxlength="18" aria-label="'+text(supplier+' '+delivery)+'" data-supplier="'+index+'" data-reference="'+(reference??'')+'" data-delivery="'+delivery+'" value="'+(price==null?'':String(price).replace('.',','))+'" placeholder="—">','<span data-offer-variation aria-live="polite">—</span>'];
  })]));
+ $('#offerEntryGrid').querySelectorAll('input[data-reference]').forEach(updateOfferVariation);
  $('#offerEntry').hidden=false;
 }
+function updateOfferVariation(input){
+ const output=input.closest('td')?.nextElementSibling?.querySelector('[data-offer-variation]');if(!output)return;
+ const raw=input.value.trim(),price=Number(raw.replace(',','.')),reference=Number(input.dataset.reference);
+ const valid=/^\d+(?:[,.]\d{1,4})?$/.test(raw)&&Number.isFinite(price)&&price>0&&Number.isFinite(reference)&&reference>0;
+ const change=valid?price/reference-1:null;
+ output.textContent=change===null?'—':offerPercent.format(change);
+ output.className=change===null||change===0?'':change>0?'down':'up';
+}
+$('#offerEntryGrid').addEventListener('input',event=>{if(event.target.matches('input[data-reference]'))updateOfferVariation(event.target);});
 $('#offerEntryForm').addEventListener('submit',async event=>{
  event.preventDefault();
  if(!offerDate.reportValidity())return;
@@ -795,7 +807,7 @@ $('#offerEntryForm').addEventListener('submit',async event=>{
   if(response.status===401||response.status===403)throw Error('Sua sessão comercial não tem permissão para salvar.');
   if(!response.ok)throw Error('Não foi possível salvar os preços.');
   const updated=await loadRealOffers({refresh:true});
-  status.textContent=updated?'Preços salvos. Confira os valores nas tabelas abaixo.':'Preços salvos. Recarregue para conferir a atualização.';
+  status.textContent=updated?'Preços salvos. Confira os valores no lançamento.':'Preços salvos. Recarregue para conferir a atualização.';
  }catch(error){status.textContent=error.message;}
  finally{fields.disabled=false;offerDate.disabled=false;offerProduct.disabled=false;}
 });
