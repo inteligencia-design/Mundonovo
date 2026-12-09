@@ -109,7 +109,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerAnnualMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.offer-annual-line{margin:12px 0}.offer-annual-line h4{margin:0 0 6px}.offer-annual-line canvas{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px}.offer-annual-line canvas[hidden]{display:none}
 #offerAnnualStage{position:relative;width:100%;border-radius:8px;transition:box-shadow .18s ease}#offerAnnualStage:is(:hover,:focus-within){box-shadow:0 0 0 1px #e7bf6480,0 0 20px #e7bf6433}@media(prefers-reduced-motion:reduce){#offerAnnualStage{transition:none}}#offerAnnualTooltip{position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}#offerAnnualTooltip strong{display:block;color:#f5d18c}#offerAnnualLine:focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
 #offerEntry{margin-top:12px}#offerEntryFields{min-width:0;margin:0;padding:0;border:0}#offerEntryGrid table{min-width:470px}#offerEntryGrid input{width:100%;min-width:86px;text-align:right}#offerEntryFields button{margin-top:12px}#offerEntryStatus:empty{display:none}#offerDailyTables>h3{margin:14px 0 8px}#offerMonthlyChange{color:#f5d18c;font-weight:600}
-.offer-entry-toolbar,.offer-history-toolbar{margin:8px 0 10px}.offer-history-toolbar h4{margin:0 auto 2px 0}.offer-history-toolbar select{min-width:165px}#offerDailyTables>.box+.box{margin-top:12px}.offer-product-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.offer-product-buttons button{min-width:92px;border:1px solid #a88448;font-weight:700}.offer-product-buttons button[aria-pressed=true]{background:var(--gold);color:#1b1306}.offer-entry-toolbar label,.offer-history-toolbar label{color:var(--gold);font-weight:700}.offer-entry-toolbar select,.offer-entry-toolbar input,.offer-history-toolbar select{border-color:#a88448;min-height:40px}.offer-entry-toolbar{position:relative;z-index:1}#offerCompare{margin-bottom:12px}</style>
+.offer-entry-toolbar,.offer-history-toolbar{margin:8px 0 10px}.offer-history-toolbar h4{margin:0 auto 2px 0}.offer-history-toolbar select{min-width:165px}#offerDailyTables>.box+.box{margin-top:12px}.offer-product-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.offer-product-buttons button{min-width:92px;border:1px solid #a88448;font-weight:700}.offer-product-buttons button[aria-pressed=true]{background:var(--gold);color:#1b1306}.offer-entry-toolbar label,.offer-history-toolbar label{color:var(--gold);font-weight:700}.offer-entry-toolbar select,.offer-entry-toolbar input,.offer-history-toolbar select{border-color:#a88448;min-height:40px}.offer-entry-toolbar{position:relative;z-index:1}#offerCompare{margin-bottom:12px}
+/* Legibilidade do lançamento de preços */
+#offerEntry #offerEntryTitle{font-size:18px}
+#offerEntry .legend{font-size:14px}
+#offerEntry .offer-entry-toolbar label,#offerEntry .offer-entry-toolbar select,#offerEntry .offer-entry-toolbar input,#offerEntry .offer-product-buttons button{font-size:15px}
+#offerEntry #offerEntryGrid table,#offerEntry #offerEntryGrid td{font-size:15px}
+#offerEntry #offerEntryGrid th{font-size:16px;font-weight:700}
+#offerEntry #offerEntryGrid input{font-size:15px}
+#offerEntry #offerEntryForm button[type="submit"]{font-size:15px;font-weight:700}
+</style>
 <body>
 <div class="shell">
 <aside class="rail">
