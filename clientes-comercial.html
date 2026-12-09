@@ -138,6 +138,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <section id="estrategia" hidden aria-label="Análise Estratégica"><div class="bar"><h2>Análise Estratégica</h2><span id="strategyMode" class="muted"></span></div><div class="intel-grid"><article class="box"><h2>Previsão ponderada de faturamento</h2><div id="strategyForecast"></div></article><article class="box"><h2>Radar de negociações paradas</h2><div id="strategyStale"></div></article><article class="box intel-month"><h2>Rentabilidade por produto</h2><div id="strategyProduct"></div></article></div></section><section id="calculadora" hidden aria-label="Calculadora">
     <div class="box"><h2>Calculadora</h2>
       <p id="calculatorStatus" class="legend" role="status">Carregando a calculadora oficial…</p>
+      <button type="button" id="newDemoCalculation" hidden>Novo cálculo de demonstração</button>
       <iframe id="officialCalculator" title="Calculadora oficial de cotações"></iframe>
     </div>
     <div id="quoteEditor" class="box" hidden>
@@ -202,10 +203,13 @@ let companies=[],deals=[],canWrite=false,loaded=false;
 const demoMode=new URLSearchParams(location.search).get('demo')==='1';
 const demoCompanies=['Aurora Exemplo','Horizonte Exemplo','Verde Vale Exemplo','Alvorada Exemplo','Nova Safra Exemplo','Atlântico Exemplo','Serra Azul Exemplo','Sol Nascente Exemplo','Campo Dourado Exemplo','Estrela Exemplo'];
 function seedDemo(){
+ quoteDraft=null;editingQuote=null;quoteRequestId=null;
+ quoteForm.reset();$('#quoteEditor').hidden=true;
  companies=demoCompanies.map((name,i)=>({id:i+1,name:name+' (FICTÍCIA)'}));
  const products=['Óleo de palma','Óleo de palmiste','Estearina de palma','Estearina de palmiste','Óleo de soja','Óleo de coco','Glicerina','Ácido esteárico','Metanol','Óleo de girassol'];
  const actions=['Agendar reunião','Validar consumo mensal','Enviar amostra','Enviar proposta','Revisar condições'];
  deals=stages.flatMap((stage,j)=>companies.map((co,i)=>withCompany({id:'demo-'+j+'-'+i,company_id:co.id,product:products[i]+' · '+(20+i*5)+' t',contact:'Contato fictício '+(i+1),owner:['Consultor A','Consultor B','Consultor C'][i%3],value:35000+i*12500+j*18000,forecast:day(15+i+j),stage,outcome:j?'Avanço confirmado':'Continuação',next:actions[j],due:day(i-2+j),evidence:'Simulação: cliente confirmou interesse e próxima etapa.',s:'Compra mensal para produção industrial.',p:'Variação de preço e disponibilidade.',i:'Risco de atraso e aumento de custo.',n:'Entrega programada e preço competitivo.',version:1,history:stages.slice(0,j+1).map((s,k)=>({stage:s,date:day(-20+k*3),label:'Exemplo · '+s}))})));
+ setDemoCalculatorInputs();
  canWrite=true;loaded=true;quoteRows=deals.filter(d=>d.stage==='Proposta').map((d,i)=>{const qty=28000+i*2000,net=8.5+i*.35,margin=5+i*1.5;d.value=qty*net/.96;return {published:true,id:'demo-quote-'+i,opportunity_id:d.id,supplier:'Fornecedor fictício '+(i+1),created_at:day(-i)+'T12:00:00Z',sent_on:i%2?day(-i):'',version:1,snapshot:{inputs:{client:d.company,product:['PO','PKO','PS','PKS'][i%4],qty:String(qty)},results:{'Preço de venda / kg':exactMoney.format(net/.96),'NET / kg':exactMoney.format(net),'Faturamento total':exactMoney.format(qty*net/.96),'Margem':margin.toFixed(2).replace('.',',')+'%'}}}});const counters={};for(const q of quoteRows){const product=q.snapshot.inputs.product,year=String(q.created_at).slice(0,4),k=product+'/'+year;counters[k]=(counters[k]||0)+1;q.number=String(counters[k]).padStart(2,'0')+'/'+k;q.approval='Aguardando aprovação';}$('#create').hidden=false;$('#connection').textContent='DEMONSTRAÇÃO · 50 oportunidades fictícias · alterações somente nesta sessão, sem gravação no CRM.';render();renderQuotes();
 }
 function redirectLogin(){
@@ -451,7 +455,8 @@ $('#detailContent').addEventListener('click',event=>{
  const button=event.target.closest('[data-linked-quote]');
  if(!button)return;
  const row=quoteRows.find(q=>q.id===button.dataset.linkedQuote);
- if(row){$('#detail').close();showView('calculadora');showQuote(row.snapshot,row);$('#quoteEditor').scrollIntoView({block:'start'});}
+ if(row){$('#detail').close();showView('calculadora');
+  $('#quoteList').querySelector('[data-quote="'+CSS.escape(row.id)+'"]')?.click();}
 });
 function linkedQuotes(deal){
  if(!canWrite)return '';
@@ -534,6 +539,26 @@ const quoteForm=$('#quoteForm');
 const quoteSubmit=quoteForm.querySelector('[type=submit]');
 let quoteRows=[],quoteDraft=null,editingQuote=null,quoteRequestId=null;
 let calculatorObserver,resizeCalculator,selectedCalculatorDocument;
+let demoCalculatorDefaults;
+function setDemoCalculatorInputs(inputs={}){
+ const doc=selectedCalculatorDocument;
+ if(!doc||!demoCalculatorDefaults)return;
+ for(const id of quoteInputs){
+  const field=doc.getElementById(id);
+  if(field)field.value=inputs[id]??demoCalculatorDefaults[id];
+ }
+ const product=doc.getElementById('product');
+ if(!Object.hasOwn(inputs,'imp'))product.dispatchEvent(new Event('change',{bubbles:true}));
+ doc.getElementById('mode').dispatchEvent(new Event('change',{bubbles:true}));
+ doc.getElementById('form').dispatchEvent(new Event('input',{bubbles:true}));
+}
+$('#newDemoCalculation').onclick=()=>{
+ if(quoteSubmit.disabled||!selectedCalculatorDocument)return;
+ quoteDraft=null;editingQuote=null;quoteRequestId=null;
+ quoteForm.reset();$('#quoteEditor').hidden=true;
+ setDemoCalculatorInputs();
+ selectedCalculatorDocument.getElementById('client').focus();
+};
 function selectQuoteOpportunity(selected=''){
  const select=quoteForm.elements.opportunity_id;
  select.innerHTML='<option value="">Sem vínculo por enquanto</option>'+deals.map(d=>
@@ -551,8 +576,7 @@ const approvalStatuses=['Em elaboração','Aguardando aprovação','Em revisão'
 function quoteLocked(q){return ['Aprovada','Não aprovada'].includes(q?.approval)}
 function changeApproval(q,status){if(!demoMode||!q||quoteLocked(q)||!approvalStatuses.includes(status))return;if(status==='Aprovada'||status==='Não aprovada'){if(!confirm('Confirmar '+status+'? Esta versão ficará bloqueada.'))return;}q.approval=status;q.approvalDate=new Date().toISOString();renderQuotes();render();if(editingQuote?.id===q.id)showQuote(q.snapshot,q);}
 
-async function exportProposal(q){
- const status=$('#quoteHistoryStatus');
+async function exportProposal(q,status=$('#quoteHistoryStatus')){
  try{
   const {inputs,results}=q.snapshot;
   const p=quoteNumber(results['Preço de venda / kg']),net=quoteNumber(results['NET / kg']);
@@ -630,7 +654,7 @@ function mountOfficialCalculator(){
    selectedCalculatorDocument=d;
    const styled=d.createElement('style');
    styled.textContent=`
-    .pricing-hero,#monthly-curve-banner{display:none!important}
+    .pricing-hero,#monthly-curve-banner${demoMode?",#exportExcel":""}{display:none!important}
     html,body,main,form{background:transparent!important}
     html,body{min-height:0!important;height:auto!important;color-scheme:normal}
     html::before,html::after,body::before,body::after{display:none!important}
@@ -650,17 +674,37 @@ function mountOfficialCalculator(){
     inner.style.height=height+'px';outer.style.height=(height+12)+'px';
    });
    resizeCalculator.observe(d.body);
-   let before;
+   if(demoMode){
+    demoCalculatorDefaults=Object.fromEntries(quoteInputs.map(id=>[id,d.getElementById(id)?.value??'']));
+    Object.assign(demoCalculatorDefaults,{client:companies[0]?.name||'Cliente fictício',orig:'1200',qty:'28000',fx:'5,50',margin:'12,5'});
+    setDemoCalculatorInputs(editingQuote?.snapshot.inputs);
+    $('#newDemoCalculation').hidden=false;
+    const invalidateDraft=()=>{quoteDraft=null;};
+    form.addEventListener('input',invalidateDraft);
+    form.addEventListener('change',invalidateDraft);
+    d.getElementById('exportPng').addEventListener('click',event=>{
+     event.preventDefault();event.stopImmediatePropagation();
+     const snapshot=readResult(d);
+     if(snapshot)void exportProposal({snapshot,created_at:new Date().toISOString()},d.getElementById('exportStatus'));
+    },true);
+   }
    form.addEventListener('submit',()=>{
-    before=results.firstElementChild;
+    const before=results.firstElementChild;
+    if(demoMode)quoteDraft=null;
     setTimeout(()=>{
      if(d.getElementById('error')?.textContent.trim()||!results.firstElementChild||
          before===results.firstElementChild||d.getElementById('exportPng')?.disabled)return;
      const snapshot=readResult(d);
-     if(snapshot&&canWrite&&!quoteSubmit.disabled)showQuote(snapshot);
+     if(snapshot&&canWrite&&!quoteSubmit.disabled){
+      if(demoMode){
+       const revision=editingQuote;
+       const metadata=Object.fromEntries(new FormData(quoteForm));
+       showQuote(snapshot,revision,revision||!$('#quoteEditor').hidden?metadata:null);
+      }else showQuote(snapshot);
+     }
     });
    },true);
-   $('#calculatorStatus').textContent='';
+   $('#calculatorStatus').textContent=demoMode?'Calculadora oficial · dados de demonstração · sem gravação no CRM.':'';
   }
   inner.addEventListener('load',attach);attach();
  }
@@ -671,15 +715,16 @@ function mountOfficialCalculator(){
 }
 function openCalculator(){
  if(demoMode){
-  $('#officialCalculator').hidden=true;
-  $('#calculatorStatus').innerHTML='<b>Simulador de demonstração</b> · valores fictícios, sem gravação no CRM.<div class="form-grid"><label>Cliente<select id="demoClient">'+companies.map(c=>'<option>'+text(c.name)+'</option>').join('')+'</select></label><label>Produto<select id="demoProduct">'+Object.entries(quoteProducts).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label><label>Quantidade (kg)<input id="demoQty" type="number" min="1" value="28000"></label><label>Preço NET/kg (R$)<input id="demoNet" type="number" min=".01" step=".01" value="8.50"></label><label>Margem (%)<input id="demoMargin" type="number" min="0" max="100" step=".01" value="12.5"></label><button type="button" id="demoCalc">Calcular</button></div>';
-  $('#demoCalc').onclick=()=>{const qty=Number($('#demoQty').value),net=Number($('#demoNet').value),margin=Number($('#demoMargin').value);if(!(qty>0&&net>0&&margin>=0&&margin<=100))return;const revision=editingQuote,metadata=Object.fromEntries(new FormData(quoteForm));showQuote({inputs:{client:$('#demoClient').value,product:$('#demoProduct').value,qty:String(qty)},results:{'Preço de venda / kg':exactMoney.format(net/.96),'NET / kg':exactMoney.format(net),'Faturamento total':exactMoney.format(qty*net/.96),'Margem':margin.toFixed(2).replace('.',',')+'%'}},revision,metadata)};
-  $('#quoteHistory').hidden=false;renderQuotes();return;
+  $('#quoteHistory').hidden=false;
+  if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='Carregando a calculadora oficial de demonstração…';
  }
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
-  outer.src='portal-v7.html?v=crm-cotacoes-20261208&page=calculator';
+  outer.src='portal-v7.html?v=pipeline-calculadora-demo-20261209&page=calculator';
+  if(demoMode)setTimeout(()=>{
+   if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='A calculadora oficial ainda não carregou. Confira a sessão e o acesso à calculadora na janela abaixo.';
+  },15000);
  }
  if(canWrite)void loadQuotes();
 }
@@ -688,11 +733,20 @@ $('#quoteList').addEventListener('click',event=>{
  const exp=event.target.closest('[data-export-quote]');if(exp){const q=quoteRows.find(x=>x.id===exp.dataset.exportQuote);if(q)exportProposal(q);return;}const button=event.target.closest('[data-quote]');
  if(!button)return;
  const row=quoteRows.find(q=>q.id===button.dataset.quote);
- if(row){showQuote(row.snapshot,row);if(demoMode){$('#demoClient').value=row.snapshot.inputs.client;$('#demoProduct').value=row.snapshot.inputs.product;$('#demoQty').value=row.snapshot.inputs.qty;$('#demoNet').value=quoteNumber(row.snapshot.results['NET / kg']);$('#demoMargin').value=proposalMargin(row);$('#calculatorStatus').scrollIntoView({block:'start'});}else $('#quoteEditor').scrollIntoView({block:'start'});}
+ if(row){
+  showQuote(row.snapshot,row);
+  if(demoMode&&!quoteLocked(row)){
+   setDemoCalculatorInputs(row.snapshot.inputs);
+   quoteDraft=null;
+   $('#quoteStatus').textContent='Calcule novamente para salvar a revisão.';
+   $('#calculatorStatus').scrollIntoView({block:'start'});
+  }else $('#quoteEditor').scrollIntoView({block:'start'});
+ }
 });
 quoteForm.addEventListener('submit',async event=>{
  event.preventDefault();
- if(!quoteDraft||quoteSubmit.disabled||quoteLocked(editingQuote))return;
+ if(quoteSubmit.disabled||quoteLocked(editingQuote))return;
+ if(!quoteDraft){$('#quoteStatus').textContent='Calcule novamente antes de salvar.';return;}
  const data=Object.fromEntries(new FormData(quoteForm));
  const asProposal=demoMode&&event.submitter?.id==='saveProposal';
  if(asProposal&&!data.opportunity_id){$('#quoteStatus').textContent='Selecione a oportunidade para publicar a proposta.';return;}
@@ -721,7 +775,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-png-20261209':'clientes-comercial.html?v=pipeline-png-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-calculadora-demo-20261209':'clientes-comercial.html?v=pipeline-calculadora-demo-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
