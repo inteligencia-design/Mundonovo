@@ -109,7 +109,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerAnnualMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.offer-annual-line{margin:12px 0}.offer-annual-line h4{margin:0 0 6px}.offer-annual-line canvas{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px}.offer-annual-line canvas[hidden]{display:none}
 #offerAnnualStage{position:relative;width:100%;border-radius:8px;transition:box-shadow .18s ease}#offerAnnualStage:is(:hover,:focus-within){box-shadow:0 0 0 1px #e7bf6480,0 0 20px #e7bf6433}@media(prefers-reduced-motion:reduce){#offerAnnualStage{transition:none}}#offerAnnualTooltip{position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}#offerAnnualTooltip strong{display:block;color:#f5d18c}#offerAnnualLine:focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
 #offerEntry{margin-top:12px}#offerEntryFields{min-width:0;margin:0;padding:0;border:0}#offerEntryGrid table{min-width:470px}#offerEntryGrid input{width:100%;min-width:86px;text-align:right}#offerEntryFields button{margin-top:12px}#offerEntryStatus:empty{display:none}#offerDailyTables>h3{margin:14px 0 8px}#offerMonthlyChange{color:#f5d18c;font-weight:600}
-</style>
+.offer-entry-toolbar,.offer-history-toolbar{margin:8px 0 10px}.offer-history-toolbar h4{margin:0 auto 2px 0}.offer-history-toolbar select{min-width:165px}#offerDailyTables>.box+.box{margin-top:12px}</style>
 <body>
 <div class="shell">
 <aside class="rail">
@@ -145,10 +145,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <section id="estrategia" hidden aria-label="Análise Estratégica"><div class="bar"><h2>Análise Estratégica</h2><span id="strategyMode" class="muted"></span></div><div class="intel-grid"><article class="box"><h2>Previsão ponderada de faturamento</h2><div id="strategyForecast"></div></article><article class="box"><h2>Radar de negociações paradas</h2><div id="strategyStale"></div></article><article class="box intel-month"><h2>Rentabilidade por produto</h2><div id="strategyProduct"></div></article></div></section><section id="ofertas" hidden aria-labelledby="offerTitle">
  <div class="box">
   <h2 id="offerTitle">Sugestão de Oferta de Preços</h2>
-  <div class="offer-toolbar">
-   <label>Dia de consulta<input type="date" id="offerDate" disabled></label>
-   <label>Produto<select id="offerProduct" disabled></select></label>
-  </div>
   <p id="offerStatus" class="legend" role="status">Carregando histórico comercial…</p>
   <section id="offerAnnual" hidden aria-labelledby="offerAnnualTitle">
    <div class="offer-toolbar"><h3 id="offerAnnualTitle">Competitividade de preços · resumo anual</h3><label>Mês da cotação<select id="offerAnnualMonth"></select></label><label>Produto no resumo<select id="offerAnnualProduct"></select></label></div>
@@ -169,14 +165,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  </div>
  <section id="offerEntry" class="box" hidden aria-labelledby="offerEntryTitle">
   <h3 id="offerEntryTitle">Lançamento de preços</h3>
+  <div class="offer-toolbar offer-entry-toolbar">
+   <label>Produto<select id="offerProduct" disabled></select></label>
+   <label>Dia do lançamento<input type="date" id="offerDate" disabled></label>
+  </div>
   <p class="legend">Os campos seguem o dia e o produto selecionados. Deixe em branco os meses sem cotação.</p>
   <form id="offerEntryForm"><fieldset id="offerEntryFields"><div id="offerEntryGrid"></div><button type="submit" class="primary">Salvar preços do dia</button></fieldset></form>
   <p id="offerEntryStatus" role="status"></p>
  </section>
  <div id="offerDailyTables" hidden>
   <h3>Conferência dos preços salvos</h3>
-  <div class="box"><h3>ICOF · ofertas do dia</h3><div id="offerTableIcof"></div></div>
-  <div class="box"><h3>Golden (GAR) · ofertas do dia</h3><div id="offerTableGolden"></div></div>
+  <div class="box"><div class="offer-toolbar offer-history-toolbar"><h4 class="offer-icof">ICOF</h4><label>Histórico da ICOF<select id="offerHistoryIcof"></select></label></div><p id="offerHistoryNoteIcof" class="legend"></p><div id="offerTableIcof"></div></div>
+  <div class="box"><div class="offer-toolbar offer-history-toolbar"><h4 class="offer-golden">Golden (GAR)</h4><label>Histórico da Golden<select id="offerHistoryGolden"></select></label></div><p id="offerHistoryNoteGolden" class="legend"></p><div id="offerTableGolden"></div></div>
  </div>
 </section>
 <section id="calculadora" hidden aria-label="Calculadora">
@@ -664,18 +664,33 @@ function renderOfferAnnual(){
 }
 offerAnnualMonth.addEventListener('change',renderOfferAnnual);
 offerAnnualProduct.addEventListener('change',renderOfferAnnual);
+const offerHistory=[
+ {select:$('#offerHistoryIcof'),note:$('#offerHistoryNoteIcof'),target:$('#offerTableIcof'),vendor:offerVendors[0]},
+ {select:$('#offerHistoryGolden'),note:$('#offerHistoryNoteGolden'),target:$('#offerTableGolden'),vendor:offerVendors[1]}
+];
+function renderOfferHistory({select,note,target,vendor}){
+ const product=offerProduct.value;
+ const records=offerData.filter(row=>row[2]===product&&row[1]===vendor);
+ const dates=[...new Set(records.map(row=>row[0]))].sort().reverse();
+ const previous=select.value;
+ select.replaceChildren(new Option('Dia do lançamento',''),...dates.map(day=>new Option(dateLabel(day),day)));
+ if(dates.includes(previous))select.value=previous;
+ select.disabled=!dates.length;
+ const day=select.value||offerDate.value;
+ const rows=records.filter(row=>row[0]===day);
+ note.textContent=dates.length?dateLabel(day)+' · '+product+' · '+(rows.length===1?'1 cotação':rows.length+' cotações'):'Sem histórico de cotações deste fornecedor para '+product+'.';
+ target.innerHTML=rows.length?table(['Data','Produto','Entrega','Preço informado','Referência anterior','Data da referência','Variação'],rows.map(([date,,code,month,price,prior,priorDate])=>[
+  dateLabel(date),text(code),text(month),offerNumber.format(price),prior==null?'—':offerNumber.format(prior),priorDate?dateLabel(priorDate):'—',prior==null?'—':offerPercent.format(price/prior-1)
+ ])):'<p class="empty">Sem cotação neste dia para o produto selecionado.</p>';
+}
+for(const history of offerHistory)history.select.addEventListener('change',()=>renderOfferHistory(history));
 function renderOffers(){
  renderOfferAnnual();
  const date=offerDate.value,product=offerProduct.value;
  const daily=offerData.filter(row=>row[0]===date&&row[2]===product);
- $('#offerDailyTables').hidden=false;
  renderOfferEntries(daily);
- for(const [i,target] of ['#offerTableIcof','#offerTableGolden'].entries()){
-  const rows=daily.filter(row=>row[1]===offerVendors[i]);
-  $(target).innerHTML=rows.length?table(['Data','Produto','Entrega','Preço informado','Referência anterior','Data da referência','Variação'],rows.map(([day,,code,month,price,prior,priorDate])=>[
-   dateLabel(day),text(code),text(month),offerNumber.format(price),prior==null?'—':offerNumber.format(prior),priorDate?dateLabel(priorDate):'—',prior==null?'—':offerPercent.format(price/prior-1)
-  ])):'<p class="empty">Sem cotação neste dia para o produto selecionado.</p>';
- }
+ for(const history of offerHistory)renderOfferHistory(history);
+ $('#offerDailyTables').hidden=false;
 }
 for(const select of [offerDate,offerProduct])select.addEventListener('change',()=>{
  if(!offerData.length||!offerDate.value||!offerDate.reportValidity())return;
@@ -705,6 +720,7 @@ async function loadRealOffers({refresh=false}={}){
   offerDate.min=offerFrom;offerDate.max=offerThrough;offerDate.disabled=false;
   if(!offerDate.value)offerDate.value=latest;
   offerOptions(offerProduct,['RBDPO','RBDPS','RBDPKO','RBDPKS']);
+  for(const option of offerProduct.options)option.textContent=option.value+' — '+quoteProducts[option.value.slice(3)];
   renderOffers();
   status.textContent=offerNumber.format(data.length)+' cotações reais · período '+dateLabel(offerFrom)+' a '+dateLabel(offerThrough)+' · última cotação '+dateLabel(latest)+' · fonte F.COM.01 e lançamentos do Portal.';
   return true;
@@ -1108,7 +1124,7 @@ function openCalculator(){
  const outer=$('#officialCalculator');
  if(!outer.getAttribute('src')){
   outer.addEventListener('load',mountOfficialCalculator);
-  outer.src='portal-v7.html?v=pipeline-ofertas-lancamentos-20261209&page=calculator';
+  outer.src='portal-v7.html?v=pipeline-ofertas-historico-fornecedores-20261209&page=calculator';
   if(demoMode)setTimeout(()=>{
    if(!selectedCalculatorDocument)$('#calculatorStatus').textContent='A calculadora oficial ainda não carregou. Confira a sessão e o acesso à calculadora na janela abaixo.';
   },15000);
@@ -1168,7 +1184,7 @@ quoteForm.addEventListener('submit',async event=>{
 });
 
 try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-lancamentos-20261209':'clientes-comercial.html?v=pipeline-ofertas-lancamentos-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-historico-fornecedores-20261209':'clientes-comercial.html?v=pipeline-ofertas-historico-fornecedores-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
