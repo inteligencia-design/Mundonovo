@@ -1097,7 +1097,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
   history.replaceState(history.state,'',url.href);
  }
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
- if(screen==='pipeline'){location.replace('./clientes-comercial.html?v=pipeline-ofertas-grade-20261209&demo=1');return;}
+ if(screen==='pipeline'){location.replace('./clientes-comercial.html?v=pipeline-ofertas-anual-20261209&demo=1');return;}
  if(screen==='expenses'){location.replace('./despesas-adm.html');return}
  if(screen==='users'||screen==='portfolio'||screen==='comex'){
   const validation=await api('validate');
