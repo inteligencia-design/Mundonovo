@@ -357,6 +357,12 @@ const openDeals=()=>deals.filter(d=>stages.includes(d.stage));
 const total=list=>list.reduce((sum,d)=>sum+Number(d.value),0);
 function currentQuote(d){return quoteRows.filter(q=>q.opportunity_id===d.id&&(!demoMode||q.published)).sort((a,b)=>String(b.updated_at||b.created_at).localeCompare(String(a.updated_at||a.created_at)))[0]}
 function quoteNumber(v){const s=String(v??'').replace(/[^0-9,.-]/g,'');return s.includes(',')?Number(s.replace(/\./g,'').replace(',','.')):Number(s)}
+function quoteQuantityKg(value){
+ const input=String(value??'').trim();
+ return /^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(input)
+  ?Number(input.replace(/\./g,'').replace(',','.'))
+  :quoteNumber(value);
+}
 function proposalValue(q){return quoteNumber(q?.snapshot?.results?.['Faturamento total'])}
 function proposalMargin(q){return quoteNumber(q?.snapshot?.results?.Margem)}
 function renderMetrics(){
@@ -498,7 +504,7 @@ function renderStrategy(){
  const now=day(),daysBetween=(a,b)=>Math.max(0,Math.floor((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/86400000));
  const stale=open.map(d=>{const h=(d.history||[]).filter(x=>x.stage===d.stage&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date)));const date=h.length?h[h.length-1].date:null;return {d,date,days:date?daysBetween(now,date):null}}).sort((a,b)=>(b.days??-1)-(a.days??-1));
  $('#strategyStale').innerHTML='<p class="muted">Dias desde a última entrada na etapa. Faixas iniciais: até 7 dias normal; 8–14 atenção; 15 ou mais crítico. Não mede ausência de contato.</p><div class="intel-summary"><div><small>Críticas</small><b class="down">'+stale.filter(x=>x.days!=null&&x.days>=15).length+'</b></div><div><small>Em atenção</small><b>'+stale.filter(x=>x.days!=null&&x.days>=8&&x.days<15).length+'</b></div></div>'+table(['Cliente / etapa','Dias','Próxima ação','Valor'],stale.map(({d,days})=>[dealLink(d,d.company)+'<small>'+text(d.stage)+'</small>','<b class="'+(days==null?'muted':days>=15?'down':days>=8?'margin-warn':'up')+'">'+(days==null?'Sem histórico':days+' dias')+'</b>',nextLabel(d),money.format(d.value)]));
- const groups=new Map();for(const d of open){const q=currentQuote(d);if(!q||!q.snapshot?.inputs?.product||!(proposalValue(q)>0))continue;const k=q.snapshot.inputs.product,v=proposalValue(q),m=proposalMargin(q),qty=quoteNumber(q.snapshot.inputs.qty);const a=groups.get(k)||{n:0,v:0,qty:0,margin:0,marginBase:0};a.n++;a.v+=v;if(Number.isFinite(qty)&&qty>0)a.qty+=qty;if(q.snapshot.results?.Margem!=null&&q.snapshot.results.Margem!==''&&Number.isFinite(m)){a.margin+=v*m;a.marginBase+=v;}groups.set(k,a);}
+ const groups=new Map();for(const d of open){const q=currentQuote(d);if(!q||!q.snapshot?.inputs?.product||!(proposalValue(q)>0))continue;const k=q.snapshot.inputs.product,v=proposalValue(q),m=proposalMargin(q),qty=quoteQuantityKg(q.snapshot.inputs.qty);const a=groups.get(k)||{n:0,v:0,qty:0,margin:0,marginBase:0};a.n++;a.v+=v;if(Number.isFinite(qty)&&qty>0)a.qty+=qty;if(q.snapshot.results?.Margem!=null&&q.snapshot.results.Margem!==''&&Number.isFinite(m)){a.margin+=v*m;a.marginBase+=v;}groups.set(k,a);}
  const products=[...groups.entries()].sort((a,b)=>b[1].v-a[1].v);
  $('#strategyProduct').innerHTML='<p class="muted">Propostas vigentes vinculadas a oportunidades abertas · margem ponderada pelo faturamento, não lucro realizado.</p>'+table(['Produto','Propostas','Volume (t)','Valor comercial','Margem ponderada'],products.map(([k,a])=>{const m=a.marginBase?a.margin/a.marginBase:null;return [text(k+' · '+(quoteProducts[k]||k)),a.n,(a.qty/1000).toLocaleString('pt-BR',{maximumFractionDigits:2}),money.format(a.v),m==null?'—':'<b class="'+(m<5?'down':m<=10?'margin-warn':'up')+'">'+m.toFixed(2).replace('.',',')+'%</b>']})); 
 }
@@ -1236,7 +1242,7 @@ async function exportProposal(q,status=$('#quoteHistoryStatus')){
  try{
   const {inputs,results}=q.snapshot;
   const p=quoteNumber(results['Preço de venda / kg']),net=quoteNumber(results['NET / kg']);
-  const qty=quoteNumber(inputs.qty);
+  const qty=quoteQuantityKg(inputs.qty);
   if(![p,net,qty].every(value=>Number.isFinite(value)&&value>0))throw Error('A cotação precisa ter quantidade e preços válidos.');
   const date=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(q.updated_at||q.created_at));
   const data={number:q.number,budgetReference:demoMode?(inputs.budgetReference||q.number):'',date,client:inputs.client,product:inputs.product+' — '+(quoteProducts[inputs.product]||inputs.product),
@@ -1249,7 +1255,7 @@ const quoteTonnage=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:6});
 function renderQuotes(){
  $('#quoteList').innerHTML=table(['Nº / revisão','Data','Indicação','Produto','Quantidade','Venda/kg','Fornecedor','Vínculo / situação','Aprovação',''],quoteRows.map(q=>{
   const d=deals.find(d=>d.id===q.opportunity_id);
-  const kg=quoteNumber(q.snapshot.inputs.qty);
+  const kg=quoteQuantityKg(q.snapshot.inputs.qty);
   const quantity=Number.isFinite(kg)&&kg>0?quoteTonnage.format(kg/1000)+' t':'—';
   const opportunity=d?.product.replace(/\s+·\s+\d[\d.,]*\s*t\s*$/i,'');
   return [text(proposalCode(q))+'<small> · R'+text(q.version||1)+'</small>',new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(q.updated_at||q.created_at)),
