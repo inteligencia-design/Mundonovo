@@ -217,12 +217,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <h2 id="quoteHeading">Resultado para salvar</h2><div id="quoteSummary"></div>
       <h3>Fornecedor e proposta comercial</h3>
       <form id="quoteForm" class="form-grid">
-        <label>Certificação<input id="quoteCertification" maxlength="100" placeholder="Ex. MB"></label>
         <label>Fornecedor<input name="supplier" placeholder="Ex. Propalma" maxlength="140"></label>
         <label>CNPJ do fornecedor<input name="supplier_cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"></label>
         <label>CNPJ do cliente<input name="customer_cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"></label>
         <label>Oportunidade do Pipeline<select name="opportunity_id"></select></label>
         <label>Data de envio da proposta<input name="sent_on" type="date"></label>
+        <label>Certificação (opcional)<input id="quoteCertification" maxlength="100" placeholder="Ex. MB"></label>
         <label class="wide">Estudo do fornecedor<textarea name="notes" maxlength="1200" placeholder="Ex. Condição, prazo, disponibilidade ou comparação com outra origem"></textarea></label>
         <p class="wide legend">O fornecedor, os CNPJs e as notas ficam no CRM. O PNG usa o formato da calculadora oficial.</p>
         <div class="wide"><button type="submit" class="primary">Salvar cálculo</button> <button type="submit" id="saveProposal" value="proposal">Salvar como proposta</button></div>
@@ -278,6 +278,7 @@ const demoCompanies=['Aurora Exemplo','Horizonte Exemplo','Verde Vale Exemplo','
 function seedDemo(){
  setDemoRevisionOpen(false);
  importedProposal=null;
+ certificationHome.insertBefore(certificationPanel,$('#officialCalculator'));
  quoteDraft=null;editingQuote=null;quoteRequestId=null;
  quoteForm.reset();$('#quoteEditor').hidden=true;
  setQuoteStatus('');
@@ -933,6 +934,7 @@ let quoteRows=[],quoteDraft=null,editingQuote=null,quoteRequestId=null;
 let calculatorObserver,resizeCalculator,selectedCalculatorDocument;
 let demoCalculatorDefaults, demoRevisionOpen=false;
 const certificationPanel = $('#certificationPanel');
+const certificationHome = certificationPanel.parentElement;
 const certificationField = $('#quoteCertification');
 const certificationQuery = $('#certificationQuery');
 const certificationMatches = $('#certificationMatches');
@@ -1047,6 +1049,11 @@ function clearCertificationResults(){
  $('#applyCertification').hidden=true;
 }
 certificationQuery.addEventListener('input',clearCertificationResults);
+certificationQuery.addEventListener('keydown',event=>{
+ if(event.key!=='Enter')return;
+ event.preventDefault();
+ $('#lookupCertification').click();
+});
 $('#lookupCertification').onclick=()=>{
  clearCertificationResults();
  const query=certificationQuery.value.trim();
@@ -1092,7 +1099,9 @@ $('#applyCertification').onclick=()=>{
  quoteDraft=null;
  quoteRequestId=null;
  $('#quoteEditor').hidden=true;
+ certificationHome.insertBefore(certificationPanel,$('#officialCalculator'));
  certificationStatus.textContent='Dados do contrato carregados. Confira os campos em branco e calcule para habilitar o salvamento.';
+ certificationPanel.scrollIntoView({block:'nearest'});
 };
 
 
@@ -1133,6 +1142,7 @@ $('#newDemoCalculation').onclick=()=>{
  if(quoteSubmit.disabled||!selectedCalculatorDocument)return;
  setDemoRevisionOpen(false);
  importedProposal=null;
+ certificationHome.insertBefore(certificationPanel,$('#officialCalculator'));
  quoteDraft=null;editingQuote=null;quoteRequestId=null;
  quoteForm.reset();$('#quoteEditor').hidden=true;
  setQuoteStatus('');
@@ -1213,6 +1223,12 @@ function showQuote(snapshot,saved=null,metadata=saved){
  setQuoteStatus('');
  quoteSubmit.textContent=saved?'Atualizar proposta':'Salvar cálculo';$('#saveProposal').hidden=!demoMode;
  $('#quoteEditor').hidden=false;
+ quoteForm.before(certificationPanel);
+ const contractReference=deals.find(deal=>deal.id===metadata?.opportunity_id)?.contract_ref;
+ if(contractReference&&certificationQuery.value!==contractReference){
+  certificationQuery.value=contractReference;
+  clearCertificationResults();
+ }
  quoteForm.hidden=!canWrite||Boolean(demoMode&&quoteLocked(saved));
 }
 $('#quoteSummary').addEventListener('click',async event=>{
