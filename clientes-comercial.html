@@ -191,7 +191,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  <div class="box" id="invoiceHub">
  <div class="bar"><div><h2>INVOICE</h2><p class="legend">Operações internacionais · ICOF e Golden Agri</p></div><div class="offer-toolbar" role="group" aria-label="Visão de invoices"><button type="button" data-invoice-tab="documents" aria-pressed="true">Invoice</button><button type="button" data-invoice-tab="paid" aria-pressed="false">Invoice Paid</button></div></div>
  <div id="invoiceDocuments"><iframe id="invoiceFrame" title="Invoices do Line Up" style="width:100%;min-height:75vh;border:0;background:transparent;display:block"></iframe></div>
- <div id="invoicePaid" hidden><h3>Invoice Paid · acompanhamento de pagamentos</h3><p class="legend" id="invoicePaidStatus" role="status">Base financeira ainda não integrada. Nenhum pagamento será presumido com base na ausência de registros.</p><div class="intel-summary"><div><small>Pagamentos confirmados</small><b>—</b></div><div><small>Pagamentos parciais</small><b>—</b></div><div><small>Saldo conciliado (USD)</small><b>—</b></div></div><p>O histórico de pagamentos será disponibilizado somente após a importação privada e a validação das referências comerciais.</p></div>
+
  </div></section>
  <section id="calculadora" hidden aria-label="Calculadora">
     <div class="box"><h2>Calculadora</h2>
@@ -806,7 +806,10 @@ const views=['clientes','agenda','evolucao','calculadora','inteligencia','estrat
 let invoiceResizeObserver;
 function openInvoiceHub(){
  const frame=$('#invoiceFrame');
- if(!frame.getAttribute('src'))frame.src='invoice-lineup.html?v=invoice-pipeline-20261209';
+ const paid=$('#invoiceHub').querySelector('[data-invoice-tab="paid"]').getAttribute('aria-pressed')==='true';
+ const src='invoice-lineup.html?v=invoice-pagamentos-20261210'+(paid?'&payment=paid':'');
+ frame.title=paid?'Invoice Paid':'Invoice';
+ if(frame.getAttribute('src')!==src)frame.src=src;
 }
 $('#invoiceFrame').addEventListener('load',()=>{
  const frame=$('#invoiceFrame');invoiceResizeObserver?.disconnect();
@@ -816,10 +819,8 @@ $('#invoiceFrame').addEventListener('load',()=>{
 });
 $('#invoiceHub').addEventListener('click',event=>{
  const button=event.target.closest('[data-invoice-tab]');if(!button)return;
- const paid=button.dataset.invoiceTab==='paid';
  for(const item of $('#invoiceHub').querySelectorAll('[data-invoice-tab]'))item.setAttribute('aria-pressed',String(item===button));
- $('#invoiceDocuments').hidden=paid;$('#invoicePaid').hidden=!paid;
- if(!paid)openInvoiceHub();
+ openInvoiceHub();
 });
 function showView(view){
  if((view==='ofertas'||view==='invoice')&&demoMode){const url=new URL(location.href);url.searchParams.delete('demo');url.searchParams.set('view',view);location.replace(url);return;}

@@ -112,7 +112,7 @@ html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,
 </div>
 <div class="bar"><h2>Documentos</h2><label>Buscar por invoice, proforma ou IUK<input id="query" type="search"></label></div>
 <div class="filter-bar"><p id="count" role="status"></p><button id="clear" class="secondary" hidden>Limpar filtros</button></div>
-<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Invoice / Proforma</th><th id="invoice-reference-heading" scope="col">Sales Contract No. (IUK) / Invoice No.</th><th>Emissão</th><th scope="col">Produto</th><th scope="col">Quantidade</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Invoice / Proforma</th><th id="invoice-reference-heading" scope="col">Sales Contract No. (IUK) / Invoice No.</th><th>Emissão</th><th scope="col">Produto</th><th scope="col">Quantidade</th><th>Valor</th><th>Ações</th><th scope="col">Avançar</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="details" class="meta" hidden></div>
 </section>
 </main>
@@ -128,6 +128,31 @@ const securityKey='mundonovo.v7.homologacao.session';
 const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-invoice-private';
 const value=(d,...keys)=>d.campos?.find(f=>keys.includes(f.campo)&&f.valor!=null)?.valor||'';
 const kind=d=>d.tipo||'A classificar';
+const commercial=d=>/^commercial invoice$/i.test(kind(d));
+const paidView=new URLSearchParams(location.search).get('payment')==='paid';
+if(paidView){
+ document.title='Invoice Paid | Mundo Novo Trading';
+ document.querySelector('h1').textContent='Invoice Paid';
+}
+if(paidView){
+ node('import-open').hidden=true;
+ const mailbox=node('mail-status');
+ if(mailbox)mailbox.hidden=true;
+}
+const paymentStatus=document.createElement('p');
+paymentStatus.setAttribute('role','status');
+paymentStatus.setAttribute('aria-live','polite');
+node('rows').closest('.table-wrap').before(paymentStatus);
+const pendingPayments=new Set();
+function paymentControl(d){
+ if(!commercial(d))return '—';
+ const id=esc(d.sha256), text=esc(number(d)||name(d));
+ const disabled=pendingPayments.has(d.sha256)?' disabled':'';
+ return '<div class="actions"><select data-payment-choice="'+id+'" aria-label="Pagamento '+text+'"'+disabled+
+  '><option value="paid"'+(d.paid?' selected':'')+'>Pago</option><option value="open"'+(!d.paid?' selected':'')+
+  '>Não pago</option></select><button type="button" class="secondary" data-payment="'+id+
+  '" aria-label="Avançar '+text+'"'+disabled+'>Avançar</button></div>';
+}
 const isInvoice=d=>/^(?:commercial|proforma) invoice$/i.test(kind(d));
 const contract=d=>value(d,'Sales Contract No.','Contract No. (IUK)');
 const number=d=>value(d,'Invoice Number','Invoice No.','Número');
@@ -156,10 +181,10 @@ function renderFilterRows(months,counts){
   (key===filters.month)+'">'+esc(key?monthLabel(key)+' ('+(counts.get(key)||0)+')':'Todos os meses')+'</button>').join('');
  strip.scrollLeft=offset;
 }
-async function api(action,sha256){
+async function api(action,sha256,fields={}){
  const token=localStorage.getItem(securityKey);
  if(!token)throw Error('Entre no portal para consultar o Invoice.');
- const r=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,sha256}),signal:AbortSignal.timeout(action==='sync'?100000:16000)});
+ const r=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,sha256,...fields}),signal:AbortSignal.timeout(action==='sync'?100000:16000)});
  const data=await r.json().catch(()=>({}));
  if(!r.ok)throw Error(r.status===403?'Sua conta não tem permissão para consultar o Invoice.':r.status===401?'Sessão expirada. Entre novamente.':data.error||'Acervo privado indisponível.');
  return data;
@@ -173,7 +198,7 @@ function render(){
  node('invoice-reference-heading').textContent=filters.supplier==='golden'?'Invoice No.':
   filters.supplier==='icof'?'Sales Contract No. (IUK)':'Sales Contract No. (IUK) / Invoice No.';
  const q=norm(node('query').value), t=filters.types;
- const scoped=docs.filter(d=>!filters.supplier||supplier(d)===filters.supplier);
+ const scoped=docs.filter(d=>Boolean(d.paid)===paidView&&(!filters.supplier||supplier(d)===filters.supplier));
  const searched=scoped.filter(d=>[number(d),contract(d),name(d),product(d)].some(x=>norm(x).includes(q)));
  const counts=new Map();
  for(const d of searched){
@@ -190,8 +215,34 @@ function render(){
  charts('types',kind,[...new Set(scoped.map(kind))].sort(),source);
  node('clear').hidden=!(filters.supplier||m||q||t);
  node('count').textContent=visible.length+' de '+scoped.length+' documentos';
- node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc(invoiceReference(d)||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(product(d)||'Pendente')+'</td><td>'+esc(quantity(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td></tr>').join('')||'<tr><td colspan="8">Nenhum documento encontrado.</td></tr>';
+ node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc(invoiceReference(d)||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(product(d)||'Pendente')+'</td><td>'+esc(quantity(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td><td>'+paymentControl(d)+'</td></tr>').join('')||'<tr><td colspan="9">'+(paidView?'Nenhuma invoice paga encontrada.':'Nenhum documento encontrado.')+'</td></tr>';
 }
+node('rows').addEventListener('click',async event=>{
+ const button=event.target.closest('[data-payment]');
+ if(!button)return;
+ const d=docs.find(item=>item.sha256===button.dataset.payment);
+ if(!d||pendingPayments.has(d.sha256))return;
+ const select=button.parentElement.querySelector('[data-payment-choice]');
+ const paid=select.value==='paid';
+ if(Boolean(d.paid)===paid){
+  paymentStatus.textContent=(number(d)||name(d))+' permanece em '+(paid?'Invoice Paid.':'Invoice.');
+  return;
+ }
+ pendingPayments.add(d.sha256);
+ button.disabled=select.disabled=true;
+ paymentStatus.textContent='Salvando classificação…';
+ try{
+  const result=await api('payment',d.sha256,{paid,expected:Boolean(d.paid)});
+  d.paid=result.paid;
+  if(active===d.sha256){node('details').hidden=true;active='';}
+  paymentStatus.textContent=(number(d)||name(d))+' movida para '+(result.paid?'Invoice Paid.':'Invoice.');
+ }catch(error){
+  paymentStatus.textContent=error.message;
+ }finally{
+  pendingPayments.delete(d.sha256);
+  render();
+ }
+});
 function openDetail(d){
  active=d.sha256;
  const fields=(d.campos||[]).map(f=>'<div><strong>'+esc(f.campo)+'</strong><p>'+esc(f.valor??'Pendente de revisão')+(f.origem?' · <small>'+esc(f.origem)+'</small>':'')+'</p></div>').join('');
@@ -213,7 +264,7 @@ async function load(){
   const stamp=Date.parse(data.gerado_em);
   node('stamp').textContent=Number.isFinite(stamp)?'Última importação · '+new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(stamp)+' (Brasília)':'Última importação · data indisponível';
   node('sync').textContent=docs.length+' documentos · '+docs.filter(d=>!d.leitura).length+' pendências';
-  node('result').hidden=false;node('import-open').hidden=false;
+  node('result').hidden=false;node('import-open').hidden=paidView;
   render();
  }catch(e){
   node('import-open').hidden=true;node('import-panel').hidden=true;node('import-open').setAttribute('aria-expanded','false');
