@@ -145,6 +145,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <section id="clientes">
     <div class="bar"><h2 id="viewLabel" hidden>Pipeline comercial</h2><div class="tools">
       <button id="create" class="primary" type="button" hidden>+ Nova oportunidade</button>
+      <button id="registerBusiness" type="button" hidden>Cadastro Cliente</button>
       <input id="search" type="search" placeholder="Buscar na carteira" aria-label="Buscar na carteira">
       <button type="button" data-tab="board" aria-pressed="true">Funil</button><button type="button" data-tab="accounts" aria-pressed="false">Carteira</button><button type="button" data-tab="closed" aria-pressed="false">Encerradas</button>
     </div></div>
@@ -331,6 +332,7 @@ async function loadPortfolio(){
   const result=await request('list');
   companies=result.companies;deals=result.deals.map(withCompany);canWrite=result.canWrite;loaded=true;
   $('#create').hidden=!canWrite;
+  $('#registerBusiness').hidden=!canWrite||demoMode;
   $('#quoteHistory').hidden=!canWrite;
   if(canWrite)void loadQuotes();
   state.textContent=canWrite?'Carteira compartilhada · alterações salvas no CRM.':'Carteira compartilhada · acesso de consulta.';
@@ -893,6 +895,36 @@ function showEditor(d){
  form.elements.progress.value=d?dealProgress(d):stageProgress[form.elements.stage.value]??0;form.elements.progress.disabled=!demoMode;$('#editor').showModal();
 }
 $('#create').onclick=()=>showEditor();
+let businessRegistration;
+$('#registerBusiness').onclick=async()=>{
+ if(!canWrite||demoMode)return;
+ const button=$('#registerBusiness');
+ button.disabled=true;
+ try{
+  if(!businessRegistration){
+   const {createBusinessRegistration}=await import('./assets/js/cadastro-cliente.js?v=20261210-cadastro-cliente-v1');
+   businessRegistration=createBusinessRegistration({
+    surface:'pipeline',getToken:()=>localStorage.getItem(sessionKey),
+    onSaved:async party=>{
+     await loadPortfolio();
+     const state=$('#connection');
+     if(companies.some(company=>company.id===party.company_id)){
+      state.textContent=party.legal_name+' · cadastro salvo e disponível na carteira.';
+     }else{
+      const message=document.createElement('span');
+      message.textContent=' Cadastro salvo. Atualize a carteira para selecioná-lo.';
+      state.append(message);
+     }
+    }
+   });
+  }
+  businessRegistration.open();
+ }catch{
+  window.alert('Não foi possível abrir o Cadastro Cliente. Tente novamente.');
+ }finally{
+  button.disabled=false;
+ }
+};
 const editor=$('#editor');
 const saving=()=>editor.querySelector('[type="submit"]').disabled;
 editor.addEventListener('cancel',event=>{if(saving())event.preventDefault()});
