@@ -13,6 +13,10 @@ const json = (data, status = 200) => Response.json(data, { status, headers });
 const fail = (error, status) => json({ error }, status);
 const normalize = value => typeof value === "string" ? value.toUpperCase().replace(/[./\s-]/g, "") : "";
 const clean = (value, limit) => typeof value === "string" ? value.trim().slice(0, limit) : "";
+// Company-published contacts verified for the specific establishment.
+const verifiedCompanyEmails = new Map([
+  ["31174192000186", "agrocomm@agrocommquimica.com.br"], // https://www.agrocommquimica.com.br/contato-agrocomm
+]);
 const roles = ["customer", "supplier", "both"];
 const registryFields = { nome_fantasia: 200, descricao_situacao_cadastral: 80,
   data_inicio_atividade: 10, natureza_juridica: 180, cnae_fiscal_descricao: 240,
@@ -49,7 +53,7 @@ async function provider(cnpj) {
   const address = [registration.logradouro, registration.numero, registration.complemento,
     registration.bairro, [registration.municipio, registration.uf].filter(Boolean).join("/"),
     registration.cep].filter(Boolean).join(", ");
-  return { legal_name: clean(raw.razao_social, 200), email: clean(raw.email, 180), address: clean(address, 450),
+  return { legal_name: clean(raw.razao_social, 200), email: clean(raw.email, 180) || verifiedCompanyEmails.get(cnpj) || "", address: clean(address, 450),
     registration: { ...registration, source: "Minha Receita", consulted_at: new Date().toISOString() } };
 }
 
