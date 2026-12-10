@@ -1159,7 +1159,11 @@ function setDemoCalculatorInputs(inputs={}){
  if(!doc||!demoCalculatorDefaults)return;
  for(const id of quoteInputs){
   const field=doc.getElementById(id);
-  if(field)field.value=inputs[id]??demoCalculatorDefaults[id];
+  if(!field)continue;
+  const value=inputs[id]??demoCalculatorDefaults[id];
+  if(id==='icms'&&field.tagName==='SELECT'){
+   field.value=Number(String(value).replace(',','.'))===9.9?'9.9':'0.8';
+  }else field.value=value;
  }
  doc.getElementById('budgetReference').value=inputs.budgetReference||newBudgetReference();
  const product=doc.getElementById('product');
