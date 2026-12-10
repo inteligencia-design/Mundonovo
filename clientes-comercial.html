@@ -197,10 +197,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <p id="calculatorStatus" class="legend" role="status">Carregando a calculadora oficial…</p>
       <button type="button" id="newDemoCalculation" hidden>Novo cálculo de demonstração</button>
       <fieldset id="certificationPanel" class="box" hidden>
-        <legend>Buscar por certificação</legend>
+        <legend>Buscar por contrato comercial</legend>
         <div class="form-grid">
-          <label class="wide">Certificação, contrato ou ID da oportunidade<input id="certificationQuery" placeholder="Ex. MB" maxlength="150"></label>
-          <div class="wide"><button type="button" class="primary" id="lookupCertification">Buscar por certificação</button></div>
+          <label class="wide">Contrato comercial<input id="certificationQuery" placeholder="Ex. CLIENTE-PKO-01-2026" maxlength="150"></label>
+          <div class="wide"><button type="button" class="primary" id="lookupCertification">Buscar por contrato</button></div>
           <select id="certificationMatches" class="wide" aria-label="Contrato ou proposta encontrada" hidden></select>
           <div class="wide"><button type="button" id="applyCertification" hidden>Carregar dados</button></div>
           <details class="wide">
@@ -955,7 +955,7 @@ function parseCertificationTable(raw){
  }
  if(quoted)throw Error('O trecho copiado termina no meio de uma célula.');
  if(cell||row.length){row.push(cell.replace(/\r$/,''));rows.push(row);}
- const header=rows.findIndex(r=>r.some(v=>certificateKey(v)==='CERTIFICACAO')&&r.some(v=>certificateKey(v)==='ID OPORTUNIDADE'));
+ const header=rows.findIndex(r=>r.some(v=>certificateKey(v)==='CONTRATO COMERCIAL')&&r.some(v=>certificateKey(v)==='ID OPORTUNIDADE'));
  if(header<0)throw Error('Copie a tabela da aba Calculadora Completa, incluindo os cabeçalhos.');
  const columns=rows[header].map(certificateKey);
  const source=(r,name)=>r[columns.indexOf(certificateKey(name))]?.trim()||'';
@@ -978,7 +978,8 @@ function parseCertificationTable(raw){
  return rows.slice(header+1).flatMap(r=>{
   const id=source(r,'ID oportunidade');
   const certificate=source(r,'Certificação');
-  if(!id||!certificate)return [];
+  const reference=source(r,'Contrato comercial');
+  if(!id||!reference)return [];
   const inputs=Object.fromEntries(Object.entries(fields).map(([key,name])=>{
    const value=source(r,name);
    return [key,['client','product','pickup','taxDisplay'].includes(key)?value:decimal(value)];
@@ -987,7 +988,7 @@ function parseCertificationTable(raw){
   const meta=Object.fromEntries(Object.entries(formFields).map(([key,name])=>[key,source(r,name)]));
   const brDate=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(meta.sent_on);
   if(brDate)meta.sent_on=[brDate[3],brDate[2],brDate[1]].join('-');
-  return [{id,certificate,reference:source(r,'Contrato comercial'),inputs,meta}];
+  return [{id,certificate,reference,inputs,meta}];
  });
 }
 
@@ -1004,26 +1005,39 @@ function appendCertificationNotes(notes,certificate){
  if(stored.length>1200)throw Error('O estudo do fornecedor e a certificação devem somar até 1.200 caracteres.');
  return stored;
 }
-function findCertifiedProposals(query){
+function findContractProposals(query){
  const term=certificateKey(query);
  if(!term)return [];
- const imported=certificationCatalog.filter(row=>[row.certificate,row.reference,row.id].some(v=>certificateKey(v)===term));
+ const imported=certificationCatalog.filter(row=>certificateKey(row.reference)===term);
  const byOpportunity=new Map(imported.map(row=>[row.id,row]));
+ const matchingDeals=deals.filter(deal=>certificateKey(deal.contract_ref)===term);
+ const opportunityIds=new Set([...byOpportunity.keys(),...matchingDeals.map(deal=>deal.id)]);
  const saved=quoteRows.flatMap(quote=>{
+  if(!opportunityIds.has(quote.opportunity_id))return [];
   const declared=splitCertificationNotes(quote.notes).certificate;
   const source=byOpportunity.get(quote.opportunity_id);
-  if(certificateKey(declared)!==term&&(!source||declared&&certificateKey(declared)!==certificateKey(source.certificate)))return [];
-  return [{quote,certificate:declared||source?.certificate,label:'Proposta '+proposalCode(quote)+' · '+quote.snapshot.inputs.client+(source?.reference?' · '+source.reference:'')}];
+  return [{quote,certificate:declared||source?.certificate,label:'Proposta '+proposalCode(quote)+' · '+quote.snapshot.inputs.client+' · '+term}];
  });
- return [...saved,...imported.map(row=>({row,certificate:row.certificate,label:'Planilha · '+(row.reference||row.id)+' · '+row.inputs.client}))];
+ const records=imported.map(row=>({row,certificate:row.certificate,label:'Planilha · '+row.reference+' · '+row.inputs.client}));
+ const hasQuote=new Set(saved.map(option=>option.quote.opportunity_id));
+ const opportunities=matchingDeals.filter(deal=>!byOpportunity.has(deal.id)&&!hasQuote.has(deal.id)).flatMap(deal=>{
+  const code=term.split('-').at(-3);
+  const product=code==='POMB'?'PO':code;
+  if(!Object.hasOwn(quoteProducts,product))return [];
+  const row={id:deal.id,reference:deal.contract_ref,certificate:code==='POMB'?'MB':'',meta:{},inputs:{
+   client:deal.company,product,qty:String(deal.quantity_kg??''),manual:String(deal.gross_price_kg??''),orig:'',fx:'',mode:'manual'
+  }};
+  return [{row,certificate:row.certificate,label:'Oportunidade · '+row.reference+' · '+deal.company}];
+ });
+ return [...saved,...records,...opportunities];
 }
 $('#loadCertificationCatalog').onclick=()=>{
  try{
   const parsed=parseCertificationTable($('#certificationPaste').value);
-  if(!parsed.length)throw Error('Nenhuma linha com certificação e ID da oportunidade foi encontrada.');
+  if(!parsed.length)throw Error('Nenhuma linha com contrato comercial e ID da oportunidade foi encontrada.');
   certificationCatalog=parsed;
   $('#certificationPaste').value='';
-  certificationStatus.textContent=parsed.length+' linhas com certificação carregadas nesta sessão.';
+  certificationStatus.textContent=parsed.length+' contratos carregados nesta sessão.';
  }catch(error){certificationStatus.textContent=error.message;}
 };
 function clearCertificationResults(){
@@ -1036,8 +1050,8 @@ certificationQuery.addEventListener('input',clearCertificationResults);
 $('#lookupCertification').onclick=()=>{
  clearCertificationResults();
  const query=certificationQuery.value.trim();
- if(!query){certificationStatus.textContent='Informe a certificação, o contrato ou o ID da oportunidade.';return;}
- certificationOptions=findCertifiedProposals(query);
+ if(!query){certificationStatus.textContent='Informe o número do contrato comercial.';return;}
+ certificationOptions=findContractProposals(query);
  if(!certificationOptions.length){
   certificationStatus.textContent='Nenhuma proposta com essa referência. Verifique a consulta ou carregue os dados da planilha.';
   return;
@@ -1078,7 +1092,7 @@ $('#applyCertification').onclick=()=>{
  quoteDraft=null;
  quoteRequestId=null;
  $('#quoteEditor').hidden=true;
- certificationStatus.textContent='Dados da planilha carregados. Confira os campos em branco e calcule para habilitar o salvamento.';
+ certificationStatus.textContent='Dados do contrato carregados. Confira os campos em branco e calcule para habilitar o salvamento.';
 };
 
 
