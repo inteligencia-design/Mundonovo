@@ -1191,17 +1191,18 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
      const cnpj=String(row.buyer_profile.tax_id||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
      if(cnpj&&!units.has(cnpj))units.set(cnpj,row);
    }
-   if(units.size!==1){
-     const option=element('option',units.size?'Confirme a unidade / CNPJ':'Sem unidade documental');
+   const registeredTaxId=String(x?.tax_id||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+   if(units.size!==1||(registeredTaxId&&!units.has(registeredTaxId))){
+     const option=element('option',registeredTaxId?'Cadastro · '+x.tax_id:units.size?'Confirme a unidade / CNPJ':'Sem unidade documental');
      option.value='';branch.append(option);
    }
    for(const row of units.values()){
      const v=row.buyer_profile, option=element('option',v.tax_id+' · '+v.address+' · '+(v.source_date||'Data pendente'));
      option.value=String(row.id);branch.append(option);
    }
-   const known=units.get(String(x?.tax_id||'').toUpperCase().replace(/[^A-Z0-9]/g,''));
+   const known=units.get(registeredTaxId);
    if(known)branch.value=String(known.id);
-   else if(units.size===1)branch.value=String(units.values().next().value.id);
+   else if(!registeredTaxId&&units.size===1)branch.value=String(units.values().next().value.id);
    `;
    html=html.slice(0,profileStart)+selectProfile+html.slice(profileEnd);
    html=html.replace("let choices=[];function populate()",`const partnerNames=element('datalist');
