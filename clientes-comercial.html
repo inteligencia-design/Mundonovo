@@ -107,7 +107,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .offer-icof{color:#e7bf64;margin-right:10px}.offer-golden{color:#89d5ff}#offerDailyTables .box{margin-top:12px}#offerDailyTables .table-wrap{max-height:420px;overflow:auto}
 #offerAnnual{margin:14px 0 18px;padding:12px;border:1px solid #a884486e;border-radius:8px;background:#101318b8}#offerAnnual h3{margin:0 auto 4px 0}#offerAnnual .intel-summary{margin-top:10px}#offerAnnualChart table{min-width:520px}#offerAnnualChart th,#offerAnnualChart td{padding-block:5px}.offer-month-bar{display:flex;min-width:90px;height:7px;overflow:hidden;border-radius:3px;background:#494b53}.offer-month-bar span:first-child{background:#e7bf64}.offer-month-bar span:nth-child(2){background:#89d5ff}.offer-month-current{font-weight:700;color:#e7bf64}
 #offerAnnualMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.offer-annual-line{margin:12px 0}.offer-annual-line h4{margin:0 0 6px}.offer-annual-line canvas{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px}.offer-annual-line canvas[hidden]{display:none}
-#offerAnnualStage{position:relative;width:100%;border-radius:8px;transition:box-shadow .18s ease}#offerAnnualStage:is(:hover,:focus-within){box-shadow:0 0 0 1px #e7bf6480,0 0 20px #e7bf6433}@media(prefers-reduced-motion:reduce){#offerAnnualStage{transition:none}}#offerAnnualTooltip{position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}#offerAnnualTooltip strong{display:block;color:#f5d18c}#offerAnnualLine:focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
+:is(#offerAnnualStage,#offerFxStage){position:relative;width:100%;border-radius:8px;transition:box-shadow .18s ease}:is(#offerAnnualStage,#offerFxStage):is(:hover,:focus-within){box-shadow:0 0 0 1px #e7bf6480,0 0 20px #e7bf6433}@media(prefers-reduced-motion:reduce){:is(#offerAnnualStage,#offerFxStage){transition:none}}:is(#offerAnnualTooltip,#offerFxTooltip){position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}:is(#offerAnnualTooltip,#offerFxTooltip) strong{display:block;color:#f5d18c}:is(#offerAnnualLine,#offerFxLine):focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
+#offerFxLine{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px;box-shadow:inset 0 0 0 1px #a88448}#offerFxLine[hidden]{display:none}
 #offerEntry{margin-top:12px}#offerEntryFields{min-width:0;margin:0;padding:0;border:0}#offerEntryGrid table{min-width:470px}#offerEntryGrid input{width:100%;min-width:86px;text-align:right}#offerEntryFields button{margin-top:12px}#offerEntryStatus:empty{display:none}#offerDailyTables>h3{margin:14px 0 8px}#offerMonthlyChange{color:#f5d18c;font-weight:600}
 .offer-entry-toolbar,.offer-history-toolbar{margin:8px 0 10px}.offer-history-toolbar h4{margin:0 auto 2px 0}.offer-history-toolbar select{min-width:165px}#offerDailyTables>.box+.box{margin-top:12px}.offer-product-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.offer-product-buttons button{min-width:92px;border:1px solid #a88448;font-weight:700}.offer-product-buttons button[aria-pressed=true]{background:var(--gold);color:#1b1306}.offer-entry-toolbar label,.offer-history-toolbar label{color:var(--gold);font-weight:700}.offer-entry-toolbar select,.offer-entry-toolbar input,.offer-history-toolbar select{border-color:#a88448;min-height:40px}.offer-entry-toolbar{position:relative;z-index:1}#offerCompare{margin-bottom:12px}
 /* Legibilidade do lançamento de preços */
@@ -178,7 +179,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <label>Período do câmbio<select id="offerFxPeriod"><option value="month">Por mês</option><option value="day">Por dia</option></select></label>
    </div>
    <p class="legend"><span class="offer-icof">● Dólar da oferta</span> · <span class="offer-golden">● PTAX venda</span> · R$/USD</p>
-   <canvas id="offerFxLine" width="900" height="270" style="width:100%;display:block" role="img" aria-label="Evolução do dólar das propostas e da PTAX venda em reais por dólar"></canvas>
+   <div id="offerFxStage">
+    <canvas id="offerFxLine" width="900" height="290" role="img" tabindex="0" aria-label="Evolução do dólar das propostas e da PTAX venda. Use as setas para consultar os valores."></canvas>
+    <div id="offerFxTooltip" role="status" hidden></div>
+   </div>
    <p id="offerFxStatus" class="legend" role="status"></p>
   </section>
   <button type="button" id="offerRetry" hidden>Tentar novamente</button>
@@ -733,7 +737,8 @@ const offerFrom='2026-06-01',offerThrough=new Intl.DateTimeFormat('sv-SE',{timeZ
 const offerEndpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-ofertas-historico';
 let offersLoading=false;
 let offerFxData=null,offerFxLoading=false;
-const offerFxCanvas=$('#offerFxLine');
+const offerFxCanvas=$('#offerFxLine'),offerFxStage=$('#offerFxStage'),offerFxTooltip=$('#offerFxTooltip');
+let offerFxPlot=null,offerFxHover=-1;
 const meanFx=values=>values.length?values.reduce((sum,value)=>sum+value,0)/values.length:null;
 async function loadOfferFx(){
  if(demoMode||offerFxLoading||(offerFxData&&!offerFxData.hint))return;
@@ -788,13 +793,10 @@ function paintOfferFx(){
   dates.map(day=>saved.has(day)?meanFx(saved.get(day)):null);
  const ptaxValues=monthly?dates.map(month=>meanFx(paired.filter(day=>day.startsWith(month.slice(0,7))).map(day=>official.get(day)))):
   dates.map(day=>official.get(day)??null);
- const width=offerFxCanvas.parentElement.clientWidth-24,ratio=window.devicePixelRatio||1;
- if(width>0){
-  offerFxCanvas.width=Math.round(width*ratio);
-  offerFxCanvas.height=Math.round(270*ratio);
-  offerFxCanvas.style.height='270px';
-  drawOfferChart(offerFxCanvas,[{color:'#edc86e',values:offerValues},{color:'#79d3ff',values:ptaxValues}],dates,{monthAxis:monthly,pixelRatio:ratio});
- }
+ offerFxPlot={dates,monthly,series:[{color:'#edc86e',values:offerValues},{color:'#79d3ff',values:ptaxValues}]};
+ offerFxHover=-1;
+ offerFxTooltip.hidden=true;
+ drawOfferFx();
  const count=days.reduce((total,day)=>total+(saved.get(day)?.length||0),0);
  const note=monthly?'PTAX mensal calculada nos dias em que também há taxa de proposta.':'PTAX de fechamento nos dias úteis disponíveis.';
  $('#offerFxStatus').textContent=count+' propostas com câmbio · '+paired.length+' dias com as duas taxas. '+note+
@@ -802,7 +804,56 @@ function paintOfferFx(){
 }
 $('#offerFxPeriod').addEventListener('change',paintOfferFx);
 offerAnnualMonth.addEventListener('change',paintOfferFx);
-new ResizeObserver(paintOfferFx).observe($('#offerFx'));
+function drawOfferFx(){
+ const width=offerFxStage.clientWidth;
+ if(!offerFxPlot||!width)return;
+ const pixelRatio=Math.min(devicePixelRatio||1,2);
+ const physicalWidth=Math.round(width*pixelRatio);
+ const physicalHeight=Math.round((parseFloat(getComputedStyle(offerFxCanvas).height)||290)*pixelRatio);
+ if(offerFxCanvas.width!==physicalWidth)offerFxCanvas.width=physicalWidth;
+ if(offerFxCanvas.height!==physicalHeight)offerFxCanvas.height=physicalHeight;
+ const {series,dates,monthly}=offerFxPlot;
+ drawOfferChart(offerFxCanvas,series,dates,{monthAxis:monthly,highlight:offerFxHover,pixelRatio,grid:false,glow:offerFxHover>=0});
+ if(offerFxHover>=0){
+  const span=Date.parse(dates.at(-1))-Date.parse(dates[0]);
+  const x=span?76+(Date.parse(dates[offerFxHover])-Date.parse(dates[0]))*(width-110)/span:(width+42)/2;
+  offerFxTooltip.style.left=Math.max(8,Math.min(x+12,width-offerFxTooltip.offsetWidth-8))+'px';
+ }
+}
+function showOfferFxPoint(index){
+ if(!offerFxPlot||index===offerFxHover)return;
+ offerFxHover=index;
+ offerFxTooltip.hidden=index<0;
+ if(index>=0){
+  const {dates,series,monthly}=offerFxPlot,date=dates[index];
+  const title=document.createElement('strong');
+  title.textContent=monthly?offerMonthNames[Number(date.slice(5,7))-1]+' · '+date.slice(0,4):dateLabel(date);
+  const format=value=>value==null?'—':offerNumber.format(value);
+  offerFxTooltip.replaceChildren(title,'Dólar da oferta '+format(series[0].values[index])+' · PTAX venda '+format(series[1].values[index])+' · R$/USD');
+ }
+ drawOfferFx();
+}
+function locateOfferFxPoint(event){
+ if(!offerFxPlot?.dates.length)return;
+ const {dates}=offerFxPlot,rect=offerFxCanvas.getBoundingClientRect();
+ const fraction=(event.clientX-rect.left-76)/Math.max(1,rect.width-110);
+ const first=Date.parse(dates[0]),target=first+fraction*(Date.parse(dates.at(-1))-first);
+ const index=dates.reduce((best,date,i)=>Math.abs(Date.parse(date)-target)<Math.abs(Date.parse(dates[best])-target)?i:best,0);
+ showOfferFxPoint(index);
+}
+offerFxCanvas.addEventListener('pointermove',locateOfferFxPoint);
+offerFxCanvas.addEventListener('pointerdown',locateOfferFxPoint);
+offerFxCanvas.addEventListener('pointerleave',()=>showOfferFxPoint(-1));
+offerFxCanvas.addEventListener('blur',()=>showOfferFxPoint(-1));
+offerFxCanvas.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){showOfferFxPoint(-1);return;}
+ if(!offerFxPlot?.dates.length||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+ event.preventDefault();
+ const last=offerFxPlot.dates.length-1;
+ const next=event.key==='Home'?0:event.key==='End'?last:Math.max(0,Math.min(last,offerFxHover+(event.key==='ArrowRight'?1:-1)));
+ showOfferFxPoint(next);
+});
+new ResizeObserver(drawOfferFx).observe(offerFxStage);
 async function loadRealOffers({refresh=false}={}){
  if((offerData.length&&!refresh)||offersLoading)return false;
  const status=$('#offerStatus'),retry=$('#offerRetry');
