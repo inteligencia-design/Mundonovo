@@ -176,7 +176,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
   <section id="offerFx" class="box" aria-labelledby="offerFxTitle" hidden>
    <div class="offer-toolbar"><h3 id="offerFxTitle">Dólar da oferta × PTAX venda</h3>
-    <label>Período do câmbio<select id="offerFxPeriod"><option value="month">Por mês</option><option value="day">Por dia</option></select></label>
+    <span class="legend">Por dia</span>
    </div>
    <p class="legend"><span class="offer-icof">● Dólar da oferta</span> · <span class="offer-golden">● PTAX venda</span> · R$/USD<span id="offerFxTrendLegend" hidden> · Tracejado: tendência linear da PTAX</span></p>
    <div id="offerFxStage">
@@ -784,28 +784,22 @@ async function loadOfferFx(){
 function paintOfferFx(){
  if(!offerFxData)return;
  const {saved,official,hint}=offerFxData;
- const monthly=$('#offerFxPeriod').value==='month';
  const filter=offerAnnualMonth.value;
  const days=[...new Set([...saved.keys(),...official.keys()])].sort().filter(day=>!filter||day.slice(5,7)===filter);
  const paired=days.filter(day=>saved.has(day)&&official.has(day));
- const dates=monthly?[...new Set(days.map(day=>day.slice(0,7)+'-01'))]:days;
- const offerValues=monthly?dates.map(month=>meanFx(days.filter(day=>day.startsWith(month.slice(0,7))&&saved.has(day)).map(day=>meanFx(saved.get(day))))):
-  dates.map(day=>saved.has(day)?meanFx(saved.get(day)):null);
- const ptaxValues=monthly?dates.map(month=>meanFx(paired.filter(day=>day.startsWith(month.slice(0,7))).map(day=>official.get(day)))):
-  dates.map(day=>official.get(day)??null);
- const trend=offerTrend(ptaxValues,dates.map(date=>Date.parse(date)/86400000));
+ const offerValues=days.map(day=>saved.has(day)?meanFx(saved.get(day)):null);
+ const ptaxValues=days.map(day=>official.get(day)??null);
+ const trend=offerTrend(ptaxValues,days.map(date=>Date.parse(date)/86400000));
  $('#offerFxTrendLegend').hidden=!trend.some(Number.isFinite);
- offerFxPlot={dates,monthly,series:[{color:'#edc86e',values:offerValues},{color:'#79d3ff',values:ptaxValues},
+ offerFxPlot={dates:days,series:[{color:'#edc86e',values:offerValues},{color:'#79d3ff',values:ptaxValues},
   {color:'#89d5ff9c',values:trend,dashed:true}]};
  offerFxHover=-1;
  offerFxTooltip.hidden=true;
  drawOfferFx();
  const count=days.reduce((total,day)=>total+(saved.get(day)?.length||0),0);
- const note=monthly?'PTAX mensal calculada nos dias em que também há taxa de proposta.':'PTAX de fechamento nos dias úteis disponíveis.';
- $('#offerFxStatus').textContent=count+' propostas com câmbio · '+paired.length+' dias com as duas taxas. '+note+
-  ' As taxas internas vêm das propostas salvas; a F.COM.01 importada contém preços. '+hint;
+ $('#offerFxStatus').textContent=count+' propostas com câmbio · '+paired.length+' dias com as duas taxas. PTAX de fechamento nos dias úteis disponíveis. '+
+  'As taxas internas vêm das propostas salvas; a F.COM.01 importada contém preços. '+hint;
 }
-$('#offerFxPeriod').addEventListener('change',paintOfferFx);
 offerAnnualMonth.addEventListener('change',paintOfferFx);
 function drawOfferFx(){
  const width=offerFxStage.clientWidth;
@@ -815,8 +809,8 @@ function drawOfferFx(){
  const physicalHeight=Math.round((parseFloat(getComputedStyle(offerFxCanvas).height)||290)*pixelRatio);
  if(offerFxCanvas.width!==physicalWidth)offerFxCanvas.width=physicalWidth;
  if(offerFxCanvas.height!==physicalHeight)offerFxCanvas.height=physicalHeight;
- const {series,dates,monthly}=offerFxPlot;
- drawOfferChart(offerFxCanvas,series,dates,{monthAxis:monthly,highlight:offerFxHover,pixelRatio,grid:false,glow:offerFxHover>=0});
+ const {series,dates}=offerFxPlot;
+ drawOfferChart(offerFxCanvas,series,dates,{highlight:offerFxHover,pixelRatio,grid:false,glow:offerFxHover>=0});
  if(offerFxHover>=0){
   const span=Date.parse(dates.at(-1))-Date.parse(dates[0]);
   const x=span?76+(Date.parse(dates[offerFxHover])-Date.parse(dates[0]))*(width-110)/span:(width+42)/2;
@@ -828,9 +822,9 @@ function showOfferFxPoint(index){
  offerFxHover=index;
  offerFxTooltip.hidden=index<0;
  if(index>=0){
-  const {dates,series,monthly}=offerFxPlot,date=dates[index];
+  const {dates,series}=offerFxPlot;
   const title=document.createElement('strong');
-  title.textContent=monthly?offerMonthNames[Number(date.slice(5,7))-1]+' · '+date.slice(0,4):dateLabel(date);
+  title.textContent=dateLabel(dates[index]);
   const format=value=>value==null?'—':offerNumber.format(value);
   offerFxTooltip.replaceChildren(title,'Dólar da oferta '+format(series[0].values[index])+' · PTAX venda '+format(series[1].values[index])+' · R$/USD');
  }
