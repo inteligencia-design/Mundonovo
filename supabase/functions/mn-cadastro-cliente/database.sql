@@ -1,3 +1,6 @@
+grant insert (name, cnpj, registration), update (registration)
+  on public.mn_pipeline_homologacao_companies to service_role;
+
 create or replace function public.mn_register_business_partner(
   p_cnpj text, p_name text, p_email text, p_address text, p_kind text, p_registration jsonb
 ) returns jsonb
@@ -30,7 +33,7 @@ begin
   returning * into party;
 
   -- Serialize display-name selection for branches with the same legal name.
-  lock table public.mn_pipeline_homologacao_companies in share row exclusive mode;
+  perform pg_advisory_xact_lock(994207, 1);
   update public.mn_pipeline_homologacao_companies
      set registration = registration || jsonb_strip_nulls(p_registration) ||
        jsonb_build_object('partner_kind', party.partner_kind,
