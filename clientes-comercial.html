@@ -965,7 +965,7 @@ form.addEventListener('submit',async event=>{
  finally{submit.disabled=false}
 
 });
-const quoteInputs=['client','product','orig','qty','fx','days','freight','pickup','payment','taxDisplay','budgetReference','imp','broker','tank','mode','margin','manual','sis','afr','sind','pisC','cofC','desp','icms','tankRate','anvisa','pisV','cofV','fin'];
+const quoteInputs=['client','product','orig','qty','fx','days','freight','pickup','payment','taxDisplay','budgetReference','deliveryMonth','imp','broker','tank','mode','margin','manual','sis','afr','sind','pisC','cofC','desp','icms','tankRate','anvisa','pisV','cofV','fin'];
 const quoteProducts={PO:'Óleo de palma',PS:'Estearina de palma',PKO:'Óleo de palmiste',PKS:'Estearina de palmiste'};
 const quoteForm=$('#quoteForm');
 const quoteSubmit=quoteForm.querySelector('[type=submit]');
@@ -1193,6 +1193,17 @@ function demoBudgetReference(doc){
  field.value=field.value.trim()||newBudgetReference();
  return field.value;
 }
+function restoreDeliveryMonth(field,value){
+ if(!field)return;
+ if(typeof value==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(value)&&!Array.from(field.options).some(option=>option.value===value)){
+  const label=new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',year:'numeric',month:'long'}).format(new Date(value+'-01T00:00:00Z'));
+  const option=field.ownerDocument.createElement('option');
+  option.value=value;
+  option.textContent=label[0].toUpperCase()+label.slice(1);
+  field.add(option,1);
+ }
+ field.value=value||'';
+}
 function setDemoCalculatorInputs(inputs={}){
  const doc=selectedCalculatorDocument;
  if(!doc||!demoCalculatorDefaults)return;
@@ -1200,7 +1211,8 @@ function setDemoCalculatorInputs(inputs={}){
   const field=doc.getElementById(id);
   if(!field)continue;
   const value=inputs[id]??demoCalculatorDefaults[id];
-  if(id==='icms'&&field.tagName==='SELECT'){
+  if(id==='deliveryMonth')restoreDeliveryMonth(field,value);
+  else if(id==='icms'&&field.tagName==='SELECT'){
    field.value=Number(String(value).replace(',','.'))===9.9?'9.9':'0.8';
   }else field.value=value;
  }
@@ -1279,6 +1291,7 @@ function showQuote(snapshot,saved=null,metadata=saved){
  editingQuote=saved;
  const referenceField=selectedCalculatorDocument?.getElementById('budgetReference');
  if(saved&&referenceField)referenceField.value=snapshot.inputs.budgetReference??'';
+ if(saved)restoreDeliveryMonth(selectedCalculatorDocument?.getElementById('deliveryMonth'),snapshot.inputs.deliveryMonth);
  quoteRequestId=saved?.id||crypto.randomUUID();
  quoteForm.reset();
  selectQuoteOpportunity(metadata?.opportunity_id||'');
@@ -1400,6 +1413,10 @@ function mountOfficialCalculator(){
    }
    budget?.addEventListener('input',()=>{
     if(quoteDraft)quoteDraft={...quoteDraft,inputs:{...quoteDraft.inputs,budgetReference:budget.value.trim()}};
+   });
+   const delivery=d.getElementById('deliveryMonth');
+   delivery?.addEventListener('change',()=>{
+    if(quoteDraft)quoteDraft={...quoteDraft,inputs:{...quoteDraft.inputs,deliveryMonth:delivery.value}};
    });
    if(demoMode){
     const revisionButton=d.createElement('button');
