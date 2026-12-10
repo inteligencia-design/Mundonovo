@@ -30,7 +30,7 @@ function valid(cnpj) {
 }
 
 async function provider(cnpj) {
-  const response = await fetch("https://brasilapi.com.br/api/cnpj/v1/" + cnpj,
+  const response = await fetch("https://minhareceita.org/" + cnpj,
     { redirect: "error", signal: AbortSignal.timeout(8000) });
   if (response.status === 404) return null;
   if (!response.ok) throw Error("CNPJ lookup failed");
@@ -50,7 +50,7 @@ async function provider(cnpj) {
     registration.bairro, [registration.municipio, registration.uf].filter(Boolean).join("/"),
     registration.cep].filter(Boolean).join(", ");
   return { legal_name: clean(raw.razao_social, 200), email: clean(raw.email, 180), address: clean(address, 450),
-    registration: { ...registration, source: "BrasilAPI", consulted_at: new Date().toISOString() } };
+    registration: { ...registration, source: "Minha Receita", consulted_at: new Date().toISOString() } };
 }
 
 Deno.serve(async request => {
@@ -105,7 +105,7 @@ Deno.serve(async request => {
       let warning = "";
       try {
         fetched = await provider(cnpj);
-        if (!fetched) warning = "CNPJ não localizado na BrasilAPI. Confira o número ou preencha manualmente.";
+        if (!fetched) warning = "CNPJ não localizado na Minha Receita. Confira o número ou preencha manualmente.";
       } catch {
         warning = "Consulta indisponível. Tente novamente ou preencha manualmente.";
       }
