@@ -255,7 +255,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p id="validation" class="down" role="alert"></p><div class="form-actions"><button type="button" data-dismiss>Cancelar</button><button class="primary" type="submit">Salvar oportunidade</button></div>
   </form>
 </dialog>
-<script src="./assets/js/proposal-png.js?v=20261209-orcamento"></script>
+<script src="./assets/js/proposal-png.js?v=20261210-proposta-n"></script>
 <script>
 const stages=['Primeira conversa','Diagnóstico SPIN','Solução validada','Proposta','Negociação'];
 const stageProgress={'Primeira conversa':20,'Diagnóstico SPIN':40,'Solução validada':60,'Proposta':80,'Negociação':100,'Ganha':100,'Perdida':0};
@@ -965,7 +965,7 @@ form.addEventListener('submit',async event=>{
  finally{submit.disabled=false}
 
 });
-const quoteInputs=['client','product','orig','qty','fx','days','freight','pickup','payment','taxDisplay','imp','broker','tank','mode','margin','manual','sis','afr','sind','pisC','cofC','desp','icms','tankRate','anvisa','pisV','cofV','fin'];
+const quoteInputs=['client','product','orig','qty','fx','days','freight','pickup','payment','taxDisplay','budgetReference','imp','broker','tank','mode','margin','manual','sis','afr','sind','pisC','cofC','desp','icms','tankRate','anvisa','pisV','cofV','fin'];
 const quoteProducts={PO:'Óleo de palma',PS:'Estearina de palma',PKO:'Óleo de palmiste',PKS:'Estearina de palmiste'};
 const quoteForm=$('#quoteForm');
 const quoteSubmit=quoteForm.querySelector('[type=submit]');
@@ -1245,7 +1245,7 @@ async function exportProposal(q,status=$('#quoteHistoryStatus')){
   const qty=quoteQuantityKg(inputs.qty);
   if(![p,net,qty].every(value=>Number.isFinite(value)&&value>0))throw Error('A cotação precisa ter quantidade e preços válidos.');
   const date=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(q.updated_at||q.created_at));
-  const data={number:q.number,budgetReference:demoMode?(inputs.budgetReference||q.number):'',date,client:inputs.client,product:inputs.product+' — '+(quoteProducts[inputs.product]||inputs.product),
+  const data={number:q.number,budgetReference:inputs.budgetReference||(demoMode?q.number:''),date,client:inputs.client,product:inputs.product+' — '+(quoteProducts[inputs.product]||inputs.product),
    qty,p,net:net*1000,payment:inputs.payment?inputs.payment+' dias':'—',pickup:inputs.pickup||'—',tax:inputs.taxDisplay||'—',demo:demoMode};
   downloadProposalPng(await renderProposalPng(data),data);
   status.textContent='Imagem comercial gerada.';
@@ -1277,6 +1277,8 @@ function showQuote(snapshot,saved=null,metadata=saved){
  if(demoMode&&quoteLocked(saved))setDemoRevisionOpen(false);
  quoteDraft=snapshot;
  editingQuote=saved;
+ const referenceField=selectedCalculatorDocument?.getElementById('budgetReference');
+ if(saved&&referenceField)referenceField.value=snapshot.inputs.budgetReference??'';
  quoteRequestId=saved?.id||crypto.randomUUID();
  quoteForm.reset();
  selectQuoteOpportunity(metadata?.opportunity_id||'');
@@ -1383,18 +1385,23 @@ function mountOfficialCalculator(){
     inner.style.height=height+'px';outer.style.height=(height+12)+'px';
    });
    resizeCalculator.observe(d.body);
-   if(demoMode){
-    const budgetLabel=d.createElement('label');
-    budgetLabel.textContent='Nº de Orçamento';
-    const budget=d.createElement('input');
+   const budgetGrid=d.getElementById('taxDisplay')?.closest('.grid')||form;
+   let budget=d.getElementById('budgetReference');
+   if(demoMode&&!budget){
+    const label=d.createElement('label');
+    label.textContent='Proposta nº';
+    budget=d.createElement('input');
     budget.id='budgetReference';
-    budget.maxLength=40;
+    budget.maxLength=80;
     budget.autocomplete='off';
-    budget.addEventListener('input',event=>event.stopPropagation());
-    budget.addEventListener('change',event=>event.stopPropagation());
-    budgetLabel.append(budget);
-    const budgetGrid=d.getElementById('taxDisplay')?.closest('.grid')||form;
-    budgetGrid.append(budgetLabel);
+    for(const type of ['input','change'])budget.addEventListener(type,event=>event.stopPropagation());
+    label.append(budget);
+    budgetGrid.append(label);
+   }
+   budget?.addEventListener('input',()=>{
+    if(quoteDraft)quoteDraft={...quoteDraft,inputs:{...quoteDraft.inputs,budgetReference:budget.value.trim()}};
+   });
+   if(demoMode){
     const revisionButton=d.createElement('button');
     revisionButton.type='button';
     revisionButton.id='saveAdjustedProposal';
@@ -1476,7 +1483,7 @@ $('#quoteList').addEventListener('click',event=>{
    setDemoRevisionOpen(true);
    setDemoCalculatorInputs({...row.snapshot.inputs,budgetReference:row.snapshot.inputs.budgetReference||row.number});
    quoteDraft=row.snapshot;
-   setQuoteStatus('Você pode ajustar o Nº de Orçamento e salvar a revisão.');
+   setQuoteStatus('Você pode ajustar o número da proposta e salvar a revisão.');
    $('#calculatorStatus').scrollIntoView({block:'start'});
   }else{
    if(demoMode)setDemoRevisionOpen(false);
