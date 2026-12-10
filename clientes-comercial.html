@@ -813,7 +813,7 @@ let invoiceResizeObserver;
 function openInvoiceHub(){
  const frame=$('#invoiceFrame');
  const paid=$('#invoiceHub').querySelector('[data-invoice-tab="paid"]').getAttribute('aria-pressed')==='true';
- const src='invoice-lineup.html?v=invoice-pagamentos-4d0199c8'+(paid?'&payment=paid':'');
+ const src='invoice-lineup.html?v=invoice-packing-list-1827'+(paid?'&payment=paid':'');
  frame.title=paid?'Invoice Paid':'Invoice';
  if(frame.getAttribute('src')!==src)frame.src=src;
 }
