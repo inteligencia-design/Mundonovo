@@ -178,7 +178,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <div class="offer-toolbar"><h3 id="offerFxTitle">Dólar da oferta × PTAX venda</h3>
     <label>Período do câmbio<select id="offerFxPeriod"><option value="month">Por mês</option><option value="day">Por dia</option></select></label>
    </div>
-   <p class="legend"><span class="offer-icof">● Dólar da oferta</span> · <span class="offer-golden">● PTAX venda</span> · R$/USD</p>
+   <p class="legend"><span class="offer-icof">● Dólar da oferta</span> · <span class="offer-golden">● PTAX venda</span> · R$/USD<span id="offerFxTrendLegend" hidden> · Tracejado: tendência linear da PTAX</span></p>
    <div id="offerFxStage">
     <canvas id="offerFxLine" width="900" height="290" role="img" tabindex="0" aria-label="Evolução do dólar das propostas e da PTAX venda. Use as setas para consultar os valores."></canvas>
     <div id="offerFxTooltip" role="status" hidden></div>
@@ -589,13 +589,13 @@ function offerPairStats(pairs){
 }
 const offerAnnualLine=$('#offerAnnualLine'),offerAnnualStage=$('#offerAnnualStage'),offerAnnualTooltip=$('#offerAnnualTooltip');
 let annualPlot,annualHover=-1;
-function offerTrend(values){
- const points=values.flatMap((value,i)=>Number.isFinite(value)?[[i,value]]:[]);
+function offerTrend(values,positions=values.map((_,i)=>i)){
+ const points=values.flatMap((value,i)=>Number.isFinite(value)?[[positions[i],value]]:[]);
  if(points.length<2)return values.map(()=>null);
  const avg=i=>points.reduce((sum,point)=>sum+point[i],0)/points.length;
  const mx=avg(0),my=avg(1);
  const slope=points.reduce((sum,[x,y])=>sum+(x-mx)*(y-my),0)/points.reduce((sum,[x])=>sum+(x-mx)**2,0);
- return values.map((_,i)=>i>=points[0][0]&&i<=points.at(-1)[0]?my+slope*(i-mx):null);
+ return positions.map(x=>x>=points[0][0]&&x<=points.at(-1)[0]?my+slope*(x-mx):null);
 }
 function paintAnnualPlot(){
  if(!annualPlot||!offerAnnualStage.clientWidth)return;
@@ -793,7 +793,10 @@ function paintOfferFx(){
   dates.map(day=>saved.has(day)?meanFx(saved.get(day)):null);
  const ptaxValues=monthly?dates.map(month=>meanFx(paired.filter(day=>day.startsWith(month.slice(0,7))).map(day=>official.get(day)))):
   dates.map(day=>official.get(day)??null);
- offerFxPlot={dates,monthly,series:[{color:'#edc86e',values:offerValues},{color:'#79d3ff',values:ptaxValues}]};
+ const trend=offerTrend(ptaxValues,dates.map(date=>Date.parse(date)/86400000));
+ $('#offerFxTrendLegend').hidden=!trend.some(Number.isFinite);
+ offerFxPlot={dates,monthly,series:[{color:'#edc86e',values:offerValues},{color:'#79d3ff',values:ptaxValues},
+  {color:'#89d5ff9c',values:trend,dashed:true}]};
  offerFxHover=-1;
  offerFxTooltip.hidden=true;
  drawOfferFx();
