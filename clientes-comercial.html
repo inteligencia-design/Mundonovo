@@ -196,12 +196,28 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="box"><h2>Calculadora</h2>
       <p id="calculatorStatus" class="legend" role="status">Carregando a calculadora oficial…</p>
       <button type="button" id="newDemoCalculation" hidden>Novo cálculo de demonstração</button>
+      <fieldset id="certificationPanel" class="box" hidden>
+        <legend>Buscar por certificação</legend>
+        <div class="form-grid">
+          <label class="wide">Certificação, contrato ou ID da oportunidade<input id="certificationQuery" placeholder="Ex. MB" maxlength="150"></label>
+          <div class="wide"><button type="button" class="primary" id="lookupCertification">Buscar por certificação</button></div>
+          <select id="certificationMatches" class="wide" aria-label="Contrato ou proposta encontrada" hidden></select>
+          <div class="wide"><button type="button" id="applyCertification" hidden>Carregar dados</button></div>
+          <details class="wide">
+            <summary>Carregar dados da Calculadora Completa</summary>
+            <label>Copie a tabela do Excel com os cabeçalhos e cole aqui<textarea id="certificationPaste" rows="4" maxlength="1000000"></textarea></label>
+            <button type="button" id="loadCertificationCatalog">Carregar tabela</button>
+          </details>
+          <p id="certificationStatus" class="wide" role="status"></p>
+        </div>
+      </fieldset>
       <iframe id="officialCalculator" title="Calculadora oficial de cotações"></iframe>
     </div>
     <div id="quoteEditor" class="box" hidden>
       <h2 id="quoteHeading">Resultado para salvar</h2><div id="quoteSummary"></div>
       <h3>Fornecedor e proposta comercial</h3>
       <form id="quoteForm" class="form-grid">
+        <label>Certificação<input id="quoteCertification" maxlength="100" placeholder="Ex. MB"></label>
         <label>Fornecedor<input name="supplier" placeholder="Ex. Propalma" maxlength="140"></label>
         <label>CNPJ do fornecedor<input name="supplier_cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"></label>
         <label>CNPJ do cliente<input name="customer_cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"></label>
@@ -261,6 +277,7 @@ const demoMode=new URLSearchParams(location.search).get('demo')==='1';
 const demoCompanies=['Aurora Exemplo','Horizonte Exemplo','Verde Vale Exemplo','Alvorada Exemplo','Nova Safra Exemplo','Atlântico Exemplo','Serra Azul Exemplo','Sol Nascente Exemplo','Campo Dourado Exemplo','Estrela Exemplo'];
 function seedDemo(){
  setDemoRevisionOpen(false);
+ importedProposal=null;
  quoteDraft=null;editingQuote=null;quoteRequestId=null;
  quoteForm.reset();$('#quoteEditor').hidden=true;
  setQuoteStatus('');
@@ -915,6 +932,156 @@ const quoteSubmit=quoteForm.querySelector('[type=submit]');
 let quoteRows=[],quoteDraft=null,editingQuote=null,quoteRequestId=null;
 let calculatorObserver,resizeCalculator,selectedCalculatorDocument;
 let demoCalculatorDefaults, demoRevisionOpen=false;
+const certificationPanel = $('#certificationPanel');
+const certificationField = $('#quoteCertification');
+const certificationQuery = $('#certificationQuery');
+const certificationMatches = $('#certificationMatches');
+const certificationStatus = $('#certificationStatus');
+let certificationCatalog = [];
+let certificationOptions = [];
+let importedProposal = null;
+
+const certificateKey = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
+function parseCertificationTable(raw){
+ const rows = [];
+ let row = [], cell = '', quoted = false;
+ for(let i=0;i<raw.length;i++){
+  const chr=raw[i];
+  if(chr==='"'&&(quoted||!cell)){
+   if(quoted&&raw[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;
+  }else if(chr==='\t'&&!quoted){row.push(cell);cell='';}
+  else if(chr==='\n'&&!quoted){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}
+  else cell+=chr;
+ }
+ if(quoted)throw Error('O trecho copiado termina no meio de uma célula.');
+ if(cell||row.length){row.push(cell.replace(/\r$/,''));rows.push(row);}
+ const header=rows.findIndex(r=>r.some(v=>certificateKey(v)==='CERTIFICACAO')&&r.some(v=>certificateKey(v)==='ID OPORTUNIDADE'));
+ if(header<0)throw Error('Copie a tabela da aba Calculadora Completa, incluindo os cabeçalhos.');
+ const columns=rows[header].map(certificateKey);
+ const source=(r,name)=>r[columns.indexOf(certificateKey(name))]?.trim()||'';
+ const fields={
+  client:'Indicação',product:'Produto oficial',orig:'Originação (USD/t)',qty:'Quantidade (kg)',
+  fx:'Dólar do dia (R$/USD)',days:'Dias da taxa financeira',freight:'Frete (R$/kg)',pickup:'Retirada',
+  payment:'Pagamento (dias)',taxDisplay:'ICMS / condição fiscal',imp:'Aplicar II de 9% (0/1)',
+  broker:'Aplicar corretor de 1% (0/1)',tank:'Aplicar tancagem (0/1)',manual:'Venda informada (R$/kg)',
+  sis:'SISCOMEX (R$)',afr:'AFRMM (%)',sind:'Sindicato (R$)',pisC:'PIS compra (%)',cofC:'COFINS compra (%)',
+  desp:'Despachante (R$)',icms:'ICMS venda (%)',tankRate:'Tancagem (R$/kg)',anvisa:'ANVISA (R$)',
+  pisV:'PIS venda (%)',cofV:'COFINS venda (%)',fin:'Taxa financeira mensal (%)'
+ };
+ const formFields={supplier:'Fornecedor',supplier_cnpj:'CNPJ do fornecedor',customer_cnpj:'CNPJ do cliente',
+  sent_on:'Data de envio da proposta',notes:'Estudo do fornecedor'};
+ const decimal=value=>{
+  const clean=value.replace(/(?:USD|R\$|[%\s])/gi,'');
+  if(!clean.includes(','))return clean;
+  return clean.lastIndexOf(',')>clean.lastIndexOf('.')?clean.replaceAll('.','').replace(',','.'):clean.replaceAll(',','');
+ };
+ return rows.slice(header+1).flatMap(r=>{
+  const id=source(r,'ID oportunidade');
+  const certificate=source(r,'Certificação');
+  if(!id||!certificate)return [];
+  const inputs=Object.fromEntries(Object.entries(fields).map(([key,name])=>{
+   const value=source(r,name);
+   return [key,['client','product','pickup','taxDisplay'].includes(key)?value:decimal(value)];
+  }));
+  inputs.mode='manual';
+  const meta=Object.fromEntries(Object.entries(formFields).map(([key,name])=>[key,source(r,name)]));
+  const brDate=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(meta.sent_on);
+  if(brDate)meta.sent_on=[brDate[3],brDate[2],brDate[1]].join('-');
+  return [{id,certificate,reference:source(r,'Contrato comercial'),inputs,meta}];
+ });
+}
+
+// The existing CRM API preserves notes on create and update. Keep the certificate
+// in a recognizable final line and present only the business notes in the textarea.
+function splitCertificationNotes(value=''){
+ const match=/(?:^|\n)\[Certificação: ([^\]\r\n]{1,100})\]$/.exec(value||'');
+ return {notes:match?value.slice(0,match.index).trimEnd():value||'',certificate:match?.[1]||''};
+}
+function appendCertificationNotes(notes,certificate){
+ const label=certificate.trim();
+ if(/[\]\r\n]/.test(label)||label.length>100)throw Error('Informe uma certificação válida de até 100 caracteres.');
+ const stored=[notes.trim(),label?'[Certificação: '+label+']':''].filter(Boolean).join('\n');
+ if(stored.length>1200)throw Error('O estudo do fornecedor e a certificação devem somar até 1.200 caracteres.');
+ return stored;
+}
+function findCertifiedProposals(query){
+ const term=certificateKey(query);
+ if(!term)return [];
+ const imported=certificationCatalog.filter(row=>[row.certificate,row.reference,row.id].some(v=>certificateKey(v)===term));
+ const byOpportunity=new Map(imported.map(row=>[row.id,row]));
+ const saved=quoteRows.flatMap(quote=>{
+  const declared=splitCertificationNotes(quote.notes).certificate;
+  const source=byOpportunity.get(quote.opportunity_id);
+  if(certificateKey(declared)!==term&&(!source||declared&&certificateKey(declared)!==certificateKey(source.certificate)))return [];
+  return [{quote,certificate:declared||source?.certificate,label:'Proposta '+proposalCode(quote)+' · '+quote.snapshot.inputs.client+(source?.reference?' · '+source.reference:'')}];
+ });
+ return [...saved,...imported.map(row=>({row,certificate:row.certificate,label:'Planilha · '+(row.reference||row.id)+' · '+row.inputs.client}))];
+}
+$('#loadCertificationCatalog').onclick=()=>{
+ try{
+  const parsed=parseCertificationTable($('#certificationPaste').value);
+  if(!parsed.length)throw Error('Nenhuma linha com certificação e ID da oportunidade foi encontrada.');
+  certificationCatalog=parsed;
+  $('#certificationPaste').value='';
+  certificationStatus.textContent=parsed.length+' linhas com certificação carregadas nesta sessão.';
+ }catch(error){certificationStatus.textContent=error.message;}
+};
+function clearCertificationResults(){
+ certificationOptions=[];
+ certificationMatches.replaceChildren();
+ certificationMatches.hidden=true;
+ $('#applyCertification').hidden=true;
+}
+certificationQuery.addEventListener('input',clearCertificationResults);
+$('#lookupCertification').onclick=()=>{
+ clearCertificationResults();
+ const query=certificationQuery.value.trim();
+ if(!query){certificationStatus.textContent='Informe a certificação, o contrato ou o ID da oportunidade.';return;}
+ certificationOptions=findCertifiedProposals(query);
+ if(!certificationOptions.length){
+  certificationStatus.textContent='Nenhuma proposta com essa referência. Verifique a consulta ou carregue os dados da planilha.';
+  return;
+ }
+ certificationMatches.append(new Option('Selecione o cálculo ou contrato',''));
+ certificationOptions.forEach((option,i)=>certificationMatches.append(new Option(option.label,String(i))));
+ certificationMatches.hidden=false;
+ if(certificationOptions.length===1)certificationMatches.value='0';
+ $('#applyCertification').hidden=false;
+ certificationStatus.textContent=certificationOptions.length===1?'Registro encontrado. Confirme para carregar.':'Selecione o contrato ou a proposta correspondente.';
+};
+$('#applyCertification').onclick=()=>{
+ if(!canWrite||quoteSubmit.disabled||certificationMatches.value==='')return;
+ const option=certificationOptions[Number(certificationMatches.value)];
+ if(!option)return;
+ if(option.quote){
+  importedProposal=null;
+  showQuote(option.quote.snapshot,option.quote);
+  certificationField.value=option.certificate||'';
+  certificationStatus.textContent='Proposta carregada do CRM.';
+  return;
+ }
+ const doc=selectedCalculatorDocument;
+ const form=doc?.getElementById('form');
+ if(!form){certificationStatus.textContent='Aguarde o carregamento da calculadora.';return;}
+ if(!deals.some(deal=>deal.id===option.row.id)){
+  certificationStatus.textContent='A oportunidade dessa linha não está disponível na carteira atual.';
+  return;
+ }
+ for(const [key,value] of Object.entries(option.row.inputs)){
+  const field=doc.getElementById(key);
+  if(field&&(value||field.tagName==='INPUT'))field.value=value;
+ }
+ doc.getElementById('mode').dispatchEvent(new Event('change',{bubbles:true}));
+ form.dispatchEvent(new Event('input',{bubbles:true}));
+ importedProposal={...option.row.meta,certificate:option.certificate,opportunity_id:option.row.id};
+ editingQuote=null;
+ quoteDraft=null;
+ quoteRequestId=null;
+ $('#quoteEditor').hidden=true;
+ certificationStatus.textContent='Dados da planilha carregados. Confira os campos em branco e calcule para habilitar o salvamento.';
+};
+
+
 function setDemoRevisionOpen(open){
  demoRevisionOpen=open;
  const button=selectedCalculatorDocument?.getElementById('saveAdjustedProposal');
@@ -951,6 +1118,7 @@ function setDemoCalculatorInputs(inputs={}){
 $('#newDemoCalculation').onclick=()=>{
  if(quoteSubmit.disabled||!selectedCalculatorDocument)return;
  setDemoRevisionOpen(false);
+ importedProposal=null;
  quoteDraft=null;editingQuote=null;quoteRequestId=null;
  quoteForm.reset();$('#quoteEditor').hidden=true;
  setQuoteStatus('');
@@ -1004,6 +1172,7 @@ function renderQuotes(){
 async function loadQuotes(){
  if(!canWrite)return;
  try{
+  certificationPanel.hidden=false;
   quoteRows=(await request('quotes-list')).quotes;
   renderQuotes();
  }catch(error){$('#quoteHistoryStatus').textContent=error.message}
@@ -1015,7 +1184,10 @@ function showQuote(snapshot,saved=null,metadata=saved){
  quoteRequestId=saved?.id||crypto.randomUUID();
  quoteForm.reset();
  selectQuoteOpportunity(metadata?.opportunity_id||'');
- for(const key of ['supplier','supplier_cnpj','customer_cnpj','notes','sent_on'])quoteForm.elements[key].value=metadata?.[key]||'';
+ for(const key of ['supplier','supplier_cnpj','customer_cnpj','sent_on'])quoteForm.elements[key].value=metadata?.[key]||'';
+ const details=splitCertificationNotes(metadata?.notes);
+ certificationField.value=metadata?.certificate||details.certificate;
+ quoteForm.elements.notes.value=details.notes;
  $('#quoteSummary').innerHTML=table(['Produto','Quantidade','Venda/kg','NET/kg','Faturamento','Margem'],[quoteSummary(snapshot)]);
  if(saved){
   const i=snapshot.inputs;
@@ -1155,9 +1327,13 @@ function mountOfficialCalculator(){
      if(snapshot&&canWrite&&!quoteSubmit.disabled){
       if(demoMode){
        const revision=editingQuote;
-       const metadata=Object.fromEntries(new FormData(quoteForm));
-       showQuote(snapshot,revision,revision||!$('#quoteEditor').hidden?metadata:null);
-      }else showQuote(snapshot);
+       const metadata={...Object.fromEntries(new FormData(quoteForm)),certificate:certificationField.value};
+       showQuote(snapshot,revision,importedProposal||(revision||!$('#quoteEditor').hidden?metadata:null));
+      }else{
+       const metadata=importedProposal||(!$('#quoteEditor').hidden&&!editingQuote?{...Object.fromEntries(new FormData(quoteForm)),certificate:certificationField.value}:null);
+       showQuote(snapshot,null,metadata);
+      }
+      importedProposal=null;
      }
     });
    },true);
@@ -1191,6 +1367,7 @@ $('#quoteList').addEventListener('click',event=>{
  if(!button)return;
  const row=quoteRows.find(q=>q.id===button.dataset.quote);
  if(row){
+  importedProposal=null;
   showQuote(row.snapshot,row);
   if(demoMode&&!quoteLocked(row)){
    setDemoRevisionOpen(true);
@@ -1210,6 +1387,8 @@ quoteForm.addEventListener('submit',async event=>{
  if(!quoteDraft){setQuoteStatus('Calcule novamente antes de salvar.');return;}
  const savingDemoRevision=demoMode&&demoRevisionOpen;
  const data=Object.fromEntries(new FormData(quoteForm));
+ try{data.notes=appendCertificationNotes(data.notes,certificationField.value);}
+ catch(error){setQuoteStatus(error.message);return;}
  const asProposal=demoMode&&event.submitter?.id==='saveProposal';
  if(asProposal&&!data.opportunity_id){$('#quoteStatus').textContent='Selecione a oportunidade para publicar a proposta.';return;}
  if(asProposal&&closed.includes(deals.find(d=>d.id===data.opportunity_id)?.stage)){$('#quoteStatus').textContent='Selecione uma oportunidade aberta.';return;}
