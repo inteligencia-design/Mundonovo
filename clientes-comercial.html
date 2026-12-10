@@ -173,6 +173,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p id="offerAnnualLineNote" class="legend"></p>
    </div>
   </section>
+  <section id="offerFx" class="box" aria-labelledby="offerFxTitle" hidden>
+   <div class="offer-toolbar"><h3 id="offerFxTitle">Dólar da oferta × PTAX venda</h3>
+    <label>Período do câmbio<select id="offerFxPeriod"><option value="month">Por mês</option><option value="day">Por dia</option></select></label>
+   </div>
+   <p class="legend"><span class="offer-icof">● Dólar da oferta</span> · <span class="offer-golden">● PTAX venda</span> · R$/USD</p>
+   <canvas id="offerFxLine" width="900" height="270" style="width:100%;display:block" role="img" aria-label="Evolução do dólar das propostas e da PTAX venda em reais por dólar"></canvas>
+   <p id="offerFxStatus" class="legend" role="status"></p>
+  </section>
   <button type="button" id="offerRetry" hidden>Tentar novamente</button>
  </div>
  <section id="offerEntry" class="box" hidden aria-labelledby="offerEntryTitle">
@@ -724,6 +732,77 @@ for(const select of [offerDate,offerProduct])select.addEventListener('change',()
 const offerFrom='2026-06-01',offerThrough=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
 const offerEndpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-ofertas-historico';
 let offersLoading=false;
+let offerFxData=null,offerFxLoading=false;
+const offerFxCanvas=$('#offerFxLine');
+const meanFx=values=>values.length?values.reduce((sum,value)=>sum+value,0)/values.length:null;
+async function loadOfferFx(){
+ if(demoMode||offerFxLoading||(offerFxData&&!offerFxData.hint))return;
+ offerFxLoading=true;
+ $('#offerFx').hidden=false;
+ $('#offerFxStatus').textContent='Carregando propostas e PTAX…';
+ const bcbDate=date=>date.slice(5,7)+'-'+date.slice(8,10)+'-'+date.slice(0,4);
+ const params=new URLSearchParams({'@dataInicial':"'"+bcbDate(offerFrom)+"'",
+  '@dataFinalCotacao':"'"+bcbDate(offerThrough)+"'",'$format':'json'});
+ const url='https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/'+
+  'CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?'+params;
+ const [quotes,ptax]=await Promise.allSettled([
+  request('quotes-list'),
+  fetch(url,{signal:AbortSignal.timeout(12000)}).then(async response=>{
+   if(!response.ok)throw Error('PTAX indisponível');
+   const data=await response.json();
+   if(!Array.isArray(data.value))throw Error('Resposta da PTAX inválida');
+   return data.value;
+  })
+ ]);
+ const saved=new Map(),official=new Map();
+ if(quotes.status==='fulfilled'){
+  for(const quote of quotes.value.quotes||[]){
+   const day=quote.sent_on;
+   const fx=Number(String(quote.snapshot?.inputs?.fx??'').trim().replace(',','.'));
+   if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<offerFrom||day>offerThrough||!Number.isFinite(fx)||fx<=0)continue;
+   if(!saved.has(day))saved.set(day,[]);
+   saved.get(day).push(fx);
+  }
+ }
+ if(ptax.status==='fulfilled'){
+  for(const row of ptax.value){
+   const day=row.dataHoraCotacao?.slice(0,10);
+   if(day&&Number.isFinite(row.cotacaoVenda)&&row.cotacaoVenda>0)official.set(day,row.cotacaoVenda);
+  }
+ }
+ const hint=quotes.status==='rejected'?'Histórico de propostas indisponível.':
+  ptax.status==='rejected'?'PTAX indisponível nesta consulta.':'';
+ offerFxData={saved,official,hint};
+ offerFxLoading=false;
+ paintOfferFx();
+}
+function paintOfferFx(){
+ if(!offerFxData)return;
+ const {saved,official,hint}=offerFxData;
+ const monthly=$('#offerFxPeriod').value==='month';
+ const filter=offerAnnualMonth.value;
+ const days=[...new Set([...saved.keys(),...official.keys()])].sort().filter(day=>!filter||day.slice(5,7)===filter);
+ const paired=days.filter(day=>saved.has(day)&&official.has(day));
+ const dates=monthly?[...new Set(days.map(day=>day.slice(0,7)+'-01'))]:days;
+ const offerValues=monthly?dates.map(month=>meanFx(days.filter(day=>day.startsWith(month.slice(0,7))&&saved.has(day)).map(day=>meanFx(saved.get(day))))):
+  dates.map(day=>saved.has(day)?meanFx(saved.get(day)):null);
+ const ptaxValues=monthly?dates.map(month=>meanFx(paired.filter(day=>day.startsWith(month.slice(0,7))).map(day=>official.get(day)))):
+  dates.map(day=>official.get(day)??null);
+ const width=offerFxCanvas.parentElement.clientWidth-24,ratio=window.devicePixelRatio||1;
+ if(width>0){
+  offerFxCanvas.width=Math.round(width*ratio);
+  offerFxCanvas.height=Math.round(270*ratio);
+  offerFxCanvas.style.height='270px';
+  drawOfferChart(offerFxCanvas,[{color:'#edc86e',values:offerValues},{color:'#79d3ff',values:ptaxValues}],dates,{monthAxis:monthly,pixelRatio:ratio});
+ }
+ const count=days.reduce((total,day)=>total+(saved.get(day)?.length||0),0);
+ const note=monthly?'PTAX mensal calculada nos dias em que também há taxa de proposta.':'PTAX de fechamento nos dias úteis disponíveis.';
+ $('#offerFxStatus').textContent=count+' propostas com câmbio · '+paired.length+' dias com as duas taxas. '+note+
+  ' As taxas internas vêm das propostas salvas; a F.COM.01 importada contém preços. '+hint;
+}
+$('#offerFxPeriod').addEventListener('change',paintOfferFx);
+offerAnnualMonth.addEventListener('change',paintOfferFx);
+new ResizeObserver(paintOfferFx).observe($('#offerFx'));
 async function loadRealOffers({refresh=false}={}){
  if((offerData.length&&!refresh)||offersLoading)return false;
  const status=$('#offerStatus'),retry=$('#offerRetry');
@@ -748,6 +827,7 @@ async function loadRealOffers({refresh=false}={}){
   for(const option of offerProduct.options)option.textContent=productLabels[option.value]+' — '+quoteProducts[option.value.slice(3)];
   $('#offerProductButtons').innerHTML=Array.from(offerProduct.options,o=>'<button type="button" data-offer-product="'+o.value+'" aria-pressed="false">'+productLabels[o.value]+'</button>').join('');
   renderOffers();
+  void loadOfferFx();
   status.textContent=offerNumber.format(data.length)+' cotações reais · período '+dateLabel(offerFrom)+' a '+dateLabel(offerThrough)+' · última cotação '+dateLabel(latest)+' · fonte F.COM.01 e lançamentos do Portal.';
   return true;
  }catch(error){status.textContent=error.message;retry.hidden=false;}
