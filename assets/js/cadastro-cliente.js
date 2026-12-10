@@ -35,6 +35,9 @@ export function createBusinessRegistration({ surface, getToken, getProof = () =>
     '</div>',
     '<div class="mn-business-actions"><button type="button" data-consult>Consultar CNPJ</button><p role="status" aria-live="polite"></p></div>',
     '<label>Razão social<input name="legal_name" maxlength="200" required></label>',
+    '<label>Inscrição estadual<input name="state_registration" maxlength="35" list="mn-business-state-options" autocomplete="off"></label>',
+    '<datalist id="mn-business-state-options"></datalist>',
+    '<p data-state-status hidden></p>',
     '<label>E-mail<input name="email" type="email" maxlength="180"></label>',
     '<label>Endereço<textarea name="address" maxlength="450" rows="2"></textarea></label>',
     '<details data-registry hidden><summary>Dados consultados do CNPJ</summary><ul></ul></details>',
@@ -54,6 +57,9 @@ export function createBusinessRegistration({ surface, getToken, getProof = () =>
   const name = form.elements.namedItem("legal_name");
   const email = form.elements.namedItem("email");
   const address = form.elements.namedItem("address");
+  const stateRegistration = form.elements.namedItem("state_registration");
+  const stateOptions = form.querySelector("datalist");
+  const stateStatus = form.querySelector("[data-state-status]");
   const consult = form.querySelector("[data-consult]");
   const close = form.querySelector("[data-close]");
   const submit = form.querySelector('[type="submit"]');
@@ -114,20 +120,26 @@ export function createBusinessRegistration({ surface, getToken, getProof = () =>
     lookupController?.abort();
     const controller = new AbortController();
     lookupController = controller;
-    const fields = [name, email, address, kind];
+    const fields = [name, email, address, stateRegistration, kind];
     const before = fields.map(field => field.value);
     status.textContent = "Consultando CNPJ…";
     consult.disabled = true;
     submit.disabled = true;
     try {
-      const { party, fetched, warning } = await request("lookup", { cnpj: current },
+      const { party, fetched, warning, state_registrations, suggested_state_registration } = await request("lookup", { cnpj: current },
         AbortSignal.any([controller.signal, AbortSignal.timeout(25000)]));
       if (controller.signal.aborted) return;
       const values = [party?.legal_name || fetched?.legal_name, party?.email || fetched?.email,
-        party?.address || fetched?.address, roleNames[party?.partner_kind] ? party.partner_kind : ""];
+        party?.address || fetched?.address, party?.state_registration || suggested_state_registration, roleNames[party?.partner_kind] ? party.partner_kind : ""];
       fields.forEach((field, index) => {
-        if (values[index] && field.value === before[index] && (index === 3 || !field.value)) field.value = values[index];
+        if (values[index] && field.value === before[index] && (field === kind || !field.value)) field.value = values[index];
       });
+      const candidates = state_registrations || [];
+      stateOptions.replaceChildren(...candidates.map(item => new Option(item.uf, item.number)));
+      stateStatus.textContent = candidates.length
+        ? candidates.map(item => item.uf + " · " + item.number).join(" | ") + " · CNPJ.ws"
+        : stateRegistration.value ? "" : "Inscrição estadual não retornada. Informe manualmente, se aplicável.";
+      stateStatus.hidden = !stateStatus.textContent;
       if (fetched) renderRegistry(fetched.registration);
       consulted = Boolean(fetched);
       documentation.textContent = { pending: "Pendente", received: "Recebida", validated: "Validada",
@@ -158,7 +170,9 @@ export function createBusinessRegistration({ surface, getToken, getProof = () =>
     consult.disabled = false;
     submit.disabled = false;
     consulted = false;
-    if (changingRegistration) name.value = email.value = address.value = "";
+    if (changingRegistration) name.value = email.value = address.value = stateRegistration.value = "";
+    stateOptions.replaceChildren();
+    stateStatus.hidden = true;
     registry.hidden = true;
     documentation.textContent = "Pendente";
     status.textContent = "";
@@ -182,7 +196,7 @@ export function createBusinessRegistration({ surface, getToken, getProof = () =>
       return;
     }
     const fields = { cnpj: current, legal_name: name.value, email: email.value,
-      address: address.value, partner_kind: kind.value, consulted };
+      address: address.value, state_registration: stateRegistration.value, partner_kind: kind.value, consulted };
     clearTimeout(lookupTimer);
     saving = true;
     const controls = Array.from(form.elements);
@@ -209,6 +223,8 @@ export function createBusinessRegistration({ surface, getToken, getProof = () =>
     open(defaultRole = "customer") {
       if (dialog.open || saving) return;
       form.reset();
+      stateOptions.replaceChildren();
+      stateStatus.hidden = true;
       cnpj.setCustomValidity("");
       lastCnpj = "";
       consulted = false;

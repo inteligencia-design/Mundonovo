@@ -902,7 +902,7 @@ $('#registerBusiness').onclick=async()=>{
  button.disabled=true;
  try{
   if(!businessRegistration){
-   const {createBusinessRegistration}=await import('./assets/js/cadastro-cliente.js?v=20261210-cadastro-cliente-v1');
+   const {createBusinessRegistration}=await import('./assets/js/cadastro-cliente.js?v=20261210-inscricao-estadual');
    businessRegistration=createBusinessRegistration({
     surface:'pipeline',getToken:()=>localStorage.getItem(sessionKey),
     onSaved:async party=>{

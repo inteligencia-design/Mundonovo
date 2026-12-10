@@ -1,3 +1,5 @@
+alter table public.contract_parties add column if not exists state_registration text;
+
 grant insert (name, cnpj, registration), update (registration)
   on public.mn_pipeline_homologacao_companies to service_role;
 
@@ -18,14 +20,15 @@ begin
     raise exception 'Invalid business registration' using errcode = '22023';
   end if;
 
-  insert into public.contract_parties (tax_id, legal_name, email, address, partner_kind)
-  values (p_cnpj, p_name, nullif(p_email, ''), nullif(p_address, ''), p_kind)
+  insert into public.contract_parties (tax_id, legal_name, email, address, partner_kind, state_registration)
+  values (p_cnpj, p_name, nullif(p_email, ''), nullif(p_address, ''), p_kind, nullif(p_registration->>'state_registration', ''))
   on conflict ((upper(regexp_replace(tax_id, '[^A-Za-z0-9]', '', 'g'))))
     where tax_id is not null and btrim(tax_id) <> ''
   do update set
     legal_name = excluded.legal_name,
     email = coalesce(excluded.email, contract_parties.email),
     address = coalesce(excluded.address, contract_parties.address),
+    state_registration = coalesce(excluded.state_registration, contract_parties.state_registration),
     partner_kind = case
       when contract_parties.partner_kind = 'unclassified' then excluded.partner_kind
       when contract_parties.partner_kind = excluded.partner_kind then excluded.partner_kind
@@ -54,7 +57,7 @@ begin
     returning * into company;
   end if;
   return jsonb_build_object('id', party.id, 'company_id', company.id, 'legal_name', party.legal_name,
-    'tax_id', party.tax_id, 'email', party.email, 'address', party.address,
+    'tax_id', party.tax_id, 'email', party.email, 'address', party.address, 'state_registration', party.state_registration,
     'partner_kind', party.partner_kind, 'document_status', company.registration->>'document_status');
 end;
 $$;
@@ -66,7 +69,7 @@ language sql stable security invoker set search_path = ''
 as $$
   select jsonb_build_object(
     'legal_name', coalesce(p.legal_name, c.name),
-    'email', p.email, 'address', p.address, 'partner_kind', p.partner_kind,
+    'email', p.email, 'address', p.address, 'state_registration', p.state_registration, 'partner_kind', p.partner_kind,
     'document_status', coalesce(c.registration->>'document_status', 'pending'))
   from (select p_cnpj as cnpj) lookup
   left join public.contract_parties p

@@ -57,6 +57,26 @@ async function provider(cnpj) {
     registration: { ...registration, source: "Minha Receita", consulted_at: new Date().toISOString() } };
 }
 
+async function stateRegistry(cnpj) {
+  try {
+    const response = await fetch("https://publica.cnpj.ws/cnpj/" + cnpj,
+      { redirect: "error", signal: AbortSignal.timeout(6500) });
+    if (!response.ok) return null;
+    const establishment = (await response.json())?.estabelecimento;
+    if (normalize(establishment?.cnpj) !== cnpj) return null;
+    const entries = Array.isArray(establishment.inscricoes_estaduais) ? establishment.inscricoes_estaduais : [];
+    const registrations = [...new Map(entries.flatMap(entry => {
+      const number = clean(entry?.inscricao_estadual, 35);
+      const uf = clean(entry?.estado?.sigla, 2);
+      return entry?.ativo === true && /^[A-Z]{2}$/.test(uf) && /^[\d./-]+$/.test(number)
+        ? [[uf + ":" + number.replace(/\D/g, ""), { number, uf }]] : [];
+    })).values()];
+    return { registrations, uf: clean(establishment.estado?.sigla, 2), email: clean(establishment.email, 180) };
+  } catch {
+    return null;
+  }
+}
+
 Deno.serve(async request => {
   if (request.headers.get("Origin") !== origin) return empty(403);
   if (request.method === "OPTIONS") return empty(204);
@@ -105,6 +125,7 @@ Deno.serve(async request => {
     if (body.action === "lookup") {
       const existing = await db.rpc("mn_find_business_partner", { p_cnpj: cnpj });
       if (existing.error) return empty(503);
+      const stateLookup = existing.data?.state_registration ? Promise.resolve(null) : stateRegistry(cnpj);
       let fetched = null;
       let warning = "";
       try {
@@ -113,12 +134,20 @@ Deno.serve(async request => {
       } catch {
         warning = "Consulta indisponível. Tente novamente ou preencha manualmente.";
       }
-      return json({ party: existing.data, fetched, warning });
+      const state = await stateLookup;
+      const stateRegistrations = state?.registrations ?? [];
+      const uf = fetched?.registration?.uf || state?.uf;
+      const matches = stateRegistrations.filter(item => item.uf === uf);
+      if (fetched && !fetched.email && state?.email) fetched.email = state.email;
+      return json({ party: existing.data, fetched, warning, state_registrations: stateRegistrations,
+        suggested_state_registration: matches.length === 1 ? matches[0].number : "" });
     }
 
     const legalName = clean(body.legal_name, 200);
     const email = clean(body.email, 180);
     const address = clean(body.address, 450);
+    const stateRegistration = clean(body.state_registration, 35).toUpperCase();
+    if (stateRegistration && !/^(?:ISENTO|[A-Z0-9][A-Z0-9./ -]*)$/.test(stateRegistration)) return fail("Confira a inscrição estadual informada.", 422);
     if (!legalName || !roles.includes(body.partner_kind)) return fail("Informe a razão social e o tipo de cadastro.", 422);
     if (email && !/^[^\s@]+@[^\s@]+$/.test(email)) return fail("Confira o e-mail informado.", 422);
     let registry = {};
@@ -129,6 +158,7 @@ Deno.serve(async request => {
         // The reviewed form values can still be saved during an outage.
       }
     }
+    if (stateRegistration) registry.state_registration = stateRegistration;
     const saved = await db.rpc("mn_register_business_partner", {
       p_cnpj: cnpj, p_name: legalName, p_email: email, p_address: address,
       p_kind: body.partner_kind, p_registration: registry,
