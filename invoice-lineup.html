@@ -134,7 +134,6 @@ const securityKey='mundonovo.v7.homologacao.session';
 const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-invoice-private';
 const value=(d,...keys)=>d.campos?.find(f=>keys.includes(f.campo)&&f.valor!=null)?.valor||'';
 const kind=d=>d.tipo||'A classificar';
-const commercial=d=>/^commercial invoice$/i.test(kind(d));
 const paidView=new URLSearchParams(location.search).get('payment')==='paid';
 if(paidView){
  document.title='Invoice Paid | Mundo Novo Trading';
@@ -152,7 +151,6 @@ paymentStatus.setAttribute('aria-live','polite');
 node('rows').closest('.table-wrap').before(paymentStatus);
 const pendingPayments=new Set();
 function paymentControl(d){
- if(!commercial(d))return '—';
  const id=esc(d.sha256), text=esc(number(d)||name(d));
  const pending=pendingPayments.has(d.sha256);
  const label=d.paid?'Marcar como não pago':'Marcar como pago';
