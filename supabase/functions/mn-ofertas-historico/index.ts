@@ -42,6 +42,24 @@ Deno.serve(async request=>{
    const result=await saveAuthorizedOffer(db,body,grant.data.user_id);
    return Response.json(result.body,{status:result.status,headers});
   }
+  const query=new URL(request.url).searchParams;
+  if(query.get("sync_status")==="1"){
+   const date=query.get("date"),product=query.get("product");
+   if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||!["RBDPO","RBDPS","RBDPKO","RBDPKS"].includes(product??""))return response(422);
+   const rows=await db.from("mn_offer_graph_outbox").select("id,supplier,delivery,status,last_error").eq("environment","production").eq("quote_date",date).eq("product",product).neq("status","superseded").order("id",{ascending:false}).limit(1000);
+   if(rows.error)return response(503);
+   const summary={pending:0,verified:0,blocked:0,failed:0,last_error:null as string|null};
+   const seen=new Set();
+   for(const row of rows.data){
+    const key=row.supplier+"|"+row.delivery;if(seen.has(key))continue;seen.add(key);
+    if(row.status==="pending"||row.status==="inflight")summary.pending++;
+    else if(row.status==="verified")summary.verified++;
+    else if(row.status==="blocked")summary.blocked++;
+    else if(row.status==="failed")summary.failed++;
+    if(!summary.last_error&&row.status!=="verified"&&typeof row.last_error==="string"&&/^[a-z_]{3,70}$/.test(row.last_error))summary.last_error=row.last_error;
+   }
+   return Response.json(summary,{headers});
+  }
   const bytes=Uint8Array.from(atob(payload),value=>value.charCodeAt(0));
   const snapshot=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
   const key=(row)=>row.slice(0,4).join("|");
