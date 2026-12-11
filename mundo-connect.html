@@ -1137,11 +1137,14 @@ async function pollConnect(){
   }
   const {notices}=await connectApi('inbox',{},token);
   if(token!==portalConnectToken())return;
+  const pendingIds=new Set(notices.map(event=>event.id));
+  connectToasts=connectToasts.filter(alert=>!alert.inbox||pendingIds.has(alert.key));
+  paintRoutineAlerts();
   const previousTasks=state.tasks.length,previousMeetings=state.meetings.length;
   for(const event of notices){
    const payload=event.payload;
    if(event.kind==='meeting'){
-    if(createInboundMeeting(event))void connectApi('ack',{id:event.id},token).catch(()=>{});
+    if(createInboundMeeting(event))pushConnectToast({key:event.id,inbox:true,kind:'meeting',date:payload.date,label:'Novo compromisso',title:payload.title,detail:payload.sender});
    }else if(event.kind==='task'){
     const taskId=createInboundTask(event);
     if(taskId)pushConnectToast({key:event.id,inbox:true,kind:'task',taskId,label:'Nova tarefa para você',title:payload.title,detail:payload.sender});
@@ -1149,6 +1152,8 @@ async function pollConnect(){
     pushConnectToast({key:event.id,inbox:true,kind:'mention',label:'Você foi mencionado',title:payload.title,detail:payload.sender,mention:payload});
    }
   }
+  const requested=new URLSearchParams(location.search).get('notice');
+  if(requested&&connectToasts.some(alert=>alert.key===requested)){const url=new URL(location.href);url.searchParams.delete('notice');history.replaceState(null,'',url);await openConnectToast(requested);}
   if((previousTasks!==state.tasks.length&&area===areas[0]||previousMeetings!==state.meetings.length&&area===areas[3])&&!editor.open)render();
  }catch{
   if(!connectIdentity)byId('connectAccount').textContent='Avisos locais · conta corporativa indisponível';
