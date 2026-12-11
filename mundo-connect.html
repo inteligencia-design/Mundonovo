@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Mundo Connect | Mundo Novo Trade</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#151d27;--line:#303942;--text:#f4f0e7;--muted:#aeb9c4;--gold:#e9be73;--green:#bce19d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}button,input,select{font:inherit}button,select,input{border:1px solid var(--line);border-radius:9px;background:#1b2430;color:var(--text);padding:9px 12px}button{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}a{color:var(--gold)}small,p{color:var(--muted)}h1,h2,h3,p{margin:0}.shell{display:grid;grid-template-columns:205px minmax(0,1fr);min-height:100vh}aside{border-right:1px solid var(--line);padding:26px 16px;background:#101721}aside strong{display:block;color:var(--gold);font-size:19px;margin-bottom:30px}nav{display:grid;gap:7px}nav button{text-align:left;background:transparent;border-color:transparent}main{padding:clamp(16px,4vw,42px);max-width:1550px;width:100%;margin:auto;align-self:start}.hero{overflow:hidden;position:relative;isolation:isolate;display:grid;align-content:end;min-height:200px;border:1px solid #665438;border-radius:18px;padding:28px;margin-bottom:24px;background:#171d27}.hero:before{content:"";position:absolute;inset:-9px;z-index:-1;background:linear-gradient(90deg,#10151ff5,#10151f75),url('https://cdn.pixabay.com/photo/2018/05/29/16/12/earth-3439237_1280.jpg') center 53%/cover;transform:translate(var(--dx,0px),var(--dy,0px));transition:transform .2s ease-out}.hero h1{font-size:clamp(33px,6vw,64px);letter-spacing:-.055em}.hero p{margin-top:8px}.toolbar,.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:15px}.primary{background:var(--gold);color:#251b10;font-weight:750;border-color:var(--gold)}.primary:hover{color:#251b10;background:#ffd99a}.grid,.board{display:grid;gap:12px}.board{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.lane,.card,dialog{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px}.lane{background:#111923;min-height:210px}.lane h3{font-size:14px;margin-bottom:12px}.lane h3 small{float:right}.card{display:grid;gap:10px;margin:0 0 9px}.lane .card{cursor:grab}.card strong{font-size:15px}.card button{text-align:left}.card .actions button{font-size:13px}.lane.over{border-color:var(--gold)}progress{accent-color:var(--green);width:100%;height:8px}.badge{color:var(--green)}.warning{color:#ffb49d}dialog{color:var(--text);width:min(490px,94vw)}dialog::backdrop{background:#000a}dialog form{display:grid;gap:13px}label{display:grid;gap:5px}input[type=checkbox]{accent-color:var(--gold)}.check{display:flex;gap:9px;align-items:center}#notice{min-height:22px;color:var(--gold);margin-top:12px}.messages{display:grid;gap:9px;margin:13px 0}.messages p{background:#202b38;padding:9px;border-radius:8px;overflow-wrap:anywhere}.empty{font-size:13px;padding:7px 0}@media(max-width:1050px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.shell{display:block}aside{padding:12px;border-right:0;border-bottom:1px solid var(--line)}aside strong{margin:0 0 8px}nav{display:flex;flex-wrap:wrap;gap:4px}nav button{font-size:13px;padding:6px 8px}.board{grid-template-columns:1fr}.hero{min-height:155px;padding:18px}}@media(prefers-reduced-motion:reduce){.hero:before{transform:none;transition:none}}
+.shell>aside{display:flex;flex-direction:column}.account-footer{margin-top:auto;padding-top:26px}.account-footer button{width:100%}.profile-head{display:flex;gap:11px;align-items:center}.avatar{display:grid;place-items:center;width:48px;height:48px;flex:none;object-fit:cover;border-radius:50%;background:#302716;color:var(--gold);font-weight:750}.profile-head small{display:block}.profile-preview{width:min(100%,480px);height:auto;border:1px solid var(--line);border-radius:10px}.profile-error{color:#ffb49d}dialog{max-height:90vh;overflow:auto}dialog h2{margin-bottom:6px}@media(max-width:650px){.account-footer{padding-top:10px}.account-footer button{width:auto}}
+
+.chat-layout{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:14px}.chat-menu{align-self:start}.chat-menu h3{font-size:14px;margin:8px 0 0}.chat-menu button[aria-pressed=true]{background:#292419}.chat-main{min-width:0}.chat-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.chat-members{background:#111923;border:1px solid var(--line);border-radius:9px;padding:9px 12px}.chat-members ul{margin:8px 0 0;padding:0;list-style:none;display:flex;gap:6px;flex-wrap:wrap}.chat-members button{font-size:13px}.chat-main .messages{max-height:380px;overflow:auto}.chat-main .messages audio{display:block;width:min(100%,320px);margin-top:6px}.chat-main input[name=message]{flex:1 1 190px}.group-picker{display:grid;gap:8px;max-height:210px;overflow:auto}.group-picker legend{padding:0 5px}.recording{color:#ffb49d;border-color:#9a6259}@media(max-width:740px){.chat-layout{grid-template-columns:1fr}.chat-menu{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}.chat-menu h3{grid-column:1/-1}}
+
+.life-section{margin:18px 0}.life-section h3{margin-bottom:9px}.life-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.life-list li{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:6px 0 10px}.life-list li:last-child{border-bottom:0}.life-timeline{border-left:2px solid #665438;padding-left:12px;margin-top:8px}.life-timeline li{align-items:start}.life-tag{font-size:12px;color:var(--gold)}.life-mood{min-height:91px}.life-mood .mood-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.life-mood .mood-row{--mood-size:1.17em}.life-mood .mood-row h3{margin:0;font-size:var(--mood-size)}.life-mood .mood-row button[data-mood]{display:inline-grid;place-items:center;text-align:center;font-size:var(--mood-size);width:64px;height:40px;line-height:1;padding:0}.life-mood [aria-pressed=true]{background:#392d1b}.life-date{white-space:nowrap}
+
+.task-origin{border-left:2px solid var(--gold);padding-left:9px;overflow-wrap:anywhere}.message-row{padding:9px;background:#202b38;border-radius:8px;overflow-wrap:anywhere}.messages .message-row p{background:transparent;padding:0}.message-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 10px}.message-row .actions{margin:0;justify-content:flex-end}.message-row button[data-message-task]{font-size:11px;line-height:1.15;padding:5px 7px;white-space:nowrap}.recognition-card button{font-size:13px}.requests-grid{margin:12px 0}.request-steps{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:3px 0}.request-steps li{padding:4px 8px;border-radius:20px;border:1px solid var(--line);font-size:12px;color:var(--muted)}.request-steps .reached{color:var(--green)}.request-steps [aria-current=step]{border-color:var(--gold);color:var(--gold)}.recognition-card{border:1px solid #786142;background:#272419;border-radius:10px;padding:11px}.recognition-content{display:grid;gap:10px;margin:10px 0;text-align:center}.celebration-stage{height:80px;position:relative;display:grid;place-items:center;overflow:hidden}.celebration-balloon{font-size:43px;animation:balloon-pop .7s ease-out forwards}.celebration-confetti{position:absolute;font-size:42px;opacity:0;animation:confetti-pop .8s .42s ease-out forwards}@keyframes balloon-pop{0%{transform:translateY(18px) scale(.75)}52%{opacity:1;transform:translateY(0) scale(1.2)}70%,100%{opacity:0;transform:scale(1.6)}}@keyframes confetti-pop{0%{opacity:0;transform:scale(.45)}30%,100%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.celebration-balloon{display:none}.celebration-confetti{animation:none;opacity:1}}
+[hidden]{display:none!important}.calendar h3{text-transform:capitalize}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-week{text-align:center;padding:6px 0}.calendar-day{display:grid;align-content:start;text-align:left;gap:5px;min-height:82px;min-width:0;padding:6px;background:#111923}.calendar-day[aria-current=date]>strong{color:var(--gold)}.calendar-day[aria-pressed=true]{background:#292419}.calendar-items{display:grid;gap:3px;min-width:0}.calendar-event{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#b7d6f1}.calendar-event.absence{color:var(--green)}.calendar button:disabled{opacity:.4;cursor:default}@media(max-width:650px){.calendar-grid{gap:3px}.calendar-day{min-height:57px;padding:3px}.calendar-event{font-size:9px}}
+main:has(.board){max-width:1800px}.board .lane{padding:15px}.board .card{padding:15px;gap:11px}.board .card strong{line-height:1.4;overflow-wrap:anywhere}.task-card-note{font-size:13px;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+dialog:has(#taskForm){width:min(940px,calc(100vw - 32px));padding:clamp(16px,3vw,30px);max-height:calc(100dvh - 32px);border-color:#665438}
+#taskForm{gap:18px}#taskForm .task-header{display:flex;align-items:start;justify-content:space-between;gap:12px}#taskForm .task-header h2{font-size:clamp(22px,3vw,30px);margin:0}.task-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.task-fields label{min-width:0}.task-fields input,.task-fields select,.task-check-row input[type=text]{min-width:0;width:100%}
+.task-check-section{padding:14px;border:1px solid var(--line);border-radius:11px;background:#111923}.task-check-section .toolbar{margin-bottom:6px}.task-check-section p{font-size:13px;margin:0 0 10px}.task-check-list{display:grid;gap:7px;margin-bottom:10px}.task-check-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px}.task-check-row input[type=checkbox]{width:18px;height:18px;margin:0}.task-check-row button{padding:7px 9px}.task-notes{width:100%;min-height:92px;resize:vertical;border:1px solid var(--line);border-radius:9px;background:#1b2430;color:var(--text);padding:10px 12px;font:inherit}.task-notes:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.task-footer{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.task-footer .primary{min-width:118px}
+@media(max-width:720px){.task-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.task-fields{grid-template-columns:1fr}.task-check-row button{padding:7px}}
+.calendar-event.work-time{color:var(--gold)}.calendar-event.weekend-off{color:var(--muted)}.calendar-event.holiday{color:#ffb49d;font-weight:750}.work-hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:0}.work-hours div{padding:9px 11px;background:#111923;border:1px solid var(--line);border-radius:8px}.work-hours dt{color:var(--muted);font-size:12px}.work-hours dd{margin:4px 0 0;font-weight:700}
+.calendar-event.meeting{color:#c5acf5}.meeting-form .meeting-time,.meeting-links{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.meeting-time label{flex:1;min-width:105px}.meeting-people{display:grid;gap:6px;max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:8px}.meeting-note{width:100%;min-height:68px;resize:vertical;background:#1b2430;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}.meeting-detail{display:grid;gap:10px}.meeting-detail a{overflow-wrap:anywhere}dialog:has(.meeting-form){width:min(690px,94vw)}
+.routine-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(275px,.9fr);gap:16px}.routine-page{align-self:start}.routine-page form{display:grid;gap:12px}.routine-page textarea,.routine-form textarea{width:100%;min-height:70px;resize:vertical;background:#111923;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;line-height:1.45}.routine-page textarea:focus-visible,.routine-form textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.routine-reminder-header{display:flex;gap:9px;align-items:start;justify-content:space-between}.routine-reminder-header strong{overflow-wrap:anywhere}.routine-hour{color:var(--gold);white-space:nowrap}.routine-list{display:grid;gap:6px}.routine-list .check{overflow-wrap:anywhere}.routine-list input{flex:none}.routine-meta{white-space:pre-wrap;overflow-wrap:anywhere}.routine-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.routine-fields input,.routine-fields select{min-width:0;width:100%}dialog:has(.routine-form){width:min(690px,94vw)}@media(max-width:800px){.routine-layout{grid-template-columns:1fr}}@media(max-width:480px){.routine-fields{grid-template-columns:1fr}}
+.routine-alerts{position:fixed;top:16px;right:16px;z-index:50;width:min(360px,calc(100% - 32px));display:grid;gap:8px;max-height:70vh;overflow:auto}.routine-alerts:empty{display:none}.routine-notification{display:grid;gap:7px;padding:13px;background:#202531;border:1px solid #9a7442;border-radius:12px;box-shadow:0 7px 24px #0009}.routine-notification strong{display:block;overflow-wrap:anywhere}.routine-notification small{color:var(--gold)}.routine-notification p{font-size:13px}.routine-notification .actions{justify-content:flex-end}.routine-notification button{font-size:12px;padding:6px 9px}
+.routine-check-editor .task-check-row{grid-template-columns:minmax(0,1fr) auto}
+.paper-total,.paper-section{padding:10px;border:1px solid var(--line);border-radius:9px;background:#111923}.paper-total .toolbar,.paper-section .toolbar{margin-bottom:7px}.paper-section h4{margin:0}.paper-items{display:grid;gap:6px;margin-bottom:7px}.paper-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;align-items:center}.paper-item input[type=checkbox]{margin:0;width:17px;height:17px}.paper-item [data-paper-text]{width:100%;min-width:0;padding:7px}.paper-item button{padding:6px 7px}.paper-percent{display:flex;align-items:center;gap:3px;font-size:12px}.paper-percent input{width:55px;padding:7px 4px}.paper-section [data-paper-add]{font-size:12px;padding:5px 8px}
+.goal-cards,.life-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.goal-cards{margin:0 0 16px}.goal-card{display:grid;justify-items:start;align-content:start;text-align:left;gap:6px;min-width:0;min-height:190px;padding:clamp(16px,3vw,27px);border-radius:15px}.goal-personal{background:linear-gradient(133deg,#2d2418,#171e27);border-color:#7f6540}.goal-company{background:linear-gradient(133deg,#1b2c32,#171e27);border-color:#45666b}.goal-icon{font-size:28px;color:var(--gold);line-height:1}.goal-company .goal-icon{color:#a5dade}.goal-title{font-size:clamp(20px,3vw,29px);font-weight:800;letter-spacing:-.025em}.goal-caption{color:var(--muted)}.goal-stat{font-size:13px;margin:5px 0}.goal-cta{color:var(--gold);font-weight:700;font-size:13px}.life-overview .life-section{margin:0}.life-overview h3{margin:0}.life-absence{border-top:2px solid #7b9272}.life-celebrations{border-top:2px solid #9b7846}.life-people summary{cursor:pointer;font-weight:700}.life-people[open] summary{margin-bottom:8px}.life-mood{min-height:auto}.goal-dialog .toolbar{margin-bottom:4px}.goal-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.goal-fields input{width:100%;min-width:0}.goal-list{margin:12px 0}dialog:has(.goal-dialog){width:min(690px,94vw)}@media(max-width:650px){.goal-cards,.life-overview{grid-template-columns:1fr}.goal-card{min-height:auto}}
+.request-proof{margin:9px 0;display:grid;gap:5px}.request-proof img{display:block;width:auto;max-width:100%;max-height:56vh;border:1px solid var(--line);border-radius:8px;object-fit:contain}.request-proof figcaption{color:var(--muted);font-size:12px;overflow-wrap:anywhere}dialog:has(.request-proof){width:min(710px,94vw)}
+.task-file-list{display:grid;gap:6px}.task-file{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:8px}.task-file strong{overflow-wrap:anywhere}.task-file small{display:block}.task-file button{font-size:12px;padding:5px 8px}
+.shell>aside{background:#101721d9}html{background:#101823}body{background:transparent}body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(100deg,#0b111af0,#14233292),url("https://cdn.pixabay.com/photo/2018/05/29/16/12/earth-3439237_1280.jpg") center/cover no-repeat,url("./assets/card11-earth.webp") center/cover no-repeat}.hero:before{background:linear-gradient(90deg,#10151fe0 0%,#10151f73 62%,#10151f26 100%),url("https://cdn.pixabay.com/photo/2018/05/29/16/12/earth-3439237_1280.jpg") center 53%/cover no-repeat,url("./assets/card11-earth.webp") center/cover no-repeat}.hero{min-height:225px}.lane,.card:not(.goal-card),.paper-total,.paper-section,.task-check-section{background-color:#151e2bdc}.calendar-day{background-color:#111923e6}.connect-back{display:inline-block;margin:0 0 14px}.connect-credit{display:block;margin-top:8px;font-size:12px}</style>
+<div class="shell"><aside><strong>Mundo Novo · Connect</strong><nav aria-label="Áreas do Mundo Connect"></nav><footer class="account-footer"><button type="button" data-user-new>＋ Criar usuário</button></footer></aside><main>
+<a class="connect-back" href="./portal-v7.html?v=mundo-connect-20261210&amp;page=home">← Voltar à Central</a><header class="hero"><h1>Mundo Connect</h1><p>Trabalho em equipe, conversas e próximos passos.</p></header>
+<section id="view" aria-label="Área de trabalho"></section><p id="notice" role="status">Protótipo local · dados de exemplo</p><small class="connect-credit">Imagem de fundo: <a href="https://pixabay.com/illustrations/earth-technology-world-planet-3439237/" target="_blank" rel="noopener noreferrer">TheDigitalArtist / Pixabay</a></small>
+</main></div>
+<section id="routineAlerts" class="routine-alerts" aria-label="Notificações da rotina" aria-live="polite"></section>
+<dialog id="editor" aria-labelledby="editorTitle"></dialog>
+<script>
+const areas=['Fluxo de Trabalho','Pessoas','Conversas','Agenda','Conhecimento','Meu Mundo','Vida na empresa'];
+const stages=['Entrada','Em andamento','Em revisão','Concluído'];
+const team=[['Ana Ribeiro','Comercial'],['Bruno Martins','Operações'],['Clara Lima','Financeiro']];
+const today=new Date().toLocaleDateString('sv-SE');
+const sample=[
+ {id:'a',title:'Validar próxima entrega',owner:team[1][0],stage:0,due:today,checks:[['Conferir disponibilidade',false],['Alinhar prazo com Comercial',false]]},
+ {id:'b',title:'Atualizar previsões de caixa',owner:team[2][0],stage:1,due:today,checks:[['Reunir valores previstos',true],['Validar vencimentos',false]]},
+ {id:'c',title:'Revisar proposta comercial',owner:team[0][0],stage:2,due:'',checks:[['Validar preço',true],['Confirmar condições',false]]},
+ {id:'d',title:'Publicar roteiro de passagem de tarefas',owner:team[1][0],stage:3,due:'',checks:[['Registrar responsáveis',true],['Revisar roteiro',true]]}
+];
+const key='mundo-connect-prototipo-v1';
+let state={tasks:sample,chats:{},users:[]};
+try{const stored=JSON.parse(localStorage.getItem(key));if(stored?.tasks&&stored?.chats)state=stored}catch{}
+state.users=Array.isArray(state.users)?state.users:[];
+for(const user of state.users)team.push([user.name,user.sectors]);
+state.groups=Array.isArray(state.groups)?state.groups:[];
+state.roomMessages=state.roomMessages||{};
+state.life=state.life||{people:[],leave:[],events:[],moods:[]};
+state.life.goals=Array.isArray(state.life.goals)?state.life.goals:[];
+state.requests=Array.isArray(state.requests)?state.requests:[];
+state.meetings=Array.isArray(state.meetings)?state.meetings:[];
+state.routine=state.routine||{items:[],pages:[],history:[]};
+state.routine.delivered=Array.isArray(state.routine.delivered)?state.routine.delivered:[];
+let area=areas[0],contact=team[0][0],filter='',chatMode='direct',activeGroup='';
+let recording=null,requestingMic=false;
+let agendaMonth='2026-12',agendaDate='2026-12-01';
+let routinePerson=team.some(([name])=>name===state.routine.activePerson)?state.routine.activePerson:team[0][0],routineDay=new Date().toLocaleDateString('sv-SE');
+let routineAlerts=[];
+const byId=id=>document.getElementById(id),view=byId('view'),editor=byId('editor');
+const notice=message=>{byId('notice').textContent=message};
+const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const options=(values,selected)=>values.map((value,i)=>'<option value="'+i+'"'+(i===selected?' selected':'')+'>'+safe(value)+'</option>').join('');
+const progress=task=>task.checks.length?Math.round(100*task.checks.filter(x=>x[1]).length/task.checks.length):0;
+function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{notice('O navegador bloqueou o armazenamento local.');return false}}
+function heading(title,action=''){return '<div class="toolbar"><h2>'+title+'</h2>'+action+'</div>'}
+function render(){
+ document.querySelector('nav').innerHTML=areas.map((name,i)=>'<button data-area="'+i+'" aria-pressed="'+(name===area)+'">'+name+'</button>').join('');
+ if(area===areas[0]){
+  const shown=state.tasks.filter(t=>!filter||t.owner===filter);
+  view.innerHTML=heading(area,'<div class="actions"><select id="ownerFilter" aria-label="Filtrar por responsável">'+options(['Todos os responsáveis',...team.map(p=>p[0])],filter?team.findIndex(p=>p[0]===filter)+1:0)+'</select><button class="primary" data-new>Nova tarefa</button></div>')+
+   '<div class="board">'+stages.map((stage,i)=>{const rows=shown.filter(t=>t.stage===i);return '<section class="lane" data-stage="'+i+'"><h3>'+stage+' <small>'+rows.length+(i===1?' · limite 3':'')+'</small></h3>'+((rows.length?rows.map(t=>'<article class="card" draggable="true" data-task="'+safe(t.id)+'"><strong>'+safe(t.title)+'</strong><small>'+safe(t.owner)+(t.urgency?' · '+safe(t.urgency):'')+(t.due?' · '+dateLabelLife(t.due):'')+'</small><progress max="100" value="'+progress(t)+'" aria-label="Checklist"></progress><small>'+progress(t)+'% do checklist'+(t.checks.length?' · '+t.checks.filter(item=>item[1]).length+'/'+t.checks.length:'')+'</small>'+(t.notes?'<p class="task-card-note">'+safe(t.notes)+'</p>':'')+'<button data-edit="'+safe(t.id)+'">Abrir tarefa</button></article>').join(''):'<p class="empty">Sem tarefas</p>'))+'</section>'}).join('')+'</div>';
+ }else if(area===areas[1]){
+  view.innerHTML=heading(area)+'<div class="grid">'+team.map(([name,dept],i)=>{
+   const person=state.users.find(user=>user.name===name);
+   const display=person?.preferred||name;
+   const initials=display.split(/\s+/).slice(0,2).map(part=>part[0]).join('');
+   const photo=person?.photo?'<img class="avatar" alt="" src="'+safe(person.photo)+'">':'<span class="avatar" aria-hidden="true">'+safe(initials)+'</span>';
+   return '<article class="card"><div class="profile-head">'+photo+'<div><strong>'+safe(display)+'</strong><small>'+safe(person?.role||dept)+'</small></div></div>'+
+    (person?'<small>'+safe(name)+' · '+safe(dept)+'</small>':'')+
+    '<div class="actions"><button data-chat="'+i+'">Conversar</button><button data-call="'+i+'">Chamada</button>'+
+    (person?'<button data-user-edit="'+i+'">Editar perfil</button>':'')+
+    '<button data-season="'+i+'">Cartão sazonal</button></div></article>';
+  }).join('')+'</div>';
+ }else if(area===areas[2]){
+  renderChat();
+ }else if(area===areas[3]){
+  renderAgenda();
+ }else if(area===areas[4]){
+  view.innerHTML=heading(area)+'<div class="grid">'+[['Passagem entre áreas','Registre quem entrega, quem recebe e qual é a próxima ação.'],['Revisão com checklist','Use passos curtos e verificáveis antes de concluir a atividade.'],['Como usar o quadro','Capture em Entrada, escolha a próxima ação e acompanhe o andamento.']].map(([t,p])=>'<details class="card"><summary>'+t+'</summary><p>'+p+'</p></details>').join('')+'</div>';
+ }else if(area===areas[6]){
+  renderCompanyLife();
+ }else{
+  renderRoutine();
+ }
+}
+function move(task,stage){
+ if(stage===1&&task.stage!==1&&state.tasks.filter(t=>t.stage===1).length>=3){notice('Limite de 3 tarefas em andamento atingido.');return false}
+ task.stage=stage;return true;
+}
+function createChecklistRow(list,label='',done=false,showCheck=true){
+ list.insertAdjacentHTML('beforeend','<div class="task-check-row">'+
+  (showCheck?'<input type="checkbox" aria-label="Marcar item como concluído"'+(done?' checked':'')+'>':'')+
+  '<input type="text" class="task-check-text" aria-label="Descrição do item" maxlength="150" placeholder="Descreva uma ação" value="'+safe(label)+'">'+
+  '<button type="button" data-remove-check aria-label="Remover item" title="Remover item">✕</button></div>');
+ return list.lastElementChild.querySelector('.task-check-text');
+}
+const taskFileExtensions=['pdf','png','jpg','jpeg','webp','doc','docx','xls','xlsx','ppt','pptx','txt','csv'];
+const taskFileLimit=1.5*1024*1024;
+function taskFileExtension(name){return String(name).split('.').at(-1).toLowerCase()}
+function taskFileSize(size){return size>=1024*1024?(size/(1024*1024)).toLocaleString('pt-BR',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(size/1024))+' KB'}
+async function readTaskFile(file){
+ if(!taskFileExtensions.includes(taskFileExtension(file.name)))throw Error('Formato não aceito: '+file.name);
+ if(file.size>taskFileLimit)throw Error('O arquivo '+file.name+' passa do limite de 1,5 MB.');
+ const url=await asDataUrl(file),base64=String(url).split(',')[1];
+ if(!base64||!/^[A-Za-z0-9+/]+={0,2}$/.test(base64))throw Error('Não foi possível ler '+file.name+'.');
+ return {id:lifeId(),name:file.name,size:file.size,base64};
+}
+function downloadTaskFile(file){
+ if(!file||!taskFileExtensions.includes(taskFileExtension(file.name))||!/^[A-Za-z0-9+/]+={0,2}$/.test(file.base64||''))return;
+ const bytes=Uint8Array.from(atob(file.base64),character=>character.charCodeAt(0));
+ const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+ const link=document.createElement('a');
+ link.href=url;link.download=file.name;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function edit(task,source=null){
+ const origin=source||task?.source;
+ const selectedSender=task?.sender||source?.author||'';
+ const senders=[...new Set(['Você',...team.map(([name])=>name),...(selectedSender?[selectedSender]:[])])];
+ const senderOptions=senders.map(name=>'<option value="'+safe(name)+'"'+(name===selectedSender?' selected':'')+'>'+safe(displayName(name))+'</option>').join('');
+ editor.innerHTML='<form id="taskForm"><div class="task-header"><h2 id="editorTitle">'+(task?'Editar tarefa':'Nova tarefa')+'</h2><button type="button" data-close aria-label="Fechar tarefa">✕</button></div>'+
+  '<label>Título<input name="title" required maxlength="100" value="'+safe(task?.title||source?.excerpt?.slice(0,100))+'"></label>'+
+  (origin?'<p class="task-origin">Origem: '+safe(origin.roomName)+' · '+safe(origin.excerpt)+'</p>':'')+
+  '<div class="task-fields"><label>Responsável<select name="owner">'+options(team.map(p=>p[0]),task?team.findIndex(p=>p[0]===task.owner):0)+'</select></label>'+
+  '<label>Quem enviou<select name="sender"><option value="">Selecionar pessoa</option>'+senderOptions+'</select></label>'+
+  '<label>Urgência<select name="urgency">'+options(taskUrgencies,taskUrgencies.indexOf(task?.urgency||'Normal'))+'</select></label>'+
+  '<label>Etapa<select name="stage">'+options(stages,task?.stage??0)+'</select></label>'+
+  '<label>Prazo<input type="date" name="due" value="'+safe(task?.due)+'"></label></div>'+
+  '<section class="task-check-section" aria-labelledby="taskCheckTitle"><div class="toolbar"><h3 id="taskCheckTitle">Checklist</h3><small id="taskCheckCount" role="status"></small></div>'+
+  '<p>Escreva uma ação por linha. Pressione <strong>Enter</strong> ou clique em <strong>Adicionar item</strong> para continuar.</p>'+
+  '<div class="task-check-list"></div><button type="button" data-add-check>＋ Adicionar item</button></section>'+
+  '<label>Observações<textarea class="task-notes" name="notes" maxlength="3000" placeholder="Contexto, instruções ou pontos de atenção">'+safe(task?.notes)+'</textarea></label>'+
+  '<section class="task-check-section" aria-labelledby="taskFilesTitle"><h3 id="taskFilesTitle">Documentos</h3>'+
+  '<label>Anexar documentos<input name="attachments" type="file" multiple accept="'+taskFileExtensions.map(ext=>'.'+ext).join(',')+'"></label>'+
+  '<p>PDF, imagens, Word, Excel, PowerPoint, TXT ou CSV. Até 1,5 MB por arquivo.</p><div class="task-file-list"></div></section>'+
+  '<p class="profile-error" role="alert" hidden></p><div class="task-footer"><button type="button" data-close>Cancelar</button><button class="primary">Salvar tarefa</button></div></form>';
+ const form=editor.querySelector('form'),list=form.querySelector('.task-check-list'),counter=form.querySelector('#taskCheckCount');
+ const error=form.querySelector('[role=alert]');
+ const fileList=form.querySelector('.task-file-list');
+ let attachments=Array.isArray(task?.attachments)?[...task.attachments]:[];
+ function renderTaskFiles(){
+  fileList.innerHTML=attachments.map(file=>'<div class="task-file"><div><strong>'+safe(file.name)+'</strong><small>'+taskFileSize(file.size)+'</small></div>'+
+   '<div class="actions"><button type="button" data-task-download="'+safe(file.id)+'">Baixar</button>'+
+   '<button type="button" data-task-remove-file="'+safe(file.id)+'">Remover</button></div></div>').join('');
+ }
+ renderTaskFiles();
+ fileList.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  if(button.dataset.taskDownload)downloadTaskFile(attachments.find(file=>file.id===button.dataset.taskDownload));
+  if(button.dataset.taskRemoveFile){
+   attachments=attachments.filter(file=>file.id!==button.dataset.taskRemoveFile);
+   renderTaskFiles();form.elements.attachments?.focus();
+  }
+ });
+ function readChecks(){
+  return [...list.children].map(row=>[row.querySelector('.task-check-text').value.trim(),row.querySelector('input[type=checkbox]').checked]).filter(([label])=>label);
+ }
+ function updateCount(){
+  const rows=readChecks();
+  counter.textContent=rows.filter(([,done])=>done).length+' de '+rows.length+' concluídos';
+ }
+ function addCheck(){
+  const last=list.lastElementChild?.querySelector('.task-check-text');
+  if(last&&!last.value.trim()){last.focus();return}
+  createChecklistRow(list).focus();
+ }
+ for(const [label,done] of task?.checks||[])createChecklistRow(list,label,done);
+ if(!list.children.length)createChecklistRow(list);
+ updateCount();
+ form.querySelector('[data-add-check]').addEventListener('click',addCheck);
+ list.addEventListener('input',updateCount);
+ list.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.isComposing||!event.target.matches('.task-check-text'))return;
+  event.preventDefault();
+  if(!event.target.value.trim())return;
+  const next=event.target.closest('.task-check-row').nextElementSibling;
+  if(next)next.querySelector('.task-check-text').focus();
+  else addCheck();
+ });
+ list.addEventListener('click',event=>{
+  const button=event.target.closest('[data-remove-check]');
+  if(!button)return;
+  const row=button.closest('.task-check-row'),next=row.nextElementSibling||row.previousElementSibling;
+  row.remove();
+  if(next)next.querySelector('.task-check-text').focus();
+  else createChecklistRow(list).focus();
+  updateCount();
+ });
+ editor.showModal();
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  const fields=new FormData(form),title=fields.get('title').trim();
+  const stage=Number(fields.get('stage'));
+  if(!title){error.textContent='Informe o título da tarefa.';error.hidden=false;return}
+  if(stage===1&&task?.stage!==1&&state.tasks.filter(t=>t.stage===1).length>=3){
+   error.textContent='Limite de 3 tarefas em andamento atingido. Escolha outra etapa.';error.hidden=false;return;
+  }
+  const files=[...(form.elements?.attachments?.files||[])];
+  const submit=form.querySelector('.task-footer .primary');
+  if(submit.disabled)return;
+  let uploaded=[];
+  if(files.length){
+   submit.disabled=true;
+   try{uploaded=await Promise.all(files.map(readTaskFile))}
+   catch(failure){error.textContent=failure.message;error.hidden=false;return}
+   finally{submit.disabled=false}
+   if(!form.isConnected||!editor.open)return;
+  }
+  const item={...task,id:task?.id||lifeId(),title,stage,owner:team[Number(fields.get('owner'))][0],
+   due:fields.get('due'),sender:fields.get('sender').trim(),urgency:taskUrgencies[Number(fields.get('urgency'))],
+   notes:fields.get('notes').trim(),checks:readChecks(),attachments:[...attachments,...uploaded]};
+  if(source)item.source=source;
+  const previous=state.tasks;
+  state.tasks=task?previous.map(entry=>entry.id===task.id?item:entry):[...previous,item];
+  if(!save()){
+   state.tasks=previous;error.textContent='Não foi possível salvar neste navegador. Selecione menos arquivos ou use arquivos menores.';error.hidden=false;return;
+  }
+  editor.close();
+  if(source){area=areas[0];filter=''}
+  notice(source?'Tarefa criada em '+stages[item.stage]+' e atribuída a '+item.owner+'.':'Tarefa salva neste navegador.');
+  render();
+ };
+}
+const moodLabels=['Muito mal','Mal','Assim assim','Bem','Muito bem']; const moodEmojis=['😣','🙁','😐','🙂','😄'];
+const fixedCelebrations=[{title:'Natal',date:'2000-12-25',annual:true,type:'Data comemorativa'},{title:'Ano-Novo',date:'2000-01-01',annual:true,type:'Data comemorativa'}];
+const lifeKinds=['Aniversário da empresa','Campanha','Data comemorativa'];
+const lifeLabels={dates:'Datas do colaborador',leave:'Registrar férias ou folga',event:'Cadastrar data ou campanha'};
+const localDate=()=>new Date().toLocaleDateString('sv-SE');
+const dateLabelLife=value=>value?value.split('-').reverse().join('/'):'A definir';
+function lifeAnnual(date,year){
+ const [month,day]=date.slice(5).split('-').map(Number);
+ const lastDay=new Date(Date.UTC(year,month,0)).getUTCDate();
+ return year+'-'+String(month).padStart(2,'0')+'-'+String(Math.min(day,lastDay)).padStart(2,'0');
+}
+function lifeNext(date,anchor){
+ const year=Number(anchor.slice(0,4)),value=lifeAnnual(date,year);
+ return value<anchor?lifeAnnual(date,year+1):value;
+}
+function lifeAnniversary(date,anchor){
+ const first=lifeAnnual(date,Number(date.slice(0,4))+1);
+ return lifeNext(date,anchor<first?first:anchor);
+}
+function tenure(date,anchor){
+ const year=Number(anchor.slice(0,4));
+ return year-Number(date.slice(0,4))-(lifeAnnual(date,year)>anchor?1:0);
+}
+function lifeList(rows,empty){
+ return rows.length?'<ul class="life-list">'+rows.map(row=>'<li>'+row+'</li>').join('')+'</ul>':'<p class="empty">'+empty+'</p>';
+}
+function lifeEdit(kind,id){
+ return '<button data-life-form="'+kind+'" data-life-id="'+safe(id)+'">Editar</button>';
+}
+function renderCompanyLife(){
+ const now=localDate(),{people,leave,events,moods}=state.life;
+ const dateSection=heading('Vida na empresa');
+ const upcoming=[
+  ...people.flatMap(item=>[
+   item.birthday&&{title:'Aniversário de '+displayName(item.name),date:lifeNext(item.birthday,now),type:'Aniversário'},
+   item.joined&&item.joined<=now&&{title:displayName(item.name)+' · '+(tenure(item.joined,lifeAnniversary(item.joined,now)))+' ano(s) de empresa',date:lifeAnniversary(item.joined,now),type:'Tempo de empresa'}
+  ].filter(Boolean)),
+  ...[...fixedCelebrations,...events].filter(item=>item.annual||item.date>=now).map(item=>({...item,date:item.annual?lifeNext(item.date,now):item.date}))
+ ].sort((a,b)=>a.date.localeCompare(b.date));
+ const absences=leave.filter(item=>item.end>=now).sort((a,b)=>a.start.localeCompare(b.start));
+ const currentMood=moods.find(item=>item.date===now)?.label;
+ view.innerHTML=dateSection+renderGoalCards()+
+  '<section class="card life-section life-mood"><div class="mood-row"><h3>Como você está se sentindo hoje?</h3><div class="actions">'+moodLabels.map((label,index)=>'<button title="'+label+'" aria-label="'+label+'" data-mood="'+label+'" aria-pressed="'+(label===currentMood)+'">'+moodEmojis[index]+'</button>').join('')+'</div></div><small>'+ (currentMood?'Hoje você marcou: '+safe(currentMood)+'. ':'')+'Registro pessoal neste navegador.</small></section>'+
+  '<div class="life-overview"><section class="card life-section life-absence"><div class="toolbar"><h3>Férias e folgas</h3><button data-request-new>Solicitar</button></div>'+lifeList(absences.map(item=>'<div><strong>'+safe(displayName(item.name))+'</strong> · '+safe(item.type)+'<br><small>'+dateLabelLife(item.start)+(item.start===item.end?'':' a '+dateLabelLife(item.end))+' · '+(item.start<=now?'Hoje':'Programado')+(requestHours(item)?' · '+requestHours(item):'')+'</small></div>'+(item.id.startsWith('request-')?'':lifeEdit('leave',item.id))),'Nenhuma ausência de hoje em diante.')+'</section>'+
+  '<section class="card life-section life-celebrations"><div class="toolbar"><h3>Datas comemorativas e campanhas</h3><button data-life-form="event">＋ Adicionar data</button></div>'+lifeList(upcoming.map(item=>'<div><strong>'+safe(item.title)+'</strong><br><small>'+safe(item.type)+' · '+dateLabelLife(item.date)+'</small></div>'+(item.id?lifeEdit('event',item.id):'')),'Nenhuma data cadastrada.')+'</section></div>'+
+  renderRequests()+
+  '<details class="card life-section life-people"><summary>Linha do tempo da equipe</summary><div class="actions"><button data-life-form="dates">Datas do colaborador</button></div><ul class="life-list life-timeline">'+team.map(([name])=>{
+   const info=people.find(item=>item.name===name),joined=info?.joined;
+   const years=joined&&joined<=now?tenure(joined,now):null;
+   return '<li><div><strong>'+safe(displayName(name))+'</strong><br><small>'+(joined?'Entrada '+dateLabelLife(joined)+(years===null?' · Programada':' · '+(years===0?'Menos de 1 ano de empresa':years+' ano(s) de empresa')+' · Próximo aniversário '+dateLabelLife(lifeAnniversary(joined,now))):'Data de admissão pendente')+'</small></div>'+lifeEdit('dates',name)+'</li>';
+  }).join('')+'</ul></details>';
+}
+function saveLife(field,records){
+ const previous=state.life[field];state.life[field]=records;
+ if(save())return true;
+ state.life[field]=previous;return false;
+}
+const goalLabels={personal:'Metas individuais',company:'Metas gerais'};
+function goalPercent(value){
+ const percent=Number(value);
+ return Number.isFinite(percent)?Math.min(100,Math.max(0,Math.round(percent))):0;
+}
+function renderGoalCards(){
+ return '<div class="goal-cards" aria-label="Metas">'+Object.entries(goalLabels).map(([scope,label])=>{
+  const goals=state.life.goals.filter(goal=>goal.scope===scope);
+  const completed=goals.filter(goal=>goalPercent(goal.percent)===100).length;
+  const average=goals.length?Math.round(goals.reduce((sum,goal)=>sum+goalPercent(goal.percent),0)/goals.length):0;
+  return '<button type="button" class="goal-card goal-'+scope+'" data-life-goals="'+scope+'"><span class="goal-icon" aria-hidden="true">'+(scope==='personal'?'◎':'◈')+'</span>'+
+   '<span class="goal-title">'+label+'</span><span class="goal-caption">'+(scope==='personal'?'Objetivos dos colaboradores':'Objetivos da empresa')+'</span>'+
+   (goals.length?'<span class="goal-stat">'+completed+' de '+goals.length+' concluídas · '+average+'% de progresso médio</span>':'<span class="goal-stat">Nenhuma meta cadastrada</span>')+
+   '<span class="goal-cta">'+(goals.length?'Ver metas':'＋ Criar meta')+'</span></button>';
+ }).join('')+'</div>';
+}
+function openGoals(scope){
+ if(!Object.hasOwn(goalLabels,scope))return;
+ const goals=state.life.goals.filter(goal=>goal.scope===scope);
+ if(!goals.length){openGoalForm(scope);return}
+ editor.innerHTML='<section class="goal-dialog"><div class="toolbar"><h2 id="editorTitle">'+goalLabels[scope]+'</h2><button class="primary" data-goal-new="'+scope+'">＋ Nova meta</button></div>'+
+  '<div class="goal-list">'+goals.map(goal=>'<article class="card"><div class="toolbar"><strong>'+safe(goal.title)+'</strong><strong>'+goalPercent(goal.percent)+'%</strong></div>'+
+  (goal.owner||goal.due?'<small>'+[goal.owner?displayName(goal.owner):'',goal.due?'Prazo '+dateLabelLife(goal.due):''].filter(Boolean).map(safe).join(' · ')+'</small>':'')+
+  (goal.note?'<p>'+safe(goal.note)+'</p>':'')+'<progress max="100" value="'+goalPercent(goal.percent)+'" aria-label="Progresso da meta"></progress>'+
+  '<div class="actions"><button data-goal-edit="'+safe(goal.id)+'">Editar progresso</button></div></article>').join('')+'</div>'+
+  '<div class="actions"><button data-close>Fechar</button></div></section>';
+ if(!editor.open)editor.showModal();
+}
+function openGoalForm(scope,prior){
+ if(!Object.hasOwn(goalLabels,scope))return;
+ editor.innerHTML='<form class="goal-dialog"><h2 id="editorTitle">'+(prior?'Editar meta':scope==='personal'?'Nova meta individual':'Nova meta geral')+'</h2>'+
+  '<label>Qual é a meta?<input name="title" required maxlength="120" value="'+safe(prior?.title)+'"></label>'+
+  (scope==='personal'?'<label>Colaborador<select name="owner">'+options(team.map(([name])=>displayName(name)),prior?team.findIndex(([name])=>name===prior.owner):Math.max(0,team.findIndex(([name])=>name===routinePerson)))+'</select></label>':'')+
+  '<div class="goal-fields"><label>Prazo <small>Opcional</small><input name="due" type="date" value="'+safe(prior?.due)+'"></label>'+
+  '<label>Progresso (%)<input name="percent" type="number" min="0" max="100" step="1" required value="'+goalPercent(prior?.percent)+'"></label></div>'+
+  '<label>Observações <small>Opcional</small><textarea class="task-notes" name="note" maxlength="800">'+safe(prior?.note)+'</textarea></label>'+
+  '<p class="profile-error" role="alert"></p><div class="actions"><button class="primary">Salvar meta</button><button type="button" data-close>Cancelar</button></div></form>';
+ if(!editor.open)editor.showModal();
+ const form=editor.querySelector('form');
+ form.onsubmit=event=>{
+  event.preventDefault();const f=new FormData(form),title=f.get('title').trim(),error=form.querySelector('[role=alert]');
+  if(!title){error.textContent='Informe o nome da meta.';return}
+  const goal={scope,id:prior?.id||lifeId(),title,owner:scope==='personal'?team[Number(f.get('owner'))][0]:'',
+   due:f.get('due'),percent:goalPercent(f.get('percent')),note:f.get('note').trim()};
+  const items=state.life.goals;
+  if(!saveLife('goals',prior?items.map(item=>item.id===prior.id?goal:item):[...items,goal])){
+   error.textContent='Não foi possível salvar a meta.';return;
+  }
+  editor.close();render();notice('Meta salva neste navegador.');
+ };
+}
+function saveMood(label){
+ if(!moodLabels.includes(label))return;
+ const date=localDate();
+ if(saveLife('moods',[...state.life.moods.filter(item=>item.date!==date),{date,label}])){
+  render();notice('Seu registro de hoje foi salvo neste navegador.');
+ }
+}
+function openLifeForm(kind,id){
+ if(!Object.hasOwn(lifeLabels,kind))return;
+ const key=kind==='dates'?'people':kind==='event'?'events':'leave';
+ const entries=state.life[key], previous=entries.find(item=>kind==='dates'?item.name===id:item.id===id);
+ const peopleOptions=options(team.map(person=>person[0]),team.findIndex(person=>person[0]===(previous?.name||id)));
+ let fields=kind==='dates'?'<label>Colaborador<select name="person">'+peopleOptions+'</select></label>'+
+  '<label>Data de admissão<input type="date" name="joined" value="'+safe(previous?.joined)+'"></label>'+
+  '<label>Aniversário (dia e mês)<input name="birthday" inputmode="numeric" maxlength="5" placeholder="DD/MM" value="'+(previous?.birthday?dateLabelLife(previous.birthday).slice(0,5):'')+'"></label>':
+  kind==='leave'?'<label>Colaborador<select name="person">'+peopleOptions+'</select></label>'+
+  '<label>Tipo<select name="type">'+options(['Férias','Folga'],previous?.type==='Folga'?1:0)+'</select></label>'+
+  '<label>Início<input required type="date" name="start" value="'+safe(previous?.start||localDate())+'"></label>'+
+  '<label>Fim<input required type="date" name="end" value="'+safe(previous?.end||localDate())+'"></label>':
+  '<label>Nome<input required name="title" maxlength="110" value="'+safe(previous?.title)+'"></label>'+
+  '<label>Categoria<select name="type">'+options(lifeKinds,lifeKinds.indexOf(previous?.type))+'</select></label>'+
+  '<label>Data<input required type="date" name="date" value="'+safe(previous?.date||localDate())+'"></label>'+
+  '<label class="check"><input type="checkbox" name="annual"'+(previous?.annual?' checked':'')+'>Repetir todo ano</label>';
+ editor.innerHTML='<form><h2 id="editorTitle">'+lifeLabels[kind]+'</h2>'+fields+'<p class="profile-error" role="alert"></p>'+
+  '<div class="actions"><button class="primary">Salvar</button><button type="button" data-close>Cancelar</button></div></form>';
+ editor.showModal();const form=editor.querySelector('form');
+ if(kind==='dates')form.elements.person.addEventListener('change',()=>{
+  const record=entries.find(item=>item.name===team[Number(form.elements.person.value)][0]);
+  form.elements.joined.value=record?.joined||'';
+  form.elements.birthday.value=record?.birthday?dateLabelLife(record.birthday).slice(0,5):'';
+ });
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const f=new FormData(form),error=form.querySelector('[role=alert]');
+  let item;
+  if(kind==='dates'){
+   const birthday=f.get('birthday').trim(),parts=/^(\d{2})\/(\d{2})$/.exec(birthday);
+   const iso=parts?'2000-'+parts[2]+'-'+parts[1]:'';
+   if(birthday&&(!iso||!Number.isFinite(Date.parse(iso))||new Date(iso).toISOString().slice(0,10)!==iso)){error.textContent='Informe um dia e mês válidos, como 15/08.';return}
+   item={name:team[Number(f.get('person'))][0],joined:f.get('joined'),birthday:iso};
+  }else if(kind==='leave'){
+   if(f.get('end')<f.get('start')){error.textContent='A data final deve ser igual ou posterior à inicial.';return}
+   item={id:previous?.id||lifeId(),name:team[Number(f.get('person'))][0],type:['Férias','Folga'][Number(f.get('type'))],start:f.get('start'),end:f.get('end')};
+  }else{
+   const title=f.get('title').trim();
+   if(!title){error.textContent='Informe um nome.';return}
+   item={id:previous?.id||lifeId(),title,type:lifeKinds[Number(f.get('type'))],date:f.get('date'),annual:f.has('annual')};
+  }
+  if(!saveLife(key,[...entries.filter(row=>kind==='dates'?row.name!==item.name:row.id!==item.id),item])){
+   error.textContent='Não foi possível salvar neste navegador.';return;
+  }
+  editor.close();render();notice('Registro salvo neste navegador.');
+ };
+}
+function lifeId(){return globalThis.crypto?.randomUUID?.()||String(Date.now())}
+const taskUrgencies=['Normal','Alta','Urgente'];
+const requestSteps=['Enviada','Em análise','Decidida'];
+const requestTypes=['Férias','Folga','Saída rápida','Consulta médica','Atestado médico','Outra ausência','Comparecimento','Casamento'];
+const timedRequestTypes=new Set(['Saída rápida','Consulta médica','Outra ausência']);
+const agendaMonths=['2026-12',...Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'))];
+const agendaMonthLabel=month=>new Intl.DateTimeFormat('pt-BR',{month:'long',timeZone:'UTC'}).format(new Date(month+'-01T12:00:00Z'));
+function selectAgendaMonth(month){
+ if(!agendaMonths.includes(month))return;
+ agendaMonth=month;
+ const now=localDate();
+ agendaDate=now.startsWith(month)?now:month+'-01';
+ render();
+}
+function requestHours(item){
+ if(!item.fromTime||!item.toTime)return '';
+ const start=item.fromTime.split(':').map(Number),end=item.toTime.split(':').map(Number);
+ const minutes=end[0]*60+end[1]-start[0]*60-start[1];
+ const duration=Math.floor(minutes/60)+'h'+(minutes%60?String(minutes%60).padStart(2,'0'):'');
+ return item.fromTime+'–'+item.toTime+' · '+duration;
+}
+const workSchedule={start:'08:00',lunch:'12:00',end:'17:48'};
+const agendaHolidayNames={
+ '12-25':'Natal','01-01':'Confraternização Universal','04-21':'Tiradentes','05-01':'Dia Mundial do Trabalho',
+ '09-07':'Independência do Brasil','10-12':'Nossa Senhora Aparecida','11-02':'Finados',
+ '11-15':'Proclamação da República','11-20':'Dia Nacional de Zumbi e da Consciência Negra'
+};
+const carnivalDay='2027-02-09';
+function agendaHoliday(date){
+ if(date===carnivalDay)return 'Carnaval';
+ return date==='2027-03-26'?'Paixão de Cristo':agendaHolidayNames[date.slice(5)]||'';
+}
+function isWorkday(date){
+ const weekday=new Date(date+'T12:00:00Z').getUTCDay();
+ return weekday>=1&&weekday<=5&&!agendaHoliday(date);
+}
+function workScheduleSummary(date){
+ const holiday=agendaHoliday(date);
+ if(holiday)return '<p><strong>'+(date===carnivalDay?'Carnaval':'Feriado')+'</strong> · '+(date===carnivalDay?'Folga programada':safe(holiday))+' · Sem expediente previsto.</p>';
+ if(!isWorkday(date))return '<p><strong>Folga</strong> · Sem expediente previsto.</p>';
+ const {start,lunch,end}=workSchedule,back=date>'2026-12-16'?'13:24':'13:00';
+ const minutes=time=>Number(time.slice(0,2))*60+Number(time.slice(3));
+ const total=minutes(lunch)-minutes(start)+minutes(end)-minutes(back);
+ return '<dl class="work-hours"><div><dt>Manhã</dt><dd>'+start+'–'+lunch+'</dd></div>'+
+  '<div><dt>Almoço</dt><dd>'+lunch+'–'+back+'</dd></div>'+
+  '<div><dt>Tarde</dt><dd>'+back+'–'+end+'</dd></div>'+
+  '<div><dt>Jornada prevista</dt><dd>'+Math.floor(total/60)+'h'+String(total%60).padStart(2,'0')+'</dd></div></dl>';
+}
+function agendaItems(day){
+ const approved=state.requests.filter(item=>item.stage===2&&item.decision==='Aprovada'&&item.start<=day&&item.end>=day)
+  .map(item=>({label:item.type+' · '+displayName(item.name),detail:requestHours(item)||'Ausência aprovada',kind:'absence'}));
+ const tasks=state.tasks.filter(task=>task.due===day).map(task=>({label:task.title,detail:displayName(task.owner)+' · '+stages[task.stage],kind:'task'}));
+ const meetings=state.meetings.filter(item=>item.date===day).sort((a,b)=>a.start.localeCompare(b.start))
+  .map(item=>({label:item.start+' · '+item.title,detail:item.start+'–'+item.end+' · Reunião',kind:'meeting',id:item.id}));
+ return [...meetings,...approved,...tasks];
+}
+function renderAgenda(){
+ const [year,month]=agendaMonth.split('-').map(Number),index=agendaMonths.indexOf(agendaMonth);
+ const first=new Date(Date.UTC(year,month-1,1)).getUTCDay(),offset=(first+6)%7;
+ const count=new Date(Date.UTC(year,month,0)).getUTCDate();
+ const now=localDate();
+ const select=yr=>'<optgroup label="'+yr+'">'+agendaMonths.filter(value=>value.startsWith(yr)).map(value=>'<option value="'+value+'"'+(value===agendaMonth?' selected':'')+'>'+agendaMonthLabel(value)+'</option>').join('')+'</optgroup>';
+ const days=Array.from({length:count},(_,i)=>{
+  const day=agendaMonth+'-'+String(i+1).padStart(2,'0'),items=agendaItems(day);
+  const working=isWorkday(day);
+  const holiday=agendaHoliday(day);
+  const scheduleLabel=day===carnivalDay?'Carnaval':holiday?'Feriado':working?workSchedule.start+'–'+workSchedule.end:'Folga';
+  const label=dateLabelLife(day)+', '+scheduleLabel+(holiday&&day!==carnivalDay?' '+holiday:'')+(items.length?', '+items.length+' registros':'');
+  return '<button class="calendar-day" data-agenda-day="'+day+'" aria-label="'+label+'" aria-pressed="'+(day===agendaDate)+'"'+(day===now?' aria-current="date"':'')+'><strong>'+(i+1)+'</strong>'+
+   '<span class="calendar-items"><span class="calendar-event '+(holiday?'holiday':working?'work-time':'weekend-off')+'">'+scheduleLabel+'</span>'+items.slice(0,2).map(item=>'<span class="calendar-event '+item.kind+'">'+safe(item.label)+'</span>').join('')+
+   (items.length>2?'<small>+'+(items.length-2)+'</small>':'')+'</span></button>';
+ }).join('');
+ const selected=agendaItems(agendaDate);
+ view.innerHTML=heading('Agenda','<div class="actions"><button data-meeting-new>＋ Agendar reunião</button><button class="primary" data-request-new>＋ Nova solicitação</button></div>')+
+  '<section class="card calendar"><div class="toolbar"><h3>'+agendaMonthLabel(agendaMonth)+' · '+year+'</h3><div class="actions">'+
+  '<button data-agenda-step="-1" aria-label="Mês anterior"'+(index===0?' disabled':'')+'>‹</button>'+
+  '<select id="agendaMonth" aria-label="Mês da agenda">'+select('2026')+select('2027')+'</select>'+
+  '<button data-agenda-step="1" aria-label="Próximo mês"'+(index===agendaMonths.length-1?' disabled':'')+'>›</button></div></div>'+
+  '<div class="calendar-grid">'+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(day=>'<small class="calendar-week">'+day+'</small>').join('')+
+  '<span aria-hidden="true"></span>'.repeat(offset)+days+'</div></section>'+
+  '<section class="card" aria-labelledby="agendaDayTitle"><h3 id="agendaDayTitle" tabindex="-1">'+dateLabelLife(agendaDate)+'</h3>'+
+   workScheduleSummary(agendaDate)+lifeList(selected.map(item=>'<div><strong>'+safe(item.label)+'</strong><br><small>'+safe(item.detail)+'</small></div>'+(item.kind==='meeting'?'<button data-meeting-open="'+safe(item.id)+'">Abrir reunião</button>':'')),'Sem outros registros nesta data.')+'</section>';
+}
+function verifiedMeetingLink(value){
+ if(!value)return '';
+ const url=new URL(value);
+ if(url.protocol!=='https:'||url.username||url.password)throw Error('Use um link HTTPS de reunião, sem credenciais.');
+ return url.href;
+}
+function meetingEmails(meeting){
+ const staff=state.users.filter(user=>meeting.members.includes(user.name)).map(user=>user.email);
+ return [...new Set([...staff,...meeting.external].filter(value=>/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(value||'')).map(value=>value.toLowerCase()))];
+}
+function openMeetingForm(item){
+ const date=item?.date||agendaDate;
+ editor.innerHTML='<form class="meeting-form"><h2 id="editorTitle">'+(item?'Editar reunião':'Agendar reunião')+'</h2>'+
+  '<label>Título<input name="title" required maxlength="100" value="'+safe(item?.title)+'"></label>'+
+  '<div class="meeting-time"><label>Data<input name="date" type="date" min="2026-12-01" max="2027-12-31" required value="'+safe(date)+'"></label>'+
+  '<label>Início<input name="start" type="time" required value="'+safe(item?.start||'09:00')+'"></label>'+
+  '<label>Fim<input name="end" type="time" required value="'+safe(item?.end||'09:30')+'"></label></div>'+
+  '<small>Horário de Brasília</small><fieldset class="meeting-people"><legend>Integrantes da organização</legend>'+
+  team.map(([name,dept],index)=>'<label class="check"><input type="checkbox" name="member" value="'+index+'"'+(item?.members.includes(name)?' checked':'')+'>'+safe(displayName(name))+' · '+safe(dept)+'</label>').join('')+'</fieldset>'+
+  '<label>Convidados externos <small>Separe os e-mails por vírgula ou por linha.</small><textarea class="meeting-note" name="external" maxlength="1600">'+safe(item?.external.join(', '))+'</textarea></label>'+
+  '<label>Link da reunião<input name="link" type="url" placeholder="Cole um link HTTPS do Teams, Meet ou Jitsi" value="'+safe(item?.link)+'"></label>'+
+  '<div class="meeting-links"><button type="button" data-jitsi>Gerar link Jitsi</button><a href="https://meet.new/" target="_blank" rel="noopener noreferrer">Abrir Google Meet</a></div>'+
+  '<small>O anfitrião precisa entrar com uma conta para iniciar uma sala no Jitsi público.</small>'+
+  '<label>Pauta <small>Opcional</small><textarea class="meeting-note" name="notes" maxlength="1500">'+safe(item?.notes)+'</textarea></label>'+
+  '<p class="profile-error" role="alert"></p><div class="actions"><button class="primary">Salvar reunião</button><button type="button" data-close>Cancelar</button></div></form>';
+ if(!editor.open)editor.showModal();const form=editor.querySelector('form'),error=form.querySelector('[role=alert]');
+ form.querySelector('[data-jitsi]').onclick=()=>{
+  if(!globalThis.crypto?.randomUUID){error.textContent='Este navegador não consegue gerar um link aleatório. Cole o link de uma reunião.';return}
+  form.elements.link.value='https://meet.jit.si/MundoConnect-'+crypto.randomUUID();
+  error.textContent='';
+ };
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const f=new FormData(form),title=f.get('title').trim(),date=f.get('date'),start=f.get('start'),end=f.get('end');
+  if(!title||end<=start){error.textContent='Informe o título e um horário de fim posterior ao início.';return}
+  const external=[...new Set(f.get('external').split(/[\s,;]+/).filter(Boolean).map(value=>value.toLowerCase()))];
+  if(external.some(value=>!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(value))){error.textContent='Confira os e-mails externos informados.';return}
+  let link;
+  try{link=verifiedMeetingLink(f.get('link').trim())}catch{error.textContent='Informe um link HTTPS válido.';return}
+  const meeting={id:item?.id||lifeId(),title,date,start,end,link,external,notes:f.get('notes').trim(),
+   members:f.getAll('member').map(index=>team[Number(index)][0])};
+  const previous=state.meetings;
+  state.meetings=item?previous.map(row=>row.id===item.id?meeting:row):[...previous,meeting];
+  if(!save()){state.meetings=previous;error.textContent='Não foi possível salvar neste navegador.';return}
+  editor.close();agendaMonth=date.slice(0,7);agendaDate=date;render();showMeeting(meeting);
+  notice('Reunião salva na Agenda. Abra o rascunho de e-mail para enviar o convite.');
+ };
+}
+function showMeeting(item){
+ if(!item)return;
+ const emails=meetingEmails(item);
+ const members=item.members.map(displayName);
+ const body=[item.title,dateLabelLife(item.date)+' · '+item.start+'–'+item.end+' (Brasília)',item.link,item.notes].filter(Boolean).join('\n');
+ const mail='mailto:'+emails.map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent(item.title)+'&body='+encodeURIComponent(body);
+ editor.innerHTML='<div class="meeting-detail"><h2 id="editorTitle">'+safe(item.title)+'</h2><p>'+safe(dateLabelLife(item.date))+' · '+safe(item.start)+'–'+safe(item.end)+' · Horário de Brasília</p>'+
+  '<p><strong>Integrantes:</strong> '+safe(members.join(', ')||'Nenhum')+'</p>'+
+  '<p><strong>E-mails disponíveis:</strong> '+safe(emails.join(', ')||'Nenhum cadastrado')+'</p>'+
+  (item.notes?'<p>'+safe(item.notes)+'</p>':'')+
+  (item.link?'<a href="'+safe(verifiedMeetingLink(item.link))+'" target="_blank" rel="noopener noreferrer">Entrar na reunião</a>':'')+
+  '<div class="actions"><a href="'+safe(mail)+'">Abrir convite no e-mail</a><button data-meeting-download="'+safe(item.id)+'">Baixar convite .ics</button>'+
+  '<button data-meeting-edit="'+safe(item.id)+'">Editar</button><button data-close>Fechar</button></div></div>';
+ if(!editor.open)editor.showModal();
+}
+function meetingIcs(item){
+ const escape=value=>String(value).replaceAll('\\','\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,char=>'\\'+char);
+ const utc=time=>{
+  const local=new Date(item.date+'T'+time+':00-03:00');
+  return local.toISOString().replace(/[-:]|\.\d{3}/g,'');
+ };
+ const stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,'');
+ const rows=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mundo Connect//Agenda//PT-BR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+  'UID:'+escape(item.id)+'@mundo-connect.local','DTSTAMP:'+stamp,'DTSTART:'+utc(item.start),'DTEND:'+utc(item.end),
+  'SUMMARY:'+escape(item.title),'DESCRIPTION:'+escape([item.notes,item.link].filter(Boolean).join('\n'))];
+ if(item.link)rows.push('URL:'+item.link);
+ rows.push('END:VEVENT','END:VCALENDAR');
+ const encoder=new TextEncoder();
+ return rows.map(row=>{
+  let line='',bytes=0;const parts=[];
+  for(const char of row){
+   const size=encoder.encode(char).length;
+   if(bytes+size>75){parts.push(line);line=' ';bytes=1}
+   line+=char;bytes+=size;
+  }
+  return [...parts,line].join('\r\n');
+ }).join('\r\n')+'\r\n';
+}
+function downloadMeeting(item){
+ const url=URL.createObjectURL(new Blob([meetingIcs(item)],{type:'text/calendar;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='mundo-connect-reuniao.ics';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function renderRequests(){
+ return '<section class="life-section" aria-label="Minhas solicitações">'+
+  heading('Minhas solicitações','<button class="primary" data-request-new>＋ Nova solicitação</button>')+
+  '<div class="grid requests-grid">'+(state.requests.map(item=>'<article class="card"><strong>'+safe(item.type)+' · '+safe(displayName(item.name))+'</strong>'+
+   '<small>'+dateLabelLife(item.start)+(item.start===item.end?'':' a '+dateLabelLife(item.end))+(requestHours(item)?' · '+requestHours(item):'')+'</small>'+
+   '<ol class="request-steps" aria-label="Andamento">'+requestSteps.map((label,i)=>'<li'+(i===item.stage?' aria-current="step"':'')+(i<=item.stage?' class="reached"':'')+'>'+label+(item.dates[i]?' · '+dateLabelLife(item.dates[i]):'')+'</li>').join('')+'</ol>'+
+   (validRequestProof(item.proof)?'<div class="actions"><button data-request-proof="'+safe(item.id)+'">Ver comprovante</button></div>':'')+
+   (item.stage===2?'<p><strong>'+safe(item.decision)+'</strong>'+(item.response?' · '+safe(item.response):'')+'</p>':
+    '<div class="actions"><button data-request-review="'+safe(item.id)+'">'+(item.stage===0?'Iniciar análise':'Registrar decisão')+'</button></div>')+
+   '</article>').join('')||'<p class="empty">Nenhuma solicitação registrada.</p>')+'</div></section>';
+}
+function openRequest(){
+ const date=area===areas[3]?agendaDate:localDate();
+ editor.innerHTML='<form><h2 id="editorTitle">Nova solicitação</h2><label>Solicitante<select name="person">'+options(team.map(p=>p[0]),0)+'</select></label>'+
+  '<label>Tipo<select name="type">'+options(requestTypes,0)+'</select></label>'+
+  '<label id="requestStartLabel"><span>Início</span><input type="date" name="start" value="'+date+'" required></label>'+
+  '<label id="requestEndLabel">Fim<input type="date" name="end" value="'+date+'" required></label>'+
+  '<div id="requestTimeRange" class="actions" hidden><label>Hora de saída<input type="time" name="fromTime"></label><label>Hora de retorno<input type="time" name="toTime"></label></div>'+
+  '<label>Observação <small>Opcional</small><input name="note" maxlength="220"></label>'+
+  '<label>Anexar comprovante <small>Opcional · JPG, PNG ou WebP até 1,5 MB</small><input name="proof" type="file" accept="image/jpeg,image/png,image/webp"></label>'+
+  '<small>Exemplos: atestado, declaração de comparecimento ou comprovante de casamento. O arquivo fica neste navegador.</small>'+
+  '<p class="profile-error" role="alert"></p>'+
+  '<div class="actions"><button class="primary">Enviar solicitação</button><button type="button" data-close>Cancelar</button></div></form>';
+ editor.showModal();const form=editor.querySelector('form');
+ function syncType(){
+  const timed=timedRequestTypes.has(requestTypes[Number(form.elements.type.value)]);
+  byId('requestStartLabel').querySelector('span').textContent=timed?'Data da ocorrência':'Início';
+  byId('requestEndLabel').hidden=timed;
+  const hasHours=timed||requestTypes[Number(form.elements.type.value)]==='Atestado médico';
+  byId('requestTimeRange').hidden=!hasHours;
+  form.elements.end.disabled=timed;
+  for(const control of [form.elements.fromTime,form.elements.toTime])control.disabled=!hasHours;
+  const requiredHours=['Saída rápida','Consulta médica'].includes(requestTypes[Number(form.elements.type.value)]);
+  form.elements.fromTime.required=requiredHours;
+  form.elements.toTime.required=requiredHours;
+ }
+ form.elements.type.addEventListener('change',syncType);syncType();
+ form.onsubmit=async event=>{
+  event.preventDefault();const f=new FormData(form),feedback=form.querySelector('[role=alert]');
+  const type=requestTypes[Number(f.get('type'))],start=f.get('start'),end=f.get('end')||start;
+  const fromTime=f.get('fromTime')||'',toTime=f.get('toTime')||'';
+  if(end<start){feedback.textContent='O fim deve ser igual ou posterior ao início.';return}
+  if((fromTime||toTime)&&(!fromTime||!toTime||toTime<=fromTime||end!==start)){
+   feedback.textContent='Preencha os dois horários na mesma data, com retorno após a saída.';return;
+  }
+  const submit=form.querySelector('.primary');
+  if(submit.disabled)return;
+  submit.disabled=true;
+  try{
+   const file=f.get('proof'),proof=file?.size?await makeRequestProof(file):null;
+   if(!form.isConnected||!editor.open)return;
+   const item={id:lifeId(),name:team[Number(f.get('person'))][0],type,start,end,fromTime,toTime,
+    note:f.get('note').trim(),stage:0,dates:[localDate()],proof};
+   state.requests.push(item);
+   if(!save()){state.requests.pop();feedback.textContent='Não foi possível salvar. Se anexou uma imagem, tente um arquivo menor.';return}
+   editor.close();render();notice('Solicitação enviada. Ela entra na Agenda após aprovação.');
+  }catch(error){feedback.textContent=error.message}
+  finally{submit.disabled=false}
+ };
+}
+function validRequestProof(proof){
+ return proof&&typeof proof.src==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(proof.src);
+}
+async function makeRequestProof(file){
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>1.5*1024*1024){
+  throw Error('Escolha uma imagem JPG, PNG ou WebP de até 1,5 MB.');
+ }
+ const proof={name:file.name,src:await asDataUrl(file)};
+ if(!validRequestProof(proof))throw Error('Não foi possível ler a imagem do comprovante.');
+ try{await loadProfileImage(proof.src)}catch{throw Error('A imagem do comprovante não pôde ser aberta.')}
+ return proof;
+}
+function requestProofMarkup(proof){
+ return validRequestProof(proof)?'<figure class="request-proof"><img src="'+safe(proof.src)+'" alt="Imagem do comprovante anexado">'+
+  '<figcaption>'+safe(proof.name)+'</figcaption></figure>':'';
+}
+function showRequestProof(id){
+ const item=state.requests.find(request=>request.id===id);
+ if(!validRequestProof(item?.proof))return;
+ editor.innerHTML='<section aria-labelledby="editorTitle"><h2 id="editorTitle">Comprovante</h2>'+
+  '<p>'+safe(item.type)+' · '+safe(displayName(item.name))+'</p>'+requestProofMarkup(item.proof)+
+  '<button type="button" data-close>Fechar</button></section>';
+ if(!editor.open)editor.showModal();
+}
+function reviewRequest(id){
+ const item=state.requests.find(request=>request.id===id);
+ if(!item||item.stage>=2)return;
+ if(item.stage===0){
+  if(setRequestStage(item,1)){render();notice('Solicitação em análise.')}
+  return;
+ }
+ editor.innerHTML='<form><h2 id="editorTitle">Decidir solicitação</h2><p>'+safe(item.type)+' de '+safe(displayName(item.name))+' · '+dateLabelLife(item.start)+' a '+dateLabelLife(item.end)+(requestHours(item)?' · '+requestHours(item):'')+'</p>'+
+  (item.note?'<p>'+safe(item.note)+'</p>':'')+requestProofMarkup(item.proof)+
+  '<label>Decisão<select name="decision"><option>Aprovada</option><option>Recusada</option></select></label>'+
+  '<label>Resposta ao colaborador<input name="response" maxlength="220"></label><p class="profile-error" role="alert"></p>'+
+  '<div class="actions"><button class="primary">Salvar decisão</button><button type="button" data-close>Cancelar</button></div></form>';
+ editor.showModal();const form=editor.querySelector('form');
+ form.onsubmit=event=>{
+  event.preventDefault();const f=new FormData(form);
+  if(!setRequestStage(item,2,f.get('decision'),f.get('response').trim())){
+   form.querySelector('[role=alert]').textContent='Não foi possível salvar a decisão.';return;
+  }
+  editor.close();render();notice('Decisão registrada.');
+ };
+}
+function setRequestStage(item,stage,decision='',response=''){
+ if(stage!==item.stage+1)return false;
+ const previous={...item},previousLeave=state.life.leave;
+ Object.assign(item,{stage,dates:[...item.dates,localDate()],decision,response});
+ if(decision==='Aprovada'){
+  state.life.leave=[...previousLeave,{id:'request-'+item.id,name:item.name,type:item.type,start:item.start,end:item.end,fromTime:item.fromTime,toTime:item.toTime}];
+ }
+ if(save())return true;
+ Object.assign(item,previous);state.life.leave=previousLeave;return false;
+}
+function taskFromMessage(index){
+ const room=currentConversation(),message=chatMessages(room)[index];
+ const excerpt=typeof message==='string'?message:message?.type==='audio'?'Mensagem de voz':'';
+ if(excerpt)edit(null,{roomName:room.name,author:'Você',excerpt,roomKey:room.key,messageIndex:index});
+}
+view.addEventListener('contextmenu',event=>{
+ const row=event.target.closest('[data-message-index]');
+ if(!row||event.target.closest('audio,button'))return;
+ event.preventDefault();taskFromMessage(Number(row.dataset.messageIndex));
+});
+function openRecognition(){
+ const room=currentConversation();
+ const people=room.members;
+ editor.innerHTML='<form><h2 id="editorTitle">Reconhecer colega</h2><label>Para quem<select name="recipient">'+options(people.map(displayName),0)+'</select></label>'+
+  '<label>Mensagem<input name="message" required maxlength="220" placeholder="Ex. Parabéns pela ajuda na entrega!"></label>'+
+  '<div class="actions"><button class="primary">Enviar reconhecimento</button><button type="button" data-close>Cancelar</button></div></form>';
+ editor.showModal();const form=editor.querySelector('form');
+ form.onsubmit=event=>{
+  event.preventDefault();const f=new FormData(form),message=f.get('message').trim();
+  const recipient=people[Number(f.get('recipient'))];
+  if(!recipient||!message)return;
+  if(appendChat(room,{type:'recognition',recipient:displayName(recipient),message},'Reconhecimento salvo na conversa.'))editor.close();
+ };
+}
+function playCelebration(){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)return;
+ try{
+  const context=new Audio(),osc=context.createOscillator(),volume=context.createGain();
+  const start=context.currentTime;
+  osc.type='triangle';osc.frequency.setValueAtTime(520,start);osc.frequency.exponentialRampToValueAtTime(185,start+.14);
+  volume.gain.setValueAtTime(.075,start);volume.gain.exponentialRampToValueAtTime(.001,start+.18);
+  osc.connect(volume).connect(context.destination);osc.onended=()=>{void context.close()};osc.start(start);osc.stop(start+.19);
+ }catch{}
+}
+function showRecognition(index){
+ const item=chatMessages(currentConversation())[index];
+ if(item?.type!=='recognition')return;
+ editor.innerHTML='<div class="recognition-content"><div class="celebration-stage" aria-hidden="true"><span class="celebration-balloon">🎈</span><span class="celebration-confetti">🎉</span></div>'+
+  '<h2 id="editorTitle">Parabéns, '+safe(item.recipient)+'!</h2><p>'+safe(item.message)+'</p><button data-close>Fechar</button></div>';
+ editor.showModal();
+ playCelebration();
+}
+const routineFrequencies=['Só nesta data','Todos os dias','Dias de expediente'];
+const routineAdvance=[0,5,10,15,30,60];
+const routinePaperFields=[
+ ['priorities','Prioridades','O que precisa sair primeiro?'],
+ ['contacts','Com quem falar','Pessoa ou área e o assunto a tratar'],
+ ['notes','Anotações rápidas','Decisões, pendências ou algo para lembrar']
+];
+function routineApplies(item,date){
+ if(date<item.start)return false;
+ if(item.repeat===2)return isWorkday(date);
+ return item.repeat===1||date===item.start;
+}
+function routineStatus(id,date){
+ return state.routine.history.find(record=>record.id===id&&record.date===date)||{id,date,done:false,checks:[]};
+}
+function saveRoutineArray(field,records){
+ const previous=state.routine[field];state.routine[field]=records;
+ if(save())return true;
+ state.routine[field]=previous;return false;
+}
+function renderRoutine(){
+ const paper=state.routine.pages.find(entry=>entry.person===routinePerson&&entry.date===routineDay);
+ const reminders=state.routine.items.filter(item=>item.person===routinePerson&&routineApplies(item,routineDay))
+  .sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99')||a.title.localeCompare(b.title));
+ const now=localDate(),clock=new Date().toTimeString().slice(0,5);
+ const own=state.tasks.filter(task=>task.owner===routinePerson);
+ view.innerHTML=heading('Meu Mundo','<div class="actions"><label>Colaborador<select id="routinePerson">'+
+  options(team.map(([name])=>displayName(name)),team.findIndex(([name])=>name===routinePerson))+'</select></label>'+
+  '<label>Dia da rotina<input type="date" id="routineDay" value="'+safe(routineDay)+'"></label></div>')+
+  '<div class="toolbar"><div><h2>Minha Rotina</h2><small>'+safe(dateLabelLife(routineDay))+' · '+own.filter(task=>task.stage===3).length+' de '+own.length+' tarefas concluídas no quadro</small></div>'+
+  '<button class="primary" data-routine-new>＋ Novo lembrete</button></div>'+
+  '<div class="routine-layout"><section class="card"><h3>Lembretes do dia</h3>'+
+   (reminders.map(item=>{
+    const status=routineStatus(item.id,routineDay);
+    const overdue=!status.done&&item.time&&(routineDay<now||routineDay===now&&item.time<clock);
+    const contactIndex=team.findIndex(([name])=>name===item.contact||displayName(name)===item.contact);
+    return '<article class="card" tabindex="-1" data-routine-item="'+safe(item.id)+'"><div class="routine-reminder-header"><strong>'+safe(item.title)+'</strong><span class="routine-hour">'+safe(item.time||'Sem horário')+'</span></div>'+
+     '<small>'+safe(routineFrequencies[item.repeat])+(status.done?' · Concluído':overdue?' · Horário já passou':'')+(item.time&&item.advance?' · Aviso '+item.advance+' min antes':'')+'</small>'+
+     (item.action?'<p class="routine-meta"><strong>Próxima ação:</strong> '+safe(item.action)+'</p>':'')+
+     (item.contact?'<p class="routine-meta"><strong>Com quem falar:</strong> '+safe(item.contact)+'</p>':'')+
+     (item.checklist.length?'<div class="routine-list">'+item.checklist.map(text=>'<label class="check"><input type="checkbox" data-routine-check="'+safe(item.id)+'" value="'+safe(text)+'"'+(status.checks.includes(text)?' checked':'')+'>'+safe(text)+'</label>').join('')+'</div>':'')+
+     '<label class="check"><input type="checkbox" data-routine-done="'+safe(item.id)+'"'+(status.done?' checked':'')+'>Marcar lembrete como concluído</label>'+
+     '<div class="actions"><button data-routine-edit="'+safe(item.id)+'">Editar</button>'+(contactIndex<0?'':'<button data-chat="'+contactIndex+'">Conversar</button>')+'</div></article>';
+   }).join('')||'<p class="empty">Nenhum lembrete neste dia. Use Novo lembrete para adicionar o primeiro.</p>')+
+  '</section><section class="card routine-page"><h3>Meu rascunho do dia</h3><p class="empty">Digite um item e use Enter para criar o próximo. Marque a caixa para concluir ou informe um percentual.</p>'+
+  '<form id="routinePage">'+renderPaperProgress(routinePaperFields.flatMap(([key])=>routinePaperItems(paper?.[key])))+
+  routinePaperFields.map(([key,label,hint])=>renderPaperSection(key,label,hint,paper?.[key])).join('')+
+   '<div class="actions"><button class="primary">Salvar rascunho</button></div></form></section></div>';
+}
+function paperPercent(value){
+ const number=Number(value);
+ return Number.isFinite(number)?Math.max(0,Math.min(100,Math.round(number))):0;
+}
+function routinePaperItems(saved){
+ if(Array.isArray(saved))return saved.map(item=>({text:String(item.text??'').trim(),percent:paperPercent(item.percent)})).filter(item=>item.text);
+ if(typeof saved!=='string')return [];
+ return saved.split(/\r?\n/).map(line=>({text:line.replace(/^\s*[-*•]\s*/, '').trim(),percent:0})).filter(item=>item.text);
+}
+function paperAverage(items){
+ return items.length?Math.round(items.reduce((sum,item)=>sum+item.percent,0)/items.length):0;
+}
+function renderPaperRow(item={},hint='Descreva um item'){
+ const percent=paperPercent(item.percent);
+ return '<div class="paper-item"><input data-paper-done type="checkbox" aria-label="Concluir item"'+(percent===100?' checked':'')+'>'+
+  '<input data-paper-text type="text" aria-label="Texto do item" maxlength="250" placeholder="'+safe(hint)+'" value="'+safe(item.text)+'">'+
+  '<label class="paper-percent"><input data-paper-percent type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="Percentual do item" value="'+percent+'"><span aria-hidden="true">%</span></label>'+
+  '<button type="button" data-paper-remove aria-label="Remover item" title="Remover item">✕</button></div>';
+}
+function renderPaperProgress(items){
+ const percent=paperAverage(items);
+ return '<div class="paper-total"><div class="toolbar"><strong>Progresso do dia</strong><strong data-paper-total>'+percent+'%</strong></div>'+
+  '<progress data-paper-bar max="100" value="'+percent+'" aria-label="Progresso do dia"></progress></div>';
+}
+function renderPaperSection(key,label,hint,saved){
+ const items=routinePaperItems(saved);
+ return '<section class="paper-section" data-paper-section="'+key+'" data-paper-hint="'+safe(hint)+'"><div class="toolbar"><h4>'+label+'</h4><small data-paper-section-progress>'+paperAverage(items)+'%</small></div>'+
+  '<div class="paper-items">'+(items.length?items.map(item=>renderPaperRow(item,hint)).join(''):renderPaperRow({},hint))+'</div>'+
+  '<button type="button" data-paper-add>＋ Adicionar item</button></section>';
+}
+function paperSectionItems(section){
+ return [...section.querySelectorAll('.paper-item')].map(row=>({
+  text:row.querySelector('[data-paper-text]').value.trim(),percent:paperPercent(row.querySelector('[data-paper-percent]').value)
+ })).filter(item=>item.text);
+}
+function refreshPaperProgress(form){
+ const all=[];
+ for(const section of form.querySelectorAll('[data-paper-section]')){
+  const items=paperSectionItems(section);
+  section.querySelector('[data-paper-section-progress]').textContent=paperAverage(items)+'%';
+  all.push(...items);
+ }
+ const percent=paperAverage(all);
+ form.querySelector('[data-paper-total]').textContent=percent+'%';
+ form.querySelector('[data-paper-bar]').value=percent;
+}
+function addPaperRow(section){
+ const list=section.querySelector('.paper-items');
+ const last=list.lastElementChild?.querySelector('[data-paper-text]');
+ if(last&&!last.value.trim()){last.focus();return}
+ list.insertAdjacentHTML('beforeend',renderPaperRow({},section.dataset.paperHint));
+ list.lastElementChild.querySelector('[data-paper-text]').focus();
+}
+view.addEventListener('click',event=>{
+ const button=event.target.closest('[data-paper-add],[data-paper-remove]');
+ if(!button)return;
+ const section=button.closest('[data-paper-section]');
+ if(button.hasAttribute('data-paper-add')){addPaperRow(section);return}
+ const row=button.closest('.paper-item'),next=row.nextElementSibling||row.previousElementSibling;
+ row.remove();
+ if(next)next.querySelector('[data-paper-text]').focus();
+ else addPaperRow(section);
+ refreshPaperProgress(section.closest('form'));
+});
+view.addEventListener('keydown',event=>{
+ if(event.key!=='Enter'||event.isComposing||!event.target.matches('[data-paper-text]'))return;
+ event.preventDefault();
+ if(!event.target.value.trim())return;
+ const next=event.target.closest('.paper-item').nextElementSibling;
+ if(next)next.querySelector('[data-paper-text]').focus();
+ else addPaperRow(event.target.closest('[data-paper-section]'));
+});
+view.addEventListener('input',event=>{
+ const control=event.target,form=control.closest('#routinePage');
+ if(!form)return;
+ const row=control.closest('.paper-item');
+ if(control.matches('[data-paper-done]'))row.querySelector('[data-paper-percent]').value=control.checked?100:0;
+ if(control.matches('[data-paper-percent]'))row.querySelector('[data-paper-done]').checked=paperPercent(control.value)===100;
+ refreshPaperProgress(form);
+});
+function saveRoutinePage(form){
+ const paper={person:routinePerson,date:routineDay};
+ for(const section of form.querySelectorAll('[data-paper-section]'))paper[section.dataset.paperSection]=paperSectionItems(section);
+ const keep=state.routine.pages.filter(entry=>entry.person!==paper.person||entry.date!==paper.date);
+ if(saveRoutineArray('pages',[...keep,paper]))notice('Checklist do dia e percentuais salvos neste navegador.');
+}
+function updateRoutineProgress(control){
+ const id=control.dataset.routineDone||control.dataset.routineCheck;
+ const item=state.routine.items.find(entry=>entry.id===id&&entry.person===routinePerson);
+ if(!item||!routineApplies(item,routineDay))return;
+ const prior=routineStatus(id,routineDay);
+ const next={...prior,checks:[...prior.checks]};
+ if(control.dataset.routineDone)next.done=control.checked;
+ else{
+  next.checks=next.checks.filter(text=>text!==control.value);
+  if(control.checked)next.checks.push(control.value);
+ }
+ const keep=state.routine.history.filter(record=>record.id!==id||record.date!==routineDay);
+ if(saveRoutineArray('history',[...keep,next])){
+  const kind=control.dataset.routineDone?'data-routine-done':'data-routine-check';
+  const value=control.value;
+  render();
+  [...view.querySelectorAll('['+kind+']')].find(input=>input.getAttribute(kind)===id&&input.value===value)?.focus();
+ }else control.checked=!control.checked;
+}
+function openRoutineItem(item){
+ editor.innerHTML='<form class="routine-form"><h2 id="editorTitle">'+(item?'Editar lembrete':'Novo lembrete')+'</h2>'+
+  '<label>O que preciso lembrar?<input name="title" required maxlength="100" value="'+safe(item?.title)+'"></label>'+
+  '<div class="routine-fields"><label>Data<input name="start" type="date" required value="'+safe(item?.start||routineDay)+'"></label>'+
+  '<label>Horário<input name="time" type="time" value="'+safe(item?.time)+'"></label>'+
+  '<label>Repetição<select name="repeat">'+options(routineFrequencies,item?.repeat??0)+'</select></label></div>'+
+  '<label>Avisar antes<select name="advance">'+options(routineAdvance.map(minutes=>minutes?minutes+' minutos antes':'Só no horário'),Math.max(0,routineAdvance.indexOf(item?.advance)))+'</select><small>O aviso antecipado usa o horário cadastrado acima.</small></label>'+
+  '<label>Qual tarefa fazer?<textarea name="action" maxlength="600">'+safe(item?.action)+'</textarea></label>'+
+  '<label>Com quem falar?<input name="contact" list="routineContacts" maxlength="100" value="'+safe(item?.contact)+'"></label>'+
+  '<datalist id="routineContacts">'+team.map(([name])=>'<option value="'+safe(displayName(name))+'"></option>').join('')+'</datalist>'+
+  '<section class="task-check-section routine-check-editor" aria-labelledby="routineChecklistTitle"><div class="toolbar"><h3 id="routineChecklistTitle">Checklist</h3></div><p>Digite um item e pressione <strong>Enter</strong> para criar o próximo.</p><div class="task-check-list"></div><button type="button" data-add-check>＋ Adicionar item</button></section>'+
+  '<p class="profile-error" role="alert"></p><div class="actions"><button class="primary">Salvar lembrete</button><button type="button" data-close>Cancelar</button></div></form>';
+ editor.showModal();const form=editor.querySelector('form');
+ const list=form.querySelector('.task-check-list');
+ const addRow=label=>createChecklistRow(list,label||'',false,false);
+ for(const label of item?.checklist||[])addRow(label);
+ if(!list.children.length)addRow();
+ function addNext(){
+  const last=list.lastElementChild?.querySelector('.task-check-text');
+  if(last&&!last.value.trim())last.focus();
+  else addRow().focus();
+ }
+ form.querySelector('[data-add-check]').addEventListener('click',addNext);
+ list.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.isComposing||!event.target.matches('.task-check-text'))return;
+  event.preventDefault();
+  if(!event.target.value.trim())return;
+  const next=event.target.closest('.task-check-row').nextElementSibling;
+  if(next)next.querySelector('.task-check-text').focus();
+  else addNext();
+ });
+ list.addEventListener('click',event=>{
+  const button=event.target.closest('[data-remove-check]');
+  if(!button)return;
+  const row=button.closest('.task-check-row'),next=row.nextElementSibling||row.previousElementSibling;
+  row.remove();
+  if(next)next.querySelector('.task-check-text').focus();
+  else addRow().focus();
+ });
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const f=new FormData(form),title=f.get('title').trim(),error=form.querySelector('[role=alert]');
+  if(!title){error.textContent='Informe o título do lembrete.';return}
+  const next={id:item?.id||lifeId(),person:routinePerson,title,start:f.get('start'),time:f.get('time'),
+   repeat:Number(f.get('repeat')),advance:routineAdvance[Number(f.get('advance'))]||0,action:f.get('action').trim(),contact:f.get('contact').trim(),
+   checklist:[...new Set([...list.children].map(row=>row.querySelector('.task-check-text').value.trim()).filter(Boolean))]};
+  const entries=state.routine.items;
+  if(!saveRoutineArray('items',item?entries.map(entry=>entry.id===item.id?next:entry):[...entries,next])){
+   error.textContent='Não foi possível salvar o lembrete.';return;
+  }
+  if(!routineApplies(next,routineDay))routineDay=next.start;
+  editor.close();render();notice('Lembrete salvo neste navegador.');
+ };
+}
+function pendingRoutineAlerts(now){
+ const near=[-1,0,1].map(offset=>{
+  const date=new Date(now);date.setDate(date.getDate()+offset);return date.toLocaleDateString('sv-SE');
+ });
+ const delivered=new Set(state.routine.delivered);
+ return state.routine.items.flatMap(item=>{
+  if(item.person!==routinePerson||!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time))return [];
+  return near.flatMap(date=>{
+   if(!routineApplies(item,date)||routineStatus(item.id,date).done)return [];
+   const due=new Date(date+'T'+item.time+':00').getTime(),remaining=due-now.getTime();
+   const lead=Number(item.advance)||0;
+   const early=lead>0&&remaining>0&&remaining<=lead*60000;
+   const late=remaining<=0&&remaining>=-15*60000;
+   if(!early&&!late)return [];
+   const key=item.id+'|'+date+'|'+item.time+'|'+(early?'early-'+lead:'due');
+   return delivered.has(key)?[]:[{key,id:item.id,date,title:item.title,time:item.time,early,minutes:Math.ceil(remaining/60000)}];
+  });
+ });
+}
+function paintRoutineAlerts(){
+ const container=byId('routineAlerts');
+ container.innerHTML=routineAlerts.map(alert=>'<article class="routine-notification"><div><small>'+
+  (alert.early?'Em '+alert.minutes+' min':'Lembrete da rotina')+'</small><strong>'+safe(alert.title)+'</strong><p>'+safe(dateLabelLife(alert.date))+' · '+safe(alert.time)+'</p></div>'+
+  '<div class="actions"><button data-routine-alert-open="'+safe(alert.key)+'">Abrir</button>'+
+  '<button data-routine-alert-dismiss="'+safe(alert.key)+'" aria-label="Dispensar notificação">✕</button></div></article>').join('');
+}
+function checkRoutineAlerts(){
+ const now=new Date(),fresh=pendingRoutineAlerts(now);
+ if(!fresh.length)return;
+ const floor=new Date(now);floor.setDate(floor.getDate()-7);
+ const cutoff=floor.toLocaleDateString('sv-SE');
+ state.routine.delivered=[...state.routine.delivered.filter(key=>key.split('|')[1]>=cutoff),...fresh.map(alert=>alert.key)];
+ save();
+ routineAlerts=[...routineAlerts.filter(alert=>!fresh.some(next=>!next.early&&next.id===alert.id&&next.date===alert.date)),...fresh];
+ paintRoutineAlerts();
+}
+function removeRoutineAlert(key){
+ routineAlerts=routineAlerts.filter(alert=>alert.key!==key);
+ paintRoutineAlerts();
+}
+function openRoutineAlert(key){
+ const alert=routineAlerts.find(item=>item.key===key);
+ if(!alert)return;
+ removeRoutineAlert(key);
+ routineDay=alert.date;area=areas[5];render();
+ [...view.querySelectorAll('[data-routine-item]')].find(card=>card.dataset.routineItem===alert.id)?.focus();
+}
+function currentConversation(){
+ const group=state.groups.find(item=>item.id===activeGroup);
+ if(chatMode==='group'&&group)return {key:group.id,name:group.name,members:group.members,direct:false};
+ if(chatMode==='community')return {key:'all',name:'Todos da Mundo Novo',members:team.map(([name])=>name),direct:false};
+ return {key:contact,name:contact,members:[contact],direct:true};
+}
+function displayName(name){return state.users.find(user=>user.name===name)?.preferred||name}
+function chatMessages(room){const store=room.direct?state.chats:state.roomMessages;return Object.hasOwn(store,room.key)&&Array.isArray(store[room.key])?store[room.key]:[]}
+function renderChat(){
+ const room=currentConversation();
+ const list=chatMessages(room);
+ const messages=list.map((message,index)=>{
+  if(message?.type==='recognition')return '<article class="recognition-card"><strong>🎈 Reconhecimento para '+safe(message.recipient)+'</strong><div class="actions"><button data-open-recognition="'+index+'">Abrir reconhecimento</button></div></article>';
+  const audio=message?.type==='audio'&&/^data:audio\/[a-z0-9.+-]+(?:;codecs=[\w.+-]+)?;base64,[a-z0-9+/=]+$/i.test(message.src);
+  if(typeof message!=='string'&&!audio)return '';
+  const body=audio?'Mensagem de voz<audio controls preload="metadata" src="'+safe(message.src)+'"></audio>':safe(message);
+  return '<article class="message-row" data-message-index="'+index+'"><p><strong>Você</strong> · '+body+'</p>'+
+   '<div class="actions"><button data-message-task="'+index+'">＋ Criar tarefa</button></div></article>';
+ }).join('');
+ const members=room.members.map(name=>{
+  const i=team.findIndex(person=>person[0]===name);
+  return i<0?'':'<li><button type="button" data-chat="'+i+'">'+safe(displayName(name))+'</button></li>';
+ }).join('');
+ view.innerHTML=heading('Conversas','<button type="button" class="primary" data-group-new>＋ Criar grupo</button>')+
+  '<div class="chat-layout"><div class="card chat-menu"><h3>Comunidade</h3><button data-community aria-pressed="'+(chatMode==='community')+'">Todos da Mundo Novo</button>'+
+  '<h3>Conversas individuais</h3>'+team.map(([name],i)=>'<button data-chat="'+i+'" aria-pressed="'+(room.direct&&room.key===name)+'">'+safe(displayName(name))+'</button>').join('')+
+  '<h3>Meus grupos</h3>'+ (state.groups.map(group=>'<button data-group="'+safe(group.id)+'" aria-pressed="'+(chatMode==='group'&&room.key===group.id)+'">'+safe(group.name)+'</button>').join('')||'<small>Nenhum grupo criado</small>')+
+  '</div><section class="card chat-main"><div class="chat-top"><h3>'+safe(displayName(room.name))+'</h3>'+
+  '<div class="actions"><button data-preview-call="voice">☎ Voz</button><button data-preview-call="video">▣ Vídeo</button><button data-recognize>🎈 Reconhecer colega</button></div></div>'+
+  (room.direct?'':'<details class="chat-members" open><summary>Membros ('+room.members.length+')</summary><ul>'+members+'</ul></details>')+
+  '<div class="messages">'+(messages||'<p>Sem mensagens nesta conversa.</p>')+'</div>'+
+  '<form id="messageForm" class="actions"><input name="message" required placeholder="Escreva uma mensagem" aria-label="Mensagem" maxlength="500">'+
+  '<button class="primary">Enviar</button><button type="button" data-record>Gravar áudio</button></form><small id="recordStatus" role="status"></small></section></div>';
+ updateRecordControl();
+ const messagesBox=view.querySelector('.messages');
+ messagesBox.scrollTop=messagesBox.scrollHeight;
+}
+function appendChat(room,message,feedback){
+ const store=room.direct?state.chats:state.roomMessages;
+ const had=Object.hasOwn(store,room.key),previous=chatMessages(room);
+ Object.defineProperty(store,room.key,{value:[...previous,message],writable:true,enumerable:true,configurable:true});
+ if(!save()){
+  if(had)store[room.key]=previous;
+  else delete store[room.key];
+  return false;
+ }
+ if(area===areas[2])render();
+ notice(feedback);
+ return true;
+}
+function openGroup(){
+ editor.innerHTML='<form><h2 id="editorTitle">Criar grupo</h2><label>Nome do grupo<input name="name" required maxlength="80" placeholder="Ex. Operações e Financeiro"></label>'+
+  '<fieldset class="group-picker"><legend>Participantes</legend>'+team.map(([name,dept],i)=>'<label class="check"><input name="member" type="checkbox" value="'+i+'">'+safe(displayName(name))+' · '+safe(dept)+'</label>').join('')+
+  '</fieldset><p class="profile-error" role="alert"></p><div class="actions"><button class="primary">Criar grupo</button><button type="button" data-close>Cancelar</button></div></form>';
+ editor.showModal();
+ const form=editor.querySelector('form');
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const fields=new FormData(form),name=fields.get('name').trim();
+  const members=fields.getAll('member').map(i=>team[Number(i)][0]);
+  if(!name||!members.length){form.querySelector('[role=alert]').textContent='Informe um nome e selecione pelo menos um participante.';return}
+  const group={id:'group-'+(globalThis.crypto?.randomUUID?.()||Date.now()),name,members};
+  state.groups.push(group);
+  if(!save()){state.groups.pop();form.querySelector('[role=alert]').textContent='Não foi possível salvar o grupo neste navegador.';return}
+  activeGroup=group.id;chatMode='group';area=areas[2];editor.close();render();notice('Grupo salvo neste navegador.');
+ };
+}
+function openCallPreview(kind,name){
+ const label=kind==='voice'?'voz':'vídeo';
+ editor.innerHTML='<h2 id="editorTitle">Chamada de '+label+'</h2><p>'+safe(displayName(name))+'</p>'+
+  '<p>Prévia de chamada. As chamadas reais precisam de contas conectadas.</p>'+
+  '<p><a href="https://teams.microsoft.com/" target="_blank" rel="noopener noreferrer">Abrir Microsoft Teams</a></p><button type="button" data-close>Fechar</button>';
+ editor.showModal();
+}
+function updateRecordControl(){
+ const control=view.querySelector('[data-record]'),status=byId('recordStatus');
+ if(!control||!status)return;
+ control.disabled=requestingMic||recording?.recorder.state==='inactive';
+ control.classList.toggle('recording',Boolean(recording));
+ control.textContent=recording?'Parar e salvar':'Gravar áudio';
+ status.textContent=requestingMic?'Aguardando acesso ao microfone…':recording?'Gravando para '+displayName(recording.room.name)+' · limite de 30 segundos':'';
+}
+function asDataUrl(blob){
+ return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
+}
+async function toggleRecording(){
+ if(recording){if(recording.recorder.state==='recording')recording.recorder.stop();return}
+ if(requestingMic)return;
+ if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){
+  notice('A gravação exige um navegador com acesso ao microfone.');return;
+ }
+ const room=currentConversation();
+ requestingMic=true;updateRecordControl();
+ let stream;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const recorder=new MediaRecorder(stream),chunks=[];
+  recording={recorder,room};
+  recorder.ondataavailable=event=>{if(event.data.size)chunks.push(event.data)};
+  const timeout=setTimeout(()=>{if(recorder.state==='recording')recorder.stop()},30000);
+  recorder.onstop=async()=>{
+   clearTimeout(timeout);
+   stream.getTracks().forEach(track=>track.stop());
+   const blob=new Blob(chunks,{type:chunks[0]?.type||recorder.mimeType});
+   try{
+    if(!blob.size){notice('Nenhum áudio foi capturado.');return}
+    if(blob.size>900000){notice('O áudio ficou grande demais para o protótipo local. Tente gravar menos tempo.');return}
+    const src=await asDataUrl(blob);
+    appendChat(room,{type:'audio',src},'Áudio salvo neste navegador.');
+   }catch{notice('Não foi possível salvar a gravação.')}
+   finally{recording=null;updateRecordControl()}
+  };
+  recorder.onerror=()=>{
+   clearTimeout(timeout);stream.getTracks().forEach(track=>track.stop());recording=null;updateRecordControl();
+   notice('A gravação foi interrompida.');
+  };
+  recorder.start();
+ }catch{
+  stream?.getTracks().forEach(track=>track.stop());
+  recording=null;notice('Não foi possível acessar o microfone. Confira a permissão no navegador.');
+ }finally{requestingMic=false;updateRecordControl()}
+}
+function loadProfileImage(source){
+ return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=source});
+}
+function cropImage(ctx,image,x,y,size){
+ const edge=Math.min(image.naturalWidth,image.naturalHeight);
+ ctx.drawImage(image,(image.naturalWidth-edge)/2,(image.naturalHeight-edge)/2,edge,edge,x,y,size,size);
+}
+async function profilePhoto(file){
+ if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>8*1024*1024)throw Error('Escolha uma foto JPG, PNG ou WebP de até 8 MB.');
+ const url=URL.createObjectURL(file);
+ try{
+  const image=await loadProfileImage(url),canvas=document.createElement('canvas');
+  canvas.width=canvas.height=480;
+  cropImage(canvas.getContext('2d'),image,0,0,480);
+  return canvas.toDataURL('image/jpeg',.85);
+ }catch{throw Error('Não foi possível abrir essa foto.')}finally{URL.revokeObjectURL(url)}
+}
+function openProfile(prior){
+ editor.innerHTML='<form id="profileForm"><h2 id="editorTitle">'+(prior?'Editar perfil':'Criar usuário')+'</h2>'+
+  '<label>Nome completo<input name="name" required maxlength="100" value="'+safe(prior?.name)+'"'+(prior?' readonly':'')+'></label>'+
+  '<label>Como prefere ser chamado<input name="preferred" maxlength="60" value="'+safe(prior?.preferred)+'"></label>'+
+  '<label>Cargo<input name="role" required maxlength="80" value="'+safe(prior?.role)+'"></label>'+
+  '<label>Setor e áreas relacionadas<input name="sectors" required maxlength="130" placeholder="Ex. Comercial, Operações" value="'+safe(prior?.sectors)+'"></label>'+
+  '<label>E-mail corporativo<input type="email" name="email" maxlength="120" value="'+safe(prior?.email)+'"></label>'+
+  '<label>Foto do perfil<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>'+
+  '<p class="profile-error" role="alert"></p><div class="actions"><button class="primary">Salvar usuário</button><button type="button" data-close>Cancelar</button></div></form>';
+ editor.showModal();
+ const form=editor.querySelector('form');
+ form.onsubmit=async event=>{
+  event.preventDefault();const fields=new FormData(form), error=form.querySelector('[role=alert]');
+  const values=Object.fromEntries(['name','preferred','role','sectors','email'].map(key=>[key,String(fields.get(key)).trim()]));
+  if(!values.name||!values.role||!values.sectors){error.textContent='Preencha nome, cargo e setor.';return}
+  if(!prior&&team.some(([name])=>name.toLocaleLowerCase('pt-BR')===values.name.toLocaleLowerCase('pt-BR'))){error.textContent='Já existe um perfil com esse nome.';return}
+  const submit=form.querySelector('button[type=submit],button.primary');submit.disabled=true;
+  try{
+   const file=fields.get('photo'),photo=file?.size?await profilePhoto(file):prior?.photo||'';
+   if(!editor.open||!form.isConnected)return;
+   const user={...values,photo},users=state.users;
+   state.users=prior?users.map(item=>item===prior?user:item):[...users,user];
+   if(!save()){state.users=users;error.textContent='Não foi possível salvar neste navegador.';return}
+   if(prior)team.find(([name])=>name===prior.name)[1]=values.sectors;
+   else team.push([values.name,values.sectors]);
+   area=areas[1];editor.close();render();notice('Perfil salvo neste navegador.');
+  }catch(failure){error.textContent=failure.message||'Não foi possível salvar o perfil.'}
+  finally{submit.disabled=false}
+ };
+}
+async function openSeason(index){
+ const name=team[index][0],person=state.users.find(user=>user.name===name),display=person?.preferred||name;
+ editor.innerHTML='<form><h2 id="editorTitle">Cartão sazonal</h2>'+
+  '<label>Tema<select name="theme"><option value="christmas">Natal · verde e dourado</option><option value="newyear">Ano-Novo · azul e dourado</option></select></label>'+
+  '<canvas class="profile-preview" width="960" height="720" aria-label="Prévia do cartão sazonal"></canvas>'+
+  '<div class="actions"><button class="primary">Baixar PNG</button><button type="button" data-close>Fechar</button></div></form>';
+ editor.showModal();
+ const form=editor.querySelector('form'),canvas=form.querySelector('canvas'),ctx=canvas.getContext('2d');
+ const photo=person?.photo?await loadProfileImage(person.photo).catch(()=>null):null;
+ if(!form.isConnected)return;
+ function draw(){
+  const christmas=form.elements.theme.value==='christmas',background=ctx.createLinearGradient(0,0,960,720);
+  background.addColorStop(0,christmas?'#0b352b':'#101c44');background.addColorStop(1,'#0a101a');
+  ctx.fillStyle=background;ctx.fillRect(0,0,960,720);
+  ctx.strokeStyle='#e7bf78';ctx.lineWidth=3;ctx.strokeRect(28,28,904,664);
+  for(let i=0;i<38;i++){
+   const x=50+(i*139)%860,y=55+(i*89)%600;
+   if(x>210&&x<750&&y>100&&y<610)continue;
+   ctx.fillStyle=i%2?'#e7bf78':'#ffffff';ctx.globalAlpha=.3+(i%4)*.15;
+   ctx.beginPath();ctx.arc(x,y,2+i%5,0,2*Math.PI);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  ctx.save();ctx.beginPath();ctx.arc(480,255,128,0,2*Math.PI);ctx.clip();
+  if(photo)cropImage(ctx,photo,352,127,256);
+  else{ctx.fillStyle='#263748';ctx.fillRect(352,127,256,256);ctx.textAlign='center';ctx.fillStyle='#f3d293';ctx.font='700 74px system-ui';ctx.fillText(display.split(/\s+/).slice(0,2).map(part=>part[0]).join(''),480,281)}
+  ctx.restore();ctx.beginPath();ctx.arc(480,255,130,0,2*Math.PI);ctx.lineWidth=4;ctx.stroke();
+  ctx.textAlign='center';ctx.fillStyle='#f3d293';ctx.font='700 80px Georgia';ctx.fillText(christmas?'Feliz Natal!':'Feliz Ano-Novo!',480,500,820);
+  ctx.fillStyle='#fff8ed';ctx.font='500 42px system-ui';ctx.fillText(display,480,568,790);
+  ctx.fillStyle='#e7bf78';ctx.font='600 21px system-ui';ctx.fillText('MUNDO CONNECT',480,642);
+ }
+ draw();form.elements.theme.addEventListener('change',draw);
+ form.onsubmit=event=>{
+  event.preventDefault();
+  canvas.toBlob(blob=>{
+   if(!blob)return;
+   const url=URL.createObjectURL(blob),link=document.createElement('a');
+   link.href=url;link.download='mundo-connect-'+form.elements.theme.value+'.png';link.click();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+  },'image/png');
+ };
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button');if(!button)return;
+ const d=button.dataset;
+ if(d.requestProof)showRequestProof(d.requestProof);
+ if(d.lifeGoals)openGoals(d.lifeGoals);
+ if(d.goalNew)openGoalForm(d.goalNew);
+ if(d.goalEdit){const goal=state.life.goals.find(item=>item.id===d.goalEdit);if(goal)openGoalForm(goal.scope,goal);}
+ if(d.routineAlertDismiss)removeRoutineAlert(d.routineAlertDismiss);
+ if(d.routineAlertOpen)openRoutineAlert(d.routineAlertOpen);
+ if(d.routineNew!==undefined)openRoutineItem();
+ if(d.routineEdit)openRoutineItem(state.routine.items.find(item=>item.id===d.routineEdit));
+ if(d.meetingNew!==undefined)openMeetingForm();
+ if(d.meetingOpen)showMeeting(state.meetings.find(item=>item.id===d.meetingOpen));
+ if(d.meetingEdit)openMeetingForm(state.meetings.find(item=>item.id===d.meetingEdit));
+ if(d.meetingDownload){const item=state.meetings.find(item=>item.id===d.meetingDownload);if(item)downloadMeeting(item)}
+ if(d.agendaDay){agendaDate=d.agendaDay;render();byId('agendaDayTitle')?.focus()}
+ if(d.agendaStep){selectAgendaMonth(agendaMonths[agendaMonths.indexOf(agendaMonth)+Number(d.agendaStep)]);byId('agendaMonth')?.focus()}
+ if(d.requestNew!==undefined)openRequest();
+ if(d.requestReview)reviewRequest(d.requestReview);
+ if(d.messageTask!==undefined)taskFromMessage(Number(d.messageTask));
+ if(d.recognize!==undefined)openRecognition();
+ if(d.openRecognition!==undefined)showRecognition(Number(d.openRecognition));
+ if(d.lifeForm)openLifeForm(d.lifeForm,d.lifeId);
+ if(d.mood)saveMood(d.mood);
+ if(d.userNew!==undefined)openProfile();
+ if(d.userEdit!==undefined)openProfile(state.users.find(user=>user.name===team[Number(d.userEdit)][0]));
+ if(d.season!==undefined)openSeason(Number(d.season));
+ if(d.area!==undefined){area=areas[Number(d.area)];render()}
+ if(d.new!==undefined)edit();
+ if(d.edit)edit(state.tasks.find(t=>t.id===d.edit));
+ if(d.chat!==undefined){contact=team[Number(d.chat)][0];chatMode='direct';area=areas[2];render()}
+ if(d.community!==undefined){chatMode='community';render()}
+ if(d.group!==undefined){activeGroup=d.group;chatMode='group';render()}
+ if(d.groupNew!==undefined)openGroup();
+ if(d.previewCall)openCallPreview(d.previewCall,currentConversation().name);
+ if(d.record!==undefined)void toggleRecording();
+ if(d.call!==undefined)openCallPreview('video',team[Number(d.call)][0]);
+ if(d.close!==undefined)editor.close();
+});
+view.addEventListener('change',e=>{
+ if(e.target.id==='routinePerson'){routinePerson=team[Number(e.target.value)][0];state.routine.activePerson=routinePerson;save();routineAlerts=[];paintRoutineAlerts();render();byId('routinePerson')?.focus()}
+ if(e.target.id==='routineDay'&&e.target.value){routineDay=e.target.value;render();byId('routineDay')?.focus()}
+ if(e.target.matches('[data-routine-done],[data-routine-check]'))updateRoutineProgress(e.target);
+if(e.target.id==='agendaMonth'){selectAgendaMonth(e.target.value);byId('agendaMonth')?.focus()}if(e.target.id==='ownerFilter'){filter=team[Number(e.target.value)-1]?.[0]||'';render()}});
+view.addEventListener('submit',e=>{
+ if(e.target.id==='routinePage'){e.preventDefault();saveRoutinePage(e.target);return}
+ if(e.target.id!=='messageForm')return;
+ e.preventDefault();
+ const message=new FormData(e.target).get('message').trim();
+ if(message)appendChat(currentConversation(),message,'Mensagem salva neste navegador.');
+});
+view.addEventListener('dragstart',e=>{const task=e.target.closest('[data-task]');if(task)e.dataTransfer.setData('text/plain',task.dataset.task)});
+view.addEventListener('dragover',e=>{const lane=e.target.closest('.lane');if(lane){e.preventDefault();lane.classList.add('over')}});
+view.addEventListener('dragleave',e=>{const lane=e.target.closest('.lane');if(lane&&!lane.contains(e.relatedTarget))lane.classList.remove('over')});
+view.addEventListener('drop',e=>{const lane=e.target.closest('.lane');if(!lane)return;e.preventDefault();lane.classList.remove('over');const task=state.tasks.find(t=>t.id===e.dataTransfer.getData('text/plain'));if(task&&move(task,Number(lane.dataset.stage))){if(save())notice('Tarefa movida.');render()}});
+const hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',e=>{const box=hero.getBoundingClientRect();hero.style.setProperty('--dx',((e.clientX-box.left)/box.width-.5)*14+'px');hero.style.setProperty('--dy',((e.clientY-box.top)/box.height-.5)*14+'px')});
+hero.addEventListener('pointerleave',()=>{hero.style.removeProperty('--dx');hero.style.removeProperty('--dy')});
+render();
+checkRoutineAlerts();
+setInterval(checkRoutineAlerts,5000);
+window.addEventListener('focus',checkRoutineAlerts);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRoutineAlerts()});
+</script></html>
