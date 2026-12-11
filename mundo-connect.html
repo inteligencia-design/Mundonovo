@@ -97,6 +97,7 @@ function render(){
   const shown=state.tasks.filter(t=>connectCanSee(t)&&(!filter||t.owner===filter));
   view.innerHTML=heading(area,'<div class="actions"><select id="ownerFilter" aria-label="Filtrar por responsável">'+options(['Todos os responsáveis',...team.map(p=>p[0])],filter?team.findIndex(p=>p[0]===filter)+1:0)+'</select><button class="primary" data-new>Nova tarefa</button></div>')+
    '<div class="board">'+stages.map((stage,i)=>{const rows=shown.filter(t=>t.stage===i);return '<section class="lane" data-stage="'+i+'"><h3>'+stage+' <small>'+rows.length+(i===1?' · limite 3':'')+'</small></h3>'+((rows.length?rows.map(t=>'<article class="card" draggable="true" data-task="'+safe(t.id)+'"><strong>'+safe(t.title)+'</strong><small>'+safe(t.owner)+(t.urgency?' · '+safe(t.urgency):'')+(t.due?' · '+dateLabelLife(t.due)+(t.dueTime?' às '+safe(t.dueTime):''):'')+'</small><progress max="100" value="'+progress(t)+'" aria-label="Checklist"></progress><small>'+progress(t)+'% do checklist'+(t.checks.length?' · '+t.checks.filter(item=>item[1]).length+'/'+t.checks.length:'')+'</small>'+(t.notes?'<p class="task-card-note">'+safe(t.notes)+'</p>':'')+'<button data-edit="'+safe(t.id)+'">Abrir tarefa</button></article>').join(''):'<p class="empty">Sem tarefas</p>'))+'</section>'}).join('')+'</div>';
+  view.insertAdjacentHTML('beforeend',workflowBoard());
  }else if(area===areas[1]){
   view.innerHTML=heading(area)+'<div class="grid">'+team.map(([name,dept],i)=>{
    const person=state.users.find(user=>user.name===name);
@@ -124,6 +125,28 @@ function render(){
 function move(task,stage){
  if(stage===1&&task.stage!==1&&state.tasks.filter(t=>t.stage===1).length>=3){notice('Limite de 3 tarefas em andamento atingido.');return false}
  task.stage=stage;return true;
+}
+let workflowTasks=[],workflowUser='',workflowToken='';
+async function loadWorkflow(){
+ const t=portalConnectToken();if(workflowToken!==t){workflowTasks=[];workflowUser='';workflowToken=t}
+ if(!t)return;
+ const r=await connectApi('workflow_list',{},t);if(t!==portalConnectToken())return;
+ workflowTasks=r.tasks||[];workflowUser=r.userId;
+ if(area===areas[0]&&!editor.open)render();
+}
+function workflowBoard(){
+ return '<section class="card"><h3>Tarefas corporativas · Entrega e aprovação</h3><div class="board">'+stages.map((label,i)=>'<section class="lane"><h3>'+safe(label)+'</h3>'+workflowTasks.filter(t=>t.stage===i).map(t=>'<article class="card"><strong>'+safe(t.title)+'</strong><small>'+safe(t.assignee_email)+'</small><button data-workflow-open="'+safe(t.id)+'">Abrir tarefa</button></article>').join('')+'</section>').join('')+'</div></section>';
+}
+async function openWorkflow(id){
+ const t=workflowTasks.find(x=>x.id===id);if(!t){notice('Tarefa não encontrada. Atualize o quadro.');return}
+ const creator=t.creator_id===workflowUser,executor=t.assignee_id===workflowUser;
+ const action=t.stage===0&&executor?1:t.stage===1&&executor?2:t.stage===2&&creator?3:0;
+ editor.innerHTML='<form id="workflowForm"><h2>'+safe(t.title)+'</h2><p>'+safe(stages[t.stage])+'</p><p>'+safe(t.metadata?.notes||'')+'</p><p>Responsável: '+safe(t.assignee_email)+'</p><p>Entrega: '+safe(t.response||'—')+'</p><p>Feedback: '+safe(t.feedback||'—')+'</p><div id="workflowFiles"></div>'+(action===2?'<label>Resposta da tarefa<textarea name="response" maxlength="4000"></textarea></label><label>Anexos da entrega<input type="file" name="files" multiple accept="'+taskFileExtensions.map(e=>'.'+e).join(',')+'"></label><small>Até 1,5 MB no total.</small>':'')+(action===3?'<label>Feedback<textarea name="feedback" maxlength="4000"></textarea></label>':'')+'<div id="workflowHistory"></div><p role="alert"></p><div class="actions"><button type="button" data-close>Fechar</button>'+(action?'<button type="submit" value="'+action+'">'+(action===1?'Iniciar tarefa':action===2?'Enviar para revisão':'Aprovar tarefa')+'</button>':'')+(action===3?'<button type="submit" value="1">Solicitar ajustes</button>':'')+'</div></form>';
+ if(!editor.open)editor.showModal();
+ const form=editor.querySelector('form');
+ for(const file of t.attachments||[]){const b=document.createElement('button');b.type='button';b.textContent='Baixar '+file.name;b.onclick=()=>downloadTaskFile(file);form.querySelector('#workflowFiles').append(b)}
+ connectApi('workflow_history',{id}).then(r=>{if(!form.isConnected)return;form.querySelector('#workflowHistory').textContent=(r.history||[]).map(h=>stages[h.stage]+' · '+new Date(h.created_at).toLocaleString('pt-BR')+(h.feedback?' · '+h.feedback:'')).join(' | ')}).catch(()=>{});
+ form.onsubmit=async e=>{e.preventDefault();const stage=Number(e.submitter.value),error=form.querySelector('[role=alert]');const buttons=[...form.querySelectorAll('button[type=submit]')];buttons.forEach(b=>b.disabled=true);try{const files=[...(form.elements.files?.files||[])];if(files.length>3||files.reduce((n,f)=>n+f.size,0)>taskFileLimit)throw Error('Limite total de 1,5 MB e três arquivos.');const attachments=await Promise.all(files.map(readTaskFile));await connectApi('workflow_transition',{id,revision:t.revision,stage,response:form.elements.response?.value||'',feedback:form.elements.feedback?.value||'',attachments});editor.close();await loadWorkflow();notice('Etapa atualizada.');}catch(e){error.textContent=e.message;buttons.forEach(b=>b.disabled=false)}};
 }
 function createChecklistRow(list,label='',done=false,showCheck=true){
  list.insertAdjacentHTML('beforeend','<div class="task-check-row">'+
@@ -249,6 +272,7 @@ function edit(task,source=null){
   const item={...task,id:task?.id||lifeId(),title,stage,owner:team[Number(fields.get('owner'))][0],
    due:fields.get('due'),dueTime:fields.get('dueTime')||'',sender:fields.get('sender').trim(),urgency:taskUrgencies[Number(fields.get('urgency'))],
    notes:fields.get('notes').trim(),checks:readChecks(),attachments:[...attachments,...uploaded]};
+  if(!task&&connectIdentity&&connectEmail(item.owner)){try{if(item.stage!==0)throw Error('Crie a tarefa corporativa na etapa Entrada.');if(uploaded.length)throw Error('Anexe documentos na entrega da tarefa corporativa.');await connectApi('workflow_create',{id:connectId(),email:connectEmail(item.owner),title:item.title,notes:item.notes,due:item.due,dueTime:item.dueTime,urgency:item.urgency,checks:item.checks});editor.close();await loadWorkflow();notice('Tarefa corporativa criada.');return}catch(e){error.textContent=e.message;error.hidden=false;return}}
   if(source)item.source=source;
   const previous=state.tasks;
   state.tasks=task?previous.map(entry=>entry.id===task.id?item:entry):[...previous,item];
@@ -988,7 +1012,7 @@ function paintRoutineAlerts(){
  const container=byId('routineAlerts');
  const compact=value=>{const words=String(value||'').trim().split(/\s+/);return words.length>18?words.slice(0,18).join(' ')+'...':words.join(' ')};
  const card=(title,detail,key,open,dismiss,action)=>'<article class="routine-notification"><img class="mn-toast-logo" src="./assets/mundonovo-favicon.png" alt=""><div class="mn-toast-copy"><strong>'+safe(title)+'</strong><p>'+safe(compact(detail))+'</p></div><button class="mn-toast-action" '+open+'="'+safe(key)+'">'+safe(action)+' →</button><button class="mn-toast-close" '+dismiss+'="'+safe(key)+'" aria-label="Dispensar notificação">✕</button></article>';
- container.innerHTML=connectToasts.map(alert=>card(alert.label||alert.title,[alert.title,alert.detail].filter(Boolean).join(' · '),alert.key,'data-connect-open','data-connect-dismiss',alert.kind==='task'?'Abrir tarefa':alert.kind==='meeting'?'Abrir compromisso':'Abrir mensagem')).join('')+
+ container.innerHTML=connectToasts.map(alert=>card(alert.label||alert.title,[alert.title,alert.detail].filter(Boolean).join(' · '),alert.key,'data-connect-open','data-connect-dismiss',(alert.kind==='task'||alert.kind==='workflow')?'Abrir tarefa':alert.kind==='meeting'?'Abrir compromisso':'Abrir mensagem')).join('')+
  routineAlerts.map(alert=>card(alert.early?'Em '+alert.minutes+' min':'Lembrete da rotina',alert.title+' · '+dateLabelLife(alert.date)+' · '+alert.time,alert.key,'data-routine-alert-open','data-routine-alert-dismiss','Abrir rotina')).join('');
 }
 function checkRoutineAlerts(){
@@ -1135,6 +1159,7 @@ async function pollConnect(){
    byId('connectAccount').textContent='Conta conectada · '+user.email;
    if(!team.some(([name])=>name===connectName()))team.push([connectName(),'Conta do portal']);
   }
+  await loadWorkflow();
   const {notices}=await connectApi('inbox',{},token);
   if(token!==portalConnectToken())return;
   const pendingIds=new Set(notices.map(event=>event.id));
@@ -1143,7 +1168,8 @@ async function pollConnect(){
   const previousTasks=state.tasks.length,previousMeetings=state.meetings.length;
   for(const event of notices){
    const payload=event.payload;
-   if(event.kind==='meeting'){
+   if(event.kind==='task_status'){pushConnectToast({key:event.id,inbox:true,kind:'workflow',workflowId:payload.taskId,label:'Atualização de tarefa',title:payload.title});}
+   else if(event.kind==='meeting'){
     if(createInboundMeeting(event))pushConnectToast({key:event.id,inbox:true,kind:'meeting',date:payload.date,label:'Novo compromisso',title:payload.title,detail:payload.sender});
    }else if(event.kind==='task'){
     const taskId=createInboundTask(event);
@@ -1171,7 +1197,8 @@ async function dismissConnectToast(key){
 async function openConnectToast(key){
  const item=connectToasts.find(alert=>alert.key===key);
  if(!item)return;
- if(item.kind==='task'){
+ if(item.kind==='workflow'){await openWorkflow(item.workflowId);}
+ else if(item.kind==='task'){
   const task=state.tasks.find(record=>record.id===item.taskId&&connectCanSee(record));
   if(!task)return;
   area=areas[0];filter=task.owner;render();
@@ -1438,6 +1465,7 @@ async function openSeason(index){
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');if(!button)return;
  const d=button.dataset;
+ if(d.workflowOpen)void openWorkflow(d.workflowOpen);
  if(d.connectOpen)void openConnectToast(d.connectOpen);
  if(d.connectDismiss)void dismissConnectToast(d.connectDismiss);
  if(d.insertMention!==undefined)insertConnectMention();
