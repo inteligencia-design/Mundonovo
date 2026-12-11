@@ -1,0 +1,5 @@
+# Candidate: commercial offer save to durable Excel queue
+Do not deploy automatically. The live handler v2 remains unchanged. This source retains its existing authorization and snapshot GET behavior. Use the existing server-side snapshot.ts at deployment; it is intentionally NOT committed, as it contains company data.
+Apply production-outbox.sql only after testing a separate database and reviewing legacy delivery-year conflicts. Existing rows with unknown delivery year are blocked from overwriting rather than silently assigned a year. RBDPKO remains blocked for the Graph workflow until its commercial mapping is approved.
+The current frontend branch submits delivery_year for changed cells and displays queue status. Historical snapshot references without a confirmed year are not used for per-entry percent comparisons.
+Outstanding: authenticated cross-project worker, order/lease/retry policy, creation of faithful daily worksheets, workbook allowlist, end-to-end tests and rollback. The current candidate queues changes but does not claim Excel confirmation; no production migration, cron, or function has been deployed.
