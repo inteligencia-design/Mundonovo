@@ -19,18 +19,18 @@ dialog:has(#taskForm){width:min(940px,calc(100vw - 32px));padding:clamp(16px,3vw
 .calendar-event.work-time{color:var(--gold)}.calendar-event.weekend-off{color:var(--muted)}.calendar-event.holiday{color:#ffb49d;font-weight:750}.work-hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:0}.work-hours div{padding:9px 11px;background:#111923;border:1px solid var(--line);border-radius:8px}.work-hours dt{color:var(--muted);font-size:12px}.work-hours dd{margin:4px 0 0;font-weight:700}
 .calendar-event.meeting{color:#c5acf5}.meeting-form .meeting-time,.meeting-links{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.meeting-time label{flex:1;min-width:105px}.meeting-people{display:grid;gap:6px;max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:8px}.meeting-note{width:100%;min-height:68px;resize:vertical;background:#1b2430;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}.meeting-detail{display:grid;gap:10px}.meeting-detail a{overflow-wrap:anywhere}dialog:has(.meeting-form){width:min(690px,94vw)}
 .routine-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(275px,.9fr);gap:16px}.routine-page{align-self:start}.routine-page form{display:grid;gap:12px}.routine-page textarea,.routine-form textarea{width:100%;min-height:70px;resize:vertical;background:#111923;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;line-height:1.45}.routine-page textarea:focus-visible,.routine-form textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.routine-reminder-header{display:flex;gap:9px;align-items:start;justify-content:space-between}.routine-reminder-header strong{overflow-wrap:anywhere}.routine-hour{color:var(--gold);white-space:nowrap}.routine-list{display:grid;gap:6px}.routine-list .check{overflow-wrap:anywhere}.routine-list input{flex:none}.routine-meta{white-space:pre-wrap;overflow-wrap:anywhere}.routine-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.routine-fields input,.routine-fields select{min-width:0;width:100%}dialog:has(.routine-form){width:min(690px,94vw)}@media(max-width:800px){.routine-layout{grid-template-columns:1fr}}@media(max-width:480px){.routine-fields{grid-template-columns:1fr}}
-.routine-alerts{position:fixed;top:16px;right:16px;z-index:50;width:min(360px,calc(100% - 32px));display:grid;gap:8px;max-height:70vh;overflow:auto}.routine-alerts:empty{display:none}.routine-notification{display:grid;gap:7px;padding:13px;background:#202531;border:1px solid #9a7442;border-radius:12px;box-shadow:0 7px 24px #0009}.routine-notification strong{display:block;overflow-wrap:anywhere}.routine-notification small{color:var(--gold)}.routine-notification p{font-size:13px}.routine-notification .actions{justify-content:flex-end}.routine-notification button{font-size:12px;padding:6px 9px}
+.routine-alerts{position:fixed;bottom:16px;right:16px;z-index:100;width:min(360px,calc(100% - 32px));display:flex;flex-direction:column-reverse;gap:8px;max-height:65vh;overflow:auto;padding:2px}.routine-alerts .routine-notification{flex:none}#connectAccount{display:block;margin-bottom:8px;overflow-wrap:anywhere;font-size:11px}.routine-alerts:empty{display:none}.routine-notification{display:grid;gap:7px;padding:13px;background:#202531;border:1px solid #9a7442;border-radius:12px;box-shadow:0 7px 24px #0009}.routine-notification strong{display:block;overflow-wrap:anywhere}.routine-notification small{color:var(--gold)}.routine-notification p{font-size:13px}.routine-notification .actions{justify-content:flex-end}.routine-notification button{font-size:12px;padding:6px 9px}
 .routine-check-editor .task-check-row{grid-template-columns:minmax(0,1fr) auto}
 .paper-total,.paper-section{padding:10px;border:1px solid var(--line);border-radius:9px;background:#111923}.paper-total .toolbar,.paper-section .toolbar{margin-bottom:7px}.paper-section h4{margin:0}.paper-items{display:grid;gap:6px;margin-bottom:7px}.paper-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;align-items:center}.paper-item input[type=checkbox]{margin:0;width:17px;height:17px}.paper-item [data-paper-text]{width:100%;min-width:0;padding:7px}.paper-item button{padding:6px 7px}.paper-percent{display:flex;align-items:center;gap:3px;font-size:12px}.paper-percent input{width:55px;padding:7px 4px}.paper-section [data-paper-add]{font-size:12px;padding:5px 8px}
 .goal-cards,.life-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.goal-cards{margin:0 0 16px}.goal-card{display:grid;justify-items:start;align-content:start;text-align:left;gap:6px;min-width:0;min-height:190px;padding:clamp(16px,3vw,27px);border-radius:15px}.goal-personal{background:linear-gradient(133deg,#2d2418,#171e27);border-color:#7f6540}.goal-company{background:linear-gradient(133deg,#1b2c32,#171e27);border-color:#45666b}.goal-icon{font-size:28px;color:var(--gold);line-height:1}.goal-company .goal-icon{color:#a5dade}.goal-title{font-size:clamp(20px,3vw,29px);font-weight:800;letter-spacing:-.025em}.goal-caption{color:var(--muted)}.goal-stat{font-size:13px;margin:5px 0}.goal-cta{color:var(--gold);font-weight:700;font-size:13px}.life-overview .life-section{margin:0}.life-overview h3{margin:0}.life-absence{border-top:2px solid #7b9272}.life-celebrations{border-top:2px solid #9b7846}.life-people summary{cursor:pointer;font-weight:700}.life-people[open] summary{margin-bottom:8px}.life-mood{min-height:auto}.goal-dialog .toolbar{margin-bottom:4px}.goal-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.goal-fields input{width:100%;min-width:0}.goal-list{margin:12px 0}dialog:has(.goal-dialog){width:min(690px,94vw)}@media(max-width:650px){.goal-cards,.life-overview{grid-template-columns:1fr}.goal-card{min-height:auto}}
 .request-proof{margin:9px 0;display:grid;gap:5px}.request-proof img{display:block;width:auto;max-width:100%;max-height:56vh;border:1px solid var(--line);border-radius:8px;object-fit:contain}.request-proof figcaption{color:var(--muted);font-size:12px;overflow-wrap:anywhere}dialog:has(.request-proof){width:min(710px,94vw)}
 .task-file-list{display:grid;gap:6px}.task-file{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:8px}.task-file strong{overflow-wrap:anywhere}.task-file small{display:block}.task-file button{font-size:12px;padding:5px 8px}
 .shell>aside{background:#101721d9}html{min-height:100%;background:#080808 linear-gradient(#08080855,#08080855) center/cover fixed;background-image:linear-gradient(#08080855,#08080855),url("./assets/card11-earth.webp")}body{background:transparent}.shell>main{padding-top:clamp(7px,1vw,12px)}#view:has(>.board)>.toolbar{margin-bottom:8px}.hero{grid-template-columns:auto 1px minmax(0,1fr);align-items:center;align-content:center;justify-items:start;text-align:left;column-gap:clamp(10px,1.3vw,20px);min-height:126px;margin-bottom:10px;padding:14px clamp(12px,1.5vw,22px)}.hero:before{background:linear-gradient(90deg,#0b121def 0%,#101827b3 45%,#18263545 100%),url("https://cdn.pixabay.com/photo/2018/05/29/16/12/earth-3439237_1280.jpg") center 51%/cover no-repeat,url("./assets/card11-earth.webp") center 51%/cover no-repeat}.hero h1{font-size:clamp(24px,3.1vw,38px);line-height:1.06;letter-spacing:-.025em;text-transform:uppercase}.hero p{margin-top:7px;color:#e6e0d5;font-size:14px}.connect-logo{display:block;width:clamp(74px,12vw,150px);height:clamp(53px,7vw,77px);padding:5px 8px;object-fit:contain;background:#f5f4f0;border-radius:8px}.connect-divider{height:54px;background:#9c7949}.connect-back{display:inline-block;margin-top:5px;color:var(--gold);font-weight:750;text-decoration:none;text-transform:uppercase;font-size:11px}.connect-back:hover{text-decoration:underline}@media(max-width:520px){.hero{min-height:116px}.hero h1{font-size:21px}.hero p{font-size:12px}.connect-divider{height:48px}}.lane,.card:not(.goal-card),.paper-total,.paper-section,.task-check-section{background-color:#151e2bdc}.calendar-day{background-color:#111923e6}.shell>aside{border-right:1px solid #a9874a88}.shell>aside nav button{display:flex;align-items:center;gap:10px;min-height:40px;white-space:nowrap}.area-icon{width:20px;height:20px;flex:none;color:var(--gold)}.shell>aside nav button[aria-pressed=true]{background:#342a1c;color:#f7d490;border-color:#a9874a88}#view:has(>.board){padding:12px;border:1px solid #a9874a9c;border-radius:13px;background:#10172136}#view>.board>.lane{border-color:#997a464d}@media(max-width:650px){.shell>aside{border-right:0;border-bottom:1px solid #a9874a88}.shell>aside nav button{gap:6px;min-height:34px}.area-icon{width:17px;height:17px}#view:has(>.board){padding:8px}}</style>
-<div class="shell"><aside><nav aria-label="Áreas do Mundo Connect"></nav><footer class="account-footer"><button type="button" data-user-new>＋ Criar usuário</button></footer></aside><main>
+<div class="shell"><aside><nav aria-label="Áreas do Mundo Connect"></nav><footer class="account-footer"><small id="connectAccount" role="status">Avisos locais · conta ainda não verificada</small><button type="button" data-user-new>＋ Criar usuário</button></footer></aside><main>
 <header class="hero"><img class="connect-logo" src="./assets/mundonovo-trade-logo-oficial.svg" width="113" height="80" alt="Mundo Novo Trade"><span class="connect-divider" aria-hidden="true"></span><div><h1>Mundo Connect</h1><p>Trabalho em equipe, conversas e próximos passos.</p><a class="connect-back" href="./portal-v7.html?page=home">← Voltar à Central</a></div></header>
 <section id="view" aria-label="Área de trabalho"></section><p id="notice" role="status">Protótipo local · dados de exemplo</p>
 </main></div>
-<section id="routineAlerts" class="routine-alerts" aria-label="Notificações da rotina" aria-live="polite"></section>
+<section id="routineAlerts" class="routine-alerts" aria-label="Notificações do Mundo Connect" aria-live="polite"></section>
 <dialog id="editor" aria-labelledby="editorTitle"></dialog>
 <script>
 const areas=['Fluxo de Trabalho','Pessoas','Conversas','Agenda','Conhecimento','Meu Mundo','Vida na empresa'];
@@ -70,6 +70,8 @@ let recording=null,requestingMic=false;
 let agendaMonth='2026-12',agendaDate='2026-12-01';
 let routinePerson=team.some(([name])=>name===state.routine.activePerson)?state.routine.activePerson:team[0][0],routineDay=new Date().toLocaleDateString('sv-SE');
 let routineAlerts=[];
+let connectToasts=[],connectIdentity=null,connectToken='',connectChecking=false;
+state.connectDelivered=Array.isArray(state.connectDelivered)?state.connectDelivered:[];
 const byId=id=>document.getElementById(id),view=byId('view'),editor=byId('editor');
 const notice=message=>{byId('notice').textContent=message};
 const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -80,9 +82,9 @@ function heading(title,action=''){return '<div class="toolbar"><h2>'+title+'</h2
 function render(){
  document.querySelector('nav').innerHTML=areas.map((name,i)=>'<button data-area="'+i+'" aria-pressed="'+(name===area)+'"><svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+areaIconPaths[i]+'</svg><span>'+name+'</span></button>').join('');
  if(area===areas[0]){
-  const shown=state.tasks.filter(t=>!filter||t.owner===filter);
+  const shown=state.tasks.filter(t=>connectCanSee(t)&&(!filter||t.owner===filter));
   view.innerHTML=heading(area,'<div class="actions"><select id="ownerFilter" aria-label="Filtrar por responsável">'+options(['Todos os responsáveis',...team.map(p=>p[0])],filter?team.findIndex(p=>p[0]===filter)+1:0)+'</select><button class="primary" data-new>Nova tarefa</button></div>')+
-   '<div class="board">'+stages.map((stage,i)=>{const rows=shown.filter(t=>t.stage===i);return '<section class="lane" data-stage="'+i+'"><h3>'+stage+' <small>'+rows.length+(i===1?' · limite 3':'')+'</small></h3>'+((rows.length?rows.map(t=>'<article class="card" draggable="true" data-task="'+safe(t.id)+'"><strong>'+safe(t.title)+'</strong><small>'+safe(t.owner)+(t.urgency?' · '+safe(t.urgency):'')+(t.due?' · '+dateLabelLife(t.due):'')+'</small><progress max="100" value="'+progress(t)+'" aria-label="Checklist"></progress><small>'+progress(t)+'% do checklist'+(t.checks.length?' · '+t.checks.filter(item=>item[1]).length+'/'+t.checks.length:'')+'</small>'+(t.notes?'<p class="task-card-note">'+safe(t.notes)+'</p>':'')+'<button data-edit="'+safe(t.id)+'">Abrir tarefa</button></article>').join(''):'<p class="empty">Sem tarefas</p>'))+'</section>'}).join('')+'</div>';
+   '<div class="board">'+stages.map((stage,i)=>{const rows=shown.filter(t=>t.stage===i);return '<section class="lane" data-stage="'+i+'"><h3>'+stage+' <small>'+rows.length+(i===1?' · limite 3':'')+'</small></h3>'+((rows.length?rows.map(t=>'<article class="card" draggable="true" data-task="'+safe(t.id)+'"><strong>'+safe(t.title)+'</strong><small>'+safe(t.owner)+(t.urgency?' · '+safe(t.urgency):'')+(t.due?' · '+dateLabelLife(t.due)+(t.dueTime?' às '+safe(t.dueTime):''):'')+'</small><progress max="100" value="'+progress(t)+'" aria-label="Checklist"></progress><small>'+progress(t)+'% do checklist'+(t.checks.length?' · '+t.checks.filter(item=>item[1]).length+'/'+t.checks.length:'')+'</small>'+(t.notes?'<p class="task-card-note">'+safe(t.notes)+'</p>':'')+'<button data-edit="'+safe(t.id)+'">Abrir tarefa</button></article>').join(''):'<p class="empty">Sem tarefas</p>'))+'</section>'}).join('')+'</div>';
  }else if(area===areas[1]){
   view.innerHTML=heading(area)+'<div class="grid">'+team.map(([name,dept],i)=>{
    const person=state.users.find(user=>user.name===name);
@@ -149,7 +151,7 @@ function edit(task,source=null){
   '<label>Quem enviou<select name="sender"><option value="">Selecionar pessoa</option>'+senderOptions+'</select></label>'+
   '<label>Urgência<select name="urgency">'+options(taskUrgencies,taskUrgencies.indexOf(task?.urgency||'Normal'))+'</select></label>'+
   '<label>Etapa<select name="stage">'+options(stages,task?.stage??0)+'</select></label>'+
-  '<label>Prazo<input type="date" name="due" value="'+safe(task?.due)+'"></label></div>'+
+  '<label>Prazo<input type="date" name="due" value="'+safe(task?.due)+'"></label><label>Horário do prazo (Brasília)<input type="time" name="dueTime" value="'+safe(task?.dueTime)+'"></label></div>'+
   '<section class="task-check-section" aria-labelledby="taskCheckTitle"><div class="toolbar"><h3 id="taskCheckTitle">Checklist</h3><small id="taskCheckCount" role="status"></small></div>'+
   '<p>Escreva uma ação por linha. Pressione <strong>Enter</strong> ou clique em <strong>Adicionar item</strong> para continuar.</p>'+
   '<div class="task-check-list"></div><button type="button" data-add-check>＋ Adicionar item</button></section>'+
@@ -217,6 +219,7 @@ function edit(task,source=null){
   const fields=new FormData(form),title=fields.get('title').trim();
   const stage=Number(fields.get('stage'));
   if(!title){error.textContent='Informe o título da tarefa.';error.hidden=false;return}
+  if(fields.get('dueTime')&&!fields.get('due')){error.textContent='Informe a data para usar o lembrete no horário.';error.hidden=false;return}
   if(stage===1&&task?.stage!==1&&state.tasks.filter(t=>t.stage===1).length>=3){
    error.textContent='Limite de 3 tarefas em andamento atingido. Escolha outra etapa.';error.hidden=false;return;
   }
@@ -232,7 +235,7 @@ function edit(task,source=null){
    if(!form.isConnected||!editor.open)return;
   }
   const item={...task,id:task?.id||lifeId(),title,stage,owner:team[Number(fields.get('owner'))][0],
-   due:fields.get('due'),sender:fields.get('sender').trim(),urgency:taskUrgencies[Number(fields.get('urgency'))],
+   due:fields.get('due'),dueTime:fields.get('dueTime')||'',sender:fields.get('sender').trim(),urgency:taskUrgencies[Number(fields.get('urgency'))],
    notes:fields.get('notes').trim(),checks:readChecks(),attachments:[...attachments,...uploaded]};
   if(source)item.source=source;
   const previous=state.tasks;
@@ -244,6 +247,7 @@ function edit(task,source=null){
   if(source){area=areas[0];filter=''}
   notice(source?'Tarefa criada em '+stages[item.stage]+' e atribuída a '+item.owner+'.':'Tarefa salva neste navegador.');
   render();
+  if(!task||task.owner!==item.owner)void notifyTaskAssignment(item,!task);
  };
 }
 const moodLabels=['Muito mal','Mal','Assim assim','Bem','Muito bem']; const moodEmojis=['😣','🙁','😐','🙂','😄'];
@@ -459,8 +463,8 @@ function workScheduleSummary(date){
 function agendaItems(day){
  const approved=state.requests.filter(item=>item.stage===2&&item.decision==='Aprovada'&&item.start<=day&&item.end>=day)
   .map(item=>({label:item.type+' · '+displayName(item.name),detail:requestHours(item)||'Ausência aprovada',kind:'absence'}));
- const tasks=state.tasks.filter(task=>task.due===day).map(task=>({label:task.title,detail:displayName(task.owner)+' · '+stages[task.stage],kind:'task'}));
- const meetings=state.meetings.filter(item=>item.date===day).sort((a,b)=>a.start.localeCompare(b.start))
+ const tasks=state.tasks.filter(task=>connectCanSee(task)&&task.due===day).map(task=>({label:task.title,detail:displayName(task.owner)+' · '+stages[task.stage],kind:'task'}));
+ const meetings=state.meetings.filter(item=>connectCanSee(item)&&item.date===day).sort((a,b)=>a.start.localeCompare(b.start))
   .map(item=>({label:item.start+' · '+item.title,detail:item.start+'–'+item.end+' · Reunião',kind:'meeting',id:item.id}));
  return [...meetings,...approved,...tasks];
 }
@@ -537,6 +541,7 @@ function openMeetingForm(item){
   if(!save()){state.meetings=previous;error.textContent='Não foi possível salvar neste navegador.';return}
   editor.close();agendaMonth=date.slice(0,7);agendaDate=date;render();showMeeting(meeting);
   notice('Reunião salva na Agenda. Abra o rascunho de e-mail para enviar o convite.');
+  if(!item)void notifyMeetingMembers(meeting);
  };
 }
 function showMeeting(item){
@@ -969,7 +974,8 @@ function pendingRoutineAlerts(now){
 }
 function paintRoutineAlerts(){
  const container=byId('routineAlerts');
- container.innerHTML=routineAlerts.map(alert=>'<article class="routine-notification"><div><small>'+
+ container.innerHTML=connectToasts.map(alert=>'<article class="routine-notification"><div><small>'+safe(alert.label)+'</small><strong>'+safe(alert.title)+'</strong>'+(alert.detail?'<p>'+safe(alert.detail)+'</p>':'')+'</div><div class="actions"><button data-connect-open="'+safe(alert.key)+'">Abrir</button><button data-connect-dismiss="'+safe(alert.key)+'" aria-label="Dispensar notificação">✕</button></div></article>').join('')+
+ routineAlerts.map(alert=>'<article class="routine-notification"><div><small>'+
   (alert.early?'Em '+alert.minutes+' min':'Lembrete da rotina')+'</small><strong>'+safe(alert.title)+'</strong><p>'+safe(dateLabelLife(alert.date))+' · '+safe(alert.time)+'</p></div>'+
   '<div class="actions"><button data-routine-alert-open="'+safe(alert.key)+'">Abrir</button>'+
   '<button data-routine-alert-dismiss="'+safe(alert.key)+'" aria-label="Dispensar notificação">✕</button></div></article>').join('');
@@ -995,6 +1001,203 @@ function openRoutineAlert(key){
  routineDay=alert.date;area=areas[5];render();
  [...view.querySelectorAll('[data-routine-item]')].find(card=>card.dataset.routineItem===alert.id)?.focus();
 }
+
+const connectEndpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-connect-notifications';
+const connectSessionKey='mundonovo.v7.homologacao.session';
+const connectId=()=>globalThis.crypto?.randomUUID?.();
+const connectProfile=name=>state.users.find(user=>user.name===name);
+const connectEmail=name=>connectProfile(name)?.linkedEmail||'';
+const connectCanSee=item=>!item.remoteAccount||item.remoteAccount===connectIdentity?.email;
+function portalConnectToken(){
+ try{return localStorage.getItem(connectSessionKey)||''}catch{return ''}
+}
+async function connectApi(action,data={},token=portalConnectToken()){
+ if(!token)throw Error('Entre pela Central para vincular e receber avisos corporativos.');
+ const response=await fetch(connectEndpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+  body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(10000)});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error(result.error||'Serviço de notificações indisponível.');
+ return result;
+}
+function connectName(){
+ if(!connectIdentity)return '';
+ return state.users.find(user=>user.linkedEmail===connectIdentity.email)?.name||connectIdentity.name;
+}
+function pushConnectToast(alert){
+ if(connectToasts.some(item=>item.key===alert.key))return;
+ connectToasts.push(alert);
+ paintRoutineAlerts();
+}
+async function publishConnect(kind,emails,payload){
+ const addresses=[...new Set(emails.filter(Boolean))];
+ if(!addresses.length)throw Error('Vincule o e-mail do destinatário em Pessoas.');
+ const id=connectId();
+ if(!id)throw Error('Este navegador não consegue gerar a notificação.');
+ return connectApi('publish',{kind,emails:addresses,id,payload});
+}
+async function notifyTaskAssignment(task,created){
+ if(!task.remoteAccount){
+  const email=connectEmail(task.owner),token=portalConnectToken();
+  let result='Tarefa salva.';
+  if(email&&email!==connectIdentity?.email&&token){
+   try{
+    const response=await publishConnect('task',[email],{title:task.title,
+     date:task.due,time:task.dueTime,urgency:task.urgency,notes:task.notes,checks:task.checks.map(([label])=>label)});
+    result=response.matched.includes(email)?'Aviso enviado para '+displayName(task.owner)+'.':'Conta do responsável não encontrada.';
+   }catch(error){result='Tarefa salva. '+error.message}
+  }else if(task.owner!==connectName())result=email?'Entre pela Central para enviar o aviso.':'Vincule o e-mail de '+displayName(task.owner)+' para enviar o aviso.';
+  pushConnectToast({key:'created-'+task.id,label:created?'Tarefa criada':'Responsável atualizado',title:task.title,detail:result,kind:'task',taskId:task.id});
+ }
+}
+function insertConnectMention(){
+ const input=byId('messageForm')?.elements.message,field=byId('chatMention');
+ const name=field&&currentConversation().members[Number(field.value)];
+ if(!input||!name)return;
+ input.value=(input.value.trimEnd()+' @'+displayName(name)+' ').trimStart().slice(0,500);
+ input.focus();
+}
+function mentionNames(room,message){
+ const normalize=text=>text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR');
+ const value=normalize(message);
+ return room.members.filter(name=>[displayName(name),name,connectEmail(name)].filter(Boolean).some(alias=>{
+  const target='@'+normalize(alias);
+  let index=value.indexOf(target);
+  while(index>=0){
+   const before=value[index-1]||' ',after=value[index+target.length]||' ';
+   if(!/[\p{L}\p{N}_.@-]/u.test(before)&&!/[\p{L}\p{N}_@-]/u.test(after))return true;
+   index=value.indexOf(target,index+target.length);
+  }
+  return false;
+ }));
+}
+async function notifyMentions(room,message){
+ const people=mentionNames(room,message);
+ if(!people.length)return;
+ try{
+  const email=connectIdentity?.email,targets=people.map(connectEmail).filter(address=>address&&address!==email);
+  if(!targets.length){notice('Mensagem salva. Vincule a conta da pessoa mencionada para enviar o aviso.');return}
+  const result=await publishConnect('mention',targets,{title:room.direct?'Conversa individual':room.name,message,direct:room.direct});
+  notice(result.matched.length+' conta(s) notificada(s) pela menção.');
+ }catch(error){notice('Mensagem salva. '+error.message)}
+}
+async function notifyMeetingMembers(meeting){
+ const addresses=meeting.members.map(connectEmail).filter(email=>email&&email!==connectIdentity?.email);
+ if(!addresses.length||!portalConnectToken())return;
+ try{
+  await publishConnect('meeting',addresses,{title:meeting.title,date:meeting.date,start:meeting.start,end:meeting.end,link:meeting.link});
+ }catch(error){notice('Reunião salva. '+error.message)}
+}
+function createInboundTask(notice){
+ const {payload,id}=notice,localId='inbox-'+id;
+ if(state.tasks.some(item=>item.id===localId))return localId;
+ const task={id:localId,title:payload.title,owner:connectName(),sender:payload.sender,stage:0,
+  due:payload.date||'',dueTime:payload.time||'',urgency:payload.urgency||'',notes:payload.notes||'',
+  checks:(payload.checks||[]).map(label=>[label,false]),remoteAccount:connectIdentity.email};
+ state.tasks.push(task);
+ if(!save()){state.tasks.pop();return null}
+ return localId;
+}
+function createInboundMeeting(notice){
+ const {payload,id}=notice,localId='inbox-'+id;
+ if(state.meetings.some(item=>item.id===localId))return true;
+ state.meetings.push({id:localId,title:payload.title,date:payload.date,start:payload.start,end:payload.end,
+  link:payload.link,notes:'Organizador: '+payload.sender,members:[],external:[],remoteAccount:connectIdentity.email});
+ if(!save()){state.meetings.pop();return false}
+ return true;
+}
+async function pollConnect(){
+ if(connectChecking)return;
+ const token=portalConnectToken();
+ if(connectToken!==token){
+  connectToken=token;connectIdentity=null;
+  connectToasts=connectToasts.filter(alert=>!alert.inbox&&!alert.key.includes('|inbox-'));
+  byId('connectAccount').textContent=token?'Verificando conta do portal…':'Avisos locais · entre pela Central';
+  paintRoutineAlerts();
+ }
+ if(!token)return;
+ connectChecking=true;
+ try{
+  if(!connectIdentity){
+   const {user}=await connectApi('session',{},token);
+   if(token!==portalConnectToken())return;
+   connectIdentity=user;
+   byId('connectAccount').textContent='Conta conectada · '+user.email;
+   if(!team.some(([name])=>name===connectName()))team.push([connectName(),'Conta do portal']);
+  }
+  const {notices}=await connectApi('inbox',{},token);
+  if(token!==portalConnectToken())return;
+  const previousTasks=state.tasks.length,previousMeetings=state.meetings.length;
+  for(const event of notices){
+   const payload=event.payload;
+   if(event.kind==='meeting'){
+    if(createInboundMeeting(event))void connectApi('ack',{id:event.id},token).catch(()=>{});
+   }else if(event.kind==='task'){
+    const taskId=createInboundTask(event);
+    if(taskId)pushConnectToast({key:event.id,inbox:true,kind:'task',taskId,label:'Nova tarefa para você',title:payload.title,detail:payload.sender});
+   }else if(event.kind==='mention'){
+    pushConnectToast({key:event.id,inbox:true,kind:'mention',label:'Você foi mencionado',title:payload.title,detail:payload.sender,mention:payload});
+   }
+  }
+  if((previousTasks!==state.tasks.length&&area===areas[0]||previousMeetings!==state.meetings.length&&area===areas[3])&&!editor.open)render();
+ }catch{
+  if(!connectIdentity)byId('connectAccount').textContent='Avisos locais · conta corporativa indisponível';
+ }finally{connectChecking=false}
+}
+async function dismissConnectToast(key){
+ const item=connectToasts.find(alert=>alert.key===key);
+ if(!item)return;
+ if(item.inbox){
+  try{await connectApi('ack',{id:key})}catch{notice('Não foi possível registrar a leitura. Tente novamente.');return}
+ }
+ connectToasts=connectToasts.filter(alert=>alert.key!==key);
+ paintRoutineAlerts();
+}
+async function openConnectToast(key){
+ const item=connectToasts.find(alert=>alert.key===key);
+ if(!item)return;
+ if(item.kind==='task'){
+  const task=state.tasks.find(record=>record.id===item.taskId&&connectCanSee(record));
+  if(!task)return;
+  area=areas[0];filter=task.owner;render();
+  [...view.querySelectorAll('[data-edit]')].find(button=>button.dataset.edit===task.id)?.focus();
+ }else if(item.kind==='meeting'){
+  area=areas[3];agendaMonth=item.date.slice(0,7);agendaDate=item.date;render();
+  byId('agendaDayTitle')?.focus();
+ }else if(item.kind==='mention'){
+  area=areas[2];render();
+  editor.innerHTML='<section aria-labelledby="editorTitle"><h2 id="editorTitle">Menção em '+safe(item.mention.title)+'</h2>'+
+   '<p><strong>'+safe(item.mention.sender)+'</strong> · '+safe(item.mention.message)+'</p><button data-close>Fechar</button></section>';
+  if(!editor.open)editor.showModal();
+ }
+ await dismissConnectToast(key);
+}
+function upcomingConnectAlerts(now){
+ const events=[],stamp=now.getTime();
+ const myName=connectName();
+ for(const meeting of state.meetings.filter(connectCanSee)){
+  const remaining=new Date(meeting.date+'T'+meeting.start+':00-03:00').getTime()-stamp;
+  const minutes=remaining<=5*60000&&remaining>-60000?5:remaining<=30*60000&&remaining>5*60000?30:0;
+  if(!minutes)continue;
+  events.push({key:'meeting|'+meeting.id+'|'+meeting.date+'|'+meeting.start+'|'+minutes,kind:'meeting',date:meeting.date,
+   label:remaining>0?'Reunião em '+Math.ceil(remaining/60000)+' min':'Reunião agora',title:meeting.title,detail:meeting.start+' · Brasília'});
+ }
+ for(const task of state.tasks.filter(connectCanSee)){
+  if(task.stage===3||!task.due||!task.dueTime||myName&&task.owner!==myName&&!task.remoteAccount)continue;
+  const elapsed=stamp-new Date(task.due+'T'+task.dueTime+':00-03:00').getTime();
+  if(elapsed<0||elapsed>900000||!Number.isFinite(elapsed))continue;
+  events.push({key:'task|'+task.id+'|'+task.due+'|'+task.dueTime,kind:'task',taskId:task.id,
+   label:'Prazo da tarefa',title:task.title,detail:task.dueTime+' · '+displayName(task.owner)});
+ }
+ return events.filter(event=>!state.connectDelivered.includes(event.key));
+}
+function checkConnectTimes(){
+ const alerts=upcomingConnectAlerts(new Date());
+ if(!alerts.length)return;
+ state.connectDelivered=[...state.connectDelivered,...alerts.map(alert=>alert.key)].slice(-600);
+ save();
+ for(const alert of alerts)pushConnectToast(alert);
+}
+
 function currentConversation(){
  const group=state.groups.find(item=>item.id===activeGroup);
  if(chatMode==='group'&&group)return {key:group.id,name:group.name,members:group.members,direct:false};
@@ -1027,7 +1230,7 @@ function renderChat(){
   (room.direct?'':'<details class="chat-members" open><summary>Membros ('+room.members.length+')</summary><ul>'+members+'</ul></details>')+
   '<div class="messages">'+(messages||'<p>Sem mensagens nesta conversa.</p>')+'</div>'+
   '<form id="messageForm" class="actions"><input name="message" required placeholder="Escreva uma mensagem" aria-label="Mensagem" maxlength="500">'+
-  '<button class="primary">Enviar</button><button type="button" data-record>Gravar áudio</button></form><small id="recordStatus" role="status"></small></section></div>';
+  '<button class="primary">Enviar</button><button type="button" data-record>Gravar áudio</button>'+(room.members.length?'<select id="chatMention" aria-label="Pessoa a mencionar">'+options(room.members.map(displayName),0)+'</select><button type="button" data-insert-mention>Inserir @</button>':'')+'</form><small id="recordStatus" role="status"></small></section></div>';
  updateRecordControl();
  const messagesBox=view.querySelector('.messages');
  messagesBox.scrollTop=messagesBox.scrollHeight;
@@ -1141,6 +1344,7 @@ function openProfile(prior){
   '<label>Cargo<input name="role" required maxlength="80" value="'+safe(prior?.role)+'"></label>'+
   '<label>Setor e áreas relacionadas<input name="sectors" required maxlength="130" placeholder="Ex. Comercial, Operações" value="'+safe(prior?.sectors)+'"></label>'+
   '<label>E-mail corporativo<input type="email" name="email" maxlength="120" value="'+safe(prior?.email)+'"></label>'+
+  '<label class="check"><input type="checkbox" name="linkPortal"'+(prior?.linkedEmail?' checked':'')+'> Vincular a uma conta existente do portal</label><small>Use o e-mail de login da pessoa e o nome que você quer exibir.</small>'+
   '<label>Foto do perfil<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>'+
   '<p class="profile-error" role="alert"></p><div class="actions"><button class="primary">Salvar usuário</button><button type="button" data-close>Cancelar</button></div></form>';
  editor.showModal();
@@ -1154,12 +1358,22 @@ function openProfile(prior){
   try{
    const file=fields.get('photo'),photo=file?.size?await profilePhoto(file):prior?.photo||'';
    if(!editor.open||!form.isConnected)return;
-   const user={...values,photo},users=state.users;
+   let linkedEmail='';
+   if(fields.has('linkPortal')){
+    linkedEmail=values.email.toLowerCase();
+    if(!linkedEmail){error.textContent='Informe o e-mail da conta do portal.';return}
+    const duplicates=state.users.some(user=>user!==prior&&(user.linkedEmail||'').toLowerCase()===linkedEmail);
+    if(duplicates){error.textContent='Essa conta já está vinculada a um perfil.';return}
+    const result=await connectApi('resolve',{emails:[linkedEmail]});
+    if(!result.matched.includes(linkedEmail)){error.textContent='Conta ativa com esse e-mail não encontrada no portal.';return}
+   }
+   if(!editor.open||!form.isConnected)return;
+   const user={...values,photo,linkedEmail},users=state.users;
    state.users=prior?users.map(item=>item===prior?user:item):[...users,user];
    if(!save()){state.users=users;error.textContent='Não foi possível salvar neste navegador.';return}
    if(prior)team.find(([name])=>name===prior.name)[1]=values.sectors;
    else team.push([values.name,values.sectors]);
-   area=areas[1];editor.close();render();notice('Perfil salvo neste navegador.');
+   area=areas[1];editor.close();render();notice(linkedEmail?'Perfil vinculado à conta do portal.':'Perfil salvo neste navegador.');
   }catch(failure){error.textContent=failure.message||'Não foi possível salvar o perfil.'}
   finally{submit.disabled=false}
  };
@@ -1208,6 +1422,9 @@ async function openSeason(index){
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');if(!button)return;
  const d=button.dataset;
+ if(d.connectOpen)void openConnectToast(d.connectOpen);
+ if(d.connectDismiss)void dismissConnectToast(d.connectDismiss);
+ if(d.insertMention!==undefined)insertConnectMention();
  if(d.requestProof)showRequestProof(d.requestProof);
  if(d.lifeGoals)openGoals(d.lifeGoals);
  if(d.goalNew)openGoalForm(d.goalNew);
@@ -1254,7 +1471,7 @@ view.addEventListener('submit',e=>{
  if(e.target.id!=='messageForm')return;
  e.preventDefault();
  const message=new FormData(e.target).get('message').trim();
- if(message)appendChat(currentConversation(),message,'Mensagem salva neste navegador.');
+ if(message){const room=currentConversation();if(appendChat(room,message,'Mensagem salva neste navegador.'))void notifyMentions(room,message);}
 });
 view.addEventListener('dragstart',e=>{const task=e.target.closest('[data-task]');if(task)e.dataTransfer.setData('text/plain',task.dataset.task)});
 view.addEventListener('dragover',e=>{const lane=e.target.closest('.lane');if(lane){e.preventDefault();lane.classList.add('over')}});
@@ -1264,6 +1481,11 @@ const hero=document.querySelector('.hero');
 hero.addEventListener('pointermove',e=>{const box=hero.getBoundingClientRect();hero.style.setProperty('--dx',((e.clientX-box.left)/box.width-.5)*14+'px');hero.style.setProperty('--dy',((e.clientY-box.top)/box.height-.5)*14+'px')});
 hero.addEventListener('pointerleave',()=>{hero.style.removeProperty('--dx');hero.style.removeProperty('--dy')});
 render();
+void pollConnect();
+checkConnectTimes();
+setInterval(pollConnect,15000);
+setInterval(checkConnectTimes,5000);
+window.addEventListener('focus',()=>{void pollConnect();checkConnectTimes()});
 checkRoutineAlerts();
 setInterval(checkRoutineAlerts,5000);
 window.addEventListener('focus',checkRoutineAlerts);
