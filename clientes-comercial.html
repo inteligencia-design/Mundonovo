@@ -885,7 +885,8 @@ async function loadRealOffers({refresh=false}={}){
 $('#offerRetry').addEventListener('click',()=>loadRealOffers({refresh:true}));
 const offerEntryMonths=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 function renderOfferEntries(daily){
- const saved=new Map(daily.map(row=>[row[1]+'|'+row[3],row[4]]));
+ const saved=new Map(daily.map(row=>[row[1]+'|'+row[3],row]));
+ const launchYear=Number(offerDate.value.slice(0,4));
  const prior=new Map();
  for(const row of offerData){
   if(row[0]>=offerDate.value||row[2]!==offerProduct.value)continue;
@@ -893,8 +894,10 @@ function renderOfferEntries(daily){
   if(!prior.has(key)||row[0]>prior.get(key)[0])prior.set(key,row);
  }
  $('#offerEntryGrid').innerHTML=table(['Entrega','ICOF · anterior','ICOF · preço','Variação ICOF','Golden · anterior','Golden · preço','Variação Golden'],offerEntryMonths.map(delivery=>[delivery,...offerVendors.flatMap((supplier,index)=>{
-  const key=supplier+'|'+delivery,price=saved.get(key),reference=prior.get(key)?.[4];
-  return [reference==null?'—':offerNumber.format(reference),'<input inputmode="decimal" maxlength="18" aria-label="'+text(supplier+' '+delivery)+'" data-supplier="'+index+'" data-reference="'+(reference??'')+'" data-delivery="'+delivery+'" value="'+(price==null?'':String(price).replace('.',','))+'" placeholder="—">','<span data-offer-variation aria-live="polite">—</span>'];
+  const key=supplier+'|'+delivery,record=saved.get(key),price=record?.[4],referenceRow=prior.get(key),reference=referenceRow?.[4],savedYear=record?.[7];
+  const years=[launchYear,launchYear+1,launchYear+2];
+  const yearOptions='<option value="">Ano</option>'+years.map(y=>'<option value="'+y+'"'+(savedYear===y?' selected':'')+'>'+y+'</option>').join('');
+  return [reference==null?'—':offerNumber.format(reference)+(referenceRow?.[7]?' ('+referenceRow[7]+')':' (ano não confirmado)'),'<input inputmode="decimal" maxlength="18" aria-label="'+text(supplier+' '+delivery)+'" data-supplier="'+index+'" data-reference="'+(reference??'')+'" data-reference-year="'+(referenceRow?.[7]??'')+'" data-delivery="'+delivery+'" value="'+(price==null?'':String(price).replace('.',','))+'" placeholder="—"><select data-delivery-year aria-label="'+text('Ano de entrega '+supplier+' '+delivery)+'">'+yearOptions+'</select>','<span data-offer-variation aria-live="polite">—</span>'];
  })]));
  $('#offerEntryGrid').querySelectorAll('input[data-reference]').forEach(updateOfferVariation);
  $('#offerEntry').hidden=false;
@@ -902,12 +905,14 @@ function renderOfferEntries(daily){
 function updateOfferVariation(input){
  const output=input.closest('td')?.nextElementSibling?.querySelector('[data-offer-variation]');if(!output)return;
  const raw=input.value.trim(),price=Number(raw.replace(',','.')),reference=Number(input.dataset.reference);
- const valid=/^\d+(?:[,.]\d{1,4})?$/.test(raw)&&Number.isFinite(price)&&price>0&&Number.isFinite(reference)&&reference>0;
+ const year=input.closest('td')?.querySelector('select[data-delivery-year]')?.value;
+ const valid=Boolean(year)&&year===input.dataset.referenceYear&&/^\d+(?:[,.]\d{1,4})?$/.test(raw)&&Number.isFinite(price)&&price>0&&Number.isFinite(reference)&&reference>0;
  const change=valid?price/reference-1:null;
  output.textContent=change===null?'—':offerPercent.format(change);
  output.className=change===null||change===0?'':change>0?'down':'up';
 }
 $('#offerEntryGrid').addEventListener('input',event=>{if(event.target.matches('input[data-reference]'))updateOfferVariation(event.target);});
+$('#offerEntryGrid').addEventListener('change',event=>{if(event.target.matches('select[data-delivery-year]')){const input=event.target.closest('td')?.querySelector('input[data-reference]');if(input)updateOfferVariation(input);}});
 $('#offerEntryForm').addEventListener('submit',async event=>{
  event.preventDefault();
  if(!offerDate.reportValidity())return;
@@ -921,7 +926,13 @@ $('#offerEntryForm').addEventListener('submit',async event=>{
   if(value&&(!/^\d+(?:[,.]\d{1,4})?$/.test(value)||!Number.isFinite(price)||price<=0||price>1e9)){
    status.textContent='Informe um preço positivo com até quatro casas decimais ou deixe em branco.';input.focus();return;
   }
-  if(price!==(daily.get(supplier+'|'+delivery)??null))changes.push({supplier,delivery,price});
+  if(price!==(daily.get(supplier+'|'+delivery)??null)){
+   if(product==='RBDPKO'){status.textContent='Sincronização de RBDOKI bloqueada até validar a equivalência comercial.';return;}
+   const yearField=input.closest('td')?.querySelector('select[data-delivery-year]');
+   const year=Number(yearField?.value),base=Number(date.slice(0,4));
+   if(!Number.isInteger(year)||year<base||year>base+2){status.textContent='Informe o ano de entrega de '+supplier+' '+delivery+'.';yearField?.focus();return;}
+   changes.push({supplier,delivery,delivery_year:year,price});
+  }
  }
  if(!changes.length){status.textContent='Nenhuma alteração para salvar.';return;}
  const token=localStorage.getItem(sessionKey);
@@ -930,9 +941,11 @@ $('#offerEntryForm').addEventListener('submit',async event=>{
  try{
   const response=await fetch(offerEndpoint,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({date,product,changes}),signal:AbortSignal.timeout(20000)});
   if(response.status===401||response.status===403)throw Error('Sua sessão comercial não tem permissão para salvar.');
-  if(!response.ok)throw Error('Não foi possível salvar os preços.');
+  if(!response.ok){const detail=await response.json().catch(()=>({}));const messages={legacy_delivery_year_unconfirmed:'O ano de entrega deste registro histórico precisa de confirmação antes de alterar.',delivery_year_conflict:'O mês já está registrado para outro ano de entrega.'};throw Error(messages[detail.error]||'Não foi possível salvar os preços.');}
+  const saved=await response.json();
+  if(!saved||!['pending','verified','no_change'].includes(saved.excel_status))throw Error('O servidor ainda não confirmou a integração Excel. Consulte o histórico antes de repetir o lançamento.');
   const updated=await loadRealOffers({refresh:true});
-  status.textContent=updated?'Preços salvos. Confira os valores no lançamento.':'Preços salvos. Recarregue para conferir a atualização.';
+  status.textContent=saved.excel_status==='verified'?'Preços salvos e confirmados no Excel.':saved.excel_status==='no_change'?'Nenhuma alteração nova para sincronizar.':updated?'Preços salvos no portal. Sincronização Excel pendente.':'Preços salvos no portal. Recarregue para conferir; sincronização Excel pendente.';
  }catch(error){status.textContent=error.message;}
  finally{fields.disabled=false;offerDate.disabled=false;offerProduct.disabled=false;}
 });
