@@ -975,12 +975,69 @@ document.querySelector('.tools').addEventListener('click',event=>{
  tab=btn.dataset.tab;saveNavigation();for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el===btn));renderClients();
 });
 $('#search').addEventListener('input',renderClients);
+async function showNegotiationActivity(deal,kind){
+ const panel=$('#dealActivity');
+ const evidence=kind==='evidence';
+ panel.hidden=false;
+ panel.innerHTML=evidence
+  ? '<h3>Evidências da negociação</h3><form><label>Comprovação em PDF, PNG ou JPG (até 5 MB)<input name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required></label><button>Salvar arquivo</button></form><p role="status"></p><ul></ul>'
+  : '<h3>Flow UP da negociação</h3><form><label>Registro ou próxima ação<textarea name="note" required maxlength="1000"></textarea></label><label>Data de retorno <input type="date" name="due"></label><button>Registrar acompanhamento</button></form><p role="status"></p><ul></ul>';
+ const form=panel.querySelector('form'),status=panel.querySelector('[role=status]'),list=panel.querySelector('ul');
+ const refresh=async()=>{
+  const {entries}=await request('negotiation-list',{id:deal.id});
+  list.replaceChildren();
+  for(const entry of entries.filter(e=>e.kind===kind)){
+   const row=document.createElement('li');
+   row.textContent=dateLabel(entry.created_at.slice(0,10))+' · '+entry.title+(entry.due?' · Retorno em '+dateLabel(entry.due):'');
+   if(evidence){
+    const link=document.createElement('button');
+    link.type='button';link.textContent='Baixar';
+    link.onclick=async()=>{
+     link.disabled=true;
+     try{const {url}=await request('negotiation-open',{id:deal.id,entry:entry.id});const download=document.createElement('a');download.href=url;document.body.append(download);download.click();download.remove();}
+     catch(error){status.textContent=error.message;}
+     finally{link.disabled=false;}
+    };
+    row.append(' ',link);
+   }
+   list.append(row);
+  }
+ };
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  const button=form.querySelector('button');
+  button.disabled=true;status.textContent='Salvando…';
+  try{
+   if(evidence){
+    const file=form.elements.file.files[0];
+    if(!file||file.size>5242880)throw Error('Selecione um arquivo de até 5 MB.');
+    const mime={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg'}[file.name.split('.').at(-1).toLowerCase()];
+    if(!mime)throw Error('Selecione um arquivo PDF, PNG ou JPG.');
+    const base64=await new Promise((resolve,reject)=>{
+     const reader=new FileReader();
+     reader.onload=()=>resolve(String(reader.result).split(',')[1]);
+     reader.onerror=()=>reject(Error('Não foi possível ler o arquivo.'));
+     reader.readAsDataURL(file);
+    });
+    await request('negotiation-upload',{id:deal.id,title:file.name,mime,base64});
+   }else await request('negotiation-followup',{id:deal.id,title:form.elements.note.value,due:form.elements.due.value});
+   form.reset();status.textContent='Salvo.';
+   try{await refresh();}catch{status.textContent='Salvo. Reabra a seção para atualizar a lista.';}
+  }catch(error){status.textContent=error.message;}
+  finally{button.disabled=false;}
+ };
+ try{await refresh();}catch(error){status.textContent=error.message;}
+}
 function showDetail(d){
  $('#detailTitle').textContent=d.company;$('#detailStage').textContent=d.stage;
  const labels={s:'Situação · Como vocês programam as compras hoje?',p:'Problema · Onde ocorrem atrasos ou rupturas?',i:'Implicação · O que acontece com a produção se a entrega atrasar?',n:'Necessidade de solução · O que mudaria com uma janela de entrega previsível?'};
- $('#detailContent').innerHTML='<p><strong>'+text(d.product)+'</strong> · '+money.format(d.value)+'</p><p class="muted">Responsável: '+text(d.owner)+' · Contato: '+text(d.contact||'A definir')+' · Previsão: '+dateLabel(d.forecast)+'</p><p><b>Próxima ação</b> '+nextLabel(d)+'</p><p class="result"><b>Registro comercial</b> '+text(d.outcome||'')+(d.outcome&&d.evidence?' · ':'')+text(d.evidence||'')+'</p><h3>Diagnóstico SPIN</h3><div class="spin-grid">'+Object.entries(labels).map(([k,label])=>'<p class="result"><b>'+label+'</b>'+text(d[k]||'A investigar')+'</p>').join('')+'</div><h3>Histórico</h3><ul class="timeline">'+[...d.history].reverse().map(h=>'<li>'+dateLabel(h.date)+' · '+text(h.label)+'</li>').join('')+'</ul>'+(canWrite?'<button type="button" class="primary" id="editDeal">Editar oportunidade</button>':'');
+ $('#detailContent').innerHTML='<p><strong>'+text(d.product)+'</strong> · '+money.format(d.value)+'</p><p class="muted">Responsável: '+text(d.owner)+' · Contato: '+text(d.contact||'A definir')+' · Previsão: '+dateLabel(d.forecast)+'</p><p><b>Próxima ação</b> '+nextLabel(d)+'</p><p class="result"><b>Registro comercial</b> '+text(d.outcome||'')+(d.outcome&&d.evidence?' · ':'')+text(d.evidence||'')+'</p><h3>Diagnóstico SPIN</h3><div class="spin-grid">'+Object.entries(labels).map(([k,label])=>'<p class="result"><b>'+label+'</b>'+text(d[k]||'A investigar')+'</p>').join('')+'</div><h3>Histórico</h3><ul class="timeline">'+[...d.history].reverse().map(h=>'<li>'+dateLabel(h.date)+' · '+text(h.label)+'</li>').join('')+'</ul>'+(canWrite?'<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="primary" id="editDeal">Editar oportunidade</button><button type="button" id="dealEvidence">Enviar Evidência</button><button type="button" id="dealFollowup">Flow UP</button></div><section id="dealActivity" hidden></section>':'');
  $('#detailContent').insertAdjacentHTML('beforeend',linkedQuotes(d));
  if(canWrite)$('#editDeal').onclick=()=>{$('#detail').close();showEditor(d)};
+ if(canWrite){
+  $('#dealEvidence').onclick=()=>showNegotiationActivity(d,'evidence');
+  $('#dealFollowup').onclick=()=>showNegotiationActivity(d,'followup');
+ }
  $('#detail').showModal();
 }
 for(const id of ['clientContent','agendaContent'])$('#'+id).addEventListener('click',event=>{
