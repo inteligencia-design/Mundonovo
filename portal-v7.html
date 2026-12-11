@@ -10,7 +10,7 @@ const base=new URL('./',location.href).href;
 const publishedAssets=base;
 const newsBannerPhoto='https://cdn.pixabay.com/photo/2020/03/20/05/31/coffee-4949530_1280.jpg';
 const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logistica.html':'shipping','refinarias.html':'refineries','contratos.html':'contracts','outros-produtos.html':'products','curva-mensal.html':'curve'};
-const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users','expenses','pipeline'];
+const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users','expenses','pipeline','connect'];
 const all=[...sections,...Object.values(paths)];
 const q=new URLSearchParams(location.search), requestedScreen=q.get('page')||'home', commercialMode=requestedScreen==='commercial', screen=commercialMode?'contracts':requestedScreen;
 const embeddedNewsTest=screen==='news'&&q.get('transition')==='news-preload'&&window.parent!==window;
@@ -1099,6 +1099,12 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
  if(screen==='pipeline'){location.replace('./clientes-comercial.html?v=pipeline-ofertas-historico-fornecedores-20261209&demo=1');return;}
  if(screen==='expenses'){location.replace('./despesas-adm.html');return}
+ if(screen==='connect'){
+  const verification=await api('validate','home').catch(()=>null);
+  if(verification?.status===401){localStorage.removeItem(key);clearLinked();login();return}
+  if(verification?.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
+  location.replace('./mundo-connect.html?v=mundo-connect-20261210');return;
+ }
  if(screen==='users'||screen==='portfolio'||screen==='comex'){
   const validation=await api('validate');
   if(validation.status===401){localStorage.removeItem(key);clearLinked();sessionStorage.removeItem(contractProofKey);login();return}
@@ -1564,10 +1570,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  else if(preceding&&preceding.parentElement===cardGrid){preceding.after(card11,card12,card13)}
  else if(cardGrid){cardGrid.append(card11,card12,card13)}
  else{doc.body.append(card11,card12,card13)}
- card13.after(pipelineCard);
+ const connectCard=buildIntelligenceCard('mn-connect-card','connect',null,'MUNDO CONNECT','Conversas, tarefas e vida na empresa','ACESSAR MUNDO CONNECT →','<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34"/><path d="M19 50h62M25 32h50M25 68h50M50 16c-17 15-17 53 0 68m0-68c17 15 17 53 0 68"/><circle cx="75" cy="32" r="5"/></svg>');
+ connectCard.style.setProperty('--banner','url("https://cdn.pixabay.com/photo/2018/05/29/16/12/earth-3439237_1280.jpg")');
+ cs.textContent+='body[data-portal-page="home"] #mn-connect-card{min-width:0;box-sizing:border-box}body[data-portal-page="home"] #mn-connect-card::after{background-image:linear-gradient(90deg,#0b121dcf,#18263556),var(--banner);background-position:center 51%;background-size:cover}';
+ card13.after(pipelineCard,connectCard);
  const portfolioCredits=credits||doc.querySelector('.liquid-image-credits');
  const creditTarget=portfolioCredits||doc.createElement('div');
- if(!portfolioCredits){creditTarget.className='liquid-image-credits';creditTarget.style.cssText='grid-column:1/-1;text-align:center;font-size:12px;color:#95A2AA;overflow-wrap:anywhere';pipelineCard.after(creditTarget)}
+ if(!portfolioCredits){creditTarget.className='liquid-image-credits';creditTarget.style.cssText='grid-column:1/-1;text-align:center;font-size:12px;color:#95A2AA;overflow-wrap:anywhere';connectCard.after(creditTarget)}
  if(!creditTarget.querySelector('[data-mn-portfolio-credit]')){
   const credit=doc.createElement('span');credit.setAttribute('data-mn-portfolio-credit','');credit.append(doc.createTextNode(' · Portfólio: '));
   const creditLink=doc.createElement('a');creditLink.href='https://pixabay.com/illustrations/earth-network-blockchain-globe-3537401/';creditLink.target='_blank';creditLink.rel='noopener noreferrer';creditLink.textContent='geralt / Pixabay';
@@ -1583,6 +1592,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   const creditLink=doc.createElement('a');creditLink.href='https://pixabay.com/photos/new-year-calculator-calculation-1680905/';creditLink.target='_blank';creditLink.rel='noopener noreferrer';creditLink.textContent='stevepb / Pixabay';
   credit.append(creditLink);creditTarget.append(credit);
  }
+ const connectCredit=doc.createElement('a');
+ connectCredit.href='https://pixabay.com/illustrations/earth-technology-world-planet-3439237/';
+ connectCredit.target='_blank';connectCredit.rel='noopener noreferrer';connectCredit.textContent='TheDigitalArtist / Pixabay';
+ creditTarget.append(doc.createTextNode(' · Mundo Connect: '),connectCredit);
  if(Array.isArray(selectedModules)){
   for(const card of doc.querySelectorAll('a.portal-card[href]')){
    const target=new URL(card.getAttribute('href'),location.href);
