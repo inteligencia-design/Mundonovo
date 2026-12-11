@@ -971,7 +971,10 @@ function displaySlots(){
   const impacts=[...eligible.map(event=>({event,article:week.find(n=>matches(n,event))})),...alternatives.map(article=>({article}))];
   const selected=impacts.length?impacts[positions[3]%impacts.length]:null;
   const complete=week.filter(n=>n.id!==selected?.article?.id && n.url!==selected?.article?.url).sort((a,b)=>relevance(b)-relevance(a)||Date.parse(b.published_at)-Date.parse(a.published_at));
-  const first=complete.length?complete[positions[0]%complete.length]:null;
+  const todayKey=v=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(v));
+  const today=complete.filter(n=>todayKey(n.published_at)===todayKey(now));
+  const primaryPool=today.length?today:complete;
+  const first=primaryPool.length?primaryPool[positions[0]%primaryPool.length]:null;
   try{const primary=$('mt-news');
   const primaryCard=first?newsCard(first):card('Aguardando notícia com resumo e imagem disponíveis',null,['Fonte e conteúdo pendentes de validação']);
   if(first){const img=primaryCard.querySelector('img');if(img){img.alt='Imagem temática ilustrativa · Pixabay';img.onerror=()=>{img.remove();primaryCard.prepend(node('p','Imagem ilustrativa indisponível','mt-small'))}}}
@@ -1488,7 +1491,7 @@ function renderMarketNews(){
  
  const feed=document.getElementById("news-feed");
  const priority=n=>({Alto:3,"Médio":2,Baixo:1}[n.impact]||0)+(n.category==="Óleo de palma"?1:0)+(n.category==="Soja"?.5:0);
- const ranked=recent.slice().sort((x,y)=>priority(y)-priority(x)||Date.parse(y.published_at)-Date.parse(x.published_at));
+ const ranked=recent.slice().sort((x,y)=>Date.parse(y.published_at)-Date.parse(x.published_at)||priority(y)-priority(x));
  const verifiedLabel=n=>n.verification||"Metadados RSS";
  const original=n=>/^https:\/\//.test(n.url||"")?n.url:null;
  const meta=n=>newsSafe(n.source)+" · "+newsSafe(newsDate(n.published_at))+" (Brasília) · "+newsSafe(verifiedLabel(n));
