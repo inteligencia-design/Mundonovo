@@ -5,7 +5,7 @@
 <title>Invoice | Mundo Novo Trading</title>
 <style>
 :root{font:16px system-ui,sans-serif;color:#23222b;background:#f5f5f8;--wine:#6b033b;--line:#e5e2e8;--muted:#625d6c}
-*{box-sizing:border-box}body{margin:0}header{background:#2a1423;color:#fff;padding:1rem max(1.25rem,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;gap:1rem;align-items:center}header span{font-size:.875rem;color:#ead5e2}main{max-width:1220px;margin:auto;padding:2.25rem 1.25rem}h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;margin:0}h2,h3,p{margin-top:0}p{line-height:1.5;color:var(--muted)}.hero,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}.hero p{margin:.45rem 0 0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:1.25rem;margin-top:1.1rem}.sync{min-width:min(100%,300px);background:#f1e5ed;border-radius:14px;padding:1rem}.sync p{margin:.3rem 0 0;font-size:.875rem}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.9rem .65rem;border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:top}th{color:var(--muted);white-space:nowrap}tbody tr:last-child td{border:0}small{color:var(--muted);font-size:.875rem}.badge{display:inline-block;background:#f1e5ed;color:#6b033b;font-weight:650;border-radius:999px;padding:.3rem .65rem;font-size:.84rem}.warning{background:#fff3d8;color:#704703}.ready{background:#e1f2eb;color:#175640}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.9rem}label{display:grid;gap:.35rem;font-size:.9rem;font-weight:600}input,select,button{font:inherit}input,select{width:100%;padding:.64rem;border:1px solid #bcb5c1;border-radius:8px;color:inherit;background:white}button{border:1px solid var(--wine);border-radius:8px;padding:.58rem .8rem;color:white;background:var(--wine);cursor:pointer;font-weight:650}button.secondary{color:var(--wine);background:white}button:focus-visible,a:focus-visible{outline:3px solid #b34a86;outline-offset:3px}.bar label{width:min(100%,410px)}.bar h2{margin:0}.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.tabs button{font-size:.9rem}.meta{margin-top:1rem;padding:1rem;background:#f7f5f8;border-radius:10px}.meta p:last-child{margin-bottom:0}.actions{justify-content:flex-start;margin-top:1rem}details summary{cursor:pointer;font-weight:650;color:var(--wine)}details p,details li{margin-top:.65rem;line-height:1.5}#message{min-height:1.5em;margin:.75rem 0 0;color:#5f1741}a{color:var(--wine)}[hidden]{display:none!important}@media(max-width:620px){main{padding-top:1.25rem}.card{padding:.85rem}th,td{min-width:95px}}
+*{box-sizing:border-box}body{margin:0}header{background:#2a1423;color:#fff;padding:1rem max(1.25rem,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;gap:1rem;align-items:center}header span{font-size:.875rem;color:#ead5e2}main{max-width:1220px;margin:auto;padding:2.25rem 1.25rem}h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;margin:0}h2,h3,p{margin-top:0}p{line-height:1.5;color:var(--muted)}.hero,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}.hero p{margin:.45rem 0 0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:1.25rem;margin-top:1.1rem}.sync{min-width:min(100%,300px);background:#f1e5ed;border-radius:14px;padding:1rem}.sync p{margin:.3rem 0 0;font-size:.875rem}.table-wrap{overflow:auto}.invoice-table{min-width:2080px}.invoice-table td input,.invoice-table td select{width:100%;min-width:130px}.invoice-client{min-width:230px}.client-options{display:grid;gap:4px}.invoice-step [hidden]{display:none}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.9rem .65rem;border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:top}th{color:var(--muted);white-space:nowrap}tbody tr:last-child td{border:0}small{color:var(--muted);font-size:.875rem}.badge{display:inline-block;background:#f1e5ed;color:#6b033b;font-weight:650;border-radius:999px;padding:.3rem .65rem;font-size:.84rem}.warning{background:#fff3d8;color:#704703}.ready{background:#e1f2eb;color:#175640}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.9rem}label{display:grid;gap:.35rem;font-size:.9rem;font-weight:600}input,select,button{font:inherit}input,select{width:100%;padding:.64rem;border:1px solid #bcb5c1;border-radius:8px;color:inherit;background:white}button{border:1px solid var(--wine);border-radius:8px;padding:.58rem .8rem;color:white;background:var(--wine);cursor:pointer;font-weight:650}button.secondary{color:var(--wine);background:white}button:focus-visible,a:focus-visible{outline:3px solid #b34a86;outline-offset:3px}.bar label{width:min(100%,410px)}.bar h2{margin:0}.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.tabs button{font-size:.9rem}.meta{margin-top:1rem;padding:1rem;background:#f7f5f8;border-radius:10px}.meta p:last-child{margin-bottom:0}.actions{justify-content:flex-start;margin-top:1rem}details summary{cursor:pointer;font-weight:650;color:var(--wine)}details p,details li{margin-top:.65rem;line-height:1.5}#message{min-height:1.5em;margin:.75rem 0 0;color:#5f1741}a{color:var(--wine)}[hidden]{display:none!important}@media(max-width:620px){main{padding-top:1.25rem}.card{padding:.85rem}th,td{min-width:95px}}
 </style>
 <style>
 .dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1rem;margin-bottom:1.35rem}
@@ -118,7 +118,7 @@ html.invoice-standalone main{width:min(100%,1260px);padding-inline:clamp(.75rem,
 </div>
 <div class="bar"><h2>Documentos</h2><label>Buscar por invoice, proforma ou IUK<input id="query" type="search"></label></div>
 <div class="filter-bar"><p id="count" role="status"></p><button id="clear" class="secondary" hidden>Limpar filtros</button></div>
-<div class="table-wrap"><table class="invoice-table"><thead><tr><th>Tipo</th><th>Invoice / Proforma</th><th id="invoice-reference-heading" scope="col">IUK / Invoice No.</th><th>Emissão</th><th scope="col">Produto</th><th scope="col">Quantidade</th><th>Valor</th><th>Ações</th><th scope="col">Pagamento</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="table-wrap"><table class="invoice-table"><thead><tr><th>Tipo</th><th>Invoice / Proforma</th><th id="invoice-reference-heading" scope="col">IUK / Invoice No.</th><th>Emissão</th><th scope="col">Produto</th><th scope="col">Quantidade</th><th>Valor</th><th>Ações</th><th scope="col">Pagamento</th><th>Cliente</th><th>Taxa do dólar</th><th>Data de pagamento</th><th>Trade Confirmation</th><th>SA / Recebido</th><th>Invoice recebida</th><th>Acompanhamento</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="details" class="meta" hidden></div>
 </section>
 </main>
@@ -197,6 +197,20 @@ function charts(id,key,categories,source){
  const max=Math.max(1,...counts.map(([,n])=>n));
  node(id).innerHTML=counts.map(([label,n])=>'<button class="chart-row" data-key="'+esc(label)+'" aria-pressed="'+(label===filters[id])+'"><span>'+esc(label)+'</span><strong>'+n+'</strong><span class="track" aria-hidden="true"><span style="width:'+100*n/max+'%"></span></span></button>').join('');
 }
+const emailDateFormat=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short'});
+function trackingCells(d){
+ if(!/^(commercial|proforma) invoice$/i.test(kind(d))||['PLM261827','PLM261826','PLM261825','PLM261824'].includes(number(d).replace(/[^a-z0-9]/gi,'').toUpperCase()))
+  return '<td colspan="7">—</td>';
+ const t=d.tracking||{};
+ const dates=(d.origens||[]).map(origin=>origin.data_email).filter(date=>typeof date==='string'&&Number.isFinite(Date.parse(date))).sort((a,b)=>Date.parse(a)-Date.parse(b));
+ const received=!dates.length?'—':dates[0].length===10?dates[0].split('-').reverse().join('/'):emailDateFormat.format(new Date(dates[0]));
+ const date=(id,label,value,hidden=false)=>'<input type="date" aria-label="'+label+'" data-field="'+id+'" value="'+esc(value??'')+'"'+(hidden?' hidden disabled':'')+'>';
+ const step=(id,label,active,value)=>'<div class="invoice-step"><select aria-label="'+label+'" data-step="'+id+'"><option value="no">Não</option><option value="yes"'+(active?' selected':'')+'>Sim</option></select>'+date(id+'_date','Data de '+label,value,!active)+'</div>';
+ return '<td class="invoice-client"><input aria-label="Cliente" placeholder="Digite o nome" autocomplete="off" data-client-id="'+esc(t.client_id??'')+'" value="'+esc(t.client?.name??'')+'"><div class="client-options"></div></td>'+
+ '<td><input inputmode="decimal" aria-label="Taxa do dólar" data-field="dollar_rate" value="'+esc(t.dollar_rate??'')+'"></td><td>'+date('payment_date','Data de pagamento',t.payment_date)+'</td>'+
+ '<td>'+step('trade','Trade Confirmation',t.trade_confirmed,t.trade_date)+'</td><td>'+step('sa','SA / Recebido',t.sa_received,t.sa_date)+'</td>'+
+ '<td>'+esc(received)+'</td><td><button class="secondary" data-track-save="'+esc(d.sha256)+'">Salvar</button><small role="status"></small></td>';
+}
 function render(){
  const referenceLabels={icof:'IUK',golden:'Invoice No.'};
  node('invoice-reference-heading').textContent=referenceLabels[filters.supplier]||'IUK / Invoice No.';
@@ -218,9 +232,63 @@ function render(){
  charts('types',kind,[...new Set(scoped.map(kind))].sort(),source);
  node('clear').hidden=!(filters.supplier||m||q||t);
  node('count').textContent=visible.length+' de '+scoped.length+' documentos';
- node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc((supplier(d)==='golden'?number(d):contract(d))||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(product(d)||'Pendente')+'</td><td>'+esc(quantity(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td><td>'+paymentControl(d)+'</td></tr>').join('')||'<tr><td colspan="9">'+(paidView?'Nenhuma invoice paga encontrada.':'Nenhum documento encontrado.')+'</td></tr>';
+ node('rows').innerHTML=visible.map(d=>'<tr><td>'+esc(kind(d))+'</td><td>'+esc(number(d)||name(d))+'</td><td><strong class="iuk-contract">'+esc((supplier(d)==='golden'?number(d):contract(d))||'Pendente')+'</strong></td><td>'+esc(iso(d)?issued(d).split('-').reverse().join('/'):issued(d)||'Pendente')+'</td><td>'+esc(product(d)||'Pendente')+'</td><td>'+esc(quantity(d)||'Pendente')+'</td><td>'+esc(value(d,'Total','Amount','Valor')||'Pendente')+'</td><td><button class="secondary" data-doc="'+esc(d.sha256)+'">Abrir ficha</button></td><td>'+paymentControl(d)+'</td>'+trackingCells(d)+'</tr>').join('')||'<tr><td colspan="16">'+(paidView?'Nenhuma invoice paga encontrada.':'Nenhum documento encontrado.')+'</td></tr>';
 }
+const clientSearches=new WeakMap();
+node('rows').addEventListener('input',event=>{
+ const field=event.target.closest('[data-client-id]');
+ if(!field)return;
+ field.dataset.clientId='';
+ const options=field.nextElementSibling;
+ options.replaceChildren();
+ clearTimeout(clientSearches.get(field));
+ const search=field.value.trim();
+ if(!search)return;
+ clientSearches.set(field,setTimeout(async()=>{
+  try{
+   const {clients}=await api('find-clients',undefined,{search});
+   if(!field.isConnected||field.value.trim()!==search||field.dataset.clientId)return;
+   const buttons=clients.map(client=>{
+    const button=document.createElement('button');
+    button.type='button';button.className='secondary';button.textContent=client.name;
+    button.onclick=()=>{field.value=client.name;field.dataset.clientId=String(client.id);options.replaceChildren();};
+    return button;
+   });
+   options.replaceChildren(...(buttons.length?buttons:['Nenhum cliente encontrado.']));
+  }catch(error){if(field.isConnected&&field.value.trim()===search&&!field.dataset.clientId)options.textContent=error.message;}
+ },230));
+});
+node('rows').addEventListener('change',event=>{
+ const step=event.target.closest('[data-step]');
+ if(!step)return;
+ const date=step.nextElementSibling;
+ date.hidden=date.disabled=step.value!=='yes';
+ if(date.disabled)date.value='';
+});
 node('rows').addEventListener('click',async event=>{
+ const save=event.target.closest('[data-track-save]');
+ if(save){
+  const row=save.closest('tr'), status=save.nextElementSibling, client=row.querySelector('[data-client-id]');
+  const field=key=>row.querySelector('[data-field="'+key+'"]').value||null;
+  const yes=key=>row.querySelector('[data-step="'+key+'"]').value==='yes';
+  const rate=(field('dollar_rate')||'').trim().replace(',','.');
+  if(client.value.trim()&&!client.dataset.clientId){status.textContent='Selecione um cliente cadastrado.';return;}
+  if(rate&&(!/^\d+(?:\.\d{1,6})?$/.test(rate)||Number(rate)<=0)){status.textContent='Informe uma taxa válida.';return;}
+  const tracking={client_id:client.dataset.clientId?Number(client.dataset.clientId):null,dollar_rate:rate?Number(rate):null,
+   payment_date:field('payment_date'),trade_confirmed:yes('trade'),trade_date:field('trade_date'),
+   sa_received:yes('sa'),sa_date:field('sa_date')};
+  save.disabled=true;
+  const controls=[...row.querySelectorAll('input:not(:disabled),select:not(:disabled)')];
+  controls.forEach(control=>control.disabled=true);
+  try{
+   await api('tracking',save.dataset.trackSave,{tracking});
+   const d=docs.find(doc=>doc.sha256===save.dataset.trackSave);
+   if(d)d.tracking={...tracking,client:tracking.client_id?{id:tracking.client_id,name:client.value}:null};
+   status.textContent='Salvo.';
+  }catch(error){status.textContent=error.message;}
+  finally{save.disabled=false;controls.forEach(control=>control.disabled=false);}
+  return;
+ }
  const button=event.target.closest('[data-payment]');
  if(!button)return;
  const d=docs.find(item=>item.sha256===button.dataset.payment);
