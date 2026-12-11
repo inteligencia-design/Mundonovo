@@ -1427,40 +1427,49 @@ function openProfile(prior){
  };
 }
 async function openSeason(index){
- const name=team[index][0],person=state.users.find(user=>user.name===name),display=person?.preferred||name;
+ const name=team[index][0],person=state.users.find(user=>user.name===name),display=person?.name||name,sector=person?.sectors||team[index][1]||'';
  editor.innerHTML='<form><h2 id="editorTitle">Cartão sazonal</h2>'+
-  '<label>Tema<select name="theme"><option value="christmas">Natal · verde e dourado</option><option value="newyear">Ano-Novo · azul e dourado</option></select></label>'+
-  '<canvas class="profile-preview" width="960" height="720" aria-label="Prévia do cartão sazonal"></canvas>'+
-  '<div class="actions"><button class="primary">Baixar PNG</button><button type="button" data-close>Fechar</button></div></form>';
+  '<label>Tema<select name="theme"><option value="christmas">Natal · vinho e dourado</option><option value="newyear">Ano-Novo · azul e dourado</option></select></label>'+
+  '<canvas class="profile-preview" width="1080" height="1080" aria-label="Prévia do cartão sazonal"></canvas>'+
+  '<div class="actions"><button class="primary" disabled>Baixar PNG</button><button type="button" data-close>Fechar</button></div><p class="profile-error" role="alert"></p></form>';
  editor.showModal();
- const form=editor.querySelector('form'),canvas=form.querySelector('canvas'),ctx=canvas.getContext('2d');
- const photo=person?.photo?await loadProfileImage(person.photo).catch(()=>null):null;
- if(!form.isConnected)return;
+ const form=editor.querySelector('form'),canvas=form.querySelector('canvas'),ctx=canvas.getContext('2d'),submit=form.querySelector('.primary'),error=form.querySelector('[role=alert]');
+ const [photo,logo]=await Promise.all([person?.photo?loadProfileImage(person.photo).catch(()=>null):null,loadProfileImage('./assets/mundonovo-trade-logo-oficial.svg').catch(()=>null)]);
+ if(!form.isConnected||!editor.open)return;
+ const tau=Math.PI*2;
+ function star(x,y,r){ctx.save();ctx.translate(x,y);ctx.fillStyle='#c69a45';ctx.beginPath();ctx.moveTo(0,-r);ctx.quadraticCurveTo(r*.13,-r*.13,r,0);ctx.quadraticCurveTo(r*.13,r*.13,0,r);ctx.quadraticCurveTo(-r*.13,r*.13,-r,0);ctx.quadraticCurveTo(-r*.13,-r*.13,0,-r);ctx.fill();ctx.restore()}
+ function branch(x,y,angle,scale){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);ctx.strokeStyle='#78603a';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(235,0);ctx.stroke();for(let i=0;i<23;i++){const a=i*10;for(const sign of [-1,1]){ctx.strokeStyle=['#304b37','#526948','#253d2e'][i%3];ctx.lineWidth=2.7;ctx.beginPath();ctx.moveTo(a,0);ctx.quadraticCurveTo(a-20,sign*27,a-49,sign*(52-i*.9));ctx.stroke()}}ctx.restore()}
+ function ornament(x,y,r,color){ctx.strokeStyle='#b18b44';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,y-r);ctx.stroke();const g=ctx.createRadialGradient(x-r*.4,y-r*.45,3,x,y,r);g.addColorStop(0,'#e7a2af');g.addColorStop(.4,color);g.addColorStop(1,'#440521');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.fillStyle='#b69246';ctx.fillRect(x-9,y-r-8,18,12)}
+ function wave(color,offset){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,665+offset);ctx.bezierCurveTo(235,900+offset,470,675+offset,750,815+offset);ctx.quadraticCurveTo(950,940+offset,1080,650+offset);ctx.lineTo(1080,1080);ctx.lineTo(0,1080);ctx.closePath();ctx.fill()}
  function draw(){
-  const christmas=form.elements.theme.value==='christmas',background=ctx.createLinearGradient(0,0,960,720);
-  background.addColorStop(0,christmas?'#0b352b':'#101c44');background.addColorStop(1,'#0a101a');
-  ctx.fillStyle=background;ctx.fillRect(0,0,960,720);
-  ctx.strokeStyle='#e7bf78';ctx.lineWidth=3;ctx.strokeRect(28,28,904,664);
-  for(let i=0;i<38;i++){
-   const x=50+(i*139)%860,y=55+(i*89)%600;
-   if(x>210&&x<750&&y>100&&y<610)continue;
-   ctx.fillStyle=i%2?'#e7bf78':'#ffffff';ctx.globalAlpha=.3+(i%4)*.15;
-   ctx.beginPath();ctx.arc(x,y,2+i%5,0,2*Math.PI);ctx.fill();
-  }
-  ctx.globalAlpha=1;
-  ctx.save();ctx.beginPath();ctx.arc(480,255,128,0,2*Math.PI);ctx.clip();
-  if(photo)cropImage(ctx,photo,352,127,256);
-  else{ctx.fillStyle='#263748';ctx.fillRect(352,127,256,256);ctx.textAlign='center';ctx.fillStyle='#f3d293';ctx.font='700 74px system-ui';ctx.fillText(display.split(/\s+/).slice(0,2).map(part=>part[0]).join(''),480,281)}
-  ctx.restore();ctx.beginPath();ctx.arc(480,255,130,0,2*Math.PI);ctx.lineWidth=4;ctx.stroke();
-  ctx.textAlign='center';ctx.fillStyle='#f3d293';ctx.font='700 80px Georgia';ctx.fillText(christmas?'Feliz Natal!':'Feliz Ano-Novo!',480,500,820);
-  ctx.fillStyle='#fff8ed';ctx.font='500 42px system-ui';ctx.fillText(display,480,568,790);
-  ctx.fillStyle='#e7bf78';ctx.font='600 21px system-ui';ctx.fillText('MUNDO CONNECT',480,642);
+  const christmas=form.elements.theme.value==='christmas',accent=christmas?'#790c3d':'#19385e';
+  ctx.clearRect(0,0,1080,1080);const bg=ctx.createLinearGradient(0,0,1080,1080);bg.addColorStop(0,'#ffffff');bg.addColorStop(.55,'#f2f1ef');bg.addColorStop(1,'#ffffff');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1080);
+  const ring=ctx.createLinearGradient(100,750,950,100);ring.addColorStop(0,accent);ring.addColorStop(.32,'#ffffff');ring.addColorStop(.7,accent);ring.addColorStop(1,'#e4c7ce');
+  ctx.beginPath();ctx.arc(540,465,447,0,tau);ctx.strokeStyle='#b88c3e';ctx.lineWidth=2;ctx.stroke();
+  ctx.beginPath();ctx.arc(540,465,425,0,tau);ctx.strokeStyle=ring;ctx.lineWidth=25;ctx.stroke();
+  ctx.save();ctx.beginPath();ctx.arc(540,465,408,0,tau);ctx.clip();
+  if(photo)cropImage(ctx,photo,132,57,816);
+  else{ctx.fillStyle='#d7d9d9';ctx.fillRect(132,57,816,816);ctx.fillStyle=accent;ctx.textAlign='center';ctx.font='600 190px system-ui';ctx.fillText(display.split(/\s+/).slice(0,2).map(part=>part[0]).join(''),540,530)}
+  ctx.restore();
+  wave('#e8e4df',-12);wave('#ffffff',32);
+  ctx.strokeStyle='#c7a052';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,695);ctx.bezierCurveTo(235,930,470,705,750,845);ctx.quadraticCurveTo(950,970,1080,680);ctx.stroke();
+  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.roundRect(245,750,590,130,22);ctx.fill();
+  ctx.textAlign='center';ctx.fillStyle=accent;ctx.font='700 38px system-ui';ctx.fillText(display,540,805,550);
+  ctx.fillStyle='#777b7e';ctx.font='400 27px system-ui';ctx.fillText(sector,540,850,550);
+  if(logo){const ratio=logo.naturalWidth/logo.naturalHeight,w=Math.min(290,165*ratio),h=w/ratio;ctx.drawImage(logo,540-w/2,880+(165-h)/2,w,h)}
+  else{ctx.fillStyle=accent;ctx.font='700 29px system-ui';ctx.fillText('MUNDO NOVO TRADE',540,970)}
+  ctx.textAlign='left';ctx.fillStyle='#64686a';ctx.font='italic 54px Georgia';ctx.fillText('Feliz',50,95);ctx.fillStyle=accent;ctx.font='italic 63px Georgia';ctx.fillText(christmas?'Natal':'Ano-Novo',48,154,305);
+  ctx.strokeStyle='#c69a45';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(48,176);ctx.lineTo(140,176);ctx.stroke();
+  if(christmas){branch(1080,10,2.75,1.35);branch(1055,-8,2.05,1.1);branch(0,1075,-.7,1.25);branch(0,1000,-.9,.85);ornament(1015,206,42,accent)}
+  else{for(const [x,y] of [[980,85],[1050,205],[100,960]]){ctx.save();ctx.translate(x,y);for(let j=0;j<14;j++){ctx.rotate(tau/14);ctx.strokeStyle=j%2?'#c69a45':accent;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(58+(j%3)*12,0);ctx.stroke()}ctx.restore()}}
+  for(const [x,y,r] of [[229,60,23],[1035,320,23],[38,245,6],[1040,570,5],[185,995,9],[982,945,8]])star(x,y,r);
  }
- draw();form.elements.theme.addEventListener('change',draw);
+ draw();submit.disabled=false;form.elements.theme.addEventListener('change',draw);
+ if(!logo)error.textContent='Logo não carregada; exibindo identificação textual.';
  form.onsubmit=event=>{
   event.preventDefault();
   canvas.toBlob(blob=>{
-   if(!blob)return;
+   if(!blob){error.textContent='Não foi possível exportar o cartão.';return}
    const url=URL.createObjectURL(blob),link=document.createElement('a');
    link.href=url;link.download='mundo-connect-'+form.elements.theme.value+'.png';link.click();
    setTimeout(()=>URL.revokeObjectURL(url),1000);
