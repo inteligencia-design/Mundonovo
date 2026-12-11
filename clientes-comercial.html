@@ -110,7 +110,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerAnnualMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.offer-annual-line{margin:12px 0}.offer-annual-line h4{margin:0 0 6px}.offer-annual-line canvas{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px}.offer-annual-line canvas[hidden]{display:none}
 :is(#offerAnnualStage,#offerFxStage){position:relative;width:100%;border-radius:8px;transition:box-shadow .18s ease}:is(#offerAnnualStage,#offerFxStage):is(:hover,:focus-within){box-shadow:0 0 0 1px #e7bf6480,0 0 20px #e7bf6433}@media(prefers-reduced-motion:reduce){:is(#offerAnnualStage,#offerFxStage){transition:none}}:is(#offerAnnualTooltip,#offerFxTooltip){position:absolute;top:12px;z-index:1;max-width:calc(100% - 16px);padding:8px 11px;background:#151820;color:#fff;border:1px solid #87704a;border-radius:7px;box-shadow:0 3px 12px #0009;font-size:12px;line-height:1.5;pointer-events:none}:is(#offerAnnualTooltip,#offerFxTooltip) strong{display:block;color:#f5d18c}:is(#offerAnnualLine,#offerFxLine):focus-visible{outline:2px solid #e7bf64;outline-offset:2px}
 #offerFxLine{width:100%;height:clamp(225px,25vw,360px);display:block;background:#101318;border-radius:8px;box-shadow:inset 0 0 0 1px #a88448}#offerFxLine[hidden]{display:none}
-#offerEntry{margin-top:12px}#offerEntryFields{min-width:0;margin:0;padding:0;border:0}#offerEntryGrid table{min-width:470px}#offerEntryGrid input{width:100%;min-width:86px;text-align:right}#offerEntryGrid select[data-delivery-year]{width:100%;min-width:86px;margin-top:4px}#offerExcelSyncStatus:empty{display:none}#offerEntryFields button{margin-top:12px}#offerEntryStatus:empty{display:none}#offerDailyTables>h3{margin:14px 0 8px}#offerMonthlyChange{color:#f5d18c;font-weight:600}
+#offerEntry{margin-top:12px}#offerEntryFields{min-width:0;margin:0;padding:0;border:0}#offerEntryGrid table{min-width:470px}#offerEntryGrid input{width:100%;min-width:86px;text-align:right}#offerExcelSyncStatus:empty{display:none}#offerEntryFields button{margin-top:12px}#offerEntryStatus:empty{display:none}#offerDailyTables>h3{margin:14px 0 8px}#offerMonthlyChange{color:#f5d18c;font-weight:600}
 .offer-entry-toolbar,.offer-history-toolbar{margin:8px 0 10px}.offer-history-toolbar h4{margin:0 auto 2px 0}.offer-history-toolbar select{min-width:165px}#offerDailyTables>.box+.box{margin-top:12px}.offer-product-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.offer-product-buttons button{min-width:92px;border:1px solid #a88448;font-weight:700}.offer-product-buttons button[aria-pressed=true]{background:var(--gold);color:#1b1306}.offer-entry-toolbar label,.offer-history-toolbar label{color:var(--gold);font-weight:700}.offer-entry-toolbar select,.offer-entry-toolbar input,.offer-history-toolbar select{border-color:#a88448;min-height:40px}.offer-entry-toolbar{position:relative;z-index:1}#offerCompare{margin-bottom:12px}
 /* Legibilidade do lançamento de preços */
 #offerEntry #offerEntryTitle{font-size:18px}
@@ -123,21 +123,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 #offerEntry #offerEntryGrid table{min-width:850px}#offerEntryGrid [data-offer-variation]{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 /* Compact daily quote entry: keep the year explicit for OneDrive synchronization. */
-#offerEntry #offerEntryGrid table{min-width:920px;table-layout:fixed}
+#offerEntry #offerEntryGrid table{min-width:740px;table-layout:fixed}
 #offerEntry #offerEntryGrid th,#offerEntry #offerEntryGrid td{padding:6px 8px;vertical-align:middle;font-size:14px}
 #offerEntry #offerEntryGrid th{font-size:13px;white-space:normal;line-height:1.25}
-#offerEntryGrid :is(th,td):nth-child(1){width:7%}
-#offerEntryGrid :is(th,td):nth-child(2),#offerEntryGrid :is(th,td):nth-child(5){width:14%}
-#offerEntryGrid :is(th,td):nth-child(3),#offerEntryGrid :is(th,td):nth-child(6){width:20%}
-#offerEntryGrid :is(th,td):nth-child(4),#offerEntryGrid :is(th,td):nth-child(7){width:12.5%}
+#offerEntryGrid :is(th,td):nth-child(1){width:8%}
+#offerEntryGrid :is(th,td):nth-child(2),#offerEntryGrid :is(th,td):nth-child(5){width:16%}
+#offerEntryGrid :is(th,td):nth-child(3),#offerEntryGrid :is(th,td):nth-child(6){width:18%}
+#offerEntryGrid :is(th,td):nth-child(4),#offerEntryGrid :is(th,td):nth-child(7){width:12%}
 #offerEntryGrid :is(th,td):nth-child(5){border-left:1px solid #80663c;padding-left:12px}
 #offerEntryGrid tbody td{background:rgba(16,19,24,.78)}
 #offerEntryGrid tbody tr:nth-child(even) td{background:rgba(24,26,30,.85)}
-#offerEntryGrid .offer-price-year{display:grid;grid-template-columns:minmax(70px,1fr) 76px;gap:6px;align-items:center}
-#offerEntry #offerEntryGrid .offer-price-year input,#offerEntry #offerEntryGrid .offer-price-year select{width:100%;min-width:0;height:34px;margin:0;padding:5px 7px;font-size:14px;border-radius:5px;font-variant-numeric:tabular-nums}
-#offerEntryGrid .offer-price-year select{padding-right:3px}
+#offerEntry #offerEntryGrid input{width:100%;min-width:0;height:32px;margin:0;padding:5px 8px;font-size:14px;border-radius:5px;font-variant-numeric:tabular-nums}
 #offerEntryGrid .offer-reference{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
-#offerEntryGrid .offer-ref-year{color:var(--muted);font-size:11px;font-weight:400}
 #offerEntryGrid .offer-ref-unknown{color:#e7bf64;font-size:12px;cursor:help}
 #offerEntry .offer-year-note{margin:5px 0 8px;font-size:12px;color:var(--muted)}
 #offerEntryGrid tbody tr:is(:hover,:focus-within)>td{background:#17191e}
@@ -215,7 +212,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <label>Dia do lançamento<input type="date" id="offerDate" disabled></label>
   </div>
   <p class="legend">Os campos seguem o dia e o produto selecionados. A variação (%) compara o preço informado com a última cotação anterior do mesmo fornecedor e mês de entrega. Verde indica redução; vermelho, aumento. Deixe em branco os meses sem cotação.</p>
-  <p class="offer-year-note">Selecione o ano de entrega ao lado do preço. * Ano do preço anterior não confirmado; a variação permanece indisponível até confirmação.</p>
+  <p class="offer-year-note">Ano de entrega calculado automaticamente pela data do lançamento. * Referência com ano estimado; períodos ambíguos não são comparados.</p>
   <form id="offerEntryForm"><fieldset id="offerEntryFields"><div id="offerEntryGrid"></div><button type="submit" class="primary">Salvar preços do dia</button></fieldset></form>
   <p id="offerEntryStatus" role="status"></p>
   <p id="offerExcelSyncStatus" role="status" aria-live="polite"></p>
@@ -933,20 +930,40 @@ function refreshOfferExcelStatus(){
  }
  void poll(0);
 }
+// The delivery year is an internal field. Use the next occurrence of the month,
+// while preserving a previously confirmed year. Legacy records in the immediately
+// preceding month can be expired carryovers; do not infer those silently.
+function offerDeliveryYear(date,delivery,confirmed=null,legacy=false){
+ const month=offerEntryMonths.indexOf(delivery)+1,quoteMonth=Number(date?.slice(5,7)),quoteYear=Number(date?.slice(0,4));
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date||'')||!month||quoteMonth<1||quoteMonth>12||!Number.isInteger(quoteYear))return null;
+ if(confirmed!==null&&confirmed!==undefined&&confirmed!==''){
+  const y=Number(confirmed);
+  return Number.isInteger(y)&&y>=quoteYear&&y<=quoteYear+2?y:null;
+ }
+ if(legacy&&month===(quoteMonth===1?12:quoteMonth-1))return null;
+ return quoteYear+(month<quoteMonth?1:0);
+}
+function offerPreviousReference(rows,date,product,supplier,delivery,year){
+ if(year===null)return null;
+ let latest=null;
+ for(const row of rows){
+  if(row[0]>=date||row[2]!==product||row[1]!==supplier||row[3]!==delivery||typeof row[4]!=='number'||!Number.isFinite(row[4])||row[4]<=0)continue;
+  if(offerDeliveryYear(row[0],delivery,row[7],true)!==year)continue;
+  if(!latest||row[0]>latest[0])latest=row;
+ }
+ return latest;
+}
 function renderOfferEntries(daily){
  const saved=new Map(daily.map(row=>[row[1]+'|'+row[3],row]));
- const launchYear=Number(offerDate.value.slice(0,4));
- const prior=new Map();
- for(const row of offerData){
-  if(row[0]>=offerDate.value||row[2]!==offerProduct.value)continue;
-  const key=row[1]+'|'+row[3];
-  if(!prior.has(key)||row[0]>prior.get(key)[0])prior.set(key,row);
- }
- $('#offerEntryGrid').innerHTML=table(['Entrega','ICOF · anterior','ICOF · preço / ano','Variação ICOF','Golden · anterior','Golden · preço / ano','Variação Golden'],offerEntryMonths.map(delivery=>[delivery,...offerVendors.flatMap((supplier,index)=>{
-  const key=supplier+'|'+delivery,record=saved.get(key),price=record?.[4],referenceRow=prior.get(key),reference=referenceRow?.[4],savedYear=record?.[7];
-  const years=[launchYear,launchYear+1,launchYear+2];
-  const yearOptions='<option value="">Ano</option>'+years.map(y=>'<option value="'+y+'"'+(savedYear===y?' selected':'')+'>'+y+'</option>').join('');
-  return [reference==null?'—':'<span class="offer-reference">'+offerNumber.format(reference)+(referenceRow?.[7]?'<small class="offer-ref-year">'+Number(referenceRow[7])+'</small>':'<span class="offer-ref-unknown" title="Ano do preço anterior não confirmado; comparação percentual indisponível" aria-label="Ano do preço anterior não confirmado">*</span>')+'</span>','<div class="offer-price-year"><input inputmode="decimal" maxlength="18" aria-label="'+text(supplier+' '+delivery)+'" data-supplier="'+index+'" data-reference="'+(reference??'')+'" data-reference-year="'+(referenceRow?.[7]??'')+'" data-delivery="'+delivery+'" value="'+(price==null?'':String(price).replace('.',','))+'" placeholder="—"><select data-delivery-year aria-label="'+text('Ano de entrega '+supplier+' '+delivery)+'">'+yearOptions+'</select></div>','<span data-offer-variation aria-live="polite">—</span>'];
+ const date=offerDate.value,product=offerProduct.value;
+ $('#offerEntryGrid').innerHTML=table(['Entrega','ICOF · anterior','ICOF · preço','Variação ICOF','Golden · anterior','Golden · preço','Variação Golden'],offerEntryMonths.map(delivery=>[delivery,...offerVendors.flatMap((supplier,index)=>{
+  const key=supplier+'|'+delivery,record=saved.get(key),price=record?.[4];
+  const year=offerDeliveryYear(date,delivery,record?.[7],price!=null);
+  const referenceRow=offerPreviousReference(offerData,date,product,supplier,delivery,year),reference=referenceRow?.[4];
+  const inferred=referenceRow&&referenceRow[7]==null;
+  const referenceLabel=reference==null?'—':'<span class="offer-reference"'+(inferred?' title="Ano de entrega estimado pela data da cotação anterior"':'')+'>'+offerNumber.format(reference)+(inferred?'<sup class="offer-ref-unknown">*</sup>':'')+'</span>';
+  const title=year===null?'Período de entrega histórico ambíguo; sincronização bloqueada até validação':'Entrega: '+delivery+'/'+year;
+  return [referenceLabel,'<input inputmode="decimal" maxlength="18" aria-label="'+text(supplier+' '+delivery)+'" title="'+text(title)+'" data-supplier="'+index+'" data-reference="'+(reference??'')+'" data-reference-year="'+(reference==null?'':year)+'" data-delivery="'+delivery+'" data-delivery-year="'+(year??'')+'" value="'+(price==null?'':String(price).replace('.',','))+'" placeholder="—">','<span data-offer-variation aria-live="polite">—</span>'];
  })]));
  $('#offerEntryGrid').querySelectorAll('input[data-reference]').forEach(updateOfferVariation);
  $('#offerEntry').hidden=false;
@@ -955,14 +972,13 @@ function renderOfferEntries(daily){
 function updateOfferVariation(input){
  const output=input.closest('td')?.nextElementSibling?.querySelector('[data-offer-variation]');if(!output)return;
  const raw=input.value.trim(),price=Number(raw.replace(',','.')),reference=Number(input.dataset.reference);
- const year=input.closest('td')?.querySelector('select[data-delivery-year]')?.value;
+ const year=input.dataset.deliveryYear;
  const valid=Boolean(year)&&year===input.dataset.referenceYear&&/^\d+(?:[,.]\d{1,4})?$/.test(raw)&&Number.isFinite(price)&&price>0&&Number.isFinite(reference)&&reference>0;
  const change=valid?price/reference-1:null;
  output.textContent=change===null?'—':offerPercent.format(change);
  output.className=change===null||change===0?'':change>0?'down':'up';
 }
 $('#offerEntryGrid').addEventListener('input',event=>{if(event.target.matches('input[data-reference]'))updateOfferVariation(event.target);});
-$('#offerEntryGrid').addEventListener('change',event=>{if(event.target.matches('select[data-delivery-year]')){const input=event.target.closest('td')?.querySelector('input[data-reference]');if(input)updateOfferVariation(input);}});
 $('#offerEntryForm').addEventListener('submit',async event=>{
  event.preventDefault();
  if(!offerDate.reportValidity())return;
@@ -976,10 +992,10 @@ $('#offerEntryForm').addEventListener('submit',async event=>{
   if(value&&(!/^\d+(?:[,.]\d{1,4})?$/.test(value)||!Number.isFinite(price)||price<=0||price>1e9)){
    status.textContent='Informe um preço positivo com até quatro casas decimais ou deixe em branco.';input.focus();return;
   }
-  const old=daily.get(supplier+'|'+delivery),yearField=input.closest('td')?.querySelector('select[data-delivery-year]');
-  const year=Number(yearField?.value),base=Number(date.slice(0,4));
-  if(price!==(old?.[4]??null)||(price!==null&&yearField?.value&&year!==old?.[7])){
-   if(!Number.isInteger(year)||year<base||year>base+2){status.textContent='Informe o ano de entrega de '+supplier+' '+delivery+'.';yearField?.focus();return;}
+  const old=daily.get(supplier+'|'+delivery);
+  if(price!==(old?.[4]??null)){
+   const year=offerDeliveryYear(date,delivery,old?.[7],old?.[4]!=null);
+   if(year===null){status.textContent='Período de entrega ambíguo para '+supplier+' '+delivery+'. Consulte a administração antes de alterar este preço.';input.focus();return;}
    changes.push({supplier,delivery,delivery_year:year,price});
   }
  }
