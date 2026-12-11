@@ -94,10 +94,11 @@ function heading(title,action=''){return '<div class="toolbar"><h2>'+title+'</h2
 function render(){
  document.querySelector('nav').innerHTML=areas.map((name,i)=>'<button data-area="'+i+'" aria-pressed="'+(name===area)+'"><svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+areaIconPaths[i]+'</svg><span>'+name+'</span></button>').join('');
  if(area===areas[0]){
-  const shown=state.tasks.filter(t=>connectCanSee(t)&&(!filter||t.owner===filter));
+  const corporate=workflowTasks.map(t=>({id:t.id,workflow:true,title:t.title,owner:state.users.find(u=>u.linkedEmail?.toLowerCase()===t.assignee_email?.toLowerCase())?.name||t.assignee_email,stage:t.stage,checks:t.metadata?.checks||[],due:t.metadata?.due,dueTime:t.metadata?.dueTime,urgency:t.metadata?.urgency,notes:t.metadata?.notes}));
+  const shown=[...state.tasks.filter(t=>connectCanSee(t)),...corporate].filter(t=>!filter||t.owner===filter);
   view.innerHTML=heading(area,'<div class="actions"><select id="ownerFilter" aria-label="Filtrar por responsável">'+options(['Todos os responsáveis',...team.map(p=>p[0])],filter?team.findIndex(p=>p[0]===filter)+1:0)+'</select><button class="primary" data-new>Nova tarefa</button></div>')+
-   '<div class="board">'+stages.map((stage,i)=>{const rows=shown.filter(t=>t.stage===i);return '<section class="lane" data-stage="'+i+'"><h3>'+stage+' <small>'+rows.length+(i===1?' · limite 3':'')+'</small></h3>'+((rows.length?rows.map(t=>'<article class="card" draggable="true" data-task="'+safe(t.id)+'"><strong>'+safe(t.title)+'</strong><small>'+safe(t.owner)+(t.urgency?' · '+safe(t.urgency):'')+(t.due?' · '+dateLabelLife(t.due)+(t.dueTime?' às '+safe(t.dueTime):''):'')+'</small><progress max="100" value="'+progress(t)+'" aria-label="Checklist"></progress><small>'+progress(t)+'% do checklist'+(t.checks.length?' · '+t.checks.filter(item=>item[1]).length+'/'+t.checks.length:'')+'</small>'+(t.notes?'<p class="task-card-note">'+safe(t.notes)+'</p>':'')+'<button data-edit="'+safe(t.id)+'">Abrir tarefa</button></article>').join(''):'<p class="empty">Sem tarefas</p>'))+'</section>'}).join('')+'</div>';
-  view.insertAdjacentHTML('beforeend',workflowBoard());
+   '<div class="board">'+stages.map((stage,i)=>{const rows=shown.filter(t=>t.stage===i);return '<section class="lane" data-stage="'+i+'"><h3>'+stage+' <small>'+rows.length+(i===1?' · limite 3':'')+'</small></h3>'+((rows.length?rows.map(t=>'<article class="card" draggable="true" data-task="'+safe(t.id)+'" data-corporate="'+(t.workflow?'1':'0')+'"><strong>'+safe(t.title)+'</strong><small>'+safe(t.owner)+(t.urgency?' · '+safe(t.urgency):'')+(t.due?' · '+dateLabelLife(t.due)+(t.dueTime?' às '+safe(t.dueTime):''):'')+'</small><progress max="100" value="'+progress(t)+'" aria-label="Checklist"></progress><small>'+progress(t)+'% do checklist'+(t.checks.length?' · '+t.checks.filter(item=>item[1]).length+'/'+t.checks.length:'')+'</small>'+(t.notes?'<p class="task-card-note">'+safe(t.notes)+'</p>':'')+'<button '+(t.workflow?'data-workflow-open':'data-edit')+'="'+safe(t.id)+'">Abrir tarefa</button></article>').join(''):'<p class="empty">Sem tarefas</p>'))+'</section>'}).join('')+'</div>';
+
  }else if(area===areas[1]){
   view.innerHTML=heading(area)+'<div class="grid">'+team.map(([name,dept],i)=>{
    const person=state.users.find(user=>user.name===name);
@@ -122,14 +123,16 @@ function render(){
   renderRoutine();
  }
 }
+function localStageToast(task){const ending={1:' agora está em andamento',2:' agora está em revisão',3:' agora foi concluída'}[task.stage];if(!ending)return;pushConnectToast({key:'local-stage-'+lifeId(),label:'Atualização de tarefa local',title:task.title+ending,detail:'Aviso neste navegador.',kind:'task',taskId:task.id});}
 function move(task,stage){
  if(stage===1&&task.stage!==1&&state.tasks.filter(t=>t.stage===1).length>=3){notice('Limite de 3 tarefas em andamento atingido.');return false}
+ if(task.stage===stage)return false;
  task.stage=stage;return true;
 }
 let workflowTasks=[],workflowUser='',workflowToken='';
 async function loadWorkflow(){
  const t=portalConnectToken();if(workflowToken!==t){workflowTasks=[];workflowUser='';workflowToken=t}
- if(!t)return;
+ if(!t){if(area===areas[0]&&!editor.open)render();return;}
  const r=await connectApi('workflow_list',{},t);if(t!==portalConnectToken())return;
  workflowTasks=r.tasks||[];workflowUser=r.userId;
  if(area===areas[0]&&!editor.open)render();
@@ -283,6 +286,7 @@ function edit(task,source=null){
   if(source){area=areas[0];filter=''}
   notice(source?'Tarefa criada em '+stages[item.stage]+' e atribuída a '+item.owner+'.':'Tarefa salva neste navegador.');
   render();
+  if(task&&task.stage!==item.stage)localStageToast(item);
   if(!task||task.owner!==item.owner)void notifyTaskAssignment(item,!task);
  };
 }
@@ -1041,7 +1045,7 @@ const connectEndpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-
 const connectSessionKey='mundonovo.v7.homologacao.session';
 const connectId=()=>globalThis.crypto?.randomUUID?.();
 const connectProfile=name=>state.users.find(user=>user.name===name);
-const connectEmail=name=>connectProfile(name)?.linkedEmail||'';
+const connectEmail=name=>connectProfile(name)?.linkedEmail||(name===connectName()?connectIdentity?.email:'')||(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(name||'')?name:'');
 const connectCanSee=item=>!item.remoteAccount||item.remoteAccount===connectIdentity?.email;
 function portalConnectToken(){
  try{return localStorage.getItem(connectSessionKey)||''}catch{return ''}
@@ -1149,7 +1153,7 @@ async function pollConnect(){
   byId('connectAccount').textContent=token?'Verificando conta do portal…':'Avisos locais · entre pela Central';
   paintRoutineAlerts();
  }
- if(!token)return;
+ if(!token){workflowTasks=[];workflowUser='';workflowToken='';if(area===areas[0]&&!editor.open)render();return;}
  connectChecking=true;
  try{
   if(!connectIdentity){
@@ -1517,10 +1521,16 @@ view.addEventListener('submit',e=>{
  const message=new FormData(e.target).get('message').trim();
  if(message){const room=currentConversation();if(appendChat(room,message,'Mensagem salva neste navegador.'))void notifyMentions(room,message);}
 });
-view.addEventListener('dragstart',e=>{const task=e.target.closest('[data-task]');if(task)e.dataTransfer.setData('text/plain',task.dataset.task)});
+view.addEventListener('dragstart',e=>{const task=e.target.closest('[data-task]');if(task)e.dataTransfer.setData('text/plain',(task.dataset.corporate==='1'?'workflow:':'local:')+task.dataset.task)});
 view.addEventListener('dragover',e=>{const lane=e.target.closest('.lane');if(lane){e.preventDefault();lane.classList.add('over')}});
 view.addEventListener('dragleave',e=>{const lane=e.target.closest('.lane');if(lane&&!lane.contains(e.relatedTarget))lane.classList.remove('over')});
-view.addEventListener('drop',e=>{const lane=e.target.closest('.lane');if(!lane)return;e.preventDefault();lane.classList.remove('over');const task=state.tasks.find(t=>t.id===e.dataTransfer.getData('text/plain'));if(task&&move(task,Number(lane.dataset.stage))){if(save())notice('Tarefa movida.');render()}});
+view.addEventListener('drop',async e=>{const lane=e.target.closest('.lane');if(!lane)return;e.preventDefault();lane.classList.remove('over');const raw=e.dataTransfer.getData('text/plain'),stage=Number(lane.dataset.stage);if(!Number.isInteger(stage)||stage<0||stage>3)return;
+ if(raw.startsWith('workflow:')){const task=workflowTasks.find(t=>t.id===raw.slice(9));if(!task||task.stage===stage)return;
+ if(task.stage===0&&stage===1&&task.assignee_id===workflowUser){try{await connectApi('workflow_transition',{id:task.id,revision:task.revision,stage:1,response:'',feedback:'',attachments:[]});await loadWorkflow();notice('Tarefa em andamento. Criador notificado.');}catch(e){notice(e.message)}}
+ else if((task.stage===1&&stage===2&&task.assignee_id===workflowUser)||(task.stage===2&&[1,3].includes(stage)&&task.creator_id===workflowUser)){await openWorkflow(task.id);}
+ else notice('Movimentação não permitida nesta etapa.');return;}
+ const task=state.tasks.find(t=>t.id===(raw.startsWith('local:')?raw.slice(6):raw));if(task&&move(task,stage)){if(save()){localStageToast(task);notice('Tarefa local movida. Aviso neste navegador.')}render()}
+});
 const hero=document.querySelector('.hero');
 hero.addEventListener('pointermove',e=>{const box=hero.getBoundingClientRect();hero.style.setProperty('--dx',((e.clientX-box.left)/box.width-.5)*14+'px');hero.style.setProperty('--dy',((e.clientY-box.top)/box.height-.5)*14+'px')});
 hero.addEventListener('pointerleave',()=>{hero.style.removeProperty('--dx');hero.style.removeProperty('--dy')});
