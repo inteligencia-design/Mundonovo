@@ -1,0 +1,3 @@
+-- Superseded by the applied Supabase migration mn_offer_graph_queue_v1.
+-- Do not execute the obsolete candidate or reapply the migration.
+-- The actual migration is registered in the contracts project's migration history.
