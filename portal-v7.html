@@ -1,9 +1,9 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mundo Novo</title>
  
 <!-- Mundo Design Engine - GSAP -->
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathPlugin.min.js"></script>
-<script>
+<script data-mn-design-engine defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+<script data-mn-design-engine defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathPlugin.min.js"></script>
+<script data-mn-design-engine>
   document.addEventListener("DOMContentLoaded", () => {
     if (window.gsap && window.MotionPathPlugin) {
       gsap.registerPlugin(MotionPathPlugin);
@@ -2403,6 +2403,19 @@ if(screen==='home'){
   anchor.href=destination.href;
   anchor.target='_top';
  }
+// Mundo Design Engine: opt-in only for visual modules; never alter login/CSP.
+// A srcdoc frame owns its own Window; deferred libraries must execute there.
+if(screen==='home'){
+  const designScripts=[...document.querySelectorAll('script[data-mn-design-engine]')];
+  for(const original of designScripts){
+    if(original.src && [...doc.scripts].some(script=>script.src===original.src))continue;
+    const script=doc.createElement('script');
+    script.setAttribute('data-mn-design-engine','');
+    if(original.src){script.src=original.src;script.defer=true;}
+    else script.textContent=original.textContent;
+    doc.head.append(script);
+  }
+}
 frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;document.body.append(frame);notice.textContent='';
 if(newsExpansionTest)void prepareNewsPreview();
  if(screen==='stocks'){
