@@ -1564,4 +1564,126 @@ checkRoutineAlerts();
 setInterval(checkRoutineAlerts,5000);
 window.addEventListener('focus',checkRoutineAlerts);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRoutineAlerts()});
+</script>
+<style id="mn-gsap-motion-style">
+html.mn-motion .hero:before{transition:none}
+html.mn-motion .mn-motion-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 1px #d4af37,inset 0 0 22px #d4af3726;background:radial-gradient(ellipse at var(--mx,50%) var(--my,50%),#d4af3722,transparent 64%);z-index:-1}
+html.mn-motion .mn-motion-card{position:relative;isolation:isolate}
+html.mn-motion .mn-motion-ambient{position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);pointer-events:none;opacity:.2;z-index:1}
+html.mn-motion .routine-alerts .routine-notification{transition:none}
+html.mn-motion .routine-alerts .routine-notification:hover,html.mn-motion .routine-alerts .routine-notification:focus-within{transform:none}
+@media(prefers-reduced-motion:reduce){html.mn-motion .mn-motion-ambient,html.mn-motion .mn-motion-glow{display:none}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script>
+/* Mundo Connect GSAP Premium Motion: progressive enhancement, no data writes. */
+document.addEventListener('DOMContentLoaded',function initMundoMotion(){
+ 'use strict';
+ const g=window.gsap, F=window.Flip;
+ if(!g||document.documentElement.classList.contains('mn-motion')||typeof render!=='function')return;
+ const root=document.documentElement, panel=document.getElementById('view'), banner=document.querySelector('.hero'), nav=document.querySelector('nav'), alerts=document.getElementById('routineAlerts');
+ if(!panel||!banner||!nav||!alerts)return;
+ if(F)g.registerPlugin(F);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const enabled=()=>!reduce.matches&&!document.hidden;
+ const cards=()=>Array.from(panel.querySelectorAll('.card,.goal-card')).filter(n=>!n.parentElement.closest('.card,.goal-card'));
+ const tasks=()=>Array.from(panel.querySelectorAll('[data-task]'));
+ const taskId=n=>'mn-task-'+n.dataset.corporate+'-'+n.dataset.task;
+ const stage=n=>n.closest('[data-stage]')?.dataset.stage;
+ const markTasks=()=>tasks().forEach(n=>n.dataset.flipId=taskId(n));
+ const allTweens=new Set();
+ function track(t){if(!t)return t;allTweens.add(t);const done=()=>allTweens.delete(t);t.eventCallback('onComplete',done);t.eventCallback('onInterrupt',done);return t}
+ function clearMotion(nodes){nodes.forEach(n=>{g.killTweensOf(n);g.set(n,{clearProps:'transform,opacity,boxShadow'})})}
+ function stopView(){allTweens.forEach(t=>t.progress(1));allTweens.clear();clearMotion([...cards(),...panel.querySelectorAll('progress,.goal-stat,.paper-percent,.paper-total')]);}
+ function prepareCards(){
+  cards().forEach(n=>{
+   n.classList.add('mn-motion-card');
+   if(!n.querySelector(':scope > .mn-motion-glow')){const el=document.createElement('span');el.className='mn-motion-glow';el.setAttribute('aria-hidden','true');n.append(el)}
+  });markTasks();
+ }
+ function entrance(first){
+  if(!enabled())return;
+  const items=cards().slice(0,24);
+  const tl=g.timeline();
+  if(first)tl.fromTo(banner,{opacity:.8,y:8},{opacity:1,y:0,duration:.4,clearProps:'opacity,transform'},0);
+  const heading=panel.querySelector('.toolbar h2');
+  if(heading)tl.fromTo(heading,{opacity:.5,y:7},{opacity:1,y:0,duration:.3,clearProps:'opacity,transform'},0);
+  if(items.length)tl.fromTo(items,{opacity:.55,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.45,stagger:{amount:Math.min(.55,(items.length-1)*.07)},ease:'power3.out',clearProps:'opacity,transform'},.06);
+  track(tl);
+  // Indicator reveal changes only the presentation, never the underlying value.
+  const meters=panel.querySelectorAll('progress,.goal-stat,.paper-percent,.paper-total');
+  if(meters.length)track(g.fromTo(meters,{scaleX:.8,opacity:.65},{scaleX:1,opacity:1,transformOrigin:'left center',duration:.5,stagger:.025,clearProps:'transform,opacity',ease:'power2.out'}));
+ }
+ let dragging=false, hovered=null, icon=null, cardMotion=null;
+ function resetCard(){
+  if(!hovered)return;
+  const n=hovered, glow=n.querySelector(':scope > .mn-motion-glow');
+  if(cardMotion){cardMotion.forEach(f=>f.tween.kill());cardMotion=null}
+  if(n.isConnected){if(enabled()){g.to(n,{rotationX:0,rotationY:0,scale:1,y:0,duration:.25,overwrite:'auto',clearProps:'transform'});if(glow)g.to(glow,{opacity:0,duration:.22,overwrite:true})}else{g.killTweensOf(n);g.set(n,{clearProps:'transform'});if(glow){g.killTweensOf(glow);g.set(glow,{opacity:0})}}}
+  hovered=null;
+ }
+ function resetIcon(){if(icon){if(enabled())g.to(icon,{x:0,y:0,duration:.22,overwrite:true,clearProps:'transform'});else{g.killTweensOf(icon);g.set(icon,{clearProps:'transform'})}icon=null}}
+ panel.addEventListener('pointermove',e=>{
+  if(!enabled()||!fine.matches||dragging||e.buttons)return;
+  const n=e.target.closest('.mn-motion-card');
+  if(!n||!panel.contains(n)||e.target.closest('button,input,select,textarea,a,summary')){resetCard();return}
+  if(n!==hovered){resetCard();hovered=n;cardMotion=n.hasAttribute('draggable')?null:[g.quickTo(n,'rotationX',{duration:.3,ease:'power2.out'}),g.quickTo(n,'rotationY',{duration:.3,ease:'power2.out'})];if(cardMotion)g.to(n,{transformPerspective:900,scale:1.025,y:-2,duration:.25,overwrite:'auto'})}
+  const rect=n.getBoundingClientRect(), x=Math.max(0,Math.min(1,(e.clientX-rect.left)/Math.max(1,rect.width))), y=Math.max(0,Math.min(1,(e.clientY-rect.top)/Math.max(1,rect.height)));
+  if(cardMotion){cardMotion[0]((.5-y)*10);cardMotion[1]((x-.5)*10)}
+  const glow=n.querySelector(':scope > .mn-motion-glow');if(glow){g.set(glow,{'--mx':(x*100)+'%','--my':(y*100)+'%'});if(!g.isTweening(glow)&&Number(g.getProperty(glow,'opacity'))<.9)g.to(glow,{opacity:1,duration:.22,overwrite:true})}
+ },{passive:true});
+ panel.addEventListener('pointerleave',resetCard);
+ panel.addEventListener('dragstart',()=>{dragging=true;resetCard();stopView()},true);
+ document.addEventListener('dragend',()=>{dragging=false},true);
+ document.addEventListener('drop',()=>{dragging=false},true);
+ nav.addEventListener('pointermove',e=>{
+  if(!enabled()||!fine.matches)return;const b=e.target.closest('button'),next=b?.querySelector('.area-icon');
+  if(next!==icon){resetIcon();icon=next||null}if(!icon)return;
+  const r=b.getBoundingClientRect();g.to(icon,{x:Math.max(-3,Math.min(3,(e.clientX-r.left-r.width/2)*.035)),y:Math.max(-3,Math.min(3,(e.clientY-r.top-r.height/2)*.15)),duration:.23,overwrite:true})
+ },{passive:true});
+ nav.addEventListener('pointerleave',resetIcon);
+ // Existing hero pointer listener is intercepted only when enhancement works.
+ const parallax={x:0,y:0},paintParallax=()=>g.set(banner,{'--dx':parallax.x+'px','--dy':parallax.y+'px'});
+ const hx=g.quickTo(parallax,'x',{duration:.45,ease:'power2.out',onUpdate:paintParallax}),hy=g.quickTo(parallax,'y',{duration:.45,ease:'power2.out',onUpdate:paintParallax});
+ banner.addEventListener('pointermove',e=>{e.stopImmediatePropagation();if(!enabled()||!fine.matches)return;const r=banner.getBoundingClientRect();hx(((e.clientX-r.left)/Math.max(1,r.width)-.5)*14);hy(((e.clientY-r.top)/Math.max(1,r.height)-.5)*14)},true);
+ banner.addEventListener('pointerleave',e=>{e.stopImmediatePropagation();if(enabled()){hx(0);hy(0)}},true);
+ const ambient=document.createElement('span');ambient.className='mn-motion-ambient';ambient.setAttribute('aria-hidden','true');banner.append(ambient);
+ const breathe=g.fromTo(ambient,{opacity:.15,scaleX:.65},{opacity:.45,scaleX:1,duration:3.2,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true});
+ function syncMotion(){
+  if(enabled()){breathe.resume();return}
+  breathe.pause(0);resetCard();resetIcon();stopView();hx(0);hy(0);hx.tween.progress(1).pause();hy.tween.progress(1).pause();paintParallax();
+  alerts.querySelectorAll('.routine-notification').forEach(n=>{g.killTweensOf(n);g.set(n,{clearProps:'transform,opacity,boxShadow'})});
+ }
+ reduce.addEventListener?.('change',syncMotion);document.addEventListener('visibilitychange',syncMotion);
+ let lastArea=area;
+ const originalRender=render;
+ render=function(){
+  let before=null,oldStages=new Map(),oldArea=lastArea;
+  try{resetCard();resetIcon();stopView();if(F&&enabled()&&oldArea===area&&area===areas[0]&&!dragging){markTasks();const old=tasks();oldStages=new Map(old.map(n=>[taskId(n),stage(n)]));if(old.length)before=F.getState(old)}}catch(err){console.warn('Mundo Connect motion capture:',err)}
+  const result=originalRender.apply(this,arguments);
+  lastArea=area;
+  try{
+   prepareCards();
+   if(oldArea!==area)entrance(false);
+   else if(before&&enabled()){
+    const moved=tasks().filter(n=>oldStages.has(taskId(n))&&oldStages.get(taskId(n))!==stage(n));
+    if(moved.length)track(F.from(before,{targets:moved,duration:.48,ease:'power2.inOut',scale:true,prune:true}));
+   }
+  }catch(err){console.warn('Mundo Connect motion render:',err)}
+  return result;
+ };
+ const toastKey=n=>{const b=n.querySelector('.mn-toast-action');return b?Array.from(b.attributes).find(a=>a.name.startsWith('data-'))?.value:null};
+ let seen=new Set(Array.from(alerts.children).map(toastKey));
+ const observer=new MutationObserver(()=>{
+  const current=Array.from(alerts.querySelectorAll('.routine-notification')), keys=new Set(current.map(toastKey));
+  if(enabled())current.filter(n=>!seen.has(toastKey(n))).forEach(n=>g.fromTo(n,{x:24,opacity:.3,scale:.97},{x:0,opacity:1,scale:1,duration:.38,ease:'power3.out',clearProps:'transform,opacity'}));
+  seen=keys;
+ });
+ observer.observe(alerts,{childList:true});
+ function toastHover(e,on){if(!enabled()||(!fine.matches&&e.type.startsWith('pointer')))return;const n=e.target.closest('.routine-notification');if(!n||n.contains(e.relatedTarget))return;g.to(n,{scale:on?1.3:1,boxShadow:on?'0 0 18px #d4af3770':'0 4px 18px #000a',duration:.25,overwrite:true,clearProps:on?'':'transform,boxShadow'})}
+ alerts.addEventListener('pointerover',e=>toastHover(e,true));alerts.addEventListener('pointerout',e=>toastHover(e,false));
+ alerts.addEventListener('focusin',e=>toastHover(e,true));alerts.addEventListener('focusout',e=>toastHover(e,false));
+ root.classList.add('mn-motion');prepareCards();entrance(true);syncMotion();
+},{once:true});
 </script></html>
