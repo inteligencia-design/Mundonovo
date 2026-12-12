@@ -1567,9 +1567,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRouti
 </script>
 <style id="mn-gsap-motion-style">
 html.mn-motion .hero:before{transition:none}
-html.mn-motion .mn-motion-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 1px #d4af37,inset 0 0 22px #d4af3726;background:radial-gradient(ellipse at var(--mx,50%) var(--my,50%),#d4af3722,transparent 64%);z-index:0}
+html.mn-motion .mn-motion-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 1px #d4af37,inset 0 0 22px #d4af3726;background:radial-gradient(ellipse at var(--mx,50%) var(--my,50%),#d4af3722,transparent 64%);z-index:-1}
 html.mn-motion .mn-motion-card{position:relative;isolation:isolate}
-html.mn-motion .mn-motion-card>*:not(.mn-motion-glow){position:relative;z-index:1}
 html.mn-motion .mn-motion-ambient{position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);pointer-events:none;opacity:.2;z-index:1}
 html.mn-motion .routine-alerts .routine-notification{transition:none}
 html.mn-motion .routine-alerts .routine-notification:hover,html.mn-motion .routine-alerts .routine-notification:focus-within{transform:none}
@@ -1610,7 +1609,7 @@ document.addEventListener('DOMContentLoaded',function initMundoMotion(){
   if(first)tl.fromTo(banner,{opacity:.8,y:8},{opacity:1,y:0,duration:.4,clearProps:'opacity,transform'},0);
   const heading=panel.querySelector('.toolbar h2');
   if(heading)tl.fromTo(heading,{opacity:.5,y:7},{opacity:1,y:0,duration:.3,clearProps:'opacity,transform'},0);
-  if(items.length)tl.fromTo(items,{opacity:.55,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.45,stagger:{each:.07,amount:Math.min(.55,(items.length-1)*.07)},ease:'power3.out',clearProps:'opacity,transform'},.06);
+  if(items.length)tl.fromTo(items,{opacity:.55,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.45,stagger:{amount:Math.min(.55,(items.length-1)*.07)},ease:'power3.out',clearProps:'opacity,transform'},.06);
   track(tl);
   // Indicator reveal changes only the presentation, never the underlying value.
   const meters=panel.querySelectorAll('progress,.goal-stat,.paper-percent,.paper-total');
@@ -1621,10 +1620,10 @@ document.addEventListener('DOMContentLoaded',function initMundoMotion(){
   if(!hovered)return;
   const n=hovered, glow=n.querySelector(':scope > .mn-motion-glow');
   if(cardMotion){cardMotion.forEach(f=>f.tween.kill());cardMotion=null}
-  if(n.isConnected){g.to(n,{rotationX:0,rotationY:0,scale:1,y:0,duration:.25,overwrite:'auto',clearProps:'transform'});if(glow)g.to(glow,{opacity:0,duration:.22,overwrite:true})}
+  if(n.isConnected){if(enabled()){g.to(n,{rotationX:0,rotationY:0,scale:1,y:0,duration:.25,overwrite:'auto',clearProps:'transform'});if(glow)g.to(glow,{opacity:0,duration:.22,overwrite:true})}else{g.killTweensOf(n);g.set(n,{clearProps:'transform'});if(glow){g.killTweensOf(glow);g.set(glow,{opacity:0})}}}
   hovered=null;
  }
- function resetIcon(){if(icon){g.to(icon,{x:0,y:0,duration:.22,overwrite:true,clearProps:'transform'});icon=null}}
+ function resetIcon(){if(icon){if(enabled())g.to(icon,{x:0,y:0,duration:.22,overwrite:true,clearProps:'transform'});else{g.killTweensOf(icon);g.set(icon,{clearProps:'transform'})}icon=null}}
  panel.addEventListener('pointermove',e=>{
   if(!enabled()||!fine.matches||dragging||e.buttons)return;
   const n=e.target.closest('.mn-motion-card');
@@ -1645,14 +1644,15 @@ document.addEventListener('DOMContentLoaded',function initMundoMotion(){
  },{passive:true});
  nav.addEventListener('pointerleave',resetIcon);
  // Existing hero pointer listener is intercepted only when enhancement works.
- const hx=g.quickTo(banner,'--dx',{duration:.45,ease:'power2.out'}),hy=g.quickTo(banner,'--dy',{duration:.45,ease:'power2.out'});
- banner.addEventListener('pointermove',e=>{e.stopImmediatePropagation();if(!enabled()||!fine.matches)return;const r=banner.getBoundingClientRect();hx(((e.clientX-r.left)/r.width-.5)*14+'px');hy(((e.clientY-r.top)/r.height-.5)*14+'px')},true);
- banner.addEventListener('pointerleave',e=>{e.stopImmediatePropagation();hx('0px');hy('0px')},true);
+ const parallax={x:0,y:0},paintParallax=()=>g.set(banner,{'--dx':parallax.x+'px','--dy':parallax.y+'px'});
+ const hx=g.quickTo(parallax,'x',{duration:.45,ease:'power2.out',onUpdate:paintParallax}),hy=g.quickTo(parallax,'y',{duration:.45,ease:'power2.out',onUpdate:paintParallax});
+ banner.addEventListener('pointermove',e=>{e.stopImmediatePropagation();if(!enabled()||!fine.matches)return;const r=banner.getBoundingClientRect();hx(((e.clientX-r.left)/Math.max(1,r.width)-.5)*14);hy(((e.clientY-r.top)/Math.max(1,r.height)-.5)*14)},true);
+ banner.addEventListener('pointerleave',e=>{e.stopImmediatePropagation();if(enabled()){hx(0);hy(0)}},true);
  const ambient=document.createElement('span');ambient.className='mn-motion-ambient';ambient.setAttribute('aria-hidden','true');banner.append(ambient);
  const breathe=g.fromTo(ambient,{opacity:.15,scaleX:.65},{opacity:.45,scaleX:1,duration:3.2,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true});
  function syncMotion(){
   if(enabled()){breathe.resume();return}
-  breathe.pause(0);resetCard();resetIcon();stopView();hx.tween.kill();hy.tween.kill();g.set(banner,{'--dx':'0px','--dy':'0px'});
+  breathe.pause(0);resetCard();resetIcon();stopView();hx(0);hy(0);hx.tween.progress(1).pause();hy.tween.progress(1).pause();paintParallax();
   alerts.querySelectorAll('.routine-notification').forEach(n=>{g.killTweensOf(n);g.set(n,{clearProps:'transform,opacity,boxShadow'})});
  }
  reduce.addEventListener?.('change',syncMotion);document.addEventListener('visibilitychange',syncMotion);
