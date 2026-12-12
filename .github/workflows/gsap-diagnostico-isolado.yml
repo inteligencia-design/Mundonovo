@@ -123,3 +123,78 @@ jobs:
           JS
           node "$RUNNER_TEMP/gsap-audit/candidate.cjs"
 
+      - name: Testar fluxo completo do HTML candidato com API simulada local
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/gsap-audit/portal-flow.cjs" <<'JS'
+          const { chromium }=require('playwright');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const assert=require('node:assert/strict');
+          const origin='http://127.0.0.1:4177';
+          const root=process.cwd();
+          const html='<!doctype html><html><head><title>Fixture</title></head><body data-portal-page="home"><header class="quotes-header"><div class="header-brand"><h1>Central de teste</h1></div></header><main class="portal-card-grid"><a class="portal-card" href="?page=news"><span class="portal-card-title">Notícias</span></a><a class="portal-card" href="outros-produtos.html">Outros produtos</a></main><div id="gsap-fixture"></div></body></html>';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            async function scenario(session,accept){
+              const context=await browser.newContext({serviceWorkers:'block'});
+              const page=await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              if(session) await context.addInitScript(()=>{if(location.origin==='http://127.0.0.1:4177'&&window===window.top) localStorage.setItem('mundonovo.v7.homologacao.session','synthetic-local-test-only');});
+              await context.route('**/*',async route=>{
+                const req=route.request(),u=new URL(req.url());
+                if(u.origin===origin){
+                  const p=path.resolve(root,'.'+u.pathname);
+                  if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile())return route.fulfill({status:404,body:''});
+                  const ext=path.extname(p);
+                  const type={'.html':'text/html; charset=utf-8','.js':'application/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml'}[ext]||'application/octet-stream';
+                  return route.fulfill({status:200,contentType:type,body:fs.readFileSync(p)});
+                }
+                if(u.hostname.endsWith('.supabase.co')){
+                  // No request leaves this browser for the real service.
+                  if(req.method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST, OPTIONS'}});
+                  let action;try{action=req.postDataJSON().action}catch{}
+                  const headers={'access-control-allow-origin':'*','content-type':'application/json'};
+                  if(action==='screen')return route.fulfill({status:accept?200:401,headers,body:JSON.stringify(accept?{html,integratedContracts:false,selectedModules:['home','news','products','comex','portfolio','expenses','connect']}: {})});
+                  if(action==='validate')return route.fulfill({status:401,headers,body:'{}'});
+                  return route.fulfill({status:403,headers,body:'{}'});
+                }
+                if(u.hostname==='cdn.jsdelivr.net'&&/^\/npm\/gsap@3\.14\.1\/dist\/(gsap|MotionPathPlugin)\.min\.js$/.test(u.pathname))return route.continue();
+                return route.abort();
+              });
+              await page.goto(origin+'/portal-v7.html?page=home',{waitUntil:'domcontentloaded'});
+              if(!session||!accept){
+                await page.waitForURL('**/index.html**',{timeout:15000});
+                const result=await page.evaluate(()=>({path:location.pathname,version:window.gsap?.version||null}));
+                console.log('LOCAL REDIRECT',JSON.stringify({session,accept,...result}));
+                assert.equal(result.version,null);
+              }else{
+                const frameLocator=page.frameLocator('iframe[title="Portal Mundo Novo"]');
+                await frameLocator.locator('#gsap-fixture').waitFor({state:'attached',timeout:15000});
+                const frame=page.frames().find(f=>f.url()==='about:srcdoc');
+                assert.ok(frame);
+                await frame.waitForFunction(()=>window.gsap?.plugins?.motionPath,{timeout:15000});
+                const result=await frame.evaluate(()=>{
+                  const el=document.getElementById('gsap-fixture');
+                  const tween=gsap.to(el,{paused:true,duration:1,motionPath:{path:[{x:0,y:0},{x:80,y:30}]}});
+                  tween.progress(1);
+                  const result={version:gsap.version,plugin:!!gsap.plugins.motionPath,x:Number(gsap.getProperty(el,'x')),y:Number(gsap.getProperty(el,'y')),card:!!document.querySelector('.portal-card'),scripts:document.querySelectorAll('script[data-mn-design-engine]').length};
+                  tween.kill();return result;
+                });
+                console.log('LOCAL PORTAL FLOW',JSON.stringify(result),'pageerrors',JSON.stringify(errors));
+                assert.equal(result.version,'3.14.1');assert.equal(result.plugin,true);assert.equal(result.card,true);assert.equal(result.scripts,3);
+                assert.ok(Math.abs(result.x-80)<1&&Math.abs(result.y-30)<1);
+                await page.reload({waitUntil:'domcontentloaded'});
+                await page.frameLocator('iframe[title="Portal Mundo Novo"]').locator('#gsap-fixture').waitFor({state:'attached',timeout:15000});
+                const refreshed=page.frames().find(f=>f.url()==='about:srcdoc');
+                await refreshed.waitForFunction(()=>window.gsap?.plugins?.motionPath,{timeout:15000});
+                console.log('LOCAL RELOAD PASS');
+              }
+              await context.close();
+            }
+            try{await scenario(false,false);await scenario(true,false);await scenario(true,true);}
+            finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/gsap-audit/portal-flow.cjs"
