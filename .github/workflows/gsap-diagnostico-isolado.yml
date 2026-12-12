@@ -1,0 +1,200 @@
+name: GSAP - auditoria isolada
+on:
+  push:
+    branches: ['diagnostico/gsap-causa-raiz-20261211']
+    paths: ['.github/workflows/gsap-diagnostico-isolado.yml', 'portal-v7.html']
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar HTML e CDN
+        shell: bash
+        run: |
+          set -uo pipefail
+          url='https://inteligencia-design.github.io/Mundonovo/portal-v7.html?page=home&v=gsap-audit'
+          curl -sSL --max-time 30 -o "$RUNNER_TEMP/portal-publicado.html" -w 'Portal HTTP=%{http_code} final=%{url_effective} MIME=%{content_type}\n' "$url" || true
+          echo 'Referencias GSAP no repositorio:'
+          grep -n -m 4 'gsap@3.14.1' portal-v7.html || true
+          echo 'Referencias GSAP no HTML publicado:'
+          grep -n -m 4 'gsap@3.14.1' "$RUNNER_TEMP/portal-publicado.html" || true
+          for file in gsap.min.js MotionPathPlugin.min.js; do
+            curl -sSL --max-time 30 -o "$RUNNER_TEMP/$file" -w "$file HTTP=%{http_code} MIME=%{content_type}\n" "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/$file" || true
+            if test -f "$RUNNER_TEMP/$file"; then sha256sum "$RUNNER_TEMP/$file"; fi
+          done
+      - name: Preparar navegador
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gsap-audit" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/gsap-audit/node_modules/.bin/playwright" install chromium
+      - name: Testar pagina publica e animacao isolada
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/gsap-audit/test.cjs" <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage();
+            const relevant = u => /gsap|MotionPathPlugin|portal-v7\.html|\/index\.html/i.test(u);
+            page.on('request', r => {if(relevant(r.url())) console.log('REQUEST', new URL(r.url()).pathname);});
+            page.on('response', r => {if(relevant(r.url())) console.log('RESPONSE', r.status(), new URL(r.url()).pathname);});
+            page.on('requestfailed', r => {if(relevant(r.url())) console.log('FAILED', new URL(r.url()).pathname, r.failure()?.errorText);});
+            page.on('console', m => {if(/gsap|MotionPath|Content Security Policy/i.test(m.text())) console.log('CONSOLE', m.type(), m.text().slice(0,300));});
+            try {
+              await page.goto('https://inteligencia-design.github.io/Mundonovo/portal-v7.html?page=home&v=gsap-audit',{waitUntil:'domcontentloaded',timeout:30000});
+              await page.waitForTimeout(2000);
+              for(const frame of page.frames()) console.log('FRAME', await frame.evaluate(()=>({path:location.pathname,version:window.gsap?.version||null,motion:typeof window.MotionPathPlugin,scripts:[...document.scripts].filter(s=>/gsap|MotionPath/i.test(s.src)).map(s=>new URL(s.src).pathname)})).catch(()=>({unavailable:true})));
+            } catch(e) { console.log('PORTAL TEST BLOCKER', e.message); }
+            // Teste isolado: nao usa sessao, credenciais ou dados do portal.
+            const test = await browser.newPage();
+            const tags='<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathPlugin.min.js"></script>';
+            await test.setContent('<html><body>'+tags+'<div id="target"></div><iframe sandbox="allow-scripts allow-same-origin"></iframe></body></html>',{waitUntil:'load',timeout:30000});
+            const results = await test.evaluate(async (tags)=>{
+              function run(w,d){
+                if(!w.gsap||!w.MotionPathPlugin) return {loaded:false};
+                w.gsap.registerPlugin(w.MotionPathPlugin);
+                const node=d.getElementById('target');
+                const a=w.gsap.to(node,{x:40,duration:1,paused:true}); a.progress(1);
+                const x=Number(w.gsap.getProperty(node,'x')); a.kill();
+                w.gsap.set(node,{x:0,y:0});
+                const b=w.gsap.to(node,{duration:1,paused:true,motionPath:{path:[{x:0,y:0},{x:80,y:30}]}}); b.progress(1);
+                const endX=Number(w.gsap.getProperty(node,'x')),endY=Number(w.gsap.getProperty(node,'y')); b.kill();
+                return {version:w.gsap.version,plugin:!!w.gsap.plugins.motionPath,normalX:x,motionX:endX,motionY:endY,pass:w.gsap.version==='3.14.1'&&!!w.gsap.plugins.motionPath&&Math.abs(x-40)<1&&Math.abs(endX-80)<1&&Math.abs(endY-30)<1};
+              }
+              const parent=run(window,document);
+              const iframe=document.querySelector('iframe');
+              const absentBefore=typeof iframe.contentWindow.gsap==='undefined';
+              await new Promise((resolve,reject)=>{iframe.onload=resolve;iframe.srcdoc=tags+'<div id="target"></div>';setTimeout(()=>reject(new Error('iframe timeout')),20000);});
+              return {parent,absentBefore,child:run(iframe.contentWindow,iframe.contentDocument)};
+            },tags);
+            console.log('GSAP FUNCTIONAL TEST',JSON.stringify(results));
+            await browser.close();
+            if(!results.parent.pass||!results.child.pass||!results.absentBefore) process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/gsap-audit/test.cjs"
+      - name: Validar codigo candidato e iframe real
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/gsap-audit/candidate.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          const vm=require('node:vm');
+          (async()=>{
+            const source=fs.readFileSync('portal-v7.html','utf8');
+            const match=source.match(/\/\/ Mundo Design Engine: opt-in only[\s\S]*?(?=frame\.srcdoc=)/);
+            assert.ok(match,'missing frame hook');
+            const init=[...source.matchAll(/<script data-mn-design-engine[^>]*>[\s\S]*?<\/script>/g)].map(x=>x[0]).join('');
+            assert.equal([...init.matchAll(/<script /g)].length,3);
+            const browser=await chromium.launch({headless:true});
+            const page=await browser.newPage();
+            // Check every inline script with the JS parser in Chromium.
+            const syntax=await page.evaluate(source=>[...new DOMParser().parseFromString(source,'text/html').querySelectorAll('script:not([src])')].filter(s=>!s.type||s.type==='text/javascript').map(s=>{try{new Function(s.textContent);return null}catch(e){return e.message}}).filter(Boolean),source);
+            assert.deepEqual(syntax,[]);
+            await page.setContent('<!doctype html><html><head>'+init+'</head><body><iframe sandbox="allow-scripts allow-same-origin"></iframe></body></html>',{waitUntil:'load'});
+            const evidence=await page.evaluate(async hook=>{
+              const doc=new DOMParser().parseFromString('<html><head></head><body><div id="target"></div></body></html>','text/html');
+              const run=new Function('doc','screen',hook);
+              run(doc,'contracts');
+              const protectedUnchanged=doc.scripts.length===0;
+              run(doc,'home');
+              const count=doc.scripts.length;
+              const frame=document.querySelector('iframe');
+              await new Promise((resolve,reject)=>{frame.onload=resolve;frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;setTimeout(()=>reject(Error('iframe timeout')),25000)});
+              const w=frame.contentWindow,el=frame.contentDocument.getElementById('target');
+              if(!w.gsap||!w.MotionPathPlugin)return {protectedUnchanged,count,loaded:false};
+              const tween=w.gsap.to(el,{duration:1,paused:true,motionPath:{path:[{x:0,y:0},{x:80,y:30}]}});
+              tween.progress(1);
+              const x=Number(w.gsap.getProperty(el,'x')),y=Number(w.gsap.getProperty(el,'y'));
+              tween.kill();
+              return {protectedUnchanged,count,version:w.gsap.version,plugin:!!w.gsap.plugins.motionPath,x,y};
+            },match[0]);
+            console.log('CANDIDATE EVIDENCE',JSON.stringify(evidence));
+            assert.equal(evidence.protectedUnchanged,true);
+            assert.equal(evidence.count,3);
+            assert.equal(evidence.version,'3.14.1');
+            assert.equal(evidence.plugin,true);
+            assert.ok(Math.abs(evidence.x-80)<1&&Math.abs(evidence.y-30)<1);
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/gsap-audit/candidate.cjs"
+
+      - name: Testar fluxo completo do HTML candidato com API simulada local
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/gsap-audit/portal-flow.cjs" <<'JS'
+          const { chromium }=require('playwright');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const assert=require('node:assert/strict');
+          const origin='http://127.0.0.1:4177';
+          const root=process.cwd();
+          const html='<!doctype html><html><head><title>Fixture</title></head><body data-portal-page="home"><header class="quotes-header"><div class="header-brand"><h1>Central de teste</h1></div></header><main class="portal-card-grid"><a class="portal-card" href="?page=news"><span class="portal-card-title">Notícias</span></a><a class="portal-card" href="outros-produtos.html">Outros produtos</a></main><div id="gsap-fixture"></div></body></html>';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            async function scenario(session,accept){
+              const context=await browser.newContext({serviceWorkers:'block'});
+              const page=await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              if(session) await context.addInitScript(()=>{if(location.origin==='http://127.0.0.1:4177'&&window===window.top) localStorage.setItem('mundonovo.v7.homologacao.session','synthetic-local-test-only');});
+              await context.route('**/*',async route=>{
+                const req=route.request(),u=new URL(req.url());
+                if(u.origin===origin){
+                  const p=path.resolve(root,'.'+u.pathname);
+                  if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile())return route.fulfill({status:404,body:''});
+                  const ext=path.extname(p);
+                  const type={'.html':'text/html; charset=utf-8','.js':'application/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml'}[ext]||'application/octet-stream';
+                  return route.fulfill({status:200,contentType:type,body:fs.readFileSync(p)});
+                }
+                if(u.hostname.endsWith('.supabase.co')){
+                  // No request leaves this browser for the real service.
+                  if(req.method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST, OPTIONS'}});
+                  let action;try{action=req.postDataJSON().action}catch{}
+                  const headers={'access-control-allow-origin':'*','content-type':'application/json'};
+                  if(action==='screen')return route.fulfill({status:accept?200:401,headers,body:JSON.stringify(accept?{html,integratedContracts:false,selectedModules:['home','news','products','comex','portfolio','expenses','connect']}: {})});
+                  if(action==='validate')return route.fulfill({status:401,headers,body:'{}'});
+                  return route.fulfill({status:403,headers,body:'{}'});
+                }
+                if(u.hostname==='cdn.jsdelivr.net'&&/^\/npm\/gsap@3\.14\.1\/dist\/(gsap|MotionPathPlugin)\.min\.js$/.test(u.pathname))return route.continue();
+                return route.abort();
+              });
+              await page.goto(origin+'/portal-v7.html?page=home',{waitUntil:'domcontentloaded'});
+              if(!session||!accept){
+                await page.waitForURL('**/index.html**',{timeout:15000});
+                const result=await page.evaluate(()=>({path:location.pathname,version:window.gsap?.version||null}));
+                console.log('LOCAL REDIRECT',JSON.stringify({session,accept,...result}));
+                assert.equal(result.version,null);
+              }else{
+                const frameLocator=page.frameLocator('iframe[title="Portal Mundo Novo"]');
+                await frameLocator.locator('#gsap-fixture').waitFor({state:'attached',timeout:15000});
+                const frame=page.frames().find(f=>f.url()==='about:srcdoc');
+                assert.ok(frame);
+                await frame.waitForFunction(()=>window.gsap?.plugins?.motionPath,{timeout:15000});
+                const result=await frame.evaluate(()=>{
+                  const el=document.getElementById('gsap-fixture');
+                  const tween=gsap.to(el,{paused:true,duration:1,motionPath:{path:[{x:0,y:0},{x:80,y:30}]}});
+                  tween.progress(1);
+                  const result={version:gsap.version,plugin:!!gsap.plugins.motionPath,x:Number(gsap.getProperty(el,'x')),y:Number(gsap.getProperty(el,'y')),card:!!document.querySelector('.portal-card'),scripts:document.querySelectorAll('script[data-mn-design-engine]').length};
+                  tween.kill();return result;
+                });
+                console.log('LOCAL PORTAL FLOW',JSON.stringify(result),'pageerrors',JSON.stringify(errors));
+                assert.equal(result.version,'3.14.1');assert.equal(result.plugin,true);assert.equal(result.card,true);assert.equal(result.scripts,3);
+                assert.ok(Math.abs(result.x-80)<1&&Math.abs(result.y-30)<1);
+                await page.reload({waitUntil:'domcontentloaded'});
+                await page.frameLocator('iframe[title="Portal Mundo Novo"]').locator('#gsap-fixture').waitFor({state:'attached',timeout:15000});
+                const refreshed=page.frames().find(f=>f.url()==='about:srcdoc');
+                await refreshed.waitForFunction(()=>window.gsap?.plugins?.motionPath,{timeout:15000});
+                console.log('LOCAL RELOAD PASS');
+              }
+              await context.close();
+            }
+            try{await scenario(false,false);await scenario(true,false);await scenario(true,true);}
+            finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/gsap-audit/portal-flow.cjs"
