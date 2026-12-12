@@ -6,18 +6,18 @@
   "instrument": "Futuro contínuo de soja (vencimento pode mudar por rolagem)",
   "price_type": "Fechamento diário indicativo; não settlement oficial",
   "unit": "centavos de USD/bushel",
-  "updated_at_utc": "2026-12-11T11:11:11.196456+00:00",
+  "updated_at_utc": "2026-12-12T06:11:10.496590+00:00",
   "latest": {
     "date": "2026-12-11",
-    "value": 1268.0
+    "value": 1264.25
   },
   "baseline_30d": {
-    "date": "2026-11-11",
-    "value": 1229.0
+    "date": "2026-11-12",
+    "value": 1227.0
   },
-  "target_30d": "2026-11-11",
-  "change_30d_absolute": 39.0,
-  "change_30d_percent": 3.1733,
+  "target_30d": "2026-11-12",
+  "change_30d_absolute": 37.25,
+  "change_30d_percent": 3.0359,
   "last_three": [
     {
       "date": "2026-12-09",
@@ -29,7 +29,7 @@
     },
     {
       "date": "2026-12-11",
-      "value": 1268.0
+      "value": 1264.25
     }
   ],
   "converted_last_three": [
@@ -49,26 +49,26 @@
     },
     {
       "date": "2026-12-11",
-      "value": 1268.0,
-      "brl_per_60kg_bag": 160.3029,
-      "ptax_date": "2026-12-10",
-      "ptax_brl_usd": 5.7344
+      "value": 1264.25,
+      "brl_per_60kg_bag": 160.0045,
+      "ptax_date": "2026-12-11",
+      "ptax_brl_usd": 5.7407
     }
   ],
   "converted_baseline_30d": {
-    "date": "2026-11-11",
-    "value": 1229.0,
-    "brl_per_60kg_bag": 150.6634,
-    "ptax_date": "2026-11-11",
-    "ptax_brl_usd": 5.5606
+    "date": "2026-11-12",
+    "value": 1227.0,
+    "brl_per_60kg_bag": 151.8709,
+    "ptax_date": "2026-11-12",
+    "ptax_brl_usd": 5.6143
   },
   "converted_latest": {
     "date": "2026-12-11",
-    "value": 1268.0,
-    "brl_per_60kg_bag": 160.3029,
-    "ptax_date": "2026-12-10",
-    "ptax_brl_usd": 5.7344
+    "value": 1264.25,
+    "brl_per_60kg_bag": 160.0045,
+    "ptax_date": "2026-12-11",
+    "ptax_brl_usd": 5.7407
   },
-  "average_last_three_brl_per_60kg_bag": 160.0766,
+  "average_last_three_brl_per_60kg_bag": 159.9772,
   "conversion_method": "CBOT US¢/bushel / 100 × (60 / 27.2155422) × PTAX venda BRL/USD na data ou último pregão anterior (até 5 dias)"
 }
