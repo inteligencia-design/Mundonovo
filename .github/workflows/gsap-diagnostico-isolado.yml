@@ -1,0 +1,77 @@
+name: GSAP - auditoria isolada
+on:
+  push:
+    branches: ['diagnostico/gsap-causa-raiz-20261211']
+    paths: ['.github/workflows/gsap-diagnostico-isolado.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar HTML e CDN
+        shell: bash
+        run: |
+          set -uo pipefail
+          url='https://inteligencia-design.github.io/Mundonovo/portal-v7.html?page=home&v=gsap-audit'
+          curl -sSL --max-time 30 -o "$RUNNER_TEMP/portal-publicado.html" -w 'Portal HTTP=%{http_code} final=%{url_effective} MIME=%{content_type}\n' "$url" || true
+          echo 'Referencias GSAP no repositorio:'
+          grep -n -m 4 'gsap@3.14.1' portal-v7.html || true
+          echo 'Referencias GSAP no HTML publicado:'
+          grep -n -m 4 'gsap@3.14.1' "$RUNNER_TEMP/portal-publicado.html" || true
+          for file in gsap.min.js MotionPathPlugin.min.js; do
+            curl -sSL --max-time 30 -o "$RUNNER_TEMP/$file" -w "$file HTTP=%{http_code} MIME=%{content_type}\n" "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/$file" || true
+            if test -f "$RUNNER_TEMP/$file"; then sha256sum "$RUNNER_TEMP/$file"; fi
+          done
+      - name: Preparar navegador
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gsap-audit" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/gsap-audit/node_modules/.bin/playwright" install chromium
+      - name: Testar pagina publica e animacao isolada
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/gsap-audit/test.cjs" <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage();
+            const relevant = u => /gsap|MotionPathPlugin|portal-v7\.html|\/index\.html/i.test(u);
+            page.on('request', r => {if(relevant(r.url())) console.log('REQUEST', new URL(r.url()).pathname);});
+            page.on('response', r => {if(relevant(r.url())) console.log('RESPONSE', r.status(), new URL(r.url()).pathname);});
+            page.on('requestfailed', r => {if(relevant(r.url())) console.log('FAILED', new URL(r.url()).pathname, r.failure()?.errorText);});
+            page.on('console', m => {if(/gsap|MotionPath|Content Security Policy/i.test(m.text())) console.log('CONSOLE', m.type(), m.text().slice(0,300));});
+            try {
+              await page.goto('https://inteligencia-design.github.io/Mundonovo/portal-v7.html?page=home&v=gsap-audit',{waitUntil:'domcontentloaded',timeout:30000});
+              await page.waitForTimeout(2000);
+              for(const frame of page.frames()) console.log('FRAME', await frame.evaluate(()=>({path:location.pathname,version:window.gsap?.version||null,motion:typeof window.MotionPathPlugin,scripts:[...document.scripts].filter(s=>/gsap|MotionPath/i.test(s.src)).map(s=>new URL(s.src).pathname)})).catch(()=>({unavailable:true})));
+            } catch(e) { console.log('PORTAL TEST BLOCKER', e.message); }
+            // Teste isolado: nao usa sessao, credenciais ou dados do portal.
+            const test = await browser.newPage();
+            const tags='<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathPlugin.min.js"></script>';
+            await test.setContent('<html><body>'+tags+'<div id="target"></div><iframe sandbox="allow-scripts allow-same-origin"></iframe></body></html>',{waitUntil:'load',timeout:30000});
+            const results = await test.evaluate(async (tags)=>{
+              function run(w,d){
+                if(!w.gsap||!w.MotionPathPlugin) return {loaded:false};
+                w.gsap.registerPlugin(w.MotionPathPlugin);
+                const node=d.getElementById('target');
+                const a=w.gsap.to(node,{x:40,duration:1,paused:true}); a.progress(1);
+                const x=Number(w.gsap.getProperty(node,'x')); a.kill();
+                w.gsap.set(node,{x:0,y:0});
+                const b=w.gsap.to(node,{duration:1,paused:true,motionPath:{path:[{x:0,y:0},{x:80,y:30}]}}); b.progress(1);
+                const endX=Number(w.gsap.getProperty(node,'x')),endY=Number(w.gsap.getProperty(node,'y')); b.kill();
+                return {version:w.gsap.version,plugin:!!w.gsap.plugins.motionPath,normalX:x,motionX:endX,motionY:endY,pass:w.gsap.version==='3.14.1'&&!!w.gsap.plugins.motionPath&&Math.abs(x-40)<1&&Math.abs(endX-80)<1&&Math.abs(endY-30)<1};
+              }
+              const parent=run(window,document);
+              const iframe=document.querySelector('iframe');
+              const absentBefore=typeof iframe.contentWindow.gsap==='undefined';
+              await new Promise((resolve,reject)=>{iframe.onload=resolve;iframe.srcdoc=tags+'<div id="target"></div>';setTimeout(()=>reject(new Error('iframe timeout')),20000);});
+              return {parent,absentBefore,child:run(iframe.contentWindow,iframe.contentDocument)};
+            },tags);
+            console.log('GSAP FUNCTIONAL TEST',JSON.stringify(results));
+            await browser.close();
+            if(!results.parent.pass||!results.child.pass||!results.absentBefore) process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/gsap-audit/test.cjs"
