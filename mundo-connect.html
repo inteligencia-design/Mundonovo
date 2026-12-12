@@ -1588,6 +1588,8 @@ document.addEventListener('DOMContentLoaded',function initMundoMotion(){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)');
  const enabled=()=>!reduce.matches&&!document.hidden;
  const cards=()=>Array.from(panel.querySelectorAll('.card,.goal-card')).filter(n=>!n.parentElement.closest('.card,.goal-card'));
+ // Calendar-inspired entrance: include whole panels in every module, without double transforms on nested cards.
+ const entranceItems=()=>Array.from(panel.querySelectorAll('.lane,.card,.goal-card,.calendar,.life-section,.paper-section,.paper-total,.chat-layout,.message-row')).filter(n=>!n.parentElement.closest('.lane,.card,.goal-card,.calendar,.life-section,.paper-section,.paper-total,.chat-layout,.message-row')).slice(0,32);
  const tasks=()=>Array.from(panel.querySelectorAll('[data-task]'));
  const taskId=n=>'mn-task-'+n.dataset.corporate+'-'+n.dataset.task;
  const stage=n=>n.closest('[data-stage]')?.dataset.stage;
@@ -1604,16 +1606,16 @@ document.addEventListener('DOMContentLoaded',function initMundoMotion(){
  }
  function entrance(first){
   if(!enabled())return;
-  const items=cards().slice(0,24);
+  const items=entranceItems();
   const tl=g.timeline();
   if(first)tl.fromTo(banner,{opacity:.8,y:8},{opacity:1,y:0,duration:.4,clearProps:'opacity,transform'},0);
   const heading=panel.querySelector('.toolbar h2');
-  if(heading)tl.fromTo(heading,{opacity:.5,y:7},{opacity:1,y:0,duration:.3,clearProps:'opacity,transform'},0);
-  if(items.length)tl.fromTo(items,{opacity:.55,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.45,stagger:{amount:Math.min(.55,(items.length-1)*.07)},ease:'power3.out',clearProps:'opacity,transform'},.06);
+  if(heading)tl.fromTo(heading,{opacity:.35,y:15},{opacity:1,y:0,duration:.43,ease:'power3.out',clearProps:'opacity,transform'},0);
+  if(items.length)tl.fromTo(items,{opacity:.35,y:15},{opacity:1,y:0,duration:.43,stagger:{amount:Math.min(.22,(items.length-1)*.055)},ease:'power3.out',clearProps:'opacity,transform'},.06);
   track(tl);
   // Indicator reveal changes only the presentation, never the underlying value.
   const meters=panel.querySelectorAll('progress,.goal-stat,.paper-percent,.paper-total');
-  if(meters.length)track(g.fromTo(meters,{scaleX:.8,opacity:.65},{scaleX:1,opacity:1,transformOrigin:'left center',duration:.5,stagger:.025,clearProps:'transform,opacity',ease:'power2.out'}));
+  if(meters.length)track(g.fromTo(meters,{opacity:.55},{opacity:1,duration:.55,stagger:.015,clearProps:'opacity',ease:'power2.out'}));
  }
  let dragging=false, hovered=null, icon=null, cardMotion=null;
  function resetCard(){
@@ -1685,5 +1687,72 @@ document.addEventListener('DOMContentLoaded',function initMundoMotion(){
  alerts.addEventListener('pointerover',e=>toastHover(e,true));alerts.addEventListener('pointerout',e=>toastHover(e,false));
  alerts.addEventListener('focusin',e=>toastHover(e,true));alerts.addEventListener('focusout',e=>toastHover(e,false));
  root.classList.add('mn-motion');prepareCards();entrance(true);syncMotion();
+},{once:true});
+</script>
+<style id="mn-earth-preview-style">
+html.mn-earth-preview body{isolation:isolate}
+.mn-earth-stage{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;isolation:isolate;background:#080808}
+.mn-earth-image{position:absolute;inset:-4%;background:linear-gradient(#08080855,#08080855),url("./assets/card11-earth.webp") center/cover no-repeat;transform-origin:50% 50%}
+.mn-earth-network{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.mn-earth-sweep{position:absolute;inset:-15%;background:linear-gradient(110deg,transparent 36%,#d4af370b 48%,#f7d77e1b 50%,transparent 64%);opacity:0}
+.mn-earth-switch{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:8px 10px;border:1px solid #a9874a88;border-radius:9px;background:#101721ef;font-size:11px}
+.mn-earth-switch b{color:#e9be73;margin-right:4px}
+.mn-earth-switch a{padding:5px 8px;border:1px solid #ffffff20;border-radius:6px;text-decoration:none;color:#d8dfe5;white-space:nowrap}
+.mn-earth-switch a[aria-current=true]{border-color:#d4af37;color:#f2d895;background:#d4af3717}
+.mn-earth-switch a:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+.mn-earth-switch small{margin-left:auto;font-size:10px}
+@media(max-width:650px){.mn-earth-switch small{margin-left:0;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.mn-earth-network,.mn-earth-sweep{display:none}}
+</style>
+<script>
+/* Opt-in Earth background previews; default production background is unchanged. */
+document.addEventListener('DOMContentLoaded',function initEarthPreview(){
+ 'use strict';
+ const modes={parallax:'01 · Parallax',cinema:'02 · Cinemático',network:'03 · Conexões'};
+ const mode=new URLSearchParams(location.search).get('earthMotion');
+ if(!Object.prototype.hasOwnProperty.call(modes,mode))return;
+ const g=window.gsap, root=document.documentElement, main=document.querySelector('.shell>main'), view=document.getElementById('view');
+ if(!main||!view)return;
+ const base=new URL(location.href);base.searchParams.delete('earthMotion');
+ const switcher=document.createElement('nav');switcher.className='mn-earth-switch';switcher.setAttribute('aria-label','Prévia de movimentos da Terra');
+ const label=document.createElement('b');label.textContent='TERRA · PRÉVIA GSAP';switcher.append(label);
+ for(const key of Object.keys(modes)){
+  const url=new URL(base.href);url.searchParams.set('earthMotion',key);
+  const a=document.createElement('a');a.href=url.href;a.textContent=modes[key];if(key===mode)a.setAttribute('aria-current','true');switcher.append(a);
+ }
+ const back=document.createElement('a');back.href=base.href;back.textContent='Voltar ao fundo original';switcher.append(back);
+ const hint=document.createElement('small');hint.textContent=g?'Efeito temporário nesta URL · Golden Sweep':'GSAP indisponível · imagem original preservada';switcher.append(hint);
+ main.insertBefore(switcher,view);
+ if(!g)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const allowed=()=>!reduce.matches&&!document.hidden;
+ const layer=document.createElement('div');layer.className='mn-earth-stage';layer.setAttribute('aria-hidden','true');
+ layer.innerHTML='<div class="mn-earth-image"></div><div class="mn-earth-sweep"></div>';
+ if(mode==='network')layer.insertAdjacentHTML('beforeend','<svg class="mn-earth-network" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g class="mn-links" fill="none" stroke="#d4af37" stroke-width="1.2" stroke-opacity=".7"><path d="M190 220 Q360 100 510 180 T810 280"/><path d="M190 220 Q350 460 600 410 T810 280"/><path d="M510 180 Q580 275 600 410"/></g><g fill="#f2d183"><circle class="mn-node" cx="190" cy="220" r="2.8"/><circle class="mn-node" cx="510" cy="180" r="3"/><circle class="mn-node" cx="600" cy="410" r="3"/><circle class="mn-node" cx="810" cy="280" r="2.8"/></g><g fill="none" stroke="#e3c76d" stroke-width="1.1"><circle class="mn-ring" cx="190" cy="220" r="13"/><circle class="mn-ring" cx="510" cy="180" r="13"/><circle class="mn-ring" cx="600" cy="410" r="13"/><circle class="mn-ring" cx="810" cy="280" r="13"/></g></svg>');
+ document.body.prepend(layer);root.classList.add('mn-earth-preview');
+ const image=layer.querySelector('.mn-earth-image'),sweep=layer.querySelector('.mn-earth-sweep'),timelines=[];
+ const sweepTl=g.timeline({repeat:-1,repeatDelay:12,paused:true});sweepTl.fromTo(sweep,{xPercent:-60,opacity:0},{xPercent:60,opacity:.7,duration:3,ease:'sine.inOut'}).to(sweep,{opacity:0,duration:.5});timelines.push(sweepTl);
+ let px=null,py=null;
+ if(mode==='parallax'){
+  g.set(image,{scale:1.035});px=g.quickTo(image,'x',{duration:.7,ease:'power2.out'});py=g.quickTo(image,'y',{duration:.7,ease:'power2.out'});
+  document.addEventListener('pointermove',e=>{if(allowed()&&fine.matches){px((e.clientX/Math.max(1,innerWidth)-.5)*28);py((e.clientY/Math.max(1,innerHeight)-.5)*20)}},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{if(allowed()){px(0);py(0)}});
+  timelines.push(g.to(image,{scale:1.065,duration:8,repeat:-1,yoyo:true,ease:'sine.inOut',paused:true}));
+ }else if(mode==='cinema'){
+  timelines.push(g.fromTo(image,{scale:1.035,xPercent:-.8,rotation:-.5},{scale:1.09,xPercent:.8,rotation:.5,duration:28,repeat:-1,yoyo:true,ease:'sine.inOut',paused:true}));
+ }else{
+  timelines.push(g.to(image,{scale:1.045,duration:12,repeat:-1,yoyo:true,ease:'sine.inOut',paused:true}));
+  timelines.push(g.fromTo(layer.querySelectorAll('.mn-ring'),{scale:.4,opacity:.8,transformOrigin:'center center'},{scale:2.2,opacity:0,duration:3,stagger:.65,repeat:-1,ease:'sine.out',paused:true}));
+  timelines.push(g.fromTo(layer.querySelector('.mn-links'),{opacity:.08},{opacity:.65,duration:4,repeat:-1,yoyo:true,ease:'sine.inOut',paused:true}));
+  timelines.push(g.fromTo(layer.querySelectorAll('.mn-node'),{opacity:.35},{opacity:1,duration:1.6,stagger:.3,repeat:-1,yoyo:true,ease:'sine.inOut',paused:true}));
+ }
+ function sync(){
+  if(allowed()){timelines.forEach(t=>t.resume());return}
+  timelines.forEach(t=>t.pause(0));
+  if(px){px(0);py(0);px.tween.progress(1).pause();py.tween.progress(1).pause()}
+  g.set(sweep,{opacity:0});
+ }
+ reduce.addEventListener?.('change',sync);document.addEventListener('visibilitychange',sync);
+ sync();
 },{once:true});
 </script></html>
