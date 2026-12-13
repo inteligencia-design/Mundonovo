@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-12T08:22:19.839013+00:00",
+  "checked_at": "2026-12-13T02:12:35.110842+00:00",
   "series": {
     "rate_BR": {
       "label": "Taxa básica · Brasil",
@@ -5053,12 +5053,12 @@
       "series": 1
     },
     "BCB Selic": {
-      "state": "ok",
-      "series": 1
+      "state": "error",
+      "detail": "HTTP Error 502: Bad Gateway"
     },
     "BCB IBC-Br": {
-      "state": "ok",
-      "series": 1
+      "state": "error",
+      "detail": "The read operation timed out"
     }
   },
   "attribution": "Fontes originais por série; rótulos e análises próprias, sem endosso institucional."
