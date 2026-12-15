@@ -659,6 +659,24 @@ function showAccount(id,tab='identity'){
  renderAccountDetail();
  if(!$('#account360').open)$('#account360').showModal();
 }
+function contractSnapshotMarkup(snapshot){
+ if(!snapshot)return '';
+ const fields=Array.isArray(snapshot.supplied_fields)?snapshot.supplied_fields:[];
+ const products=Array.isArray(snapshot.products)?snapshot.products:[];
+ const dates=[snapshot.first_document_date,snapshot.latest_document_date].filter(Boolean);
+ const notes=[
+  snapshot.establishment_review?'Revise o estabelecimento do comprador antes de atualizar o cadastro principal.':null,
+  snapshot.had_invalid_identifier?'Um identificador irregular foi descartado durante a conferência.':null
+ ].filter(Boolean);
+ return '<section class="account-source-note"><h3>Histórico no Dash Contratos</h3>'+
+  '<p>'+accountValue(snapshot.contract_count)+' contrato(s) em '+accountValue(snapshot.document_count)+' documento(s) vinculados ao comprador.</p>'+
+  (snapshot.legal_name?'<p>Razão social no contrato: '+text(snapshot.legal_name)+'</p>':'')+
+  (products.length?'<p>Produtos nos documentos: '+products.map(text).join(', ')+'</p>':'')+
+  (dates.length?'<p>Período dos documentos com data: '+[...new Set(dates)].map(d=>text(dateLabel(d))).join(' a ')+'</p>':'')+
+  (fields.length?'<p>Dados complementados: '+fields.map(text).join(', ')+(snapshot.profile_source_date?' · Fonte de '+text(dateLabel(snapshot.profile_source_date)):'')+'</p>':'')+
+  notes.map(note=>'<p>'+text(note)+'</p>').join('')+
+  '<p>Para consultar os documentos originais, abra o Dash Contratos no portal.</p></section>';
+}
 function renderAccountDetail(message=''){
  const a=accounts.find(x=>String(x.company_id)===detailAccountId);
  if(!a)return;
@@ -674,6 +692,8 @@ function renderAccountDetail(message=''){
  switch(detailTab){
   case 'identity':
    html='<p class="account-source-note">Fonte: '+accountValue(a.public_registry_source||a.source_lineage||a.source_workbook)+' · Confiança: '+accountValue(a.match_confidence==null?null:a.match_confidence+'%')+'</p>'+
+    (a.state_registration?'<p>Inscrição estadual: '+text(a.state_registration)+'</p>':'')+
+    (p.contract_snapshot?.supplied_fields?.length?'<p class="account-source-note">Dash Contratos complementou: '+p.contract_snapshot.supplied_fields.map(text).join(', ')+'.</p>':'')+
     '<p>Qualidade do cadastro: '+accountValue(a.quality?.score==null?null:a.quality.score+'%')+' · '+text(a.stale_records||0)+' registros desatualizados</p>'+
     (a.duplicate_candidates?.length?'<p class="account-source-note">Possível duplicidade. Revise as empresas antes de alterar o CNPJ ou domínio.</p>':'')+
     detailForm('identity',Object.entries(identityFields).map(([k,l])=>inputField(k,l,a[k])).join('')+inputField('group_name','Grupo econômico',p.group_name)+inputField('internal_owner','Responsável interno',p.internal_owner)+inputField('field_source','Fonte da correção',p.field_metadata?.last_edit?.source)+selectField('field_quality','Qualidade da correção',qualityLabels,p.field_metadata?.last_edit?.quality||'not_reported')+noteField('profile_notes','Observações',p.profile_notes));
@@ -703,7 +723,7 @@ function renderAccountDetail(message=''){
    }));
    break;
   case 'purchases':
-   html='<p>Arquivo comercial: '+(a.has_contract?text(a.contract_document_count||1)+' documento(s) · '+accountValue(a.latest_contract_year):'sem vínculo localizado')+'</p><p>RFM: '+accountValue(a.rfm?.code||a.rfm?.reason)+'</p>'+recordSection(a,'purchase');
+   html=contractSnapshotMarkup(p.contract_snapshot)+(p.contract_snapshot?'':'<p>Arquivo comercial: '+(a.has_contract?text(a.contract_document_count||1)+' documento(s) · '+accountValue(a.latest_contract_year):'sem vínculo localizado')+'</p>')+'<p>RFM: '+accountValue(a.rfm?.code||a.rfm?.reason)+'</p>'+recordSection(a,'purchase');
    break;
   case 'history':
    html=recordSection(a,'interaction')+'<h3>Mudanças no ciclo de vida</h3>'+table(['Data','Anterior','Atual','Motivo'],(a.lifecycle_events||[]).map(e=>[accountValue(dateLabel(e.created_at?.slice(0,10)||'')),accountValue(e.from_stage),accountValue(e.to_stage),accountValue(e.reason)]));
