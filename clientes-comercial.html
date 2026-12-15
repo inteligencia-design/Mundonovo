@@ -145,12 +145,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .account-insight-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .account-insight-charts>.box{min-width:0}
 .priority-pyramid{display:grid;gap:4px;margin:12px auto 0;max-width:640px}
-#base .priority-tier{position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;min-height:51px;padding:6px 0;width:100%;border:0;background:transparent;text-align:center;color:#fff}
+#base .priority-tier{position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;min-height:51px;padding:6px 0;width:100%;border:0;background:transparent;text-align:center;color:#17130b}
 #base .priority-tier::before{position:absolute;content:"";inset:0;z-index:-1;clip-path:polygon(var(--tier-top) 0,calc(100% - var(--tier-top)) 0,calc(100% - var(--tier-bottom)) 100%,var(--tier-bottom) 100%);background:linear-gradient(150deg,color-mix(in srgb,var(--tier-color) 88%,#302414),color-mix(in srgb,var(--tier-color) 64%,#17130d));filter:drop-shadow(0 0 var(--tier-glow) color-mix(in srgb,var(--tier-color) 78%,transparent));transition:filter .18s ease,background .18s ease}
 #base .priority-tier:is(:hover,:focus-visible,[aria-pressed=true])::before{background:linear-gradient(150deg,color-mix(in srgb,var(--tier-color) 96%,#302414),color-mix(in srgb,var(--tier-color) 77%,#17130d));filter:drop-shadow(0 0 var(--tier-hover-glow) color-mix(in srgb,var(--tier-color) 82%,transparent)) brightness(1.08)}
 @media(prefers-reduced-motion:reduce){#base .priority-tier::before{transition:none}}
 #base .priority-tier span{font-size:clamp(11px,1.4vw,15px);line-height:1.15;font-weight:650}
-#base .priority-tier strong{color:#fff;font-size:16px;line-height:1.15;font-variant-numeric:tabular-nums}
+#base .priority-tier strong{color:#17130b;font-size:16px;line-height:1.15;font-variant-numeric:tabular-nums}
 #base .priority-tier[aria-pressed=true] span{text-decoration:underline;text-underline-offset:3px}
 .chart-outside{margin-top:10px}
 .temperature-card-tools{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:8px 0 16px}
