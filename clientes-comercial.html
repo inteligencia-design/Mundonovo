@@ -234,7 +234,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <article class="box"><h2>Pirâmide de prioridade comercial</h2><div id="accountPriorityPyramid"></div></article>
       <article class="box"><h2>Temperatura comercial</h2><div id="accountTemperatureDonut"></div></article>
     </section>
-    <div class="account-mini-grid"><article class="box"><h2>Distribuição da carteira</h2><div id="accountSummary" class="account-summary"></div></article><article class="box"><h2>Origem comercial</h2><div id="accountViz" class="account-viz-bars"></div></article></div>
+    
     <article class="box" id="accountRadarPanel"><div class="bar"><h2>Radar e próximas ações</h2><span class="legend" id="accountRadarCount"></span></div><div id="accountRadar" class="account-radar-list"></div></article>
     <article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><div id="leadTemperatureControls" hidden><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Escolha a temperatura de cada lead. A classificação é salva ao alterar o seletor.</p><label>Mostrar temperatura <select id="leadTemperatureFilter"><option value="">Todas</option><option value="unknown">Sem classificação</option><option value="hot">Quente</option><option value="warm">Morno</option><option value="cold">Frio</option></select></label><p id="leadTemperatureStatus" class="legend" role="status"></p></div><div id="accountTable"></div></article>
     <article class="box" id="accountSettingsPanel" hidden><div class="bar"><div><h2>Configurações de classificação</h2><p class="legend">Regras versionadas; ajuste, simule e aplique com acesso gerencial.</p></div><button id="previewAccountRules" type="button">Simular regras</button></div><div id="accountRuleEditor"></div><p id="accountRulePreview" class="legend" role="status"></p><button id="saveAccountRules" class="primary" type="button" hidden>Aplicar nova versão</button></article>
@@ -849,8 +849,8 @@ function renderAccountMetrics(visible,matched,filters,indexed){
   const options=[...new Set(accounts.map(read).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   return distribution(group,Object.fromEntries(options.map(k=>[k,counts[k]||0])),labels,filters);
  };
- $('#accountSummary').innerHTML='<h3>Ciclo de vida</h3>'+chart('lifecycle')+'<h3>Contas por classificação KAM</h3>'+chart('kam')+'<h3>Segmentos RFM com histórico</h3>'+chart('rfm');
- $('#accountViz').innerHTML=chart('origin');
+ if($('#accountSummary'))$('#accountSummary').innerHTML='<h3>Ciclo de vida</h3>'+chart('lifecycle')+'<h3>Contas por classificação KAM</h3>'+chart('kam')+'<h3>Segmentos RFM com histórico</h3>'+chart('rfm');
+ if($('#accountViz'))$('#accountViz').innerHTML=chart('origin');
 }
 
 function tally(items,group){
@@ -882,7 +882,6 @@ function renderAccounts(){
  const radar=['overview','radar','actions','recovery'].includes(accountScope);
  $('#accountSettingsPanel').hidden=!settings;
  $('#accountMetrics').hidden=!overview;
- $('.account-mini-grid').hidden=!overview;
  $('#accountInsightCharts').hidden=!overview;
  $('#accountRadarPanel').hidden=!radar;
  $('#accountTable').closest('article').hidden=settings||accountScope==='radar';
