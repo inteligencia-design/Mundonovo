@@ -140,6 +140,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerEntryGrid tbody tr:is(:hover,:focus-within)>td{background:#17191e}
 
 .account-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:0}
+.account-filter-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.account-filter-bar button{padding:5px 10px;border-radius:999px}
+#accountMetrics .account-metric-filter{text-align:left;cursor:pointer}
+#accountMetrics .account-metric-filter b{font-variant-numeric:tabular-nums;font-size:clamp(18px,1.32vw,27px);overflow-wrap:normal}
+#base .account-viz-row[data-account-filter]{width:100%;padding:6px 8px;text-align:left;background:transparent;border-color:transparent}
+#base .account-metric-filter[aria-pressed=true],#base .account-viz-row[data-account-filter][aria-pressed=true]{border-color:var(--gold);background:#332a19;color:var(--gold)}
+#base .account-viz-row[data-account-filter][aria-pressed=true]>span{color:var(--gold)}
+#base .account-viz-row[data-account-filter]:hover,#base .account-metric-filter:hover{border-color:var(--gold)}
 .account-summary{display:grid;gap:10px}.account-summary-row{display:grid;grid-template-columns:minmax(92px,150px) minmax(100px,1fr) 54px;align-items:center;gap:11px}.account-summary-row span{color:var(--muted)}.account-summary-row b{text-align:right;font-variant-numeric:tabular-nums}.account-summary-row .progress{height:9px;margin:0;background:#34383e}.account-summary-row .progress span{background:var(--gold)}
 #accountTable .table-wrap{max-height:680px;overflow:auto}#accountTable table{min-width:1120px}#accountTable th{position:sticky;top:0;background:#171b22;z-index:1}#accountTable td{vertical-align:top;font-size:13px}.account-name{font-weight:700;color:var(--ink)}.account-name small{display:block;margin-top:3px;font-weight:400}.account-status{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #6c5935;border-radius:999px;color:#e7bf64;white-space:nowrap;font-weight:700}.account-status.is-active{color:#a8e1b8;border-color:#537e60;background:#1b34264a}.account-status.is-inactive{color:#ffaaa5;border-color:#8b514e;background:#3a23234a}.account-status.is-prospect{color:#e7bf64}.account-contract{color:#a8e1b8;font-weight:650;white-space:nowrap}.account-provenance{white-space:nowrap}.account-provenance small{display:block}
 @media(max-width:690px){.account-summary-row{grid-template-columns:95px minmax(60px,1fr) 38px;gap:7px}.account-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -187,10 +195,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="legend">Origem, ciclo de vida, pontuação e compra efetivada são critérios independentes. O RFM usa compras efetivadas com evidência verificável.</p>
     <nav id="accountScopes" class="account-subnav" aria-label="Seções da Base de Clientes"></nav>
     <div class="account-view-title"><p id="accountScopeDescription" class="legend"></p><p id="accountConnectionNotice" class="legend" role="status"></p></div>
+    <div class="account-filter-bar" id="accountFilterBar" aria-label="Filtros ativos da Base de Clientes" hidden></div>
     <section class="metrics account-metrics" id="accountMetrics" aria-label="Resumo de clientes"></section>
     <div class="account-mini-grid"><article class="box"><h2>Distribuição da carteira</h2><div id="accountSummary" class="account-summary"></div></article><article class="box"><h2>Origem e prioridade</h2><div id="accountViz" class="account-viz-bars"></div></article></div>
     <article class="box" id="accountRadarPanel"><div class="bar"><h2>Radar e próximas ações</h2><span class="legend" id="accountRadarCount"></span></div><div id="accountRadar" class="account-radar-list"></div></article>
-    <article class="box"><h2>Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><div id="accountTable"></div></article>
+    <article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><div id="accountTable"></div></article>
     <article class="box" id="accountSettingsPanel" hidden><div class="bar"><div><h2>Configurações de classificação</h2><p class="legend">Regras versionadas; ajuste, simule e aplique com acesso gerencial.</p></div><button id="previewAccountRules" type="button">Simular regras</button></div><div id="accountRuleEditor"></div><p id="accountRulePreview" class="legend" role="status"></p><button id="saveAccountRules" class="primary" type="button" hidden>Aplicar nova versão</button></article>
   </section>
   <dialog id="account360" class="account-dialog" aria-labelledby="accountDetailTitle"><div class="dialog-head"><div><h2 id="accountDetailTitle">Ficha de inteligência 360°</h2><p id="accountDetailSubtitle" class="legend"></p></div><button id="closeAccount360" type="button" aria-label="Fechar ficha">Fechar</button></div><div id="accountDetailTabs" class="account-detail-tabs" role="tablist" aria-label="Abas da ficha 360"></div><div id="accountDetailPanel"></div></dialog>
@@ -511,10 +520,128 @@ const accountButton=(a,label)=>'<button type="button" class="account-link-button
 const activeAccountRules=()=> (crmIntelligence.rules||[]).find(r=>r.is_active);
 const baseRecords=(a,type)=>(crmIntelligence.accountRecords||[]).filter(r=>String(r.company_id)===String(a.company_id)&&(!type||r.record_type===type));
 const accountDeals=a=>deals.filter(d=>String(d.company_id)===String(a.company_id));
-function distribution(items,labels){
- const max=Math.max(1,...Object.values(items));
- return Object.entries(items).map(([k,v])=>'<div class="account-viz-row"><span>'+text(accountLabel(labels,k))+'</span><div class="account-bar" aria-hidden="true"><i style="width:'+Math.round(100*v/max)+'%"></i></div><b>'+text(v)+'</b></div>').join('');
+
+const accountSelections=new Map();
+const hasOpenDeal=d=>!['Ganha','Perdida'].includes(d.stage);
+const dealSignalTests={open:hasOpenDeal,missing:d=>hasOpenDeal(d)&&(!d.next||!d.due)};
+const accountMetricTests={
+ contract:a=>Boolean(a.has_contract),
+ lead:a=>['L1','L2'].includes(a.lifecycle_stage),
+ revenue:a=>(a.purchases||[]).some(p=>p.status==='executed'),
+ potential:a=>a.financial_value_nature==='estimated'&&Number(a.financial_value)>0,
+ overdue:a=>(a.actions||[]).some(x=>x.status!=='done'&&x.due&&x.due<day()),
+ incomplete:a=>a.quality?.score<80,
+ stale:a=>a.stale_records>0,
+ duplicates:a=>Boolean(a.duplicate_candidates?.length),
+ rfm:a=>Boolean(a.rfm?.code)
+};
+const accountCategories={
+ lifecycle:[a=>a.lifecycle_stage||'L0',lifeLabels],
+ origin:[a=>a.intelligence?.origin_category||'unknown',originLabels],
+ priority:[a=>a.priority?.value||'P5',{}],
+ kam:[a=>a.kam?.classification||'U',{U:'Sem avaliação'}],
+ rfm:[a=>a.rfm?.code&&(a.rfm.segment||a.rfm.code),{}]
+};
+const accountTemperature=d=>d.intelligence?.temperature||'unknown';
+function accountIndexedDeals(){
+ const indexed=new Map();
+ for(const deal of deals){
+  const id=String(deal.company_id);
+  if(!indexed.has(id))indexed.set(id,[]);
+  indexed.get(id).push(deal);
+ }
+ return indexed;
 }
+function getAccountSelections(){
+ const filters=new Map(accountSelections);
+ const status=$('#accountStatusFilter').value;
+ if(status)filters.set('status',{value:status,label:status+' na carteira'});
+ return filters;
+}
+function dealMatchesFilters(deal,filters,omit){
+ const temperature=omit==='temperature'?null:filters.get('temperature')?.value;
+ const signal=omit==='dealSignal'?null:filters.get('dealSignal')?.value;
+ return (!temperature||accountTemperature(deal)===temperature)&&(!signal||dealSignalTests[signal](deal));
+}
+function accountMatchesFilters(account,filters,indexed,omit){
+ for(const [group,selection] of filters){
+  if(group===omit||group==='temperature'||group==='dealSignal')continue;
+  if(group==='status'&&account.account_status!==selection.value)return false;
+  if(group.startsWith('metric:')&&!accountMetricTests[selection.value](account))return false;
+  if(accountCategories[group]&&accountCategories[group][0](account)!==selection.value)return false;
+ }
+ const hasDealFilter=['temperature','dealSignal'].some(group=>group!==omit&&filters.has(group));
+ return !hasDealFilter||(indexed.get(String(account.company_id))||[]).some(deal=>dealMatchesFilters(deal,filters,omit));
+}
+function filterAttributes(group,value,label,selected){
+ return ' data-account-filter="'+text(group)+'" data-filter-value="'+text(value)+'" data-filter-label="'+text(label)+'" aria-pressed="'+selected+'"';
+}
+function distribution(group,items,labels,filters){
+ const max=Math.max(1,...Object.values(items));
+ return Object.entries(items).map(([value,count])=>{
+  const label=accountLabel(labels,value);
+  const selected=filters.get(group)?.value===value;
+  return '<button type="button" class="account-viz-row"'+filterAttributes(group,value,label,selected)+'><span>'+text(label)+'</span><span class="account-bar" aria-hidden="true"><i style="width:'+Math.round(100*count/max)+'%"></i></span><b>'+text(count)+'</b></button>';
+ }).join('')||'<p class="legend">Sem dados para exibir.</p>';
+}
+function renderAccountFilterBar(filters,visible){
+ const query=$('#accountSearch').value.trim();
+ const bar=$('#accountFilterBar');
+ bar.hidden=!filters.size&&!query;
+ if(bar.hidden){bar.innerHTML='';return;}
+ const items=[...filters.entries()].map(([group,{label}])=>'<button type="button" data-remove-account-filter="'+text(group)+'" aria-label="Remover filtro '+text(label)+'">'+text(label)+' <span aria-hidden="true">×</span></button>');
+ if(query)items.push('<button type="button" data-remove-account-filter="search" aria-label="Limpar busca">Busca: '+text(query)+' <span aria-hidden="true">×</span></button>');
+ bar.innerHTML='<span class="legend">Filtros ativos</span>'+items.join('')+'<button type="button" data-clear-account-filters>Limpar filtros</button>'+
+  '<span class="legend" role="status">'+visible.length+' de '+accounts.length+' empresas</span>'+
+  (accountScope!=='radar'?'<button type="button" data-account-show-results>Ver resultados ↓</button>':'');
+}
+function renderAccountMetrics(visible,matched,filters,indexed){
+ const shownDeals=visible.flatMap(a=>(indexed.get(String(a.company_id))||[]).filter(d=>dealMatchesFilters(d,filters)));
+ const open=shownDeals.filter(hasOpenDeal);
+ const probabilities=activeAccountRules()?.rules?.stageProbabilities||{'Primeira conversa':10,'Diagnóstico SPIN':25,'Solução validada':45,Proposta:60,Negociação:80};
+ const sum=(rows,value)=>rows.reduce((total,row)=>total+(Number(value(row))||0),0);
+ const count=criterion=>visible.filter(accountMetricTests[criterion]).length;
+ const temperatures=tally(shownDeals,accountTemperature);
+ const metrics=[
+  ['Empresas na base',visible.length,'',''],
+  ['Ativos na carteira',visible.filter(a=>a.account_status==='Ativo').length,'status','Ativo'],
+  ['Inativos na carteira',visible.filter(a=>a.account_status==='Inativo').length,'status','Inativo'],
+  ['Com vínculo contratual',count('contract'),'metric:','contract'],
+  ['Leads em qualificação',count('lead'),'metric','lead'],
+  ['Oportunidades quentes',temperatures.hot||0,'temperature','hot'],
+  ['Receita em compras registradas',money.format(sum(visible.flatMap(a=>a.purchases||[]).filter(p=>p.status==='executed'),p=>p.net_amount)),'metric','revenue'],
+  ['Potencial estimado',money.format(sum(visible.filter(accountMetricTests.potential),a=>a.financial_value)),'metric','potential'],
+  ['Pipeline aberto',money.format(sum(open,d=>d.value)),'dealSignal','open'],
+  ['Previsão ponderada',money.format(sum(open,d=>d.value*(probabilities[d.stage]||0)/100)),'dealSignal','open'],
+  ['Ações vencidas',visible.reduce((n,a)=>n+(a.actions||[]).filter(x=>x.status!=='done'&&x.due&&x.due<day()).length,0),'metric','overdue'],
+  ['Oportunidades sem próxima ação',open.filter(dealSignalTests.missing).length,'dealSignal','missing'],
+  ['Cadastros incompletos',count('incomplete'),'metric','incomplete'],
+  ['Registros desatualizados',sum(visible,a=>a.stale_records),'metric','stale'],
+  ['Possíveis duplicidades',new Set(visible.flatMap(a=>(a.duplicate_candidates||[]).map(g=>g.key||[g.key_type,g.key_value].join(':')))).size,'metric','duplicates'],
+  ['Empresas com RFM',count('rfm'),'metric','rfm']
+ ];
+ $('#accountMetrics').innerHTML=metrics.map(([label,value,kind,id])=>{
+  let group=kind;
+  if(group==='metric:')group+=id;
+  const filterLabel=group==='dealSignal'&&id==='open'?'Pipeline aberto':label;
+  const attributes=group?filterAttributes(group,id,filterLabel,filters.get(group)?.value===id):' data-clear-account-filters aria-label="Empresas na base: '+text(value)+'. Limpar filtros"';
+  return '<button type="button" class="metric account-metric-filter"'+attributes+'><span>'+label+'</span><b>'+accountValue(value)+'</b></button>';
+ }).join('');
+ const chart=group=>{
+  const facetAccounts=matched.filter(a=>accountMatchesFilters(a,filters,indexed,group));
+  if(group==='temperature'){
+   const counts=tally(facetAccounts.flatMap(a=>(indexed.get(String(a.company_id))||[]).filter(d=>dealMatchesFilters(d,filters,group))),accountTemperature);
+   return distribution(group,Object.fromEntries(Object.keys(tempLabels).map(k=>[k,counts[k]||0])),tempLabels,filters);
+  }
+  const [read,labels]=accountCategories[group];
+  const counts=tally(facetAccounts.filter(a=>read(a)),read);
+  const options=[...new Set(accounts.map(read).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  return distribution(group,Object.fromEntries(options.map(k=>[k,counts[k]||0])),labels,filters);
+ };
+ $('#accountSummary').innerHTML='<h3>Ciclo de vida</h3>'+chart('lifecycle')+'<h3>Temperatura das oportunidades</h3>'+chart('temperature')+'<h3>Contas por classificação KAM</h3>'+chart('kam')+'<h3>Segmentos RFM com histórico</h3>'+chart('rfm');
+ $('#accountViz').innerHTML='<h3>Origem comercial</h3>'+chart('origin')+'<h3>Prioridade comercial</h3>'+chart('priority');
+}
+
 function tally(items,group){
  return items.reduce((result,item)=>{const k=group(item);result[k]=(result[k]||0)+1;return result;},{});
 }
@@ -549,15 +676,19 @@ function renderAccounts(){
  $('#accountScopeDescription').textContent=accountScopes.find(([id])=>id===accountScope)?.[1]||'';
  if(!loaded){$('#accountConnectionNotice').textContent='Aguardando conexão com a carteira.';return;}
  $('#accountConnectionNotice').textContent=demoMode?'Demonstração com 40 empresas fictícias':canWrite?'Carteira compartilhada':'Acesso de consulta';
- if(settings){renderAccountRules();return;}
+ if(settings){$('#accountFilterBar').hidden=true;renderAccountRules();return;}
  const query=key($('#accountSearch').value);
- const status=$('#accountStatusFilter').value;
- const visible=accounts.filter(a=>{
-  if(!inAccountScope(a)||(status&&a.account_status!==status))return false;
+ const filters=getAccountSelections();
+ const indexed=accountIndexedDeals();
+ const matched=accounts.filter(a=>{
+  if(!inAccountScope(a))return false;
+  if(!query)return true;
   const fields=[a.company_name,a.source_company_name,a.cnpj,a.address,a.municipality,a.state,a.phones,a.emails,a.segment,a.registered_trade_name,...baseRecords(a,'contact').map(r=>Object.values(r.payload||{}).join(' '))];
   return key(fields.join(' ')).includes(query);
  });
- if(overview)renderAccountMetrics();
+ const visible=matched.filter(account=>accountMatchesFilters(account,filters,indexed));
+ renderAccountFilterBar(filters,visible);
+ if(overview)renderAccountMetrics(visible,matched,filters,indexed);
  if(radar)renderAccountRadar(visible);
  $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas';
  $('#accountTable').innerHTML=table(['Empresa','Situação da carteira','Contrato','Ciclo de vida','Prioridade','Lead','ICP / RFM / KAM','CNPJ','Endereço','Cidade / UF','Telefone / e-mail','Segmento','Origem','Qualidade'],visible.map(a=>[
@@ -570,20 +701,6 @@ function renderAccounts(){
   [a.phones,a.emails].filter(Boolean).map(text).join('<br>')||'—',accountValue(a.segment),text(accountLabel(originLabels,a.intelligence?.origin_category)),
   accountValue(a.quality?.score==null?null:a.quality.score+'%')
  ]));
-}
-function renderAccountMetrics(){
- const m=crmIntelligence.metrics||{};
- const metrics=[
-  ['Empresas na base',accounts.length],['Ativos na carteira',accounts.filter(a=>a.account_status==='Ativo').length],
-  ['Inativos na carteira',accounts.filter(a=>a.account_status==='Inativo').length],['Com vínculo contratual',accounts.filter(a=>a.has_contract).length],
-  ['Leads em qualificação',m.leads],['Oportunidades quentes',m.temperature?.hot],['Receita em compras registradas',money.format(m.revenue_realized||0)],
-  ['Potencial estimado',money.format(m.potential_estimated||0)],['Pipeline aberto',money.format(m.pipeline_open||0)],['Previsão ponderada',money.format(m.forecast_weighted||0)],
-  ['Ações vencidas',m.actions_overdue],['Oportunidades sem próxima ação',m.opportunities_without_next_action],['Cadastros incompletos',m.incomplete_accounts],
-  ['Registros desatualizados',m.stale_records],['Possíveis duplicidades',m.duplicate_groups],['Empresas com RFM',m.rfm_available]
- ];
- $('#accountMetrics').innerHTML=metrics.map(([label,value])=>'<div class="metric"><span>'+label+'</span><b>'+accountValue(value)+'</b></div>').join('');
- $('#accountSummary').innerHTML='<h3>Ciclo de vida</h3>'+distribution(tally(accounts,a=>a.lifecycle_stage||'L0'),lifeLabels)+'<h3>Temperatura das oportunidades</h3>'+distribution(m.temperature||{},tempLabels)+'<h3>Contas por classificação KAM</h3>'+distribution(tally(accounts,a=>a.kam?.classification||'Sem avaliação'),{})+'<h3>Segmentos RFM com histórico</h3>'+distribution(tally(accounts.filter(a=>a.rfm?.code),a=>a.rfm.segment||a.rfm.code),{});
- $('#accountViz').innerHTML='<h3>Origem comercial</h3>'+distribution(tally(accounts,a=>a.intelligence?.origin_category||'unknown'),originLabels)+'<h3>Prioridade comercial</h3>'+distribution(Object.fromEntries(['P1','P2','P3','P4','P5'].map(p=>[p,accounts.filter(a=>a.priority?.value===p).length])),{});
 }
 function renderAccountRadar(visible){
  const byId=new Map(visible.map(a=>[String(a.company_id),a]));
@@ -856,6 +973,38 @@ async function saveAccountDetail(form){
  }catch(err){status.textContent=err.message;}
  finally{submit.disabled=false;}
 }
+
+$('#base').addEventListener('click',event=>{
+ const button=event.target.closest('[data-account-filter],[data-remove-account-filter],[data-clear-account-filters],[data-account-show-results]');
+ if(!button)return;
+ if(button.hasAttribute('data-account-show-results')){
+  $('#accountResultsTitle').focus();
+  return;
+ }
+ const {accountFilter:group,filterValue:value,filterLabel:label,removeAccountFilter:remove}=button.dataset;
+ const status=$('#accountStatusFilter');
+ const search=$('#accountSearch');
+ if(button.hasAttribute('data-clear-account-filters')){
+  accountSelections.clear();
+  status.value='';
+  search.value='';
+ }else if(remove==='search'){
+  search.value='';
+ }else if(remove==='status'){
+  status.value='';
+ }else if(remove){
+  accountSelections.delete(remove);
+ }else if(group==='status'){
+  status.value=status.value===value?'':value;
+ }else if(accountSelections.get(group)?.value===value){
+  accountSelections.delete(group);
+ }else{
+  accountSelections.set(group,{value,label});
+ }
+ renderAccounts();
+ const replacement=group&&[...$('#base').querySelectorAll('[data-account-filter]')].find(el=>el.dataset.accountFilter===group&&el.dataset.filterValue===value&&el.textContent.trim().startsWith(label));
+ (replacement||$('#accountFilterBar').querySelector('[data-clear-account-filters]')||search).focus({preventScroll:true});
+});
 $('#accountScopes').addEventListener('click',event=>{
  const button=event.target.closest('[data-account-scope]');
  if(button){accountScope=button.dataset.accountScope;renderAccounts();}
