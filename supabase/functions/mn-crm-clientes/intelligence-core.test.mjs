@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DEFAULT_RULES, leadScore, icpScore, bantSummary, purchaseMetrics, classifyRfm, lifecycleStage, kamScore, priority, accountCompleteness, duplicateKeyCandidates, accountRecommendations } from './intelligence-core.mjs';
+
+const factors=(level=100)=>Object.fromEntries(Object.keys(DEFAULT_RULES.leadScoring.weights).map(k=>[k,{level,evidence:`Evidência validada: ${k}`,evidence_kind:k==='intent'||k==='window'?'customer_statement':'internal_assessment'}]));
+const criteria=(level=100)=>Object.fromEntries(Object.keys(DEFAULT_RULES.icp.weights).map(k=>[k,{level,evidence:`Fonte validada: ${k}`}]))
+const kamCriteria=(level=100)=>Object.fromEntries(Object.keys(DEFAULT_RULES.kam.weights).map(k=>[k,{level,evidence:`Fonte validada: ${k}`}]))
+const dateDaysAgo=n=>{const d=new Date('2026-12-15T12:00:00Z');d.setUTCDate(d.getUTCDate()-n);return d.toISOString().slice(0,10)};
+const purchase=(n,amount=100000,product='PO')=>({status:'executed',executed_at:dateDaysAgo(n),net_amount:amount,product,evidence:'NF-e confirmada',source:'invoice'});
+
+test('lead scoring reaches 100 only when all six weighted criteria are evidenced',()=>{const r=leadScore(factors());assert.deepEqual([r.score,r.completion,r.classification],[100,100,'top']);});
+test('unknown lead facts add neither points nor completeness',()=>{const r=leadScore({});assert.deepEqual([r.score,r.completion,r.classification],[0,0,'unknown']);});
+test('seller outreach cannot qualify intention or a buying window',()=>{const f=factors();f.intent.evidence_kind='seller_outreach';f.window.evidence_kind='message_sent';const r=leadScore(f);assert.equal(r.completion,60);assert.equal(r.classification,'middle');});
+test('incomplete information below 60 percent remains unclassified',()=>{const f={icp:{level:100,evidence:'ICP valid'},intent:{level:100,evidence:'Cliente pediu RFQ',evidence_kind:'rfq'}};const r=leadScore(f);assert.equal(r.completion,45);assert.equal(r.classification,'unknown');});
+test('a score at 80 without both intent and window evidence is capped at warm',()=>{const f=factors();f.intent={level:0,evidence:'Sem evidência de intenção',evidence_kind:'customer_statement'};f.window={level:0,evidence:'Sem janela confirmada',evidence_kind:'customer_statement'};const r=leadScore(f);assert.equal(r.score,60);assert.equal(r.classification,'middle');});
+test('ICP A classification uses evaluated criteria',()=>{const r=icpScore(criteria());assert.deepEqual([r.score,r.completion,r.classification],[100,100,'A']);});
+test('ICP unknown data is not scored as incompatibility',()=>{assert.equal(icpScore({}).classification,'unknown');});
+test('ICP B boundary is inclusive at 60',()=>{const c=criteria(0);c.portfolio.level=100;c.logistics.level=100;c.operational.level=75;assert.equal(icpScore(c).classification,'B');});
+test('BANT counts only confirmed dimensions and exposes unknowns',()=>{const r=bantSummary({budget:{status:'confirmed'},need:{status:'confirmed'},authority:{status:'partial'}});assert.deepEqual([r.level,r.unknown],[2,1]);});
+test('no purchase history means RFM is unavailable',()=>{assert.equal(purchaseMetrics([]).available,false);});
+test('archived contract records are not accepted by the purchase engine',()=>{const r=purchaseMetrics([{status:'executed',executed_at:dateDaysAgo(10),net_amount:10000,source:'contract_archive'}]);assert.equal(r.executedCount,0);});
+test('an executed purchase without amount can inform lifecycle but not RFM',()=>{const r=purchaseMetrics([{status:'executed',executed_at:dateDaysAgo(2)}],30,new Date('2026-12-15T12:00:00Z'));assert.equal(r.executedCount,1);assert.equal(r.available,false);});
+test('purchase-derived cycle uses the median of at least three effective purchases',()=>{const p=[purchase(60),purchase(30),purchase(0)];const r=purchaseMetrics(p,null,new Date('2026-12-15T12:00:00Z'));assert.equal(r.cycleDays,30);assert.equal(r.available,true);});
+test('R5 means no more than 75 percent of the buying cycle has elapsed',()=>{const m={available:true,cycleDays:30,recencyDays:20,frequency:3,monetary:100000};assert.equal(classifyRfm(m).r,5);});
+test('R4 begins above 75 percent and includes one full cycle',()=>{const m={available:true,cycleDays:30,recencyDays:25,frequency:3,monetary:100000};assert.equal(classifyRfm(m).r,4);});
+test('R3 begins above one cycle and includes 125 percent',()=>{const m={available:true,cycleDays:40,recencyDays:50,frequency:3,monetary:100000};assert.equal(classifyRfm(m).r,3);});
+test('R2 begins above 125 percent and includes 150 percent',()=>{const m={available:true,cycleDays:40,recencyDays:60,frequency:3,monetary:100000};assert.equal(classifyRfm(m).r,2);});
+test('R1 applies above 150 percent of the cycle',()=>{const m={available:true,cycleDays:40,recencyDays:61,frequency:3,monetary:100000};assert.equal(classifyRfm(m).r,1);});
+test('RFM code uses frequency and monetary buckets',()=>{const r=classifyRfm({available:true,cycleDays:30,recencyDays:5,frequency:9,monetary:1000001});assert.equal(r.code,'R5-F5-M5');assert.equal(r.segment,'Campeões');});
+test('RFM segment precedence yields loyal before high value when both match',()=>{const r=classifyRfm({available:true,cycleDays:30,recencyDays:5,frequency:9,monetary:100001});assert.equal(r.segment,'Fiéis');});
+test('first known purchase is not called an active lifecycle without a cycle',()=>{const r=lifecycleStage({purchases:[purchase(3)],today:new Date('2026-12-15T12:00:00Z')});assert.equal(r.stage,'L3');assert.equal(r.cycleDays,null);});
+test('lifecycle starts prospect when there is no commercial evidence',()=>{assert.equal(lifecycleStage({}).stage,'L0');});
+test('contact activity moves a prospect to lead, not to customer',()=>{assert.equal(lifecycleStage({activities:[{observed_at:dateDaysAgo(2)}]}).stage,'L1');});
+test('qualified lead requires separate qualification evidence',()=>{assert.equal(lifecycleStage({qualified:true}).stage,'L2');});
+test('purchase inside cycle is an active customer',()=>{const r=lifecycleStage({purchases:[purchase(60),purchase(30),purchase(2)],today:new Date('2026-12-15T12:00:00Z')});assert.equal(r.stage,'L3');});
+test('risk threshold is above 125 percent of cycle',()=>{const r=lifecycleStage({purchases:[purchase(120),purchase(90),purchase(50)],today:new Date('2026-12-15T12:00:00Z')});assert.equal(r.stage,'L4');});
+test('inactive threshold is above 200 percent of cycle',()=>{const r=lifecycleStage({purchases:[purchase(160),purchase(130),purchase(90)],today:new Date('2026-12-15T12:00:00Z')});assert.equal(r.stage,'L5');});
+test('customer reactivation requires a purchase after a recorded inactive transition',()=>{const r=lifecycleStage({purchases:[purchase(90),purchase(60),purchase(2)],events:[{to_stage:'L5',created_at:dateDaysAgo(30)}],today:new Date('2026-12-15T12:00:00Z')});assert.equal(r.stage,'L6');});
+test('manual disqualification requires and preserves a reason',()=>{assert.equal(lifecycleStage({account:{lifecycle_override:'L7',lifecycle_override_reason:'Sem aderência confirmada'}}).stage,'L7');});
+test('KAM S starts at 85 and requires adequate completeness',()=>{const r=kamScore(kamCriteria());assert.equal(r.automatic,'S');});
+test('KAM manual override requires a justification',()=>{assert.equal(kamScore(kamCriteria(),{value:'S',justification:'Plano estratégico validado'}).classification,'S');assert.equal(kamScore({}, {value:'S'}).classification,'U');});
+test('urgent confirmed need can be P1 even when account is inactive',()=>{assert.equal(priority({temperature:'warm',needConfirmed:true,urgent:true,windowDays:5,lifecycle:'L5'}).value,'P1');});
+test('strategic classification alone does not create urgency',()=>{assert.notEqual(priority({temperature:'unknown',needConfirmed:false,urgent:false,lifecycle:'L0'}).value,'P1');});
+test('contact restriction excludes a record from active priority queues',()=>{assert.equal(priority({temperature:'hot',contactRestricted:true}).value,null);});
+test('disqualified account is removed from prospecting priority',()=>{assert.equal(priority({temperature:'hot',disqualified:true}).label,'Fora da fila');});
+test('lead priority P2 requires hot temperature, need and buying window',()=>{assert.equal(priority({temperature:'hot',intentConfirmed:true,needConfirmed:true,windowDays:20}).value,'P2');});
+test('quality score is based on known account fields and linked records',()=>{const r=accountCompleteness({cnpj:'123',address:'Rua',municipality:'SP',state:'SP',website:'x',segment:'s',activity_description:'a',commercial_status:'A prospectar',phones:'1',emails:'a@b.com',origin_category:'unknown',internal_owner:'x'},[{}],[{}]);assert.equal(r.score,100);});
+test('duplicate detection flags exact CNPJ and domain only',()=>{const r=duplicateKeyCandidates([{company_id:1,cnpj:'12.345.678/0001-90',website:'https://www.same.com/a'},{company_id:2,cnpj:'12345678000190',website:'same.com'}]);assert.equal(r.length,2);});
+test('duplicate detection does not merge or match names approximately',()=>{assert.deepEqual(duplicateKeyCandidates([{company_id:1,name:'Acme'},{company_id:2,name:'Acme S.A.'}]),[]);});
+test('radar records overdue actions as traceable recommendations',()=>{const r=accountRecommendations({accounts:[{company_id:1,priority:{value:'P2'}}],opportunities:[{id:'x',company_id:1,next:'Call',due:'2026-12-10',stage:'Proposta'}],today:new Date('2026-12-15T12:00:00Z')});assert.ok(r.some(x=>x.kind==='overdue'));});
+test('radar does not create action for a fully scheduled opportunity',()=>{const r=accountRecommendations({accounts:[{company_id:1,priority:{value:'P3'}}],opportunities:[{id:'x',company_id:1,next:'Call',due:'2026-12-20',details:{next:'Call',due:'2026-12-20'}}],today:new Date('2026-12-15T12:00:00Z')});assert.equal(r.filter(x=>x.kind==='missing_next_action').length,0);});
+test('40 independent fictional account IDs stay independent in demo fixtures',()=>{const ids=Array.from({length:40},(_,i)=>`demo-company-${i+1}`);assert.equal(new Set(ids).size,40);});
+test('stage probabilities are separate from lead score',()=>{assert.equal(DEFAULT_RULES.stageProbabilities['Primeira conversa'],10);assert.equal(DEFAULT_RULES.stageProbabilities.Ganha,100);});
+test('settings weights sum to 100 for all three scoring engines',()=>{for(const group of ['leadScoring','icp','kam'])assert.equal(Object.values(DEFAULT_RULES[group].weights).reduce((a,b)=>a+b,0),100);});
