@@ -689,7 +689,7 @@ function renderAccounts(){
  const visible=matched.filter(account=>accountMatchesFilters(account,filters,indexed));
  renderAccountFilterBar(filters,visible);
  if(overview)renderAccountMetrics(visible,matched,filters,indexed);
- if(radar)renderAccountRadar(visible);
+ if(radar)renderAccountRadar(visible,filters);
  $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas';
  $('#accountTable').innerHTML=table(['Empresa','Situação da carteira','Contrato','Ciclo de vida','Prioridade','Lead','ICP / RFM / KAM','CNPJ','Endereço','Cidade / UF','Telefone / e-mail','Segmento','Origem','Qualidade'],visible.map(a=>[
   accountButton(a),accountValue(a.account_status),
@@ -702,9 +702,16 @@ function renderAccounts(){
   accountValue(a.quality?.score==null?null:a.quality.score+'%')
  ]));
 }
-function renderAccountRadar(visible){
+function renderAccountRadar(visible,filters){
  const byId=new Map(visible.map(a=>[String(a.company_id),a]));
- const grouped=(crmIntelligence.recommendations||[]).filter(r=>byId.has(String(r.company_id))).sort((a,b)=>String(a.priority).localeCompare(String(b.priority)));
+ const byDeal=new Map(deals.map(deal=>[String(deal.id),deal]));
+ const hasDealFilter=filters.has('temperature')||filters.has('dealSignal');
+ const grouped=(crmIntelligence.recommendations||[]).filter(r=>{
+  if(!byId.has(String(r.company_id)))return false;
+  if(!hasDealFilter||!r.opportunity_id)return true;
+  const deal=byDeal.get(String(r.opportunity_id));
+  return Boolean(deal&&dealMatchesFilters(deal,filters));
+ }).sort((a,b)=>String(a.priority).localeCompare(String(b.priority)));
  $('#accountRadarCount').textContent=grouped.length+' sinais';
  $('#accountRadar').innerHTML=grouped.slice(0,accountScope==='overview'?6:100).map(r=>{
   const a=byId.get(String(r.company_id));
