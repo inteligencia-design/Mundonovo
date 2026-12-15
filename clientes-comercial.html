@@ -575,7 +575,7 @@ const accountMetricTests={
 };
 
 const manualTempLabels={hot:'Quente',warm:'Morno',cold:'Frio',unknown:'Sem classificação'};
-const manualTemp=a=>a.has_contract?null:(a.intelligence?.manual_temperature||'unknown');
+const manualTemp=a=>a.intelligence?.manual_temperature||'unknown';
 const pctAccount=new Intl.NumberFormat('pt-BR',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
 const dateAccount=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short'});
 function qualitySummary(list){
@@ -587,27 +587,28 @@ function qualitySummary(list){
  };
 }
 const pendingLeadTemperatures=new Map();
+const pendingLeadPriorities=new Map();
 function updateLeadTemperatureCount(visibleCount){
- const eligible=accounts.filter(a=>!a.has_contract);
+ const eligible=accounts.filter(a=>['L0','L1','L2'].includes(a.lifecycle_stage)||a.has_contract);
  const classified=eligible.filter(a=>manualTemp(a)!=='unknown').length;
- $('#accountTableStatus').textContent=visibleCount+' de '+eligible.length+' leads sem contrato · '+classified+' classificados';
+ $('#accountTableStatus').textContent=visibleCount+' de '+eligible.length+' leads e clientes com contrato · '+classified+' temperaturas classificadas';
 }
 function renderLeadTemperatures(visible){
- const rollup=qualitySummary(accounts.filter(a=>!a.has_contract));
+ const eligible=accounts.filter(a=>['L0','L1','L2'].includes(a.lifecycle_stage)||a.has_contract);\n const rollup=qualitySummary(eligible);
  updateLeadTemperatureCount(visible.length);
- $('#leadTemperatureSummary').textContent='Em '+dateAccount.format(new Date())+', '+rollup.completePct+' dos cadastros sem contrato estão completos e a qualidade média é de '+rollup.meanPct+'. A nota mede o preenchimento dos 14 critérios cadastrais.';
- $('#accountTable').innerHTML=table(['Empresa','Cidade / UF','Situação','Temperatura do lead','Qualidade'],visible.map(a=>{
+ $('#leadTemperatureSummary').textContent='Em '+dateAccount.format(new Date())+', '+rollup.completePct+' dos cadastros estão completos e a qualidade média é de '+rollup.meanPct+'. A nota mede o preenchimento dos 14 critérios cadastrais.';
+ $('#accountTable').innerHTML=table(['Empresa','Cidade / UF','Situação','Temperatura','Prioridade comercial','Qualidade'],visible.map(a=>{
   const pending=pendingLeadTemperatures.get(String(a.company_id));
   const value=pending??manualTemp(a);
   const editor=canWrite?'<select data-set-lead-temperature="'+text(a.company_id)+'" aria-label="Temperatura de '+text(a.company_name)+'"'+(pending?' aria-busy="true"':'')+'>'+
    Object.entries(manualTempLabels).map(([id,label])=>'<option value="'+id+'"'+(value===id?' selected':'')+'>'+label+'</option>').join('')+'</select>':text(manualTempLabels[value]);
-  return [accountButton(a),accountValue([a.municipality,a.state].filter(Boolean).join(' / ')),accountValue(a.account_status),editor,accountValue(a.quality?.score==null?null:a.quality.score+'%')];
+  const priorityValue=pendingLeadPriorities.get(String(a.company_id))??(a.intelligence?.manual_priority||'');\n  const priorityEditor=canWrite?'<select data-set-lead-priority="'+text(a.company_id)+'" aria-label="Prioridade comercial de '+text(a.company_name)+'"><option value="">Automática</option>'+Object.entries(priorityBands).map(([id,item])=>'<option value="'+id+'"'+(priorityValue===id?' selected':'')+'>'+id+' · '+item.label+'</option>').join('')+'</select>':text(priorityValue||a.priority?.value||'Fora da fila');\n  return [accountButton(a),accountValue([a.municipality,a.state].filter(Boolean).join(' / ')),accountValue(a.account_status),editor,priorityEditor,accountValue(a.quality?.score==null?null:a.quality.score+'%')];
  }));
 }
 async function saveLeadTemperature(select){
  const id=select.dataset.setLeadTemperature;
  const a=accounts.find(row=>String(row.company_id)===id);
- if(!a||a.has_contract||!canWrite)return;
+ if(!a||!canWrite)return;
  const pending=pendingLeadTemperatures.get(id);
  if(pending){select.value=pending;return;}
  const previous=manualTemp(a),next=select.value;
@@ -634,6 +635,25 @@ async function saveLeadTemperature(select){
    editor.removeAttribute('aria-busy');
   }
  }
+}
+
+async function saveLeadPriority(select){
+ const id=select.dataset.setLeadPriority;
+ const account=accounts.find(row=>String(row.company_id)===id);
+ if(!account||!canWrite)return;
+ const pending=pendingLeadPriorities.get(id);
+ if(pending!==undefined){select.value=pending;return;}
+ const next=select.value||null;
+ if(next===(account.intelligence?.manual_priority||null))return;
+ pendingLeadPriorities.set(id,next??'');
+ select.disabled=true;
+ $('#leadTemperatureStatus').textContent='Salvando prioridade comercial…';
+ try{
+  await request('account-profile-save',{company_id:account.company_id,version:account.intelligence?.version||0,profile:{manual_priority:next}});
+  await refreshAccountIntelligence();
+  $('#leadTemperatureStatus').textContent='Prioridade comercial salva.';
+ }catch(error){$('#leadTemperatureStatus').textContent=error.message;}
+ finally{pendingLeadPriorities.delete(id);}
 }
 
 
@@ -811,7 +831,7 @@ function renderAccountMetrics(visible,matched,filters,indexed){
  $('#accountPriorityPyramid').innerHTML=renderPriorityPyramid(priorityCounts,filters);
  const temperatureAccounts=facetAccounts(temperatureChartMode);
  const chartCounts=temperatureChartMode==='manualTemperature'
-  ? tally(temperatureAccounts.filter(a=>!a.has_contract),manualTemp)
+  ? tally(temperatureAccounts.filter(a=>['L0','L1','L2'].includes(a.lifecycle_stage)||a.has_contract),manualTemp)
   : tally(temperatureAccounts.flatMap(a=>(indexed.get(String(a.company_id))||[]).filter(d=>dealMatchesFilters(d,filters,'temperature'))),accountTemperature);
  $('#accountTemperatureDonut').innerHTML=renderTemperatureDonut(temperatureChartMode,chartCounts,filters);
  const chart=group=>{
@@ -835,7 +855,7 @@ function inAccountScope(a){
   case 'leads': return ['L0','L1','L2'].includes(stage);
   case 'outbound': return origin==='active_outbound';
   case 'inbound': return origin==='reactive_inbound';
-  case 'temperature': return !a.has_contract;
+  case 'temperature': return ['L0','L1','L2'].includes(stage)||a.has_contract;
   case 'hot': return !a.has_contract&&(manualTemp(a)==='unknown'?a.lead_temperature:manualTemp(a))==='hot';
   case 'customers': return a.has_contract||['L3','L4','L5','L6'].includes(stage);
   case 'risk': return ['L4','L5'].includes(stage)||a.account_status==='Inativo';
@@ -862,7 +882,7 @@ function renderAccounts(){
  $('#accountConnectionNotice').textContent=demoMode?'Demonstração com 40 empresas fictícias':canWrite?'Carteira compartilhada':'Acesso de consulta';
  const editingTemperatures=accountScope==='temperature';
  $('#leadTemperatureControls').hidden=!editingTemperatures;
- $('#accountResultsTitle').textContent=editingTemperatures?'Temperatura dos leads sem contrato':'Cadastro completo de clientes';
+ $('#accountResultsTitle').textContent=editingTemperatures?'Classificação comercial · leads e clientes com contrato':'Cadastro completo de clientes';
  if(settings){$('#accountFilterBar').hidden=true;renderAccountRules();return;}
  const query=key($('#accountSearch').value);
  const filters=getAccountSelections();
@@ -1212,6 +1232,7 @@ $('#leadTemperatureFilter').addEventListener('change',event=>{
 });
 $('#accountTable').addEventListener('change',event=>{
  if(event.target.matches('[data-set-lead-temperature]'))void saveLeadTemperature(event.target);
+ if(event.target.matches('[data-set-lead-priority]'))void saveLeadPriority(event.target);
 });
 $('#accountTemperatureDonut').addEventListener('change',event=>{
  if(event.target.id!=='accountTemperatureChartMode')return;
