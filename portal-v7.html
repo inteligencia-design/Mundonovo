@@ -20,6 +20,7 @@ const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/portal-v7'
 const key='mundonovo.v7.homologacao.session';
 const base=new URL('./',location.href).href;
 const publishedAssets=base;
+const mundoNovoWebVersion='20261215-alinhamento-titulos';
 const newsBannerPhoto='https://cdn.pixabay.com/photo/2020/03/20/05/31/coffee-4949530_1280.jpg';
 const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logistica.html':'shipping','refinarias.html':'refineries','contratos.html':'contracts','outros-produtos.html':'products','curva-mensal.html':'curve'};
 const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users','expenses','pipeline','connect','mundo-novo-web'];
@@ -1053,7 +1054,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'noticias-cafe-jornais-20261204':page==='stocks'?'overview-reguas-principal-20261204':!page||page==='home'?'home-cafe-jornais-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(page==='mundo-novo-web')return 'portal-v7.html?v='+mundoNovoWebVersion+'&page=mundo-novo-web';if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'noticias-cafe-jornais-20261204':page==='stocks'?'overview-reguas-principal-20261204':!page||page==='home'?'home-cafe-jornais-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1125,7 +1126,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    header.append(back,title);
    const site=document.createElement('iframe');
    site.title=title.textContent;
-   site.src=new URL('./mundo-novo-web.html',base).href;
+   site.src=new URL('./mundo-novo-web.html?v='+mundoNovoWebVersion,base).href;
    site.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
    site.allowFullscreen=true;
    site.style.minHeight='0';
