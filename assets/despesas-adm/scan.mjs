@@ -1,5 +1,5 @@
 import {decodeFiscalText, isCnpj, parseFiscalXml, readKey} from './fiscal.mjs';
-import {getSupplier, readFiscalPdf, readFiscalText} from './documents.mjs';
+import {getSupplier, readFiscalPdf, readReceiptText} from './documents.mjs?v=comprovante-parcial';
 import {preparePhoto, recognize} from './ocr.mjs';
 
 const endpoint = 'https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/portal-v7';
@@ -240,34 +240,23 @@ async function readImage(file) {
     return 'Chave fiscal extraída. A leitura do texto falhou. Confira e preencha os campos restantes.';
   }
 
-  const {confidence, text} = result;
-  const data = readFiscalText(text);
+  const data = readReceiptText(result.text);
   if (fiscal && data.fiscal && fiscal.key !== data.fiscal.key) {
     noteConflict('Chave de acesso', fiscal.key, data.fiscal.key, 'OCR');
     return 'A chave lida no texto diverge do código fiscal. Confira a foto.';
   }
 
-  if (!(confidence >= 65)) {
-    if (!fiscal && data.fiscal && !offerKey(data.fiscal, 'OCR · Confira a chave')) {
-      return 'Imagem com chave divergente. Confira o documento.';
-    }
-    if (fiscal || data.fiscal) {
-      return 'Chave fiscal extraída. O texto ficou pouco legível. Confira e preencha os campos restantes.';
-    }
-    return 'Não foi possível ler a nota. Fotografe o papel de frente, com boa luz e sem cortar o código ou o valor total.';
-  }
-
-  const source = 'OCR · ' + confidence + '% · Confira este campo';
+  const source = 'Foto · Confira este campo';
   if (!offerDocument({...data, fiscal: fiscal ? null : data.fiscal}, source)) {
     return 'Imagem com chave divergente. Confira o documento.';
   }
   if (Object.values(data.fields).some(Boolean)) {
-    return 'Dados extraídos da foto. Confira os campos preenchidos.';
+    return 'Preenchi os campos identificados na foto. Confira os valores e complete os campos que faltam.';
   }
   if (fiscal || data.fiscal) {
     return 'Chave fiscal extraída. Confira e preencha os campos restantes.';
   }
-  return 'Nenhum campo fiscal identificado na imagem. Fotografe a nota inteira ou preencha os dados manualmente.';
+  return 'A foto foi processada sem encontrar campos para preencher. Você pode completar o lançamento manualmente.';
 }
 
 async function readPdf(file) {
@@ -326,7 +315,7 @@ for (const [id, read, limit] of [['image', readImage, 15], ['photo', readImage, 
       const message = {
         xml: error.message,
         pdf: error.name === 'PasswordException' ? 'PDF protegido por senha. Use o XML.' : error.message,
-      }[id] ?? 'Não foi possível obter uma chave fiscal da imagem.';
+      }[id] ?? 'Não foi possível ler os dados dessa foto.';
       say('scan-status', message + ' Digite a chave ou importe outro arquivo.', true);
     } finally {
       document.dispatchEvent(new Event('despesas:change'));
