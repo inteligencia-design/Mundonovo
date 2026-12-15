@@ -22,7 +22,7 @@ const base=new URL('./',location.href).href;
 const publishedAssets=base;
 const newsBannerPhoto='https://cdn.pixabay.com/photo/2020/03/20/05/31/coffee-4949530_1280.jpg';
 const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logistica.html':'shipping','refinarias.html':'refineries','contratos.html':'contracts','outros-produtos.html':'products','curva-mensal.html':'curve'};
-const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users','expenses','pipeline','connect'];
+const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users','expenses','pipeline','connect','mundo-novo-web'];
 const all=[...sections,...Object.values(paths)];
 const q=new URLSearchParams(location.search), requestedScreen=q.get('page')||'home', commercialMode=requestedScreen==='commercial', screen=commercialMode?'contracts':requestedScreen;
 const embeddedNewsTest=screen==='news'&&q.get('transition')==='news-preload'&&window.parent!==window;
@@ -1111,7 +1111,29 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
  if(screen==='pipeline'){location.replace('./clientes-comercial.html?v=pipeline-ofertas-historico-fornecedores-20261209&demo=1');return;}
  if(screen==='expenses'){location.replace('./despesas-adm.html');return}
- if(screen==='connect'){
+  if(screen==='mundo-novo-web'){
+   const verification=await api('validate','home').catch(()=>null);
+   if(verification?.status===401){localStorage.removeItem(key);clearLinked();login();return}
+   if(verification?.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
+   const header=document.createElement('header');
+   header.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-bottom:1px solid #806a32';
+   const back=document.createElement('a');
+   back.href=route('home');
+   back.textContent='← Voltar à Central';
+   const title=document.createElement('strong');
+   title.textContent='Mundo Novo Web';
+   header.append(back,title);
+   const site=document.createElement('iframe');
+   site.title=title.textContent;
+   site.src=new URL('./mundo-novo-web.html',base).href;
+   site.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+   site.allowFullscreen=true;
+   site.style.minHeight='0';
+   document.body.append(header,site);
+   notice.remove();
+   return;
+  }
+  if(screen==='connect'){
   const verification=await api('validate','home').catch(()=>null);
   if(verification?.status===401){localStorage.removeItem(key);clearLinked();login();return}
   if(verification?.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
@@ -1615,6 +1637,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    if(!selectedModules.includes(name==='commercial'?'contracts':name==='pipeline'?'portfolio':name))card.remove();
   }
  }
+  const webCard=buildIntelligenceCard('mn-mundo-novo-web-card','mundo-novo-web',null,'Mundo Novo Web','Site institucional da Mundo Novo Trading','ABRIR MUNDO NOVO WEB →','<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="13" y="22" width="74" height="56" rx="6"/><path d="M13 38h74M39 50L29 58l10 8m22-16 10 8-10 8"/></svg>');
+  webCard.style.setProperty('--banner','url("'+earthPoster+'")');
+  cs.textContent+='body[data-portal-page="home"] #mn-mundo-novo-web-card::after{background-image:linear-gradient(90deg,#080808eb,#08080855),var(--banner);background-position:center;background-size:cover}';
+  if(credits?.parentElement===cardGrid)credits.before(webCard);
+  else (cardGrid||doc.body).append(webCard);
  
  }
  const frame=document.createElement('iframe');frame.title='Portal Mundo Novo';
