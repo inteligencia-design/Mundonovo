@@ -141,6 +141,38 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 .account-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:0}
 #leadTemperatureStatus{min-block-size:2.9em}
+
+.account-insight-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.account-insight-charts>.box{min-width:0}
+.priority-pyramid{display:grid;gap:4px;margin:12px auto 0;max-width:640px}
+#base .priority-tier{position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;min-height:51px;padding:6px 0;width:100%;border:0;background:transparent;text-align:center;color:#fff}
+#base .priority-tier::before{position:absolute;content:"";inset:0;z-index:-1;clip-path:polygon(var(--tier-top) 0,calc(100% - var(--tier-top)) 0,calc(100% - var(--tier-bottom)) 100%,var(--tier-bottom) 100%);background:linear-gradient(150deg,color-mix(in srgb,var(--tier-color) 43%,#222731),color-mix(in srgb,var(--tier-color) 24%,#10141b))}
+#base .priority-tier:is(:hover,:focus-visible,[aria-pressed=true])::before{background:linear-gradient(150deg,color-mix(in srgb,var(--tier-color) 75%,#222731),color-mix(in srgb,var(--tier-color) 48%,#10141b))}
+#base .priority-tier span{font-size:clamp(11px,1.4vw,15px);line-height:1.15;font-weight:650}
+#base .priority-tier strong{color:#fff;font-size:16px;line-height:1.15;font-variant-numeric:tabular-nums}
+#base .priority-tier[aria-pressed=true] span{text-decoration:underline;text-underline-offset:3px}
+.chart-outside{margin-top:10px}
+.temperature-card-tools{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:8px 0 16px}
+.temperature-card-tools select{width:auto}
+.temperature-chart-layout{display:grid;grid-template-columns:minmax(125px,.85fr) minmax(155px,1.15fr);align-items:center;gap:15px}
+.temperature-donut{margin-inline:auto;display:grid;place-items:center;aspect-ratio:1;width:min(100%,190px);border-radius:50%;background:var(--chart-paint)}
+.temperature-donut>div{display:grid;place-content:center;justify-items:center;gap:1px;width:74%;aspect-ratio:1;border-radius:50%;background:#11151b;text-align:center;color:#f7f1e7}
+.temperature-donut strong{font-size:clamp(20px,3vw,32px);font-variant-numeric:tabular-nums;line-height:1}
+.temperature-donut span{font-size:11px;color:#c2c7cf}
+.temperature-legend{min-width:0;display:grid;gap:6px}
+#base .temperature-key{display:grid;grid-template-columns:9px minmax(0,1fr) auto minmax(38px,auto);align-items:center;gap:7px;text-align:left;width:100%;padding:8px 7px;font-size:12px}
+.temperature-key strong,.temperature-key .legend{text-align:right;font-variant-numeric:tabular-nums}
+.temperature-dot{display:block;width:9px;height:9px;border-radius:50%;background:var(--temperature-color)}
+.account-score-chart{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0 16px;background:#14181e}
+.account-score-head{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:15px}
+.account-score-head h3,.account-score-head p{margin:0 0 5px}
+.score-gauge strong{font-size:22px}
+.score-factors{display:grid;gap:9px;margin-top:12px}
+.score-factor{display:grid;grid-template-columns:minmax(105px,1fr) auto;gap:4px 10px;align-items:end}
+.score-factor small{color:#c2c7cf;text-align:right}
+.score-factor progress{grid-column:1/-1;width:100%;height:7px;accent-color:#d8b34f}
+@media(max-width:820px){.account-insight-charts{grid-template-columns:1fr}}
+@media(max-width:410px){.temperature-chart-layout{grid-template-columns:1fr}.temperature-donut{width:140px}.score-gauge{width:85px}}
 .account-filter-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .account-filter-bar button{padding:5px 10px;border-radius:999px}
 #accountMetrics .account-metric-filter{text-align:left;cursor:pointer}
@@ -198,7 +230,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="account-view-title"><p id="accountScopeDescription" class="legend"></p><p id="accountConnectionNotice" class="legend" role="status"></p></div>
     <div class="account-filter-bar" id="accountFilterBar" aria-label="Filtros ativos da Base de Clientes" hidden></div>
     <section class="metrics account-metrics" id="accountMetrics" aria-label="Resumo de clientes"></section>
-    <div class="account-mini-grid"><article class="box"><h2>Distribuição da carteira</h2><div id="accountSummary" class="account-summary"></div></article><article class="box"><h2>Origem e prioridade</h2><div id="accountViz" class="account-viz-bars"></div></article></div>
+    <section class="account-insight-charts" id="accountInsightCharts" aria-label="Gráficos da Base de Clientes">
+      <article class="box"><h2>Pirâmide de prioridade comercial</h2><div id="accountPriorityPyramid"></div></article>
+      <article class="box"><h2>Temperatura comercial</h2><div id="accountTemperatureDonut"></div></article>
+    </section>
+    <div class="account-mini-grid"><article class="box"><h2>Distribuição da carteira</h2><div id="accountSummary" class="account-summary"></div></article><article class="box"><h2>Origem comercial</h2><div id="accountViz" class="account-viz-bars"></div></article></div>
     <article class="box" id="accountRadarPanel"><div class="bar"><h2>Radar e próximas ações</h2><span class="legend" id="accountRadarCount"></span></div><div id="accountRadar" class="account-radar-list"></div></article>
     <article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><div id="leadTemperatureControls" hidden><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Escolha a temperatura de cada lead. A classificação é salva ao alterar o seletor.</p><label>Mostrar temperatura <select id="leadTemperatureFilter"><option value="">Todas</option><option value="unknown">Sem classificação</option><option value="hot">Quente</option><option value="warm">Morno</option><option value="cold">Frio</option></select></label><p id="leadTemperatureStatus" class="legend" role="status"></p></div><div id="accountTable"></div></article>
     <article class="box" id="accountSettingsPanel" hidden><div class="bar"><div><h2>Configurações de classificação</h2><p class="legend">Regras versionadas; ajuste, simule e aplique com acesso gerencial.</p></div><button id="previewAccountRules" type="button">Simular regras</button></div><div id="accountRuleEditor"></div><p id="accountRulePreview" class="legend" role="status"></p><button id="saveAccountRules" class="primary" type="button" hidden>Aplicar nova versão</button></article>
@@ -600,11 +636,83 @@ async function saveLeadTemperature(select){
  }
 }
 
+
+const priorityBands={
+ P1:{label:'Imediata',color:'#d8b34f',top:45,bottom:30},
+ P2:{label:'Alta prioridade',color:'#f47b72',top:30,bottom:22.5},
+ P3:{label:'Desenvolvimento',color:'#e4aa4c',top:22.5,bottom:15},
+ P4:{label:'Nutrição e recuperação',color:'#6ac2a6',top:15,bottom:7.5},
+ P5:{label:'Mapeamento',color:'#9badc2',top:7.5,bottom:0}
+};
+const temperatureColors={hot:'#f06461',warm:'#edb435',cold:'#75a7d7',unknown:'#79889b'};
+const readPriority=a=>Object.hasOwn(priorityBands,a.priority?.value)?a.priority.value:'outside';
+const chartNumber=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+const chartPercent=new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:1});
+let temperatureChartMode='manualTemperature';
+function renderPriorityPyramid(counts,filters){
+ const rows=Object.entries(priorityBands).map(([id,{label,color,top,bottom}])=>{
+  const selected=filters.get('priority')?.value===id;
+  return '<button type="button" class="priority-tier"'+filterAttributes('priority',id,id+' · '+label,selected)+
+   ' style="--tier-color:'+color+';--tier-top:'+top+'%;--tier-bottom:'+bottom+'%">'+
+   '<span>'+id+' · '+label+'</span><strong>'+chartNumber.format(counts[id]||0)+'</strong></button>';
+ }).join('');
+ const outside=counts.outside?'<button type="button" class="chart-outside"'+filterAttributes('priority','outside','Fora da fila',filters.get('priority')?.value==='outside')+'>Fora da fila <strong>'+chartNumber.format(counts.outside)+'</strong></button>':'';
+ return '<div class="priority-pyramid">'+rows+'</div>'+outside;
+}
+function renderTemperatureDonut(group,counts,filters){
+ const manual=group==='manualTemperature';
+ const names=manual?manualTempLabels:tempLabels;
+ const total=Object.values(counts).reduce((sum,count)=>sum+count,0);
+ let cursor=0;
+ const segments=[];
+ const rows=Object.entries(names).map(([id,label])=>{
+  const count=counts[id]||0;
+  const fraction=total?count/total:0;
+  const color=temperatureColors[id];
+  if(count){
+   const end=Math.min(100,cursor+fraction*100);
+   segments.push(color+' '+cursor+'% '+end+'%');
+   cursor=end;
+  }
+  return '<button type="button" class="temperature-key"'+filterAttributes(group,id,label,filters.get(group)?.value===id)+'>'+
+   '<span class="temperature-dot" style="--temperature-color:'+color+'" aria-hidden="true"></span><span>'+label+'</span><strong>'+chartNumber.format(count)+'</strong><span class="legend">'+chartPercent.format(fraction)+'</span></button>';
+ }).join('');
+ const paint=segments.length?'conic-gradient('+segments.join(',')+')':'#333b49';
+ return '<div class="temperature-card-tools"><label class="legend">Exibir <select id="accountTemperatureChartMode"><option value="manualTemperature"'+(manual?' selected':'')+'>Leads sem contrato</option><option value="temperature"'+(!manual?' selected':'')+'>Oportunidades</option></select></label>'+
+  (manual?'<button type="button" data-open-lead-temperatures>Classificar leads</button>':'')+'</div>'+
+  '<div class="temperature-chart-layout"><div class="temperature-donut" style="--chart-paint:'+paint+'" role="img" aria-label="'+chartNumber.format(total)+(manual?' leads sem contrato':' oportunidades')+' no gráfico">'+
+  '<div aria-hidden="true"><strong>'+chartNumber.format(total)+'</strong><span>'+(manual?'leads sem contrato':'oportunidades')+'</span></div></div>'+
+  '<div class="temperature-legend">'+rows+'</div></div>';
+}
+function leadScoreChart(intelligence,weights){
+ const temperature=intelligence.temperature||'unknown';
+ const coverage=Number(intelligence.lead_score_completion)||0;
+ const score=coverage?Math.max(0,Math.min(100,Number(intelligence.lead_score)||0)):null;
+ const validCustomerSources=['customer_statement','rfq','purchase_order','customer_commitment'];
+ const factors=Object.entries(weights||{}).map(([key,weight])=>{
+  const factor=intelligence.factors?.[key];
+  const evidenceRequired=key==='intent'||key==='window';
+  const hasEvidence=Boolean(factor?.evidence?.trim());
+  const sourceAccepted=!evidenceRequired||validCustomerSources.includes(factor?.evidence_kind);
+  const usable=[0,25,50,75,100].includes(factor?.level)&&hasEvidence&&sourceAccepted;
+  const level=usable?factor.level:0;
+  const label=accountLabel(factorLabels,key);
+  const detail=usable?chartNumber.format(weight*level/100)+' de '+chartNumber.format(weight)+' pontos':!sourceAccepted&&hasEvidence?'Falta evidência do cliente':'Sem evidência registrada';
+  return '<div class="score-factor"><span>'+text(label)+'</span><small>'+text(detail)+'</small><progress max="100" value="'+level+'" aria-label="'+text(label+': '+detail)+'"></progress></div>';
+ }).join('');
+ const paint=score==null?'#333b49':'conic-gradient('+(temperatureColors[temperature]||temperatureColors.unknown)+' '+score+'%, #333b49 '+score+'%)';
+ return '<section class="account-score-chart" aria-label="Pontuação e critérios da oportunidade">'+
+  '<div class="account-score-head"><div class="temperature-donut score-gauge" style="--chart-paint:'+paint+'"><div><strong>'+accountValue(score)+'</strong><span>de 100</span></div></div>'+
+  '<div><h3>Pontuação da oportunidade</h3><p>'+text(accountLabel(tempLabels,temperature))+' · '+coverage+'% dos critérios avaliados</p>'+
+  '<p class="legend">'+(score==null?'Registre evidências na avaliação para calcular a nota.':'A pontuação orienta a prioridade comercial. A previsão de fechamento usa a etapa do funil.')+'</p></div></div>'+
+  (factors?'<div class="score-factors">'+factors+'</div>':'')+'</section>';
+}
+
 const accountCategories={
  manualTemperature:[manualTemp,manualTempLabels],
  lifecycle:[a=>a.lifecycle_stage||'L0',lifeLabels],
  origin:[a=>a.intelligence?.origin_category||'unknown',originLabels],
- priority:[a=>a.priority?.value||'P5',{}],
+ priority:[readPriority,{outside:'Fora da fila'}],
  kam:[a=>a.kam?.classification||'U',{U:'Sem avaliação'}],
  rfm:[a=>a.rfm?.code&&(a.rfm.segment||a.rfm.code),{}]
 };
@@ -697,19 +805,23 @@ function renderAccountMetrics(visible,matched,filters,indexed){
   const attributes=group?filterAttributes(group,id,filterLabel,filters.get(group)?.value===id):' data-clear-account-filters aria-label="Empresas na base: '+text(value)+'. Limpar filtros"';
   return '<button type="button" class="metric account-metric-filter"'+attributes+'><span>'+label+'</span><b>'+accountValue(value)+'</b></button>';
  }).join('');
+
+ const facetAccounts=group=>matched.filter(a=>accountMatchesFilters(a,filters,indexed,group));
+ const priorityCounts=tally(facetAccounts('priority'),readPriority);
+ $('#accountPriorityPyramid').innerHTML=renderPriorityPyramid(priorityCounts,filters);
+ const temperatureAccounts=facetAccounts(temperatureChartMode);
+ const chartCounts=temperatureChartMode==='manualTemperature'
+  ? tally(temperatureAccounts.filter(a=>!a.has_contract),manualTemp)
+  : tally(temperatureAccounts.flatMap(a=>(indexed.get(String(a.company_id))||[]).filter(d=>dealMatchesFilters(d,filters,'temperature'))),accountTemperature);
+ $('#accountTemperatureDonut').innerHTML=renderTemperatureDonut(temperatureChartMode,chartCounts,filters);
  const chart=group=>{
-  const facetAccounts=matched.filter(a=>accountMatchesFilters(a,filters,indexed,group));
-  if(group==='temperature'){
-   const counts=tally(facetAccounts.flatMap(a=>(indexed.get(String(a.company_id))||[]).filter(d=>dealMatchesFilters(d,filters,group))),accountTemperature);
-   return distribution(group,Object.fromEntries(Object.keys(tempLabels).map(k=>[k,counts[k]||0])),tempLabels,filters);
-  }
   const [read,labels]=accountCategories[group];
-  const counts=tally(facetAccounts.filter(a=>read(a)),read);
-  const options=group==='manualTemperature'?Object.keys(manualTempLabels):[...new Set(accounts.map(read).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const counts=tally(facetAccounts(group).filter(a=>read(a)),read);
+  const options=[...new Set(accounts.map(read).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   return distribution(group,Object.fromEntries(options.map(k=>[k,counts[k]||0])),labels,filters);
  };
- $('#accountSummary').innerHTML='<h3>Ciclo de vida</h3>'+chart('lifecycle')+'<h3>Temperatura das oportunidades</h3>'+chart('temperature')+'<h3>Classificação manual dos leads</h3><button type="button" data-open-lead-temperatures>Classificar leads sem contrato</button>'+chart('manualTemperature')+'<h3>Contas por classificação KAM</h3>'+chart('kam')+'<h3>Segmentos RFM com histórico</h3>'+chart('rfm');
- $('#accountViz').innerHTML='<h3>Origem comercial</h3>'+chart('origin')+'<h3>Prioridade comercial</h3>'+chart('priority');
+ $('#accountSummary').innerHTML='<h3>Ciclo de vida</h3>'+chart('lifecycle')+'<h3>Contas por classificação KAM</h3>'+chart('kam')+'<h3>Segmentos RFM com histórico</h3>'+chart('rfm');
+ $('#accountViz').innerHTML=chart('origin');
 }
 
 function tally(items,group){
@@ -742,6 +854,7 @@ function renderAccounts(){
  $('#accountSettingsPanel').hidden=!settings;
  $('#accountMetrics').hidden=!overview;
  $('.account-mini-grid').hidden=!overview;
+ $('#accountInsightCharts').hidden=!overview;
  $('#accountRadarPanel').hidden=!radar;
  $('#accountTable').closest('article').hidden=settings||accountScope==='radar';
  $('#accountScopeDescription').textContent=accountScopes.find(([id])=>id===accountScope)?.[1]||'';
@@ -948,7 +1061,7 @@ function opportunityFields(d,rules,spinTab){
   selectField('meeting_outcome','Resultado',{'':'Não informado',advance:'Avanço',continue:'Continuidade',refusal:'Recusa',purchase_order:'Pedido de compra'},spin.meeting_outcome)+
   inputField('commitment','Compromisso',spin.commitment?.text)+inputField('owner','Responsável',spin.commitment?.owner)+inputField('due','Prazo',spin.commitment?.due)+
   selectField('urgent','Urgente',{no:'Não',yes:'Sim'},spin.commitment?.urgent?'yes':'no'),'Salvar diagnóstico');
- return '<p>Pontuação: '+accountValue(i.lead_score)+' · Cobertura: '+accountValue(i.lead_score_completion==null?null:i.lead_score_completion+'%')+' · '+text(accountLabel(tempLabels,i.temperature))+'</p>'+
+ return leadScoreChart(i,rules.leadScoring?.weights)+
   detailForm('qualification',ratingFields('lead',rules.leadScoring?.weights,i.factors)+Object.entries(bantLabels).map(([k,l])=>
   selectField('bant_'+k,l,{unknown:'Desconhecido',not_identified:'Não identificado',partial:'Parcial',confirmed:'Confirmado'},i.bant?.[k]?.status)+inputField('bantEvidence_'+k,'Evidência de '+l.toLowerCase(),i.bant?.[k]?.evidence)).join(''),'Salvar qualificação');
 }
@@ -1100,7 +1213,13 @@ $('#leadTemperatureFilter').addEventListener('change',event=>{
 $('#accountTable').addEventListener('change',event=>{
  if(event.target.matches('[data-set-lead-temperature]'))void saveLeadTemperature(event.target);
 });
-$('#accountSummary').addEventListener('click',event=>{
+$('#accountTemperatureDonut').addEventListener('change',event=>{
+ if(event.target.id!=='accountTemperatureChartMode')return;
+ temperatureChartMode=event.target.value==='temperature'?'temperature':'manualTemperature';
+ renderAccounts();
+ $('#accountTemperatureChartMode').focus({preventScroll:true});
+});
+$('#accountTemperatureDonut').addEventListener('click',event=>{
  if(!event.target.closest('[data-open-lead-temperatures]'))return;
  accountScope='temperature';
  renderAccounts();
