@@ -607,18 +607,18 @@ function renderAccountMetrics(visible,matched,filters,indexed){
   ['Ativos na carteira',visible.filter(a=>a.account_status==='Ativo').length,'status','Ativo'],
   ['Inativos na carteira',visible.filter(a=>a.account_status==='Inativo').length,'status','Inativo'],
   ['Com vínculo contratual',count('contract'),'metric:','contract'],
-  ['Leads em qualificação',count('lead'),'metric','lead'],
+  ['Leads em qualificação',count('lead'),'metric:','lead'],
   ['Oportunidades quentes',temperatures.hot||0,'temperature','hot'],
-  ['Receita em compras registradas',money.format(sum(visible.flatMap(a=>a.purchases||[]).filter(p=>p.status==='executed'),p=>p.net_amount)),'metric','revenue'],
-  ['Potencial estimado',money.format(sum(visible.filter(accountMetricTests.potential),a=>a.financial_value)),'metric','potential'],
+  ['Receita em compras registradas',money.format(sum(visible.flatMap(a=>a.purchases||[]).filter(p=>p.status==='executed'),p=>p.net_amount)),'metric:','revenue'],
+  ['Potencial estimado',money.format(sum(visible.filter(accountMetricTests.potential),a=>a.financial_value)),'metric:','potential'],
   ['Pipeline aberto',money.format(sum(open,d=>d.value)),'dealSignal','open'],
   ['Previsão ponderada',money.format(sum(open,d=>d.value*(probabilities[d.stage]||0)/100)),'dealSignal','open'],
-  ['Ações vencidas',visible.reduce((n,a)=>n+(a.actions||[]).filter(x=>x.status!=='done'&&x.due&&x.due<day()).length,0),'metric','overdue'],
+  ['Ações vencidas',visible.reduce((n,a)=>n+(a.actions||[]).filter(x=>x.status!=='done'&&x.due&&x.due<day()).length,0),'metric:','overdue'],
   ['Oportunidades sem próxima ação',open.filter(dealSignalTests.missing).length,'dealSignal','missing'],
-  ['Cadastros incompletos',count('incomplete'),'metric','incomplete'],
-  ['Registros desatualizados',sum(visible,a=>a.stale_records),'metric','stale'],
-  ['Possíveis duplicidades',new Set(visible.flatMap(a=>(a.duplicate_candidates||[]).map(g=>g.key||[g.key_type,g.key_value].join(':')))).size,'metric','duplicates'],
-  ['Empresas com RFM',count('rfm'),'metric','rfm']
+  ['Cadastros incompletos',count('incomplete'),'metric:','incomplete'],
+  ['Registros desatualizados',sum(visible,a=>a.stale_records),'metric:','stale'],
+  ['Possíveis duplicidades',new Set(visible.flatMap(a=>(a.duplicate_candidates||[]).map(g=>g.key||[g.key_type,g.key_value].join(':')))).size,'metric:','duplicates'],
+  ['Empresas com RFM',count('rfm'),'metric:','rfm']
  ];
  $('#accountMetrics').innerHTML=metrics.map(([label,value,kind,id])=>{
   let group=kind;
