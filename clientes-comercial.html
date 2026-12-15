@@ -149,8 +149,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #base .priority-tier::before{position:absolute;content:"";inset:0;z-index:-1;clip-path:polygon(var(--tier-top) 0,calc(100% - var(--tier-top)) 0,calc(100% - var(--tier-bottom)) 100%,var(--tier-bottom) 100%);background:linear-gradient(150deg,color-mix(in srgb,var(--tier-color) 88%,#302414),color-mix(in srgb,var(--tier-color) 64%,#17130d));filter:drop-shadow(0 0 var(--tier-glow) color-mix(in srgb,var(--tier-color) 78%,transparent));transition:filter .18s ease,background .18s ease}
 #base .priority-tier:is(:hover,:focus-visible,[aria-pressed=true])::before{background:linear-gradient(150deg,color-mix(in srgb,var(--tier-color) 96%,#302414),color-mix(in srgb,var(--tier-color) 77%,#17130d));filter:drop-shadow(0 0 var(--tier-hover-glow) color-mix(in srgb,var(--tier-color) 82%,transparent)) brightness(1.08)}
 @media(prefers-reduced-motion:reduce){#base .priority-tier::before{transition:none}}
-#base .priority-tier span{font-size:clamp(11px,1.4vw,15px);line-height:1.15;font-weight:650}
-#base .priority-tier strong{color:#17130b;font-size:16px;line-height:1.15;font-variant-numeric:tabular-nums}
+#base .priority-tier span{font-size:clamp(11px,1.4vw,15px);line-height:1.15;font-weight:650;color:#fff}
+#base .priority-tier .priority-tier-id{color:#b7f334;font-weight:850}
+#base .priority-tier .priority-tier-description{color:#fff}
+#base .priority-tier strong{color:#17130b;font-size:16px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
 #base .priority-tier[aria-pressed=true] span{text-decoration:underline;text-underline-offset:3px}
 .chart-outside{margin-top:10px}
 .temperature-card-tools{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:8px 0 16px}
@@ -698,7 +700,7 @@ function renderPriorityPyramid(counts,filters){
   const selected=filters.get('priority')?.value===id;
   return '<button type="button" class="priority-tier"'+filterAttributes('priority',id,id+' · '+label,selected)+
    ' style="--tier-color:'+color+';--tier-top:'+top+'%;--tier-bottom:'+bottom+'%;--tier-glow:'+glow+';--tier-hover-glow:'+hoverGlow+'">'+
-   '<span>'+id+' · '+label+'</span><strong>'+chartNumber.format(counts[id]||0)+'</strong></button>';
+   '<span><span class="priority-tier-id">'+id+'</span><span class="priority-tier-description"> · '+label+'</span></span><strong>'+chartNumber.format(counts[id]||0)+'</strong></button>';
  }).join('');
  const outside=counts.outside?'<button type="button" class="chart-outside"'+filterAttributes('priority','outside','Fora da fila',filters.get('priority')?.value==='outside')+'>Fora da fila <strong>'+chartNumber.format(counts.outside)+'</strong></button>':'';
  return '<div class="priority-pyramid">'+rows+'</div>'+outside;
