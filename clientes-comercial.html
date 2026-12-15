@@ -236,7 +236,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </section>
     
 <article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><div id="leadTemperatureControls" hidden><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Escolha a temperatura de cada lead. A classificação é salva ao alterar o seletor.</p><label>Mostrar temperatura <select id="leadTemperatureFilter"><option value="">Todas</option><option value="unknown">Sem classificação</option><option value="hot">Quente</option><option value="warm">Morno</option><option value="cold">Frio</option></select></label><p id="leadTemperatureStatus" class="legend" role="status"></p></div><div id="accountTable"></div></article>
-    <article class="box" id="accountRadarPanel"><div class="bar"><h2>Radar e próximas ações</h2><span class="legend" id="accountRadarCount"></span></div><div id="accountRadar" class="account-radar-list"></div></article>
+    <article class="box" id="accountRadarPanel"><div class="bar"><h2>Radar e próximas ações</h2><div class="d-flex"><label>Prioridade comercial <select id="accountRadarPriorityFilter" aria-label="Filtrar Radar pela prioridade comercial"><option value="">Todas as prioridades</option><option value="P1">P1 · Imediata</option><option value="P2">P2 · Alta prioridade</option><option value="P3">P3 · Desenvolvimento</option><option value="P4">P4 · Nutrição e recuperação</option><option value="P5">P5 · Mapeamento</option><option value="outside">Fora da fila</option></select></label><span class="legend" id="accountRadarCount"></span></div></div><div id="accountRadar" class="account-radar-list"></div></article>
     <article class="box" id="accountSettingsPanel" hidden><div class="bar"><div><h2>Configurações de classificação</h2><p class="legend">Regras versionadas; ajuste, simule e aplique com acesso gerencial.</p></div><button id="previewAccountRules" type="button">Simular regras</button></div><div id="accountRuleEditor"></div><p id="accountRulePreview" class="legend" role="status"></p><button id="saveAccountRules" class="primary" type="button" hidden>Aplicar nova versão</button></article>
   </section>
   <dialog id="account360" class="account-dialog" aria-labelledby="accountDetailTitle"><div class="dialog-head"><div><h2 id="accountDetailTitle">Ficha de inteligência 360°</h2><p id="accountDetailSubtitle" class="legend"></p></div><button id="closeAccount360" type="button" aria-label="Fechar ficha">Fechar</button></div><div id="accountDetailTabs" class="account-detail-tabs" role="tablist" aria-label="Abas da ficha 360"></div><div id="accountDetailPanel"></div></dialog>
@@ -923,20 +923,35 @@ function renderAccounts(){
  ]));
 }
 function renderAccountRadar(visible,filters){
- const byId=new Map(visible.map(a=>[String(a.company_id),a]));
  const byDeal=new Map(deals.map(deal=>[String(deal.id),deal]));
+ const byCompany=new Map();
  const hasDealFilter=filters.has('temperature')||filters.has('dealSignal');
- const grouped=(crmIntelligence.recommendations||[]).filter(r=>{
-  if(!byId.has(String(r.company_id)))return false;
-  if(!hasDealFilter||!r.opportunity_id)return true;
-  const deal=byDeal.get(String(r.opportunity_id));
-  return Boolean(deal&&dealMatchesFilters(deal,filters));
- }).sort((a,b)=>String(a.priority).localeCompare(String(b.priority)));
- $('#accountRadarCount').textContent=grouped.length+' sinais';
- $('#accountRadar').innerHTML=grouped.slice(0,accountScope==='overview'?6:100).map(r=>{
-  const a=byId.get(String(r.company_id));
-  return '<div class="account-radar-item"><div>'+accountButton(a)+' <strong>'+accountValue(r.priority)+'</strong><small>'+accountValue(r.evidence)+'</small><p>'+accountValue(r.action)+'</p></div><div class="account-radar-actions">'+(canWrite?'<button type="button" data-open-account="'+text(a.company_id)+'" data-action-tab="1">Planejar ação</button>':'')+'</div></div>';
- }).join('')||'<p class="empty">Sem sinais para os filtros selecionados.</p>';
+ for(const recommendation of crmIntelligence.recommendations||[]){
+  const companyId=String(recommendation.company_id);
+  if(!visible.some(account=>String(account.company_id)===companyId))continue;
+  if(hasDealFilter&&recommendation.opportunity_id){
+   const deal=byDeal.get(String(recommendation.opportunity_id));
+   if(!deal||!dealMatchesFilters(deal,filters))continue;
+  }
+  if(!byCompany.has(companyId))byCompany.set(companyId,[]);
+  byCompany.get(companyId).push(recommendation);
+ }
+ const priorityOrder={P1:1,P2:2,P3:3,P4:4,P5:5};
+ const grouped=visible.map(account=>{
+  const candidates=(byCompany.get(String(account.company_id))||[]).sort((a,b)=>(priorityOrder[a.priority]||9)-(priorityOrder[b.priority]||9));
+  const recommendation=candidates[0];
+  const priority=readPriority(account);
+  const evidence=recommendation?.evidence||(account.has_contract
+   ?'Cliente com contrato · '+(account.account_status||'situação a revisar')
+   :'Lead na carteira · '+(account.lifecycle_stage?lifeLabels[account.lifecycle_stage]||account.lifecycle_stage:'ciclo não definido'));
+  const action=recommendation?.action||'Definir responsável e próxima ação comercial.';
+  return {account,priority,evidence,action};
+ });
+ $('#accountRadarPriorityFilter').value=filters.get('priority')?.value||'';
+ $('#accountRadarCount').textContent=grouped.length+' empresas';
+ $('#accountRadar').innerHTML=grouped.map(({account,priority,evidence,action})=>
+  '<div class="account-radar-item"><div>'+accountButton(account)+' <strong>'+accountValue(priority==='outside'?'Fora da fila':priority)+'</strong><small>'+accountValue(evidence)+'</small><p>'+accountValue(action)+'</p></div><div class="account-radar-actions">'+(canWrite?'<button type="button" data-open-account="'+text(account.company_id)+'" data-action-tab="1">Planejar ação</button>':'')+'</div></div>'
+ ).join('')||'<p class="empty">Sem empresas para os filtros selecionados.</p>';
 }
 
 const identityFields={cnpj:'CNPJ',address:'Endereço',postal_code:'CEP',municipality:'Município',state:'UF',phones:'Telefones',emails:'E-mails',website:'Site',segment:'Segmento',additional_segments:'Segmentos adicionais',likely_application:'Aplicação provável',activity_description:'Atividade',country:'País',cnae:'CNAE',company_size:'Porte'};
@@ -1907,6 +1922,15 @@ document.querySelector('.tools').addEventListener('click',event=>{
 $('#search').addEventListener('input',renderClients);
 $('#accountSearch').addEventListener('input',renderAccounts);
 $('#accountStatusFilter').addEventListener('change',renderAccounts);
+$('#accountRadarPriorityFilter').addEventListener('change',event=>{
+ const value=event.target.value;
+ if(value)accountSelections.set('priority',{value,label:value==='outside'?'Fora da fila':value+' · '+priorityBands[value].label});
+ else accountSelections.delete('priority');
+ const scrollPosition=window.scrollY;
+ renderAccounts();
+ window.scrollTo(0,scrollPosition);
+ $('#accountRadarPriorityFilter').focus({preventScroll:true});
+});
 $('#registerAccount').addEventListener('click',()=>$('#registerBusiness').click());
 async function showNegotiationActivity(deal,kind){
  const panel=$('#dealActivity');
