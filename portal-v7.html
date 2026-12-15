@@ -1110,7 +1110,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
   history.replaceState(history.state,'',url.href);
  }
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
- if(screen==='pipeline'){location.replace('./clientes-comercial.html?v=pipeline-ofertas-historico-fornecedores-20261209&demo=1');return;}
+ if(screen==='pipeline'){location.replace('./clientes-comercial.html?v=pipeline-base-clientes-20261215');return;}
  if(screen==='expenses'){location.replace('./despesas-adm.html');return}
   if(screen==='mundo-novo-web'){
    const verification=await api('validate','home').catch(()=>null);

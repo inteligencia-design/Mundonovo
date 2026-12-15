@@ -139,12 +139,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerEntry .offer-year-note{margin:5px 0 8px;font-size:12px;color:var(--muted)}
 #offerEntryGrid tbody tr:is(:hover,:focus-within)>td{background:#17191e}
 
+.account-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:0}
+.account-summary{display:grid;gap:10px}.account-summary-row{display:grid;grid-template-columns:minmax(92px,150px) minmax(100px,1fr) 54px;align-items:center;gap:11px}.account-summary-row span{color:var(--muted)}.account-summary-row b{text-align:right;font-variant-numeric:tabular-nums}.account-summary-row .progress{height:9px;margin:0;background:#34383e}.account-summary-row .progress span{background:var(--gold)}
+#accountTable .table-wrap{max-height:680px;overflow:auto}#accountTable table{min-width:1120px}#accountTable th{position:sticky;top:0;background:#171b22;z-index:1}#accountTable td{vertical-align:top;font-size:13px}.account-name{font-weight:700;color:var(--ink)}.account-name small{display:block;margin-top:3px;font-weight:400}.account-status{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #6c5935;border-radius:999px;color:#e7bf64;white-space:nowrap;font-weight:700}.account-status.is-active{color:#a8e1b8;border-color:#537e60;background:#1b34264a}.account-status.is-inactive{color:#ffaaa5;border-color:#8b514e;background:#3a23234a}.account-status.is-prospect{color:#e7bf64}.account-contract{color:#a8e1b8;font-weight:650;white-space:nowrap}.account-provenance{white-space:nowrap}.account-provenance small{display:block}
+@media(max-width:690px){.account-summary-row{grid-template-columns:95px minmax(60px,1fr) 38px;gap:7px}.account-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 <body>
 <div class="shell">
 <aside class="rail">
   <nav aria-label="Ferramentas do Pipeline Comercial">
     <button type="button" data-view="clientes" aria-pressed="true" aria-label="Clientes" title="Clientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.87"/></svg></button>
+    <button type="button" data-view="base" aria-pressed="false" aria-label="Base de clientes" title="Base de clientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16m4-11h5m-5 4h5m-5 4h4"/></svg></button>
     <button type="button" data-view="agenda" aria-pressed="false" aria-label="Próximas ações" title="Próximas ações"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5"/></svg></button>
     <button type="button" data-view="evolucao" aria-pressed="false" aria-label="Evolução" title="Evolução"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 15l5-5 4 3 5-7m-5 0h5v5"/></svg></button>
     <button type="button" data-view="calculadora" aria-pressed="false" aria-label="Calculadora" title="Calculadora"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></button>
@@ -169,6 +175,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <button type="button" data-tab="board" aria-pressed="true">Funil</button><button type="button" data-tab="accounts" aria-pressed="false">Carteira</button><button type="button" data-tab="closed" aria-pressed="false">Encerradas</button>
     </div></div>
     <div id="clientContent"></div>
+  </section>
+  <section id="base" hidden aria-label="Base de clientes">
+    <div class="bar"><div><h2>Base de clientes</h2><p class="legend">Carteira unificada, situação comercial e vínculo contratual</p></div><div class="tools">
+      <button id="registerAccount" type="button" hidden>Cadastro Cliente</button>
+      <input id="accountSearch" type="search" placeholder="Buscar empresa, CNPJ, cidade ou contato" aria-label="Buscar na base de clientes">
+      <select id="accountStatusFilter" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option>Ativo</option><option>Inativo</option><option>A prospectar</option><option>A confirmar</option><option>Sem classificação</option></select>
+    </div></div>
+    <p class="legend">Cliente com contrato registrado no arquivo comercial aparece como ativo. O status original da planilha permanece preservado no cadastro.</p>
+    <section class="metrics account-metrics" id="accountMetrics" aria-label="Resumo de clientes"></section>
+    <article class="box"><h2>Distribuição da carteira</h2><div id="accountSummary" class="account-summary"></div></article>
+    <article class="box"><h2>Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><div id="accountTable"></div></article>
   </section>
   <section id="agenda" hidden class="box"><h2>Próximas ações</h2><div id="agendaContent"></div></section>
   <section id="evolucao" hidden class="box"><h2>Conversão entre etapas</h2><div id="evolutionContent"></div></section>
@@ -305,7 +322,7 @@ const dateLabel=value=>value?value.split('-').reverse().join('/'):'—';
 const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-crm-clientes';
 const sessionKey='mundonovo.v7.homologacao.session';
 const canLoad=()=>Boolean(localStorage.getItem(sessionKey));
-let companies=[],deals=[],canWrite=false,loaded=false;
+let companies=[],accounts=[],deals=[],canWrite=false,loaded=false;
 const demoMode=new URLSearchParams(location.search).get('demo')==='1';
 const demoCompanies=['Aurora Exemplo','Horizonte Exemplo','Verde Vale Exemplo','Alvorada Exemplo','Nova Safra Exemplo','Atlântico Exemplo','Serra Azul Exemplo','Sol Nascente Exemplo','Campo Dourado Exemplo','Estrela Exemplo'];
 function seedDemo(){
@@ -316,6 +333,7 @@ function seedDemo(){
  quoteForm.reset();$('#quoteEditor').hidden=true;
  setQuoteStatus('');
  companies=demoCompanies.map((name,i)=>({id:i+1,name:name+' (FICTÍCIA)'}));
+ accounts=companies.map((c,i)=>({company_id:c.id,company_name:c.name,source_company_name:c.name,account_status:['Ativo','A prospectar','Inativo'][i%3],has_contract:i%3===0,contract_document_count:i%3===0?1:0,cnpj:'',municipality:['São Paulo','Curitiba','Recife'][i%3],state:['SP','PR','PE'][i%3],phones:'Contato fictício',emails:'',segment:'Exemplo',next_action:'Dados de demonstração'}));
  const products=['Óleo de palma','Óleo de palmiste','Estearina de palma','Estearina de palmiste','Óleo de soja','Óleo de coco','Glicerina','Ácido esteárico','Metanol','Óleo de girassol'];
  const actions=['Agendar reunião','Validar consumo mensal','Enviar amostra','Enviar proposta','Revisar condições'];
  deals=stages.flatMap((stage,j)=>companies.map((co,i)=>withCompany({id:'demo-'+j+'-'+i,company_id:co.id,product:products[i]+' · '+(20+i*5)+' t',contact:'Contato fictício '+(i+1),owner:['Consultor A','Consultor B','Consultor C'][i%3],value:35000+i*12500+j*18000,forecast:day(15+i+j),stage,outcome:j?'Avanço confirmado':'Continuação',next:actions[j],due:day(i-2+j),evidence:'Simulação: cliente confirmou interesse e próxima etapa.',s:'Compra mensal para produção industrial.',p:'Variação de preço e disponibilidade.',i:'Risco de atraso e aumento de custo.',n:'Entrega programada e preço competitivo.',version:1,history:stages.slice(0,j+1).map((s,k)=>({stage:s,date:day(-20+k*3),label:'Exemplo · '+s}))})));
@@ -361,10 +379,11 @@ const withCompany=d=>({...d,company:companies.find(c=>c.id===d.company_id)?.name
 async function loadPortfolio(){
  const state=$('#connection');
  try{
-  const result=await request('list');
-  companies=result.companies;deals=result.deals.map(withCompany);canWrite=result.canWrite;loaded=true;
+ const result=await request('list');
+  companies=result.companies;accounts=result.accounts||[];deals=result.deals.map(withCompany);canWrite=result.canWrite;loaded=true;
   $('#create').hidden=!canWrite;
   $('#registerBusiness').hidden=!canWrite||demoMode;
+  $('#registerAccount').hidden=!canWrite||demoMode;
   $('#quoteHistory').hidden=!canWrite;
   if(canWrite)void loadQuotes();
   state.textContent=canWrite?'Carteira compartilhada · alterações salvas no CRM.':'Carteira compartilhada · acesso de consulta.';
@@ -447,8 +466,44 @@ function renderClients(){
  host.innerHTML='<div class="box">'+table(['Empresa','Oportunidades','Responsáveis',sortHeader('Em aberto','value'),sortHeader('Etapa atual','progress'),sortHeader('Próxima ação','due')],rows)+'</div>';
 
 }
+const accountStatuses=['Ativo','Inativo','A prospectar','A confirmar','Sem classificação'];
+function accountStatusClass(value){return value==='Ativo'?'is-active':value==='Inativo'?'is-inactive':value==='A prospectar'?'is-prospect':''}
+function renderAccountMetrics(){
+ const counts=Object.fromEntries(accountStatuses.map(status=>[status,accounts.filter(a=>a.account_status===status).length]));
+ const metrics=[['Empresas na base',accounts.length,'Empresas e leads cadastrados',''],['Clientes ativos',counts.Ativo||0,'Com contrato no arquivo comercial','up'],['Inativos',counts.Inativo||0,'Classificação da planilha',''],['A prospectar',counts['A prospectar']||0,'Em qualificação comercial',''],['A confirmar',counts['A confirmar']||0,'Precisam de validação',''],['Sem classificação',counts['Sem classificação']||0,'Sem dados de lead ou contrato','']];
+ $('#accountMetrics').innerHTML=metrics.map(([label,value,caption,style])=>'<div class="metric"><span>'+text(label)+'</span><b class="'+style+'">'+value+'</b><small>'+text(caption)+'</small></div>').join('');
+ const max=Math.max(1,...Object.values(counts));
+ $('#accountSummary').innerHTML=accountStatuses.map(status=>'<div class="account-summary-row"><span>'+text(status)+'</span><div class="progress" role="img" aria-label="'+text(status)+': '+counts[status]+' clientes"><span style="width:'+Math.round(counts[status]*100/max)+'%"></span></div><b>'+counts[status]+'</b></div>').join('')+'<p class="legend">Ativo = cliente identificado como comprador em contrato arquivado. A planilha original continua disponível em “Status comercial”.</p>';
+}
+function renderAccounts(){
+ if(!loaded)return;
+ renderAccountMetrics();
+ const query=key($('#accountSearch').value),status=$('#accountStatusFilter').value;
+ const visible=accounts.filter(a=>{
+  if(status&&a.account_status!==status)return false;
+  const haystack=[a.company_name,a.source_company_name,a.cnpj,a.address,a.postal_code,a.municipality,a.state,a.phones,a.contacts,a.contact_area,a.emails,a.segment,a.additional_segments,a.likely_application,a.next_action,a.commercial_status,a.source_lineage,a.public_registry_source].join(' ');
+  return key(haystack).includes(query);
+ });
+ $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas na base'+(status?' · filtro: '+status:'');
+ const rows=visible.map(a=>{
+  const contract=a.has_contract?'<span class="account-contract">Com contrato · '+Number(a.contract_document_count||0)+' doc(s)'+(a.latest_contract_year?' · '+a.latest_contract_year:'')+'</span>':'—';
+  const location=[a.municipality,a.state].filter(Boolean).join(' / ')||'—';
+  const contacts=[a.phones,a.emails].filter(Boolean).map(text).join('<br>')||'—';
+  const segment=[a.segment,a.additional_segments].filter(Boolean).map(text).join('<br>')||'—';
+  const commercial=[a.funnel_stage,a.next_action].filter(Boolean).map(text).join('<br>')||'—';
+  const confidence=a.match_confidence==null?'':Number(a.match_confidence)+'%';
+  const source=[a.cross_match,a.public_registry_source].filter(Boolean).map(text).join('<br>')||'—';
+  const amount=a.financial_value==null?'—':money.format(Number(a.financial_value));
+  return ['<span class="account-name" title="'+text(a.source_company_name||a.company_name)+'">'+text(a.company_name)+'</span>',
+   '<span class="account-status '+accountStatusClass(a.account_status)+'">'+text(a.account_status)+'</span>',contract,
+   text(a.cnpj||'—'),text(a.address||'—'),text(location),contacts,
+   segment,commercial,text(a.registration_pending||a.activity_description||'—'),
+   '<span class="account-provenance">'+source+(confidence?'<small>Confiança: '+confidence+'</small>':'')+'</span>',amount];
+ });
+ $('#accountTable').innerHTML='<div class="table-wrap"><table><thead><tr><th>Empresa</th><th>Situação</th><th>Contrato</th><th>CNPJ</th><th>Endereço</th><th>Município / UF</th><th>Telefone / e-mail</th><th>Segmento</th><th>Fase / próxima ação</th><th>Pendência / atividade</th><th>Fonte / cruzamento</th><th>Valor financeiro</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
 function render(){
- renderMetrics();renderClients();if(activeView==='inteligencia')renderIntelligence();if(activeView==='estrategia')renderStrategy();
+ renderMetrics();renderClients();if(activeView==='base')renderAccounts();if(activeView==='inteligencia')renderIntelligence();if(activeView==='estrategia')renderStrategy();
  $('#agendaContent').innerHTML=table(['Prazo','Empresa','Oportunidade','Próxima ação','Responsável'],openDeals().filter(d=>d.next&&d.due).sort((a,b)=>a.due.localeCompare(b.due)).map(d=>['<span class="'+(d.due<day()?'down':'')+'">'+dateLabel(d.due)+(d.due<day()?' · vencida':'')+'</span>',text(d.company),dealLink(d),text(d.next),text(d.owner)]));
  $('#evolutionContent').innerHTML='<p class="muted">Histórico registrado no CRM. Cada oportunidade conta uma vez por par de etapas, na ordem em que avançou.</p>'+table(['Transição','Base','Avançaram','Conversão'],stages.map((stage,j)=>{
   const target=stages[j+1]||'Ganha';
@@ -1016,7 +1071,7 @@ $('#offerEntryForm').addEventListener('submit',async event=>{
  finally{fields.disabled=false;offerDate.disabled=false;offerProduct.disabled=false;}
 });
 
-const views=['clientes','agenda','evolucao','calculadora','inteligencia','estrategia','ofertas','invoice'];
+const views=['clientes','base','agenda','evolucao','calculadora','inteligencia','estrategia','ofertas','invoice'];
 let invoiceResizeObserver;
 function openInvoiceHub(){
  const frame=$('#invoiceFrame');
@@ -1054,6 +1109,9 @@ document.querySelector('.tools').addEventListener('click',event=>{
  tab=btn.dataset.tab;saveNavigation();for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el===btn));renderClients();
 });
 $('#search').addEventListener('input',renderClients);
+$('#accountSearch').addEventListener('input',renderAccounts);
+$('#accountStatusFilter').addEventListener('change',renderAccounts);
+$('#registerAccount').addEventListener('click',()=>$('#registerBusiness').click());
 async function showNegotiationActivity(deal,kind){
  const panel=$('#dealActivity');
  const evidence=kind==='evidence';
