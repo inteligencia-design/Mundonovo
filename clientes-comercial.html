@@ -604,7 +604,8 @@ function renderLeadTemperatures(visible){
   const editor=canWrite?'<select data-set-lead-temperature="'+text(a.company_id)+'" aria-label="Temperatura de '+text(a.company_name)+'"'+(pending?' aria-busy="true"':'')+'>'+
    Object.entries(manualTempLabels).map(([id,label])=>'<option value="'+id+'"'+(value===id?' selected':'')+'>'+label+'</option>').join('')+'</select>':text(manualTempLabels[value]);
   const priorityValue=pendingLeadPriorities.get(String(a.company_id))??(a.intelligence?.manual_priority||'');
-  const priorityEditor=canWrite?'<select data-set-lead-priority="'+text(a.company_id)+'" aria-label="Prioridade comercial de '+text(a.company_name)+'"><option value="">Automática</option>'+Object.entries(priorityBands).map(([id,item])=>'<option value="'+id+'"'+(priorityValue===id?' selected':'')+'>'+id+' · '+item.label+'</option>').join('')+'</select>':text(priorityValue||a.priority?.value||'Fora da fila');\n  return [accountButton(a),accountValue([a.municipality,a.state].filter(Boolean).join(' / ')),accountValue(a.account_status),editor,priorityEditor,accountValue(a.quality?.score==null?null:a.quality.score+'%')];
+  const priorityEditor=canWrite?'<select data-set-lead-priority="'+text(a.company_id)+'" aria-label="Prioridade comercial de '+text(a.company_name)+'"><option value="">Automática</option>'+Object.entries(priorityBands).map(([id,item])=>'<option value="'+id+'"'+(priorityValue===id?' selected':'')+'>'+id+' · '+item.label+'</option>').join('')+'</select>':text(priorityValue||a.priority?.value||'Fora da fila');
+  return [accountButton(a),accountValue([a.municipality,a.state].filter(Boolean).join(' / ')),accountValue(a.account_status),editor,priorityEditor,accountValue(a.quality?.score==null?null:a.quality.score+'%')];
  }));
 }
 async function saveLeadTemperature(select){
