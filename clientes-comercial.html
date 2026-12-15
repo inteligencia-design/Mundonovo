@@ -624,7 +624,7 @@ function renderLeadTemperatures(visible){
   return [accountButton(a),accountValue([a.municipality,a.state].filter(Boolean).join(' / ')),accountValue(a.account_status),editor,priorityEditor,accountValue(a.quality?.score==null?null:a.quality.score+'%')];
  }));
 }
-const segmentChoices=['Agroindústria e nutrição animal','Alimentos e bebidas','Associação setorial','Bioenergia e combustíveis','Distribuição, comércio e logística','Higiene pessoal e cosméticos','Limpeza e saneantes','Óleos vegetais e oleoquímica','Química e insumos industriais','Saúde e farmacêutica','Tintas, revestimentos e construção','Velas e ceras','Outro segmento'];
+const segmentChoices=['Agroindústria e nutrição animal','Alimentos e bebidas','Associação setorial','Bioenergia e combustíveis','Distribuição, comércio e logística','Higiene pessoal e cosméticos','Iluminação e materiais elétricos','Limpeza e saneantes','Máquinas e equipamentos industriais','Madeira e produtos florestais','Óleos vegetais e oleoquímica','Química e insumos industriais','Saúde e farmacêutica','Tintas, revestimentos e construção','Velas e ceras','Outro segmento'];
 function renderAccountSegments(visible){
  const showAll=$('#showAllSegments').checked;
  const rows=visible.filter(a=>showAll||!String(a.segment||'').trim()||/^a identificar$/i.test(String(a.segment).trim()));
