@@ -140,6 +140,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #offerEntryGrid tbody tr:is(:hover,:focus-within)>td{background:#17191e}
 
 .account-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:0}
+#leadTemperatureStatus{min-block-size:2.9em}
 .account-filter-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .account-filter-bar button{padding:5px 10px;border-radius:999px}
 #accountMetrics .account-metric-filter{text-align:left;cursor:pointer}
@@ -549,38 +550,54 @@ function qualitySummary(list){
   meanPct:scored.length?pctAccount.format(scored.reduce((sum,a)=>sum+a.quality.score,0)/(scored.length*100)):'—'
  };
 }
+const pendingLeadTemperatures=new Map();
+function updateLeadTemperatureCount(visibleCount){
+ const eligible=accounts.filter(a=>!a.has_contract);
+ const classified=eligible.filter(a=>manualTemp(a)!=='unknown').length;
+ $('#accountTableStatus').textContent=visibleCount+' de '+eligible.length+' leads sem contrato · '+classified+' classificados';
+}
 function renderLeadTemperatures(visible){
- const available=accounts.filter(a=>!a.has_contract);
- const rollup=qualitySummary(available);
- const classified=available.filter(a=>manualTemp(a)!=='unknown').length;
- $('#accountTableStatus').textContent=visible.length+' de '+available.length+' leads sem contrato · '+classified+' classificados';
+ const rollup=qualitySummary(accounts.filter(a=>!a.has_contract));
+ updateLeadTemperatureCount(visible.length);
  $('#leadTemperatureSummary').textContent='Em '+dateAccount.format(new Date())+', '+rollup.completePct+' dos cadastros sem contrato estão completos e a qualidade média é de '+rollup.meanPct+'. A nota mede o preenchimento dos 14 critérios cadastrais.';
  $('#accountTable').innerHTML=table(['Empresa','Cidade / UF','Situação','Temperatura do lead','Qualidade'],visible.map(a=>{
-  const value=manualTemp(a);
-  const editor=canWrite?'<select data-set-lead-temperature="'+text(a.company_id)+'" aria-label="Temperatura de '+text(a.company_name)+'">'+
+  const pending=pendingLeadTemperatures.get(String(a.company_id));
+  const value=pending??manualTemp(a);
+  const editor=canWrite?'<select data-set-lead-temperature="'+text(a.company_id)+'" aria-label="Temperatura de '+text(a.company_name)+'"'+(pending?' aria-busy="true"':'')+'>'+
    Object.entries(manualTempLabels).map(([id,label])=>'<option value="'+id+'"'+(value===id?' selected':'')+'>'+label+'</option>').join('')+'</select>':text(manualTempLabels[value]);
   return [accountButton(a),accountValue([a.municipality,a.state].filter(Boolean).join(' / ')),accountValue(a.account_status),editor,accountValue(a.quality?.score==null?null:a.quality.score+'%')];
  }));
 }
 async function saveLeadTemperature(select){
- const a=accounts.find(row=>String(row.company_id)===select.dataset.setLeadTemperature);
+ const id=select.dataset.setLeadTemperature;
+ const a=accounts.find(row=>String(row.company_id)===id);
  if(!a||a.has_contract||!canWrite)return;
+ const pending=pendingLeadTemperatures.get(id);
+ if(pending){select.value=pending;return;}
  const previous=manualTemp(a),next=select.value;
  if(!Object.hasOwn(manualTempLabels,next)||next===previous)return;
  const notice=$('#leadTemperatureStatus');
- select.disabled=true;
- notice.textContent='Salvando a classificação de '+a.company_name+'…';
+ pendingLeadTemperatures.set(id,next);
+ select.setAttribute('aria-busy','true');
+ notice.textContent='Salvando temperatura…';
  try{
   const result=await request('account-profile-save',{company_id:a.company_id,version:a.intelligence?.version||0,profile:{manual_temperature:next==='unknown'?null:next}});
   a.intelligence=result.profile;
-  renderAccounts();
-  notice.textContent=a.company_name+' · '+manualTempLabels[manualTemp(a)]+' · '+(demoMode?'Salvo na demonstração.':'Salvo.');
-  const cell=[...document.querySelectorAll('[data-set-lead-temperature]')].find(el=>el.dataset.setLeadTemperature===String(a.company_id));
-  (cell||$('#accountSearch')).focus({preventScroll:true});
+  if(accountScope==='temperature'){
+   // Leave the current rows in place until the next explicit filter change.
+   updateLeadTemperatureCount($('#accountTable').querySelectorAll('tbody tr').length);
+  }
+  notice.textContent=demoMode?'Temperatura salva na demonstração.':'Temperatura salva.';
  }catch(error){
-  select.value=previous;
   notice.textContent=error.message;
- }finally{select.disabled=false;}
+ }finally{
+  pendingLeadTemperatures.delete(id);
+  const editor=[...$('#accountTable').querySelectorAll('[data-set-lead-temperature]')].find(el=>el.dataset.setLeadTemperature===id);
+  if(editor){
+   editor.value=manualTemp(a);
+   editor.removeAttribute('aria-busy');
+  }
+ }
 }
 
 const accountCategories={
