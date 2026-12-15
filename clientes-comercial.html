@@ -143,6 +143,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .account-summary{display:grid;gap:10px}.account-summary-row{display:grid;grid-template-columns:minmax(92px,150px) minmax(100px,1fr) 54px;align-items:center;gap:11px}.account-summary-row span{color:var(--muted)}.account-summary-row b{text-align:right;font-variant-numeric:tabular-nums}.account-summary-row .progress{height:9px;margin:0;background:#34383e}.account-summary-row .progress span{background:var(--gold)}
 #accountTable .table-wrap{max-height:680px;overflow:auto}#accountTable table{min-width:1120px}#accountTable th{position:sticky;top:0;background:#171b22;z-index:1}#accountTable td{vertical-align:top;font-size:13px}.account-name{font-weight:700;color:var(--ink)}.account-name small{display:block;margin-top:3px;font-weight:400}.account-status{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #6c5935;border-radius:999px;color:#e7bf64;white-space:nowrap;font-weight:700}.account-status.is-active{color:#a8e1b8;border-color:#537e60;background:#1b34264a}.account-status.is-inactive{color:#ffaaa5;border-color:#8b514e;background:#3a23234a}.account-status.is-prospect{color:#e7bf64}.account-contract{color:#a8e1b8;font-weight:650;white-space:nowrap}.account-provenance{white-space:nowrap}.account-provenance small{display:block}
 @media(max-width:690px){.account-summary-row{grid-template-columns:95px minmax(60px,1fr) 38px;gap:7px}.account-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.account-subnav{display:flex;gap:7px;overflow:auto;padding:8px 0 12px;scrollbar-width:thin}.account-subnav button{white-space:nowrap;border-radius:999px}.account-subnav button[aria-pressed=true]{background:#d4af37;color:#16130d;border-color:#d4af37;font-weight:750}.account-view-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.account-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.account-viz-bars{display:grid;gap:8px}.account-viz-row{display:grid;grid-template-columns:minmax(110px,180px) minmax(80px,1fr) 42px;align-items:center;gap:10px}.account-viz-row>span{color:var(--muted)}.account-viz-row b{text-align:right;font-variant-numeric:tabular-nums}.account-bar{height:10px;border-radius:99px;background:#2a2c31;overflow:hidden}.account-bar i{display:block;height:100%;background:linear-gradient(90deg,#6b033b,#d4af37)}.account-radar-list,.account-detail-list{display:grid;gap:8px}.account-radar-item,.account-record-item{display:grid;grid-template-columns:minmax(130px,1fr) auto;gap:10px;padding:11px;border:1px solid var(--line);border-radius:9px;background:#17191e}.account-radar-item small,.account-record-item small{display:block;color:var(--muted);margin-top:4px}.account-radar-actions{display:flex;gap:6px;align-items:center}.account-link-button{border:0;background:none;color:var(--gold);padding:0;text-align:left;font-weight:700}.account-dialog{width:min(1050px,calc(100% - 20px));max-height:92vh;overflow:auto}.account-dialog .dialog-head{position:sticky;top:-22px;background:#141413;z-index:4;padding:7px 0}.account-detail-tabs{display:flex;gap:6px;overflow:auto;padding:8px 0;position:sticky;top:55px;background:#141413;z-index:3}.account-detail-tabs button{white-space:nowrap}.account-detail-tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold)}.account-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.account-detail-grid .wide{grid-column:1/-1}.account-detail-grid label{min-width:0}.account-detail-grid textarea{min-height:72px}.account-rating-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.account-rating{display:grid;grid-template-columns:1fr 110px;gap:7px;border:1px solid var(--line);padding:9px;border-radius:8px}.account-rating label{grid-column:1/-1}.account-quality{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.account-heatmap{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.account-heatmap-cell{padding:8px 3px;border-radius:6px;text-align:center;background:#201b20;border:1px solid #4c2740}.account-source-note{border-left:3px solid var(--gold);padding:8px 10px;background:#191817;color:var(--muted)}.account-config-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px}.account-config-grid label{font-size:12px}.account-config-grid input{min-width:0}.account-inline-error{color:#ffaaa5}.account-inline-success{color:#a8e1b8}
+@media(max-width:690px){.account-detail-grid{grid-template-columns:1fr}.account-detail-grid .wide{grid-column:auto}.account-detail-tabs{top:49px}.account-radar-item,.account-record-item{grid-template-columns:1fr}.account-radar-actions{justify-content:flex-start}}
 
 </style>
 <body>
@@ -182,11 +184,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <input id="accountSearch" type="search" placeholder="Buscar empresa, CNPJ, cidade ou contato" aria-label="Buscar na base de clientes">
       <select id="accountStatusFilter" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option>Ativo</option><option>Inativo</option><option>A prospectar</option><option>A confirmar</option><option>Sem classificação</option></select>
     </div></div>
-    <p class="legend">Cliente com contrato registrado no arquivo comercial aparece como ativo. O status original da planilha permanece preservado no cadastro.</p>
+    <p class="legend">Origem, ciclo de vida, pontuação e compra efetivada são critérios independentes. O RFM usa compras efetivadas com evidência verificável.</p>
+    <nav id="accountScopes" class="account-subnav" aria-label="Seções da Base de Clientes"></nav>
+    <div class="account-view-title"><p id="accountScopeDescription" class="legend"></p><p id="accountConnectionNotice" class="legend" role="status"></p></div>
     <section class="metrics account-metrics" id="accountMetrics" aria-label="Resumo de clientes"></section>
-    <article class="box"><h2>Distribuição da carteira</h2><div id="accountSummary" class="account-summary"></div></article>
+    <div class="account-mini-grid"><article class="box"><h2>Distribuição da carteira</h2><div id="accountSummary" class="account-summary"></div></article><article class="box"><h2>Origem e prioridade</h2><div id="accountViz" class="account-viz-bars"></div></article></div>
+    <article class="box" id="accountRadarPanel"><div class="bar"><h2>Radar e próximas ações</h2><span class="legend" id="accountRadarCount"></span></div><div id="accountRadar" class="account-radar-list"></div></article>
     <article class="box"><h2>Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><div id="accountTable"></div></article>
+    <article class="box" id="accountSettingsPanel" hidden><div class="bar"><div><h2>Configurações de classificação</h2><p class="legend">Regras versionadas; ajuste, simule e aplique com acesso gerencial.</p></div><button id="previewAccountRules" type="button">Simular regras</button></div><div id="accountRuleEditor"></div><p id="accountRulePreview" class="legend" role="status"></p><button id="saveAccountRules" class="primary" type="button" hidden>Aplicar nova versão</button></article>
   </section>
+  <dialog id="account360" class="account-dialog" aria-labelledby="accountDetailTitle"><div class="dialog-head"><div><h2 id="accountDetailTitle">Ficha de inteligência 360°</h2><p id="accountDetailSubtitle" class="legend"></p></div><button id="closeAccount360" type="button" aria-label="Fechar ficha">Fechar</button></div><div id="accountDetailTabs" class="account-detail-tabs" role="tablist" aria-label="Abas da ficha 360"></div><div id="accountDetailPanel"></div></dialog>
   <section id="agenda" hidden class="box"><h2>Próximas ações</h2><div id="agendaContent"></div></section>
   <section id="evolucao" hidden class="box"><h2>Conversão entre etapas</h2><div id="evolutionContent"></div></section>
   <section id="inteligencia" hidden aria-label="Inteligência Comercial"><div class="bar"><h2>Inteligência Comercial</h2><span id="intelMode" class="muted"></span></div><div class="intel-grid"><article class="box intel-funnel"><h2>Conversão comercial</h2><p class="muted">Oportunidades que alcançaram cada etapa · clique para detalhar.</p><div class="intel-funnel-layout"><div id="intelFunnel" role="group" aria-label="Etapas da conversão comercial"></div><div id="intelStage"></div></div></article><article class="box intel-profitability"><h2>Valor × rentabilidade</h2><p class="muted">Propostas vigentes em oportunidades abertas.</p><div id="intelScatter"></div></article><article class="box intel-month"><h2>Desempenho comercial mensal</h2><div id="intelMonthly"></div></article></div></section>
@@ -322,9 +329,9 @@ const dateLabel=value=>value?value.split('-').reverse().join('/'):'—';
 const endpoint='https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-crm-clientes';
 const sessionKey='mundonovo.v7.homologacao.session';
 const canLoad=()=>Boolean(localStorage.getItem(sessionKey));
-let companies=[],accounts=[],deals=[],canWrite=false,loaded=false;
+let companies=[],accounts=[],deals=[],crmIntelligence={},canWrite=false,loaded=false;
 const demoMode=new URLSearchParams(location.search).get('demo')==='1';
-const demoCompanies=['Aurora Exemplo','Horizonte Exemplo','Verde Vale Exemplo','Alvorada Exemplo','Nova Safra Exemplo','Atlântico Exemplo','Serra Azul Exemplo','Sol Nascente Exemplo','Campo Dourado Exemplo','Estrela Exemplo'];
+const demoCompanies=Array.from({length:40},(_,i)=>'Empresa Demonstração '+String(i+1).padStart(2,'0'));
 function seedDemo(){
  setDemoRevisionOpen(false);
  importedProposal=null;
@@ -333,18 +340,35 @@ function seedDemo(){
  quoteForm.reset();$('#quoteEditor').hidden=true;
  setQuoteStatus('');
  companies=demoCompanies.map((name,i)=>({id:i+1,name:name+' (FICTÍCIA)'}));
- accounts=companies.map((c,i)=>({company_id:c.id,company_name:c.name,source_company_name:c.name,account_status:['Ativo','A prospectar','Inativo'][i%3],has_contract:i%3===0,contract_document_count:i%3===0?1:0,cnpj:'',municipality:['São Paulo','Curitiba','Recife'][i%3],state:['SP','PR','PE'][i%3],phones:'Contato fictício',emails:'',segment:'Exemplo',next_action:'Dados de demonstração'}));
+ accounts=companies.map((c,i)=>{const lifecycle=['L0','L1','L2','L3','L4','L5','L6','L7'][i%8],temperature=['hot','warm','cold','unknown'][i%4],priority=['P1','P2','P3','P4','P5'][i%5];return {company_id:c.id,company_name:c.name,source_company_name:c.name,account_status:['Ativo','A prospectar','Inativo'][i%3],has_contract:i%4===0,contract_document_count:i%4===0?2:0,cnpj:'',municipality:['São Paulo','Curitiba','Recife','Santos'][i%4],state:['SP','PR','PE','SP'][i%4],phones:'Contato fictício '+(i+1),emails:'contato'+(i+1)+'@exemplo.invalid',segment:['Alimentos','Química','Cosméticos','Comex'][i%4],activity_description:'Registro de demonstração fictício',commercial_status:['A prospectar','Inativo','Ativo'][i%3],next_action:i%3?'Validar necessidade e janela':'Revisar compra prevista',intelligence:{version:0,origin_category:['active_outbound','reactive_inbound','referral','existing_relationship','unknown'][i%5],origin_channel:['phone','email','whatsapp','linkedin','market_research'][i%5]},lead_temperature:temperature,lead_score:temperature==='unknown'?null:[92,64,24][i%3],icp:{score:[92,68,45,0][i%4],completion:i%4===3?0:80,classification:['A','B','C','unknown'][i%4]},rfm:i%4===0?{code:'R5-F4-M4',segment:'Fiéis',r:5,f:4,m:4}:{code:null,segment:'indisponível'},kam:{score:[91,75,54,30,0][i%5],completion:i%5===4?0:85,automatic:['S','A','B','C','U'][i%5],classification:['S','A','B','C','U'][i%5]},lifecycle_stage:lifecycle,lifecycle_reason:'Classificação fictícia para teste',lifecycle_automatic:true,lifecycle_events:[],priority:{value:priority,label:priority,reason:'Exemplo fictício'},quality:{score:35+(i%7)*10,filled:6,total:14,missing:['website','responsável']},stale_records:i%4,duplicate_candidates:[],contacts:i%3?[{name:'Contato fictício '+(i+1),title:'Compras',department:'Suprimentos',email:'contato'+(i+1)+'@exemplo.invalid',phone:'+55 11 0000-0000',preferred_channel:'email',buying_role:'Influenciador'}]:[],products:[{product:['Óleo de palma','Óleo de soja','Glicerina','Ácido esteárico'][i%4],category:'Matéria-prima',ncm:'00000000',unit:'t/mês',consumption_monthly:25+i}],purchases:i%4===0?[{status:'executed',executed_at:day(-15),product:'Óleo de palma',quantity_kg:25000,net_amount:240000,currency:'BRL',source:'invoice',evidence:'Fatura fictícia DEMO'}]:[],activities:[],actions:i%4===0?[{id:'demo-action-'+i,title:'Confirmar janela de compra',due:day(i%3?3:-3),status:i%3?'open':'open',owner:'Consultor Demo',objective:'Exemplo'}]:[],opportunities:[]};});
  const products=['Óleo de palma','Óleo de palmiste','Estearina de palma','Estearina de palmiste','Óleo de soja','Óleo de coco','Glicerina','Ácido esteárico','Metanol','Óleo de girassol'];
  const actions=['Agendar reunião','Validar consumo mensal','Enviar amostra','Enviar proposta','Revisar condições'];
- deals=stages.flatMap((stage,j)=>companies.map((co,i)=>withCompany({id:'demo-'+j+'-'+i,company_id:co.id,product:products[i]+' · '+(20+i*5)+' t',contact:'Contato fictício '+(i+1),owner:['Consultor A','Consultor B','Consultor C'][i%3],value:35000+i*12500+j*18000,forecast:day(15+i+j),stage,outcome:j?'Avanço confirmado':'Continuação',next:actions[j],due:day(i-2+j),evidence:'Simulação: cliente confirmou interesse e próxima etapa.',s:'Compra mensal para produção industrial.',p:'Variação de preço e disponibilidade.',i:'Risco de atraso e aumento de custo.',n:'Entrega programada e preço competitivo.',version:1,history:stages.slice(0,j+1).map((s,k)=>({stage:s,date:day(-20+k*3),label:'Exemplo · '+s}))})));
+ deals=companies.flatMap((co,i)=>[0,1].filter(k=>k===0||i%2===0).map((k)=>{const j=(i+k*2)%stages.length,stage=stages[j];return withCompany({id:'demo-'+i+'-'+k,company_id:co.id,product:products[(i+k)%products.length]+' · '+(20+i*5)+' t',contact:'Contato fictício '+(i+1),owner:['Consultor A','Consultor B','Consultor C'][i%3],value:35000+i*12500+j*18000,forecast:day(15+i+j),stage,outcome:j?'Avanço confirmado':'Continuação',next:actions[j],due:day(i-2+j),evidence:'Simulação: cliente confirmou interesse e próxima etapa.',s:'Compra mensal para produção industrial.',p:'Variação de preço e disponibilidade.',i:'Risco de atraso e aumento de custo.',n:'Entrega programada e preço competitivo.',version:1,history:stages.slice(0,j+1).map((s,k)=>({stage:s,date:day(-20+k*3),label:'Exemplo · '+s})),intelligence:{factors:{},bant:{},spin:{},lead_score:[90,65,35,0][i%4],lead_score_completion:i%4===3?0:75,temperature:['hot','warm','cold','unknown'][i%4],priority:['P1','P2','P3','P4','P5'][i%5],qualified:i%3===0,version:0}});}));
+ accounts.forEach(a=>a.opportunities=deals.filter(d=>d.company_id===a.company_id));
+ crmIntelligence={canManageSettings:true,rules:[{version:2,is_active:true,note:'Exemplos em sessão isolada',rules:{version:2,leadScoring:{weights:{icp:20,consumption:20,intent:25,window:15,decisionMaker:10,engagement:10},thresholds:{hot:80,warm:50,completeness:60}},icp:{weights:{segment:20,portfolio:30,logistics:15,operational:20,technical:15},thresholds:{a:80,b:60,c:40,completeness:60}},rfm:{frequency:[1,2,4,8],monetary:[10000,50000,200000,1000000],minimumPurchases:3},kam:{weights:{financial:30,profitability:25,recurrence:20,strategic:15,expansion:10},thresholds:{s:85,a:70,b:45,completeness:60}},stageProbabilities:{'Primeira conversa':10,'Diagnóstico SPIN':25,'Solução validada':45,'Proposta':60,'Negociação':80,Ganha:100,Perdida:0}}}],accountRecords:[],lifecycleEvents:[],duplicateCandidates:[],recommendations:accounts.flatMap(a=>a.actions.map(x=>({company_id:a.company_id,opportunity_id:null,kind:'action',priority:a.priority.value,evidence:x.title,action:x.objective,due:x.due}))),metrics:{companies:40,leads:28,temperature:{hot:10,warm:10,cold:10,unknown:50},lifecycle:{},priority:{},origins:{},kam:{},rfm_available:10,potential_estimated:12000000,revenue_realized:2400000,pipeline_open:35000000,forecast_weighted:21500000,actions_overdue:8,opportunities_without_next_action:5,incomplete_accounts:25,stale_records:12,duplicate_groups:2,radar_count:10}};
  setDemoCalculatorInputs();
- canWrite=true;loaded=true;quoteRows=deals.filter(d=>d.stage==='Proposta').map((d,i)=>{const qty=28000+i*2000,net=8.5+i*.35,margin=5+i*1.5;d.value=qty*net/.96;return {published:true,id:'demo-quote-'+i,opportunity_id:d.id,supplier:'Fornecedor fictício '+(i+1),created_at:day(-i)+'T12:00:00Z',sent_on:i%2?day(-i):'',version:1,snapshot:{inputs:{client:d.company,product:['PO','PKO','PS','PKS'][i%4],qty:String(qty)},results:{'Preço de venda / kg':exactMoney.format(net/.96),'NET / kg':exactMoney.format(net),'Faturamento total':exactMoney.format(qty*net/.96),'Margem':margin.toFixed(2).replace('.',',')+'%'}}}});const counters={};for(const q of quoteRows){const product=q.snapshot.inputs.product,year=String(q.created_at).slice(0,4),k=product+'/'+year;counters[k]=(counters[k]||0)+1;q.number=String(counters[k]).padStart(2,'0')+'/'+k;q.approval='Aguardando aprovação';}$('#create').hidden=false;$('#connection').textContent='DEMONSTRAÇÃO · 50 oportunidades fictícias · alterações somente nesta sessão, sem gravação no CRM.';render();renderQuotes();
+ canWrite=true;loaded=true;quoteRows=deals.filter(d=>d.stage==='Proposta').map((d,i)=>{const qty=28000+i*2000,net=8.5+i*.35,margin=5+i*1.5;d.value=qty*net/.96;return {published:true,id:'demo-quote-'+i,opportunity_id:d.id,supplier:'Fornecedor fictício '+(i+1),created_at:day(-i)+'T12:00:00Z',sent_on:i%2?day(-i):'',version:1,snapshot:{inputs:{client:d.company,product:['PO','PKO','PS','PKS'][i%4],qty:String(qty)},results:{'Preço de venda / kg':exactMoney.format(net/.96),'NET / kg':exactMoney.format(net),'Faturamento total':exactMoney.format(qty*net/.96),'Margem':margin.toFixed(2).replace('.',',')+'%'}}}});const counters={};for(const q of quoteRows){const product=q.snapshot.inputs.product,year=String(q.created_at).slice(0,4),k=product+'/'+year;counters[k]=(counters[k]||0)+1;q.number=String(counters[k]).padStart(2,'0')+'/'+k;q.approval='Aguardando aprovação';}$('#create').hidden=false;$('#connection').textContent='DEMONSTRAÇÃO · 40 empresas e oportunidades fictícias · alterações somente nesta sessão, sem gravação no CRM.';render();renderQuotes();
 }
 function redirectLogin(){
  location.replace('index.html?next=portal-v7.html&page=pipeline');
 }
 async function request(action,record){
  if(demoMode){
+  if(action==='account-profile-save'){
+   const a=accounts.find(x=>x.company_id===record.company_id);if(!a)throw Error('Empresa fictícia não encontrada.');if((a.intelligence.version||0)!==record.version)throw Error('Registro fictício atualizado; reabra a ficha.');
+   a.intelligence={...a.intelligence,...record.profile,version:(a.intelligence.version||0)+1};Object.assign(a,record.profile.field_overrides||{});return {profile:a.intelligence};
+  }
+  if(action==='account-record-save'){
+   const a=accounts.find(x=>x.company_id===record.company_id);if(!a)throw Error('Empresa fictícia não encontrada.');const id=record.id||'demo-record-'+crypto.randomUUID();const row={id,company_id:a.company_id,opportunity_id:record.opportunity_id||null,record_type:record.record_type,payload:record.payload,source_quality:record.source_quality||'not_reported',observed_at:new Date().toISOString(),created_at:new Date().toISOString()};crmIntelligence.accountRecords.push(row);const bucket={contact:'contacts',product_interest:'products',purchase:'purchases',interaction:'activities',action:'actions',recovery:'recoveries',buying_cycle:'buying_cycles'}[record.record_type];if(bucket){a[bucket]??=[];a[bucket].push({...record.payload,id});}return {record:row};
+  }
+  if(action==='account-record-archive'){crmIntelligence.accountRecords=crmIntelligence.accountRecords.filter(x=>x.id!==record.id);for(const a of accounts)for(const bucket of ['contacts','products','purchases','activities','actions','recoveries','buying_cycles'])a[bucket]=(a[bucket]||[]).filter(x=>x.id!==record.id);return {archived:true};}
+  if(action==='opportunity-intelligence-save'){
+   const d=deals.find(x=>x.id===record.opportunity_id);if(!d)throw Error('Oportunidade fictícia não encontrada.');const intel=d.intelligence||{};d.intelligence={...intel,...record,lead_score_completion:record.factors?75:0,temperature:'warm',priority:'P3',version:(intel.version||0)+1};return {intelligence:d.intelligence};
+  }
+  if(action==='lifecycle-change'){const a=accounts.find(x=>x.company_id===record.company_id);a.lifecycle_stage=record.stage;a.lifecycle_reason=record.reason;a.intelligence.lifecycle_override=record.stage;return {saved:true};}
+  if(action==='connect-task-create')return {task:{id:'demo-task-'+crypto.randomUUID(),title:record.title,stage:0,metadata:{demo:true}}};
+  if(action==='intelligence-rules-preview')return {current_version:2,preview_version:3,opportunity_temperature:{hot:10,warm:20,cold:20,unknown:30},account_count:40,warning:'Demonstração isolada; nenhuma regra real foi alterada.'};
+  if(action==='intelligence-rules-save'){const current=crmIntelligence.rules[crmIntelligence.rules.length-1];const row={version:(current?.version||0)+1,is_active:true,note:record.note||'Regra fictícia',rules:record.rules};crmIntelligence.rules=crmIntelligence.rules.map(x=>({...x,is_active:false})).concat(row);return {rules:row};}
   if(action==='quotes-list')return {quotes:quoteRows};
   if(action==='quotes-save'){
    const previous=quoteRows.find(q=>q.id===record.id);
@@ -363,24 +387,25 @@ async function request(action,record){
  }
  const token=localStorage.getItem(sessionKey);
  if(!token){redirectLogin();throw Error('Entre novamente no portal.')}
+ const payload=action.startsWith('quotes-')?{action,quote:record}:action.startsWith('negotiation-')?{action,deal:record}:['account-profile-save','account-record-save','account-record-archive','opportunity-intelligence-save','lifecycle-change','intelligence-rules-save','intelligence-rules-preview','connect-task-create'].includes(action)?{action,...record}:{action,deal:record};
  const response=await fetch(endpoint,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(25000),
-  headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...(action.startsWith("quotes-")?{quote:record}:{deal:record})})});
+  headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload)});
  if(response.status===401){
   if(localStorage.getItem(sessionKey)===token)localStorage.removeItem(sessionKey);
   redirectLogin();throw Error('Entre novamente no portal.');
  }
  if(response.status===403)throw Error('Sua conta não tem autorização para esta operação no Pipeline Comercial.');
  if(response.status===409)throw Error('Este registro já foi alterado. Feche o formulário e atualize o CRM antes de editar novamente.');
- const payload=await response.json().catch(()=>null);
- if(!response.ok||!payload)throw Error(payload?.error||'Não foi possível acessar o CRM. Tente novamente.');
- return payload;
+ const result=await response.json().catch(()=>null);
+ if(!response.ok||!result)throw Error(result?.error||'Não foi possível acessar o CRM. Tente novamente.');
+ return result;
 }
 const withCompany=d=>({...d,company:companies.find(c=>c.id===d.company_id)?.name||'Empresa da carteira'});
 async function loadPortfolio(){
  const state=$('#connection');
  try{
  const result=await request('list');
-  companies=result.companies;accounts=result.accounts||[];deals=result.deals.map(withCompany);canWrite=result.canWrite;loaded=true;
+  companies=result.companies;accounts=result.accounts||[];deals=result.deals.map(withCompany);crmIntelligence=result.intelligence||{};canWrite=result.canWrite;loaded=true;
   $('#create').hidden=!canWrite;
   $('#registerBusiness').hidden=!canWrite||demoMode;
   $('#registerAccount').hidden=!canWrite||demoMode;
@@ -466,42 +491,394 @@ function renderClients(){
  host.innerHTML='<div class="box">'+table(['Empresa','Oportunidades','Responsáveis',sortHeader('Em aberto','value'),sortHeader('Etapa atual','progress'),sortHeader('Próxima ação','due')],rows)+'</div>';
 
 }
-const accountStatuses=['Ativo','Inativo','A prospectar','A confirmar','Sem classificação'];
-function accountStatusClass(value){return value==='Ativo'?'is-active':value==='Inativo'?'is-inactive':value==='A prospectar'?'is-prospect':''}
-function renderAccountMetrics(){
- const counts=Object.fromEntries(accountStatuses.map(status=>[status,accounts.filter(a=>a.account_status===status).length]));
- const metrics=[['Empresas na base',accounts.length,'Empresas e leads cadastrados',''],['Clientes ativos',counts.Ativo||0,'Com contrato no arquivo comercial','up'],['Inativos',counts.Inativo||0,'Classificação da planilha',''],['A prospectar',counts['A prospectar']||0,'Em qualificação comercial',''],['A confirmar',counts['A confirmar']||0,'Precisam de validação',''],['Sem classificação',counts['Sem classificação']||0,'Sem dados de lead ou contrato','']];
- $('#accountMetrics').innerHTML=metrics.map(([label,value,caption,style])=>'<div class="metric"><span>'+text(label)+'</span><b class="'+style+'">'+value+'</b><small>'+text(caption)+'</small></div>').join('');
- const max=Math.max(1,...Object.values(counts));
- $('#accountSummary').innerHTML=accountStatuses.map(status=>'<div class="account-summary-row"><span>'+text(status)+'</span><div class="progress" role="img" aria-label="'+text(status)+': '+counts[status]+' clientes"><span style="width:'+Math.round(counts[status]*100/max)+'%"></span></div><b>'+counts[status]+'</b></div>').join('')+'<p class="legend">Ativo = cliente identificado como comprador em contrato arquivado. A planilha original continua disponível em “Status comercial”.</p>';
+
+const accountScopes=[
+ ['overview','Visão geral'],['radar','Radar'],['leads','Leads'],['outbound','Prospecção ativa'],
+ ['inbound','Prospecção reativa'],['hot','Leads quentes'],['customers','Carteira'],
+ ['risk','Em risco e inativos'],['recovery','Recuperação'],['key','Contas estratégicas'],
+ ['actions','Plano de ação'],['quality','Qualidade dos dados'],['settings','Configurações']
+];
+const lifeLabels={L0:'Base fria',L1:'Lead em triagem',L2:'Lead qualificado',L3:'Cliente ativo',L4:'Cliente em risco',L5:'Cliente inativo',L6:'Cliente reativado',L7:'Desqualificado'};
+const originLabels={active_outbound:'Prospecção ativa',reactive_inbound:'Prospecção reativa',referral:'Indicação',existing_relationship:'Relacionamento existente',unknown:'Não informada'};
+const tempLabels={hot:'Quente',warm:'Morno',cold:'Frio',unknown:'A classificar'};
+const qualityLabels={confirmed:'Confirmada',estimated:'Estimada',self_declared:'Autodeclarada',public_source:'Fonte pública',stale:'Desatualizada',not_reported:'Não informada'};
+const factorLabels={icp:'Aderência ao ICP',consumption:'Consumo',intent:'Intenção',window:'Janela de compra',decisionMaker:'Acesso ao decisor',engagement:'Engajamento',segment:'Segmento',portfolio:'Portfólio',logistics:'Logística',operational:'Capacidade operacional',technical:'Aderência técnica',financial:'Impacto financeiro',profitability:'Rentabilidade',recurrence:'Recorrência',strategic:'Valor estratégico',expansion:'Expansão'};
+const detailTabs=[['identity','Identificação'],['contacts','Contatos e decisores'],['products','Produtos'],['cycles','Inteligência de compras'],['classification','Classificações'],['spin','SPIN'],['opps','Oportunidades e propostas'],['purchases','Contratos e compras'],['history','Histórico'],['actions','Plano de ação']];
+let accountScope='overview',detailTab='identity',detailAccountId=null,detailOpportunityId='',previewedRules=null;
+const accountValue=v=>text(v==null||v===''?'—':v);
+const accountLabel=(labels,v)=>labels[v]||v||'Não informado';
+const accountButton=(a,label)=>'<button type="button" class="account-link-button" data-open-account="'+text(a.company_id)+'">'+text(label||a.company_name)+'</button>';
+const activeAccountRules=()=> (crmIntelligence.rules||[]).find(r=>r.is_active);
+const baseRecords=(a,type)=>(crmIntelligence.accountRecords||[]).filter(r=>String(r.company_id)===String(a.company_id)&&(!type||r.record_type===type));
+const accountDeals=a=>deals.filter(d=>String(d.company_id)===String(a.company_id));
+function distribution(items,labels){
+ const max=Math.max(1,...Object.values(items));
+ return Object.entries(items).map(([k,v])=>'<div class="account-viz-row"><span>'+text(accountLabel(labels,k))+'</span><div class="account-bar" aria-hidden="true"><i style="width:'+Math.round(100*v/max)+'%"></i></div><b>'+text(v)+'</b></div>').join('');
+}
+function tally(items,group){
+ return items.reduce((result,item)=>{const k=group(item);result[k]=(result[k]||0)+1;return result;},{});
+}
+function inAccountScope(a){
+ const stage=a.lifecycle_stage;
+ const origin=a.intelligence?.origin_category;
+ const priority=a.priority?.value;
+ switch(accountScope){
+  case 'leads': return ['L0','L1','L2'].includes(stage);
+  case 'outbound': return origin==='active_outbound';
+  case 'inbound': return origin==='reactive_inbound';
+  case 'hot': return a.lead_temperature==='hot';
+  case 'customers': return a.has_contract||['L3','L4','L5','L6'].includes(stage);
+  case 'risk': return ['L4','L5'].includes(stage)||a.account_status==='Inativo';
+  case 'recovery': return Boolean(a.recovery_stage)||['L4','L5','L6'].includes(stage);
+  case 'key': return ['S','A'].includes(a.kam?.classification);
+  case 'actions': return a.actions?.some(x=>x.status!=='done')||['P1','P2'].includes(priority)||(crmIntelligence.recommendations||[]).some(x=>x.company_id===a.company_id);
+  case 'quality': return a.quality?.score<80||a.stale_records>0||a.duplicate_candidates?.length>0;
+  default:return true;
+ }
 }
 function renderAccounts(){
- if(!loaded)return;
- renderAccountMetrics();
- const query=key($('#accountSearch').value),status=$('#accountStatusFilter').value;
+ $('#accountScopes').innerHTML=accountScopes.filter(([id])=>id!=='settings'||crmIntelligence.canManageSettings).map(([id,label])=>'<button type="button" data-account-scope="'+id+'" aria-pressed="'+(id===accountScope)+'">'+label+'</button>').join('');
+ const settings=accountScope==='settings';
+ const overview=accountScope==='overview';
+ const radar=['overview','radar','actions','recovery'].includes(accountScope);
+ $('#accountSettingsPanel').hidden=!settings;
+ $('#accountMetrics').hidden=!overview;
+ $('.account-mini-grid').hidden=!overview;
+ $('#accountRadarPanel').hidden=!radar;
+ $('#accountTable').closest('article').hidden=settings||accountScope==='radar';
+ $('#accountScopeDescription').textContent=accountScopes.find(([id])=>id===accountScope)?.[1]||'';
+ if(!loaded){$('#accountConnectionNotice').textContent='Aguardando conexão com a carteira.';return;}
+ $('#accountConnectionNotice').textContent=demoMode?'Demonstração com 40 empresas fictícias':canWrite?'Carteira compartilhada':'Acesso de consulta';
+ if(settings){renderAccountRules();return;}
+ const query=key($('#accountSearch').value);
+ const status=$('#accountStatusFilter').value;
  const visible=accounts.filter(a=>{
-  if(status&&a.account_status!==status)return false;
-  const haystack=[a.company_name,a.source_company_name,a.cnpj,a.address,a.postal_code,a.municipality,a.state,a.phones,a.contacts,a.contact_area,a.emails,a.segment,a.additional_segments,a.likely_application,a.next_action,a.commercial_status,a.source_lineage,a.public_registry_source].join(' ');
-  return key(haystack).includes(query);
+  if(!inAccountScope(a)||(status&&a.account_status!==status))return false;
+  const fields=[a.company_name,a.source_company_name,a.cnpj,a.address,a.municipality,a.state,a.phones,a.emails,a.segment,a.registered_trade_name,...baseRecords(a,'contact').map(r=>Object.values(r.payload||{}).join(' '))];
+  return key(fields.join(' ')).includes(query);
  });
- $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas na base'+(status?' · filtro: '+status:'');
- const rows=visible.map(a=>{
-  const contract=a.has_contract?'<span class="account-contract">Com contrato · '+Number(a.contract_document_count||0)+' doc(s)'+(a.latest_contract_year?' · '+a.latest_contract_year:'')+'</span>':'—';
-  const location=[a.municipality,a.state].filter(Boolean).join(' / ')||'—';
-  const contacts=[a.phones,a.emails].filter(Boolean).map(text).join('<br>')||'—';
-  const segment=[a.segment,a.additional_segments].filter(Boolean).map(text).join('<br>')||'—';
-  const commercial=[a.funnel_stage,a.next_action].filter(Boolean).map(text).join('<br>')||'—';
-  const confidence=a.match_confidence==null?'':Number(a.match_confidence)+'%';
-  const source=[a.cross_match,a.public_registry_source].filter(Boolean).map(text).join('<br>')||'—';
-  const amount=a.financial_value==null?'—':money.format(Number(a.financial_value));
-  return ['<span class="account-name" title="'+text(a.source_company_name||a.company_name)+'">'+text(a.company_name)+'</span>',
-   '<span class="account-status '+accountStatusClass(a.account_status)+'">'+text(a.account_status)+'</span>',contract,
-   text(a.cnpj||'—'),text(a.address||'—'),text(location),contacts,
-   segment,commercial,text(a.registration_pending||a.activity_description||'—'),
-   '<span class="account-provenance">'+source+(confidence?'<small>Confiança: '+confidence+'</small>':'')+'</span>',amount];
- });
- $('#accountTable').innerHTML='<div class="table-wrap"><table><thead><tr><th>Empresa</th><th>Situação</th><th>Contrato</th><th>CNPJ</th><th>Endereço</th><th>Município / UF</th><th>Telefone / e-mail</th><th>Segmento</th><th>Fase / próxima ação</th><th>Pendência / atividade</th><th>Fonte / cruzamento</th><th>Valor financeiro</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ if(overview)renderAccountMetrics();
+ if(radar)renderAccountRadar(visible);
+ $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas';
+ $('#accountTable').innerHTML=table(['Empresa','Situação da carteira','Contrato','Ciclo de vida','Prioridade','Lead','ICP / RFM / KAM','CNPJ','Endereço','Cidade / UF','Telefone / e-mail','Segmento','Origem','Qualidade'],visible.map(a=>[
+  accountButton(a),accountValue(a.account_status),
+  a.has_contract?'<span class="account-contract">'+text(a.contract_document_count||1)+' documento(s)'+(a.latest_contract_year?' · '+text(a.latest_contract_year):'')+'</span>':'—',
+  accountValue(a.lifecycle_stage? a.lifecycle_stage+' · '+lifeLabels[a.lifecycle_stage]:null),
+  accountValue(a.priority?.value),accountValue(a.lead_score==null?null:accountLabel(tempLabels,a.lead_temperature)+' · '+a.lead_score),
+  [a.icp?.classification,a.rfm?.code,a.kam?.classification].map(accountValue).join(' / '),
+  accountValue(a.cnpj),accountValue(a.address),accountValue([a.municipality,a.state].filter(Boolean).join(' / ')),
+  [a.phones,a.emails].filter(Boolean).map(text).join('<br>')||'—',accountValue(a.segment),text(accountLabel(originLabels,a.intelligence?.origin_category)),
+  accountValue(a.quality?.score==null?null:a.quality.score+'%')
+ ]));
 }
+function renderAccountMetrics(){
+ const m=crmIntelligence.metrics||{};
+ const metrics=[
+  ['Empresas na base',accounts.length],['Ativos na carteira',accounts.filter(a=>a.account_status==='Ativo').length],
+  ['Inativos na carteira',accounts.filter(a=>a.account_status==='Inativo').length],['Com vínculo contratual',accounts.filter(a=>a.has_contract).length],
+  ['Leads em qualificação',m.leads],['Oportunidades quentes',m.temperature?.hot],['Receita em compras registradas',money.format(m.revenue_realized||0)],
+  ['Potencial estimado',money.format(m.potential_estimated||0)],['Pipeline aberto',money.format(m.pipeline_open||0)],['Previsão ponderada',money.format(m.forecast_weighted||0)],
+  ['Ações vencidas',m.actions_overdue],['Oportunidades sem próxima ação',m.opportunities_without_next_action],['Cadastros incompletos',m.incomplete_accounts],
+  ['Registros desatualizados',m.stale_records],['Possíveis duplicidades',m.duplicate_groups],['Empresas com RFM',m.rfm_available]
+ ];
+ $('#accountMetrics').innerHTML=metrics.map(([label,value])=>'<div class="metric"><span>'+label+'</span><b>'+accountValue(value)+'</b></div>').join('');
+ $('#accountSummary').innerHTML='<h3>Ciclo de vida</h3>'+distribution(tally(accounts,a=>a.lifecycle_stage||'L0'),lifeLabels)+'<h3>Temperatura das oportunidades</h3>'+distribution(m.temperature||{},tempLabels)+'<h3>Contas por classificação KAM</h3>'+distribution(tally(accounts,a=>a.kam?.classification||'Sem avaliação'),{})+'<h3>Segmentos RFM com histórico</h3>'+distribution(tally(accounts.filter(a=>a.rfm?.code),a=>a.rfm.segment||a.rfm.code),{});
+ $('#accountViz').innerHTML='<h3>Origem comercial</h3>'+distribution(tally(accounts,a=>a.intelligence?.origin_category||'unknown'),originLabels)+'<h3>Prioridade comercial</h3>'+distribution(Object.fromEntries(['P1','P2','P3','P4','P5'].map(p=>[p,accounts.filter(a=>a.priority?.value===p).length])),{});
+}
+function renderAccountRadar(visible){
+ const byId=new Map(visible.map(a=>[String(a.company_id),a]));
+ const grouped=(crmIntelligence.recommendations||[]).filter(r=>byId.has(String(r.company_id))).sort((a,b)=>String(a.priority).localeCompare(String(b.priority)));
+ $('#accountRadarCount').textContent=grouped.length+' sinais';
+ $('#accountRadar').innerHTML=grouped.slice(0,accountScope==='overview'?6:100).map(r=>{
+  const a=byId.get(String(r.company_id));
+  return '<div class="account-radar-item"><div>'+accountButton(a)+' <strong>'+accountValue(r.priority)+'</strong><small>'+accountValue(r.evidence)+'</small><p>'+accountValue(r.action)+'</p></div><div class="account-radar-actions">'+(canWrite?'<button type="button" data-open-account="'+text(a.company_id)+'" data-action-tab="1">Planejar ação</button>':'')+'</div></div>';
+ }).join('')||'<p class="empty">Sem sinais para os filtros selecionados.</p>';
+}
+
+const identityFields={cnpj:'CNPJ',address:'Endereço',postal_code:'CEP',municipality:'Município',state:'UF',phones:'Telefones',emails:'E-mails',website:'Site',segment:'Segmento',additional_segments:'Segmentos adicionais',likely_application:'Aplicação provável',activity_description:'Atividade',country:'País',cnae:'CNAE',company_size:'Porte'};
+const recordForms={
+ contact:['Contatos',{name:'Nome',title:'Cargo',department:'Área',buying_role:'Papel na compra',phone:'Telefone',email:'E-mail',preferred_channel:'Canal preferido',contact_restrictions:'Restrições de contato'},['name']],
+ product_interest:['Produtos de interesse',{product:'Produto',category:'Categoria',subcategory:'Subcategoria',ncm:'NCM',specification:'Especificação',application:'Aplicação',unit:'Unidade',supplier:'Fornecedor atual'},['product']],
+ buying_cycle:['Ciclos por produto',{product:'Produto',cycle_days:'Ciclo em dias',seasonality:'Sazonalidade',next_expected_purchase_at:'Próxima compra prevista',reason:'Evidência do ciclo'},['product']],
+ purchase:['Compras verificadas',{product:'Produto',executed_at:'Data da execução',external_reference:'Documento / referência',source:'Origem (ex.: ERP)',evidence:'Evidência verificável',quantity_kg:'Quantidade em kg',net_amount:'Valor líquido em R$'},['product','executed_at','external_reference','source','evidence']],
+ interaction:['Interações',{kind:'Canal / tipo',summary:'Resumo',evidence:'Evidência',outcome:'Resultado',commitment:'Próximo compromisso',owner:'Responsável'},['kind','summary']],
+ action:['Ações comerciais',{title:'Título',objective:'Objetivo',owner:'Responsável',due:'Prazo',status:'Situação',priority:'Prioridade'},['title','owner','due']],
+ recovery:['Plano de recuperação',{stage:'Etapa de recuperação',reason:'Motivo da inatividade',reason_detail:'Diagnóstico',owner:'Responsável',next_action:'Próxima ação'},['stage','reason','next_action']]
+};
+const typeByField={due:'date',executed_at:'date',next_expected_purchase_at:'date',seasonality_hold_until:'date',email:'email',cycle_days:'number',expected_cycle_days:'number',quantity_kg:'number',net_amount:'number'};
+function inputField(name,label,value='',required=false,type=typeByField[name]||'text'){
+ return '<label>'+text(label)+'<input type="'+type+'" name="'+text(name)+'" value="'+text(value)+'" '+(required?'required ':'')+(type==='number'?'min="0" step="any" ':'')+(!canWrite?'readonly ':'')+'maxlength="800"></label>';
+}
+function selectField(name,label,choices,value,required=false){
+ return '<label>'+text(label)+'<select name="'+text(name)+'" '+(required?'required ':'')+(!canWrite?'disabled ':'')+'>'+Object.entries(choices).map(([k,v])=>'<option value="'+text(k)+'" '+(String(value??'')===k?'selected':'')+'>'+text(v)+'</option>').join('')+'</select></label>';
+}
+function noteField(name,label,value=''){
+ return '<label class="wide">'+text(label)+'<textarea maxlength="1000" name="'+text(name)+'" '+(!canWrite?'readonly':'')+'>'+text(value)+'</textarea></label>';
+}
+function detailForm(action,fields,label='Salvar'){
+ if(!canWrite)return '<div class="account-detail-grid">'+fields+'</div>';
+ return '<form data-detail-form="'+action+'" class="account-detail-grid">'+fields+'<div class="wide"><button class="primary" type="submit">'+label+'</button></div></form>';
+}
+function recordSection(a,type){
+ const [title,fields,required]=recordForms[type];
+ const rows=baseRecords(a,type);
+ const entries=rows.map(r=>[
+  ...Object.keys(fields).map(k=>accountValue(r.payload?.[k])),
+  text(accountLabel(qualityLabels,r.source_quality)),
+  accountValue(r.evidence_source),accountValue(dateLabel(r.observed_at?.slice(0,10)||'')),
+  canWrite&&r.payload?.status!=='cancelled'?'<button type="button" data-archive-record="'+text(r.id)+'">'+(type==='purchase'?'Cancelar compra':'Arquivar')+'</button>':''
+ ]);
+ const form=Object.entries(fields).map(([k,label])=>k==='status'?selectField(k,label,{open:'Aberta',done:'Concluída'},'open'):inputField(k,label,'',required.includes(k))).join('');
+ return '<h3>'+title+'</h3>'+table([...Object.values(fields),'Qualidade','Fonte','Data',''],entries)+(canWrite?'<details><summary>Novo registro</summary>'+detailForm(type,form+(type==='purchase'?'':selectField('source_quality','Qualidade da fonte',qualityLabels,'not_reported')+inputField('evidence_source','Referência da fonte')),'Registrar')+'</details>':'');
+}
+function ratingFields(prefix,weights,values={}){
+ return '<div class="wide account-rating-grid">'+Object.keys(weights||{}).map(k=>{
+  const v=values[k]||{};
+  const source=['intent','window'].includes(k)&&prefix==='lead';
+  return '<div class="account-rating">'+selectField(prefix+'_'+k,accountLabel(factorLabels,k),{'':'Sem avaliação','0':'0','25':'25','50':'50','75':'75','100':'100'},v.level)+inputField(prefix+'Evidence_'+k,'Evidência',v.evidence)+(source?selectField(prefix+'Kind_'+k,'Tipo de evidência',{internal_assessment:'Avaliação interna',customer_statement:'Declaração do cliente',rfq:'Pedido de cotação',purchase_order:'Pedido de compra',customer_commitment:'Compromisso do cliente'},v.evidence_kind):'')+(k==='window'?inputField('windowDays','Dias até a compra',v.days,false,'number'):'')+'</div>';
+ }).join('')+'</div>';
+}
+function readRatings(data,prefix,weights){
+ const result={};
+ for(const k of Object.keys(weights||{})){
+  const level=data.get(prefix+'_'+k),evidence=String(data.get(prefix+'Evidence_'+k)||'').trim();
+  if(level==null||level==='')continue;
+  if(!evidence)throw Error('Informe a evidência para '+accountLabel(factorLabels,k)+'.');
+  result[k]={level:Number(level),evidence,evidence_kind:data.get(prefix+'Kind_'+k)||'internal_assessment'};
+  if(k==='window'&&data.get('windowDays'))result[k].days=Number(data.get('windowDays'));
+ }
+ return result;
+}
+function recordPairs(data,keys){
+ return Object.fromEntries(keys.filter(k=>data.has(k)).map(k=>[k,String(data.get(k)).trim()]));
+}
+function showAccount(id,tab='identity'){
+ detailAccountId=String(id);
+ detailTab=tab;
+ detailOpportunityId='';
+ renderAccountDetail();
+ if(!$('#account360').open)$('#account360').showModal();
+}
+function renderAccountDetail(message=''){
+ const a=accounts.find(x=>String(x.company_id)===detailAccountId);
+ if(!a)return;
+ const p=a.intelligence||{},rules=activeAccountRules()?.rules||{};
+ const accountOpps=accountDeals(a);
+ const d=accountOpps.find(x=>x.id===detailOpportunityId)||accountOpps[0];
+ if(d)detailOpportunityId=d.id;
+ $('#accountDetailTitle').textContent=a.company_name;
+ $('#accountDetailSubtitle').textContent=[a.account_status,lifeLabels[a.lifecycle_stage],a.priority?.value,a.municipality,a.state].filter(Boolean).join(' · ');
+ $('#accountDetailTabs').innerHTML=detailTabs.map(([id,label])=>'<button type="button" role="tab" data-detail-tab="'+id+'" aria-selected="'+(id===detailTab)+'">'+label+'</button>').join('');
+ const oppChooser=d?'<label>Oportunidade <select id="accountOpportunity">'+accountOpps.map(o=>'<option value="'+text(o.id)+'" '+(o.id===d.id?'selected':'')+'>'+text(o.product)+' · '+text(o.stage)+'</option>').join('')+'</select></label>':'<p class="empty">Cadastre uma oportunidade para registrar o diagnóstico.</p>';
+ let html='';
+ switch(detailTab){
+  case 'identity':
+   html='<p class="account-source-note">Fonte: '+accountValue(a.public_registry_source||a.source_lineage||a.source_workbook)+' · Confiança: '+accountValue(a.match_confidence==null?null:a.match_confidence+'%')+'</p>'+
+    '<p>Qualidade do cadastro: '+accountValue(a.quality?.score==null?null:a.quality.score+'%')+' · '+text(a.stale_records||0)+' registros desatualizados</p>'+
+    (a.duplicate_candidates?.length?'<p class="account-source-note">Possível duplicidade. Revise as empresas antes de alterar o CNPJ ou domínio.</p>':'')+
+    detailForm('identity',Object.entries(identityFields).map(([k,l])=>inputField(k,l,a[k])).join('')+inputField('group_name','Grupo econômico',p.group_name)+inputField('internal_owner','Responsável interno',p.internal_owner)+inputField('field_source','Fonte da correção',p.field_metadata?.last_edit?.source)+selectField('field_quality','Qualidade da correção',qualityLabels,p.field_metadata?.last_edit?.quality||'not_reported')+noteField('profile_notes','Observações',p.profile_notes));
+   break;
+  case 'contacts':
+   html='<p>Telefones e e-mails do cadastro original: '+[a.phones,a.emails].filter(Boolean).map(text).join(' · ')+'</p>'+recordSection(a,'contact');
+   break;
+  case 'products':html=recordSection(a,'product_interest');break;
+  case 'cycles':
+   html='<p>Ciclo apurado: '+accountValue(a.purchase_metrics?.cycleDays)+' dias · Compras efetivadas: '+accountValue(a.purchase_metrics?.executedCount)+'</p>'+
+    detailForm('cycle',inputField('expected_cycle_days','Ciclo esperado da conta (dias)',p.expected_cycle_days)+inputField('next_expected_purchase_at','Próxima compra esperada',p.next_expected_purchase_at)+inputField('seasonality_hold_until','Pausa sazonal até',p.seasonality_hold_until)+noteField('seasonality','Sazonalidade e justificativa',p.seasonality))+recordSection(a,'buying_cycle');
+   break;
+  case 'classification':
+   html='<p>'+accountValue(a.lifecycle_stage)+' · '+accountValue(a.lifecycle_reason)+'<br>ICP '+accountValue(a.icp?.classification)+' · RFM '+accountValue(a.rfm?.code)+' · KAM '+accountValue(a.kam?.classification)+' · '+accountValue(a.priority?.reason)+'</p>'+
+    '<p>Origem inicial: '+text(accountLabel(originLabels,p.origin_initial))+'</p>'+
+    detailForm('classification',selectField('origin_category','Origem comercial',originLabels,p.origin_category||'unknown')+inputField('source_campaign','Campanha ou indicação',p.source_campaign)+
+    selectField('origin_channel','Canal de entrada',{unknown:'Não informado',phone:'Telefone',email:'E-mail',whatsapp:'WhatsApp',linkedin:'LinkedIn',website:'Site',trade_fair:'Feira',sales_visit:'Visita',partner:'Parceiro',market_research:'Pesquisa de mercado',other:'Outro'},p.origin_channel||'unknown')+
+    selectField('lifecycle_override','Revisão do ciclo',{'':'Automático',L4:'L4 · Em risco',L5:'L5 · Inativo',L7:'L7 · Desqualificado'},p.lifecycle_override)+noteField('lifecycle_override_reason','Justificativa da revisão',p.lifecycle_override_reason)+noteField('disqualification_evidence','Evidência da desqualificação',p.disqualification_evidence)+
+    '<h3 class="wide">Avaliação ICP</h3>'+ratingFields('icp',rules.icp?.weights,p.icp_factors)+'<h3 class="wide">Avaliação KAM</h3>'+ratingFields('kam',rules.kam?.weights,p.kam_factors))+
+    '<h3>Pontuação do lead e BANT por oportunidade</h3>'+oppChooser+(d?opportunityFields(d,rules,false):'');
+   break;
+  case 'spin':html=oppChooser+(d?opportunityFields(d,rules,true):'');break;
+  case 'opps':
+   html=table(['Produto','Etapa','Responsável','Valor','Pontuação','Proposta'],accountOpps.map(o=>{
+    const q=currentQuote(o);
+    return [accountValue(o.product),accountValue(o.stage),accountValue(o.owner),money.format(o.value||0),accountValue(o.intelligence?.lead_score),accountValue(q?[q.number,q.approval].filter(Boolean).join(' · '):null)];
+   }));
+   break;
+  case 'purchases':
+   html='<p>Arquivo comercial: '+(a.has_contract?text(a.contract_document_count||1)+' documento(s) · '+accountValue(a.latest_contract_year):'sem vínculo localizado')+'</p><p>RFM: '+accountValue(a.rfm?.code||a.rfm?.reason)+'</p>'+recordSection(a,'purchase');
+   break;
+  case 'history':
+   html=recordSection(a,'interaction')+'<h3>Mudanças no ciclo de vida</h3>'+table(['Data','Anterior','Atual','Motivo'],(a.lifecycle_events||[]).map(e=>[accountValue(dateLabel(e.created_at?.slice(0,10)||'')),accountValue(e.from_stage),accountValue(e.to_stage),accountValue(e.reason)]));
+   break;
+  case 'actions':
+   html=recordSection(a,'action')+
+    '<h3>Recuperação da conta</h3>'+detailForm('recovery-profile',inputField('recovery_stage','Etapa atual',p.recovery_stage)+inputField('inactive_reason','Motivo da inatividade',p.inactive_reason)+noteField('recovery_reason','Diagnóstico',p.recovery_reason)+noteField('next_action','Próxima ação',p.next_action))+recordSection(a,'recovery')+
+    (canWrite?'<details><summary>Criar tarefa no Connect para mim</summary>'+detailForm('connect',inputField('title','Título','',true)+inputField('due','Prazo','',true)+noteField('objective','Objetivo')+selectField('opportunity_id','Oportunidade vinculada',{'':'Sem vínculo',...Object.fromEntries(accountOpps.map(o=>[o.id,o.product+' · '+o.stage]))},''),'Criar tarefa')+'</details>':'');
+   break;
+ }
+ $('#accountDetailPanel').innerHTML='<div role="status" id="accountSaveStatus">'+text(message)+'</div>'+html;
+}
+const bantLabels={budget:'Orçamento',authority:'Autoridade',need:'Necessidade',timing:'Prazo'};
+function opportunityFields(d,rules,spinTab){
+ const i=d.intelligence||{},spin=i.spin||{};
+ if(spinTab)return detailForm('spin',
+  noteField('situation','Situação',spin.situation)+noteField('problem','Problema',spin.problem)+noteField('implication','Implicação',spin.implication)+noteField('need_text','Necessidade de solução',spin.need?.text)+
+  selectField('need_kind','Tipo de necessidade',{uninvestigated:'Não investigada',implicit:'Implícita',explicit:'Explícita'},spin.need?.kind||'uninvestigated')+
+  selectField('meeting_outcome','Resultado',{'':'Não informado',advance:'Avanço',continue:'Continuidade',refusal:'Recusa',purchase_order:'Pedido de compra'},spin.meeting_outcome)+
+  inputField('commitment','Compromisso',spin.commitment?.text)+inputField('owner','Responsável',spin.commitment?.owner)+inputField('due','Prazo',spin.commitment?.due)+
+  selectField('urgent','Urgente',{no:'Não',yes:'Sim'},spin.commitment?.urgent?'yes':'no'),'Salvar diagnóstico');
+ return '<p>Pontuação: '+accountValue(i.lead_score)+' · Cobertura: '+accountValue(i.lead_score_completion==null?null:i.lead_score_completion+'%')+' · '+text(accountLabel(tempLabels,i.temperature))+'</p>'+
+  detailForm('qualification',ratingFields('lead',rules.leadScoring?.weights,i.factors)+Object.entries(bantLabels).map(([k,l])=>
+  selectField('bant_'+k,l,{unknown:'Desconhecido',not_identified:'Não identificado',partial:'Parcial',confirmed:'Confirmado'},i.bant?.[k]?.status)+inputField('bantEvidence_'+k,'Evidência de '+l.toLowerCase(),i.bant?.[k]?.evidence)).join(''),'Salvar qualificação');
+}
+
+function renderAccountRules(){
+ const active=activeAccountRules();
+ const editor=$('#accountRuleEditor');
+ if(!active){editor.innerHTML='<p>Não há regras disponíveis.</p>';return;}
+ if(editor.dataset.version===String(active.version))return;
+ editor.dataset.version=active.version;
+ const rules=active.rules;
+ const field=(path,label,value)=>'<label>'+text(label)+'<input type="number" min="0" step="1" required data-rule-path="'+text(path)+'" value="'+text(value)+'"></label>';
+ const groupLabels={leadScoring:'Pontuação de lead',icp:'ICP',kam:'KAM'};
+ const thresholds={hot:'Quente',warm:'Morno',completeness:'Cobertura mínima',a:'Classe A',b:'Classe B',c:'Classe C',s:'Classe S'};
+ editor.innerHTML='<p>Versão ativa '+text(active.version)+' · '+accountValue(active.note)+'</p><form id="accountRulesForm">'+
+  Object.entries(groupLabels).map(([group,label])=>'<h3>'+label+'</h3><div class="account-config-grid">'+Object.entries(rules[group]?.weights||{}).map(([k,v])=>field(group+'|weights|'+k,accountLabel(factorLabels,k)+' (%)',v)).join('')+Object.entries(rules[group]?.thresholds||{}).map(([k,v])=>field(group+'|thresholds|'+k,accountLabel(thresholds,k),v)).join('')+'</div>').join('')+
+  '<h3>RFM</h3><div class="account-config-grid">'+['frequency','monetary'].map(k=>(rules.rfm?.[k]||[]).map((v,i)=>field('rfm|'+k+'|'+i,(k==='frequency'?'Compras':'Valor em R$')+' · faixa '+(i+1),v)).join('')).join('')+
+  field('rfm|minimumPurchases','Mínimo de compras',rules.rfm?.minimumPurchases)+'</div>'+
+  '<h3>Probabilidade por etapa (%)</h3><div class="account-config-grid">'+Object.entries(rules.stageProbabilities||{}).map(([k,v])=>field('stageProbabilities|'+k,k,v)).join('')+'</div>'+
+  '<label>Motivo da alteração<input name="note" maxlength="500"></label></form><h3>Histórico de versões</h3>'+table(['Versão','Situação','Motivo'],(crmIntelligence.rules||[]).slice().reverse().map(r=>[text(r.version),r.is_active?'Ativa':'Anterior',accountValue(r.note)]));
+}
+async function applyAccountRules(save){
+ const status=$('#accountRulePreview'),form=$('#accountRulesForm');
+ if(!form?.reportValidity())return;
+ const rules=structuredClone(activeAccountRules().rules);
+ for(const input of form.querySelectorAll('[data-rule-path]')){
+  const path=input.dataset.rulePath.split('|');
+  const leaf=path.pop();
+  path.reduce((value,k)=>value[k],rules)[leaf]=input.valueAsNumber;
+ }
+ const snapshot=JSON.stringify(rules);
+ if(save&&previewedRules!==snapshot){status.textContent='Simule a configuração antes de aplicar.';return;}
+ const buttons=[$('#previewAccountRules'),$('#saveAccountRules')];
+ buttons.forEach(b=>b.disabled=true);
+ status.textContent=save?'Aplicando configuração…':'Simulando regras…';
+ try{
+  const result=await request(save?'intelligence-rules-save':'intelligence-rules-preview',{rules,note:new FormData(form).get('note')});
+  if(save){
+   previewedRules=null;
+   if(demoMode)renderAccounts();else await refreshAccountIntelligence();
+   $('#saveAccountRules').hidden=true;
+   status.textContent='Versão '+result.rules.version+' aplicada.';
+  }else{
+   previewedRules=snapshot;
+   $('#saveAccountRules').hidden=false;
+   status.textContent=result.account_count+' empresas · '+Object.entries(result.opportunity_temperature||{}).map(([k,v])=>accountLabel(tempLabels,k)+': '+v).join(' · ');
+  }
+ }catch(err){status.textContent=err.message;}
+ finally{buttons.forEach(b=>b.disabled=false);}
+}
+async function refreshAccountIntelligence(){
+ const result=await request('list');
+ companies=result.companies;accounts=result.accounts||[];deals=result.deals.map(withCompany);
+ crmIntelligence=result.intelligence||{};
+ canWrite=result.canWrite;
+ render();
+}
+async function saveAccountDetail(form){
+ const a=accounts.find(x=>String(x.company_id)===detailAccountId);
+ if(!a||!canWrite)return;
+ const submit=form.querySelector('button[type=submit]');
+ if(submit.disabled)return;
+ const type=form.dataset.detailForm,data=new FormData(form),p=a.intelligence||{},rules=activeAccountRules()?.rules||{};
+ const status=$('#accountSaveStatus');
+ const currentId=detailAccountId;
+ const base={company_id:a.company_id,version:p.version||0};
+ submit.disabled=true;
+ status.textContent='Salvando…';
+ try{
+  let result;
+  if(type==='identity'){
+   const overrides={...p.field_overrides};
+   for(const [k,v] of Object.entries(recordPairs(data,Object.keys(identityFields))))if(v!==String(a[k]??''))overrides[k]=v;
+   const profile={...recordPairs(data,['group_name','internal_owner','profile_notes']),field_overrides:overrides,field_metadata:{...p.field_metadata,last_edit:{source:data.get('field_source'),quality:data.get('field_quality')}}};
+   result=await request('account-profile-save',{...base,profile});
+  }else if(type==='classification'){
+   const profile={...recordPairs(data,['origin_category','origin_channel','source_campaign','lifecycle_override','lifecycle_override_reason','disqualification_evidence']),icp_factors:readRatings(data,'icp',rules.icp?.weights),kam_factors:readRatings(data,'kam',rules.kam?.weights)};
+   result=await request('account-profile-save',{...base,profile});
+  }else if(type==='cycle'||type==='recovery-profile'){
+   const profile=type==='cycle'?{...recordPairs(data,['next_expected_purchase_at','seasonality_hold_until','seasonality']),expected_cycle_days:data.get('expected_cycle_days')?Number(data.get('expected_cycle_days')):null}:recordPairs(data,['recovery_stage','recovery_reason','inactive_reason','next_action']);
+   result=await request('account-profile-save',{...base,profile});
+  }else if(type==='spin'||type==='qualification'){
+   const d=accountDeals(a).find(o=>o.id===detailOpportunityId);
+   if(!d)throw Error('Selecione a oportunidade.');
+   const i=d.intelligence||{};
+   const changes={opportunity_id:d.id,version:i.version||0,factors:i.factors||{},bant:i.bant||{},spin:i.spin||{}};
+   if(type==='spin'){
+    changes.spin={...i.spin,...recordPairs(data,['situation','problem','implication','meeting_outcome']),need:{kind:data.get('need_kind'),text:data.get('need_text')},commitment:{text:data.get('commitment'),owner:data.get('owner'),due:data.get('due'),urgent:data.get('urgent')==='yes'}};
+    if(!changes.spin.meeting_outcome)delete changes.spin.meeting_outcome;
+   }else{
+    changes.factors=readRatings(data,'lead',rules.leadScoring?.weights);
+    changes.bant=Object.fromEntries(Object.keys(bantLabels).map(k=>[k,{...i.bant?.[k],status:data.get('bant_'+k),evidence:data.get('bantEvidence_'+k)}]));
+   }
+   result=await request('opportunity-intelligence-save',changes);
+  }else if(type==='connect'){
+   result=await request('connect-task-create',{...base,...recordPairs(data,['title','objective','due','opportunity_id'])});
+  }else if(recordForms[type]){
+   const payload=recordPairs(data,Object.keys(recordForms[type][1]));
+   for(const k of Object.keys(payload))if(payload[k]==='')delete payload[k];
+   if(type==='purchase')Object.assign(payload,{status:'executed',currency:'BRL'});
+   form.dataset.recordKey ||= crypto.randomUUID();
+   result=await request('account-record-save',{...base,record_type:type,payload,idempotency_key:form.dataset.recordKey,source_quality:type==='purchase'?'confirmed':data.get('source_quality'),evidence_source:type==='purchase'?payload.evidence:data.get('evidence_source')});
+  }
+  if(!result)throw Error('Operação indisponível.');
+  try{if(type!=='connect'){if(demoMode)renderAccounts();else await refreshAccountIntelligence();}}
+  catch{status.textContent='Registro salvo. Recarregue a carteira antes de novas alterações.';return;}
+  if(detailAccountId===currentId&&$('#account360').open)renderAccountDetail(type==='connect'?(demoMode?'Tarefa simulada.':'Tarefa criada no Connect.'):'Registro salvo.');
+ }catch(err){status.textContent=err.message;}
+ finally{submit.disabled=false;}
+}
+$('#accountScopes').addEventListener('click',event=>{
+ const button=event.target.closest('[data-account-scope]');
+ if(button){accountScope=button.dataset.accountScope;renderAccounts();}
+});
+$('#base').addEventListener('click',event=>{
+ const button=event.target.closest('[data-open-account]');
+ if(button)showAccount(button.dataset.openAccount,button.dataset.actionTab?'actions':'identity');
+});
+$('#accountDetailTabs').addEventListener('click',event=>{
+ const button=event.target.closest('[data-detail-tab]');
+ if(button){detailTab=button.dataset.detailTab;renderAccountDetail();}
+});
+$('#closeAccount360').addEventListener('click',()=>$('#account360').close());
+$('#accountDetailPanel').addEventListener('change',event=>{
+ if(event.target.id==='accountOpportunity'){detailOpportunityId=event.target.value;renderAccountDetail();}
+});
+$('#accountDetailPanel').addEventListener('submit',event=>{
+ if(!event.target.matches('[data-detail-form]'))return;
+ event.preventDefault();void saveAccountDetail(event.target);
+});
+$('#accountDetailPanel').addEventListener('click',async event=>{
+ const button=event.target.closest('[data-archive-record]');
+ if(!button||button.disabled||!canWrite)return;
+ const row=(crmIntelligence.accountRecords||[]).find(r=>r.id===button.dataset.archiveRecord);
+ if(!row)return;
+ const reason=row.record_type==='purchase'?window.prompt('Informe o motivo do cancelamento da compra.'):null;
+ if(row.record_type==='purchase'&&!reason?.trim())return;
+ if(row.record_type!=='purchase'&&!window.confirm('Arquivar este registro?'))return;
+ button.disabled=true;
+ try{
+  await request('account-record-archive',{id:row.id,company_id:row.company_id,reason});
+  if(!demoMode)await refreshAccountIntelligence();
+  renderAccountDetail('Registro atualizado.');
+ }catch(err){$('#accountSaveStatus').textContent=err.message;button.disabled=false;}
+});
+$('#previewAccountRules').addEventListener('click',()=>void applyAccountRules(false));
+$('#saveAccountRules').addEventListener('click',()=>void applyAccountRules(true));
+$('#accountRuleEditor').addEventListener('input',()=>{
+ previewedRules=null;
+ $('#saveAccountRules').hidden=true;
+ $('#accountRulePreview').textContent='';
+});
+
 function render(){
  renderMetrics();renderClients();if(activeView==='base')renderAccounts();if(activeView==='inteligencia')renderIntelligence();if(activeView==='estrategia')renderStrategy();
  $('#agendaContent').innerHTML=table(['Prazo','Empresa','Oportunidade','Próxima ação','Responsável'],openDeals().filter(d=>d.next&&d.due).sort((a,b)=>a.due.localeCompare(b.due)).map(d=>['<span class="'+(d.due<day()?'down':'')+'">'+dateLabel(d.due)+(d.due<day()?' · vencida':'')+'</span>',text(d.company),dealLink(d),text(d.next),text(d.owner)]));
@@ -1871,8 +2248,8 @@ quoteForm.addEventListener('submit',async event=>{
  finally{quoteSubmit.disabled=false}
 });
 
-try{if(canLoad()){
- const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-historico-fornecedores-20261209':'clientes-comercial.html?v=pipeline-ofertas-historico-fornecedores-20261209&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar com 50 exemplos';$('.hero').append(toggle);
+try{if(canLoad()||demoMode){
+ const toggle=document.createElement('a');toggle.className='demo-switch';toggle.href=demoMode?'clientes-comercial.html?v=pipeline-ofertas-historico-fornecedores-20261209':'clientes-comercial.html?v=lead-intelligence-v1&view=base&demo=1';toggle.textContent=demoMode?'Sair da demonstração':'Testar 40 empresas fictícias';$('.hero').append(toggle);
  if(demoMode){const notice=document.createElement('div');notice.className='demo-notice';notice.textContent='MODO DEMONSTRAÇÃO — dados fictícios, não gravados no CRM';const reset=document.createElement('button');reset.textContent='Restaurar exemplos';reset.onclick=seedDemo;notice.append(reset);$('.hero').after(notice);seedDemo();$('#quoteHistory').hidden=false;renderQuotes(); }else void loadPortfolio();
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
  showView(initialNavigation.get('view')||'clientes');
