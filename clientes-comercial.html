@@ -652,11 +652,17 @@ async function saveLeadPriority(select){
  select.disabled=true;
  $('#leadTemperatureStatus').textContent='Salvando prioridade comercial…';
  try{
-  await request('account-profile-save',{company_id:account.company_id,version:account.intelligence?.version||0,profile:{manual_priority:next}});
-  await refreshAccountIntelligence();
+  const result=await request('account-profile-save',{company_id:account.company_id,version:account.intelligence?.version||0,profile:{manual_priority:next}});
+  account.intelligence=result.profile;
+  await refreshAccountIntelligence({renderPage:false});
+  const updated=accounts.find(row=>String(row.company_id)===id);
+  if(updated)select.value=updated.intelligence?.manual_priority||'';
   $('#leadTemperatureStatus').textContent='Prioridade comercial salva.';
  }catch(error){$('#leadTemperatureStatus').textContent=error.message;}
- finally{pendingLeadPriorities.delete(id);}
+ finally{
+  pendingLeadPriorities.delete(id);
+  select.disabled=false;
+ }
 }
 
 
@@ -1135,12 +1141,12 @@ async function applyAccountRules(save){
  }catch(err){status.textContent=err.message;}
  finally{buttons.forEach(b=>b.disabled=false);}
 }
-async function refreshAccountIntelligence(){
+async function refreshAccountIntelligence({renderPage=true}={}){
  const result=await request('list');
  companies=result.companies;accounts=result.accounts||[];deals=result.deals.map(withCompany);
  crmIntelligence=result.intelligence||{};
  canWrite=result.canWrite;
- render();
+ if(renderPage)render();
 }
 async function saveAccountDetail(form){
  const a=accounts.find(x=>String(x.company_id)===detailAccountId);
