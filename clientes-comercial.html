@@ -199,7 +199,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <section class="metrics account-metrics" id="accountMetrics" aria-label="Resumo de clientes"></section>
     <div class="account-mini-grid"><article class="box"><h2>Distribuição da carteira</h2><div id="accountSummary" class="account-summary"></div></article><article class="box"><h2>Origem e prioridade</h2><div id="accountViz" class="account-viz-bars"></div></article></div>
     <article class="box" id="accountRadarPanel"><div class="bar"><h2>Radar e próximas ações</h2><span class="legend" id="accountRadarCount"></span></div><div id="accountRadar" class="account-radar-list"></div></article>
-    <article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><div id="accountTable"></div></article>
+    <article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><div id="leadTemperatureControls" hidden><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Escolha a temperatura de cada lead. A classificação é salva ao alterar o seletor.</p><label>Mostrar temperatura <select id="leadTemperatureFilter"><option value="">Todas</option><option value="unknown">Sem classificação</option><option value="hot">Quente</option><option value="warm">Morno</option><option value="cold">Frio</option></select></label><p id="leadTemperatureStatus" class="legend" role="status"></p></div><div id="accountTable"></div></article>
     <article class="box" id="accountSettingsPanel" hidden><div class="bar"><div><h2>Configurações de classificação</h2><p class="legend">Regras versionadas; ajuste, simule e aplique com acesso gerencial.</p></div><button id="previewAccountRules" type="button">Simular regras</button></div><div id="accountRuleEditor"></div><p id="accountRulePreview" class="legend" role="status"></p><button id="saveAccountRules" class="primary" type="button" hidden>Aplicar nova versão</button></article>
   </section>
   <dialog id="account360" class="account-dialog" aria-labelledby="accountDetailTitle"><div class="dialog-head"><div><h2 id="accountDetailTitle">Ficha de inteligência 360°</h2><p id="accountDetailSubtitle" class="legend"></p></div><button id="closeAccount360" type="button" aria-label="Fechar ficha">Fechar</button></div><div id="accountDetailTabs" class="account-detail-tabs" role="tablist" aria-label="Abas da ficha 360"></div><div id="accountDetailPanel"></div></dialog>
@@ -502,7 +502,7 @@ function renderClients(){
 }
 
 const accountScopes=[
- ['overview','Visão geral'],['radar','Radar'],['leads','Leads'],['outbound','Prospecção ativa'],
+ ['overview','Visão geral'],['radar','Radar'],['leads','Leads'],['temperature','Classificar temperatura'],['outbound','Prospecção ativa'],
  ['inbound','Prospecção reativa'],['hot','Leads quentes'],['customers','Carteira'],
  ['risk','Em risco e inativos'],['recovery','Recuperação'],['key','Contas estratégicas'],
  ['actions','Plano de ação'],['quality','Qualidade dos dados'],['settings','Configurações']
@@ -531,11 +531,60 @@ const accountMetricTests={
  potential:a=>a.financial_value_nature==='estimated'&&Number(a.financial_value)>0,
  overdue:a=>(a.actions||[]).some(x=>x.status!=='done'&&x.due&&x.due<day()),
  incomplete:a=>a.quality?.score<80,
+ complete:a=>a.quality?.score===100,
  stale:a=>a.stale_records>0,
  duplicates:a=>Boolean(a.duplicate_candidates?.length),
  rfm:a=>Boolean(a.rfm?.code)
 };
+
+const manualTempLabels={hot:'Quente',warm:'Morno',cold:'Frio',unknown:'Sem classificação'};
+const manualTemp=a=>a.has_contract?null:(a.intelligence?.manual_temperature||'unknown');
+const pctAccount=new Intl.NumberFormat('pt-BR',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+const dateAccount=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short'});
+function qualitySummary(list){
+ const scored=list.filter(a=>Number.isFinite(a.quality?.score));
+ const complete=scored.filter(a=>a.quality.score===100).length;
+ return {
+  completePct:scored.length?pctAccount.format(complete/scored.length):'—',
+  meanPct:scored.length?pctAccount.format(scored.reduce((sum,a)=>sum+a.quality.score,0)/(scored.length*100)):'—'
+ };
+}
+function renderLeadTemperatures(visible){
+ const available=accounts.filter(a=>!a.has_contract);
+ const rollup=qualitySummary(available);
+ const classified=available.filter(a=>manualTemp(a)!=='unknown').length;
+ $('#accountTableStatus').textContent=visible.length+' de '+available.length+' leads sem contrato · '+classified+' classificados';
+ $('#leadTemperatureSummary').textContent='Em '+dateAccount.format(new Date())+', '+rollup.completePct+' dos cadastros sem contrato estão completos e a qualidade média é de '+rollup.meanPct+'. A nota mede o preenchimento dos 14 critérios cadastrais.';
+ $('#accountTable').innerHTML=table(['Empresa','Cidade / UF','Situação','Temperatura do lead','Qualidade'],visible.map(a=>{
+  const value=manualTemp(a);
+  const editor=canWrite?'<select data-set-lead-temperature="'+text(a.company_id)+'" aria-label="Temperatura de '+text(a.company_name)+'">'+
+   Object.entries(manualTempLabels).map(([id,label])=>'<option value="'+id+'"'+(value===id?' selected':'')+'>'+label+'</option>').join('')+'</select>':text(manualTempLabels[value]);
+  return [accountButton(a),accountValue([a.municipality,a.state].filter(Boolean).join(' / ')),accountValue(a.account_status),editor,accountValue(a.quality?.score==null?null:a.quality.score+'%')];
+ }));
+}
+async function saveLeadTemperature(select){
+ const a=accounts.find(row=>String(row.company_id)===select.dataset.setLeadTemperature);
+ if(!a||a.has_contract||!canWrite)return;
+ const previous=manualTemp(a),next=select.value;
+ if(!Object.hasOwn(manualTempLabels,next)||next===previous)return;
+ const notice=$('#leadTemperatureStatus');
+ select.disabled=true;
+ notice.textContent='Salvando a classificação de '+a.company_name+'…';
+ try{
+  const result=await request('account-profile-save',{company_id:a.company_id,version:a.intelligence?.version||0,profile:{manual_temperature:next==='unknown'?null:next}});
+  a.intelligence=result.profile;
+  renderAccounts();
+  notice.textContent=a.company_name+' · '+manualTempLabels[manualTemp(a)]+' · '+(demoMode?'Salvo na demonstração.':'Salvo.');
+  const cell=[...document.querySelectorAll('[data-set-lead-temperature]')].find(el=>el.dataset.setLeadTemperature===String(a.company_id));
+  (cell||$('#accountSearch')).focus({preventScroll:true});
+ }catch(error){
+  select.value=previous;
+  notice.textContent=error.message;
+ }finally{select.disabled=false;}
+}
+
 const accountCategories={
+ manualTemperature:[manualTemp,manualTempLabels],
  lifecycle:[a=>a.lifecycle_stage||'L0',lifeLabels],
  origin:[a=>a.intelligence?.origin_category||'unknown',originLabels],
  priority:[a=>a.priority?.value||'P5',{}],
@@ -602,6 +651,7 @@ function renderAccountMetrics(visible,matched,filters,indexed){
  const sum=(rows,value)=>rows.reduce((total,row)=>total+(Number(value(row))||0),0);
  const count=criterion=>visible.filter(accountMetricTests[criterion]).length;
  const temperatures=tally(shownDeals,accountTemperature);
+ const quality=qualitySummary(visible);
  const metrics=[
   ['Empresas na base',visible.length,'',''],
   ['Ativos na carteira',visible.filter(a=>a.account_status==='Ativo').length,'status','Ativo'],
@@ -616,11 +666,14 @@ function renderAccountMetrics(visible,matched,filters,indexed){
   ['Ações vencidas',visible.reduce((n,a)=>n+(a.actions||[]).filter(x=>x.status!=='done'&&x.due&&x.due<day()).length,0),'metric:','overdue'],
   ['Oportunidades sem próxima ação',open.filter(dealSignalTests.missing).length,'dealSignal','missing'],
   ['Cadastros incompletos',count('incomplete'),'metric:','incomplete'],
+  ['Cadastros 100% completos',quality.completePct,'metric:','complete'],
+  ['Qualidade média cadastral',quality.meanPct,'qualityInfo',''],
   ['Registros desatualizados',sum(visible,a=>a.stale_records),'metric:','stale'],
   ['Possíveis duplicidades',new Set(visible.flatMap(a=>(a.duplicate_candidates||[]).map(g=>g.key||[g.key_type,g.key_value].join(':')))).size,'metric:','duplicates'],
   ['Empresas com RFM',count('rfm'),'metric:','rfm']
  ];
  $('#accountMetrics').innerHTML=metrics.map(([label,value,kind,id])=>{
+  if(kind==='qualityInfo')return '<div class="metric"><span>'+label+'</span><b>'+accountValue(value)+'</b><small>'+text(dateAccount.format(new Date()))+' · preenchimento de 14 critérios</small></div>';
   let group=kind;
   if(group==='metric:')group+=id;
   const filterLabel=group==='dealSignal'&&id==='open'?'Pipeline aberto':label;
@@ -635,10 +688,10 @@ function renderAccountMetrics(visible,matched,filters,indexed){
   }
   const [read,labels]=accountCategories[group];
   const counts=tally(facetAccounts.filter(a=>read(a)),read);
-  const options=[...new Set(accounts.map(read).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const options=group==='manualTemperature'?Object.keys(manualTempLabels):[...new Set(accounts.map(read).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   return distribution(group,Object.fromEntries(options.map(k=>[k,counts[k]||0])),labels,filters);
  };
- $('#accountSummary').innerHTML='<h3>Ciclo de vida</h3>'+chart('lifecycle')+'<h3>Temperatura das oportunidades</h3>'+chart('temperature')+'<h3>Contas por classificação KAM</h3>'+chart('kam')+'<h3>Segmentos RFM com histórico</h3>'+chart('rfm');
+ $('#accountSummary').innerHTML='<h3>Ciclo de vida</h3>'+chart('lifecycle')+'<h3>Temperatura das oportunidades</h3>'+chart('temperature')+'<h3>Classificação manual dos leads</h3><button type="button" data-open-lead-temperatures>Classificar leads sem contrato</button>'+chart('manualTemperature')+'<h3>Contas por classificação KAM</h3>'+chart('kam')+'<h3>Segmentos RFM com histórico</h3>'+chart('rfm');
  $('#accountViz').innerHTML='<h3>Origem comercial</h3>'+chart('origin')+'<h3>Prioridade comercial</h3>'+chart('priority');
 }
 
@@ -653,7 +706,8 @@ function inAccountScope(a){
   case 'leads': return ['L0','L1','L2'].includes(stage);
   case 'outbound': return origin==='active_outbound';
   case 'inbound': return origin==='reactive_inbound';
-  case 'hot': return a.lead_temperature==='hot';
+  case 'temperature': return !a.has_contract;
+  case 'hot': return !a.has_contract&&(manualTemp(a)==='unknown'?a.lead_temperature:manualTemp(a))==='hot';
   case 'customers': return a.has_contract||['L3','L4','L5','L6'].includes(stage);
   case 'risk': return ['L4','L5'].includes(stage)||a.account_status==='Inativo';
   case 'recovery': return Boolean(a.recovery_stage)||['L4','L5','L6'].includes(stage);
@@ -676,6 +730,9 @@ function renderAccounts(){
  $('#accountScopeDescription').textContent=accountScopes.find(([id])=>id===accountScope)?.[1]||'';
  if(!loaded){$('#accountConnectionNotice').textContent='Aguardando conexão com a carteira.';return;}
  $('#accountConnectionNotice').textContent=demoMode?'Demonstração com 40 empresas fictícias':canWrite?'Carteira compartilhada':'Acesso de consulta';
+ const editingTemperatures=accountScope==='temperature';
+ $('#leadTemperatureControls').hidden=!editingTemperatures;
+ $('#accountResultsTitle').textContent=editingTemperatures?'Temperatura dos leads sem contrato':'Cadastro completo de clientes';
  if(settings){$('#accountFilterBar').hidden=true;renderAccountRules();return;}
  const query=key($('#accountSearch').value);
  const filters=getAccountSelections();
@@ -690,6 +747,11 @@ function renderAccounts(){
  renderAccountFilterBar(filters,visible);
  if(overview)renderAccountMetrics(visible,matched,filters,indexed);
  if(radar)renderAccountRadar(visible,filters);
+ if(editingTemperatures){
+  $('#leadTemperatureFilter').value=filters.get('manualTemperature')?.value||'';
+  renderLeadTemperatures(visible);
+  return;
+ }
  $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas';
  $('#accountTable').innerHTML=table(['Empresa','Situação da carteira','Contrato','Ciclo de vida','Prioridade','Lead','ICP / RFM / KAM','CNPJ','Endereço','Cidade / UF','Telefone / e-mail','Segmento','Origem','Qualidade'],visible.map(a=>[
   accountButton(a),accountValue(a.account_status),
@@ -1011,6 +1073,21 @@ $('#base').addEventListener('click',event=>{
  renderAccounts();
  const replacement=group&&[...$('#base').querySelectorAll('[data-account-filter]')].find(el=>el.dataset.accountFilter===group&&el.dataset.filterValue===value&&el.textContent.trim().startsWith(label));
  (replacement||$('#accountFilterBar').querySelector('[data-clear-account-filters]')||search).focus({preventScroll:true});
+});
+$('#leadTemperatureFilter').addEventListener('change',event=>{
+ const value=event.target.value;
+ if(value)accountSelections.set('manualTemperature',{value,label:manualTempLabels[value]});
+ else accountSelections.delete('manualTemperature');
+ renderAccounts();
+});
+$('#accountTable').addEventListener('change',event=>{
+ if(event.target.matches('[data-set-lead-temperature]'))void saveLeadTemperature(event.target);
+});
+$('#accountSummary').addEventListener('click',event=>{
+ if(!event.target.closest('[data-open-lead-temperatures]'))return;
+ accountScope='temperature';
+ renderAccounts();
+ $('#accountResultsTitle').focus();
 });
 $('#accountScopes').addEventListener('click',event=>{
  const button=event.target.closest('[data-account-scope]');

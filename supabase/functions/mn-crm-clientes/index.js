@@ -133,7 +133,7 @@ function validateRecordPayload(type,p){
  if(type==="interaction"&&!p.summary?.trim())return "Descreva a interação comercial.";
  return null;
 }
-const profileFields=new Set(["group_name","country","cnae","company_size","internal_owner","origin_initial","origin_category","origin_channel","source_campaign","entered_at","first_contact_at","icp_factors","kam_factors","kam_override","expected_cycle_days","next_expected_purchase_at","seasonality_hold_until","seasonality","lifecycle_override","lifecycle_override_reason","disqualification_evidence","contact_restrictions","account_cadence","recovery_stage","recovery_reason","inactive_reason","next_action","profile_notes","field_metadata","field_overrides","manual_kam_review"]);
+const profileFields=new Set(["manual_temperature","group_name","country","cnae","company_size","internal_owner","origin_initial","origin_category","origin_channel","source_campaign","entered_at","first_contact_at","icp_factors","kam_factors","kam_override","expected_cycle_days","next_expected_purchase_at","seasonality_hold_until","seasonality","lifecycle_override","lifecycle_override_reason","disqualification_evidence","contact_restrictions","account_cadence","recovery_stage","recovery_reason","inactive_reason","next_action","profile_notes","field_metadata","field_overrides","manual_kam_review"]);
 async function classificationEvent(db,{companyId,opportunityId=null,type,beforeValue=null,afterValue,reason,actor,source="user"}){
  return db.from("mn_crm_classification_events").insert({company_id:companyId,opportunity_id:opportunityId,classification_type:type,before_value:beforeValue,after_value:afterValue,reason,source,changed_by:actor});
 }
@@ -141,6 +141,13 @@ async function accountProfileSave(db,body,actor){
  const companyId=Number(body.company_id),patch=body.profile;
  if(!Number.isSafeInteger(companyId)||companyId<1||!validObject(patch,64000))return empty(400);
  if(Object.keys(patch).some(k=>!profileFields.has(k)))return bad("O perfil contém campos não permitidos.");
+ if(patch.manual_temperature!==undefined&&![null,"hot","warm","cold"].includes(patch.manual_temperature))return bad("Selecione uma temperatura válida para o lead.");
+ if(patch.manual_temperature!==undefined){
+  const account=await db.from("mn_crm_account_dashboard").select("has_contract").eq("company_id",companyId).maybeSingle();
+  if(account.error)return empty(503);
+  if(!account.data)return empty(404);
+  if(account.data.has_contract)return bad("Clientes com contrato ficam fora da classificação de leads.");
+ }
  if(patch.origin_category!==undefined&&!["active_outbound","reactive_inbound","referral","existing_relationship","unknown"].includes(patch.origin_category))return bad("Origem comercial inválida.");
  if(patch.field_overrides!==undefined){const allowed=new Set(["cnpj","address","postal_code","municipality","state","phones","emails","website","segment","additional_segments","likely_application","activity_description","country","cnae","company_size"]);if(!validObject(patch.field_overrides,12000)||Object.keys(patch.field_overrides).some(k=>!allowed.has(k))||Object.values(patch.field_overrides).some(v=>typeof v!=="string"||v.length>800))return bad("Correção cadastral inválida.");}
  if(patch.origin_channel!==undefined&&!["phone","email","whatsapp","linkedin","website","trade_fair","sales_visit","partner","market_research","other","unknown"].includes(patch.origin_channel))return bad("Canal comercial inválido.");
@@ -153,16 +160,24 @@ async function accountProfileSave(db,body,actor){
  const old=current.data?.intelligence||{};const version=Number(old.version)||0;
  if(body.version!==version)return empty(409);
  const merged={...old,...patch,version:version+1};
+ if(patch.manual_temperature!==undefined&&patch.manual_temperature!==(old.manual_temperature??null))merged.manual_temperature_updated_at=new Date().toISOString();
  if(patch.origin_initial!==undefined&&old.origin_initial&&patch.origin_initial!==old.origin_initial)return bad("A origem inicial é preservada; registre novos canais nas interações.");
  merged.origin_initial=old.origin_initial||patch.origin_initial||patch.origin_category||null;
  if(patch.field_overrides?.cnpj){const norm=patch.field_overrides.cnpj.replace(/\D/g,"");if(norm&&!/^\d{14}$/.test(norm))return bad("O CNPJ precisa ter 14 dígitos.");if(norm){const dup=await db.from("mn_pipeline_homologacao_companies").select("id").neq("id",companyId).eq("cnpj",norm).limit(1);if(dup.error)return empty(503);if(dup.data?.length)return bad("Este CNPJ já está associado a outra empresa. Registre como duplicidade potencial para revisão, sem mesclar automaticamente.");}}
- const updated=await db.from("mn_crm_accounts").upsert({company_id:companyId,intelligence:merged,updated_at:new Date().toISOString(),updated_by:actor},{onConflict:"company_id"}).select("company_id,intelligence,updated_at").single();
- if(updated.error)return updated.error.code==="23503"?empty(404):empty(503);
- const auditFields=[["origin_category","origin"],["icp_factors","icp"],["kam_override","kam"],["lifecycle_override","lifecycle"]];
+ const fields={intelligence:merged,updated_at:new Date().toISOString(),updated_by:actor};
+ const accounts=db.from("mn_crm_accounts");
+ const mutation=current.data
+  ? accounts.update(fields).eq("company_id",companyId).eq("updated_at",current.data.updated_at)
+  : accounts.insert({company_id:companyId,...fields});
+ const updated=await mutation.select("company_id,intelligence,updated_at").maybeSingle();
+ if(updated.error)return updated.error.code==="23503"?empty(404):updated.error.code==="23505"?empty(409):empty(503);
+ if(!updated.data)return empty(409);
+ const auditFields=[["manual_temperature","temperature"],["origin_category","origin"],["icp_factors","icp"],["kam_override","kam"],["lifecycle_override","lifecycle"]];
  for(const [field,type] of auditFields){if(JSON.stringify(old[field]??null)!==JSON.stringify(merged[field]??null)){
   
   if(type==="lifecycle"&&merged[field]){const ev=await db.from("mn_crm_lifecycle_events").insert({company_id:companyId,from_stage:old[field]||null,to_stage:merged[field],reason:merged.lifecycle_override_reason||"Revisão manual do ciclo de vida",source:"manual",changed_by:actor});if(ev.error)return empty(503);}
-  const ev=await classificationEvent(db,{companyId,type,beforeValue:old[field]??null,afterValue:merged[field]??null,reason:merged.lifecycle_override_reason||`Atualização de ${field}`,actor});if(ev.error)return empty(503);
+  const reason=field==="manual_temperature"?"Classificação manual da temperatura do lead":type==="lifecycle"?merged.lifecycle_override_reason||"Remoção da revisão manual do ciclo":`Atualização de ${field}`;
+  const ev=await classificationEvent(db,{companyId,type,beforeValue:old[field]??null,afterValue:merged[field]??null,reason,actor});if(ev.error)return empty(503);
  }}
  return json({profile:updated.data.intelligence,updated_at:updated.data.updated_at});
 }
