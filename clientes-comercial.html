@@ -289,6 +289,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .map-state-label{pointer-events:none;fill:#f6e3ae;font-weight:700;paint-order:stroke;stroke:#242b2c;stroke-width:.12;stroke-linejoin:round}
 @media(max-width:1100px){.commercial-map-layout{grid-template-columns:minmax(0,1.5fr) minmax(150px,.8fr) minmax(140px,.7fr)}.map-analysis{padding:0 7px}}
 @media(max-width:850px){.commercial-map-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.commercial-map-main{grid-column:1/-1}.map-analysis{border-left:0}.commercial-map-filters{display:grid;grid-template-columns:1fr}.commercial-map-filters h3,.commercial-map-filters details{grid-column:auto}}
+ .segment-company-row{cursor:pointer}.segment-company-filter{border:0;background:transparent;color:var(--gold);padding:0;text-align:left;font-weight:650}
+.segment-company-row.is-selected td{background:#342b19!important;box-shadow:inset 0 1px var(--gold),inset 0 -1px var(--gold)}
+.segment-company-row:hover .segment-company-filter,.segment-company-filter[aria-pressed=true]{color:#ffe49c;text-decoration:underline}
 </style>
 <body>
 <div class="shell">
@@ -338,7 +341,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </section>
     <article class="box segment-analysis" id="accountSegmentAnalysis" hidden>
       <h2>Análise de segmentos</h2>
-      <p class="legend">Selecione um segmento para filtrar a carteira e consultar as empresas.</p>
+      <p class="legend">Selecione um segmento ou uma empresa para filtrar a visão geral. Clique novamente para limpar a seleção.</p>
       <div class="segment-analysis-grid">
         <div id="accountSegmentChart" aria-label="Empresas por segmento"></div>
         <div class="segment-companies"><h3 id="accountSegmentTitle">Empresas do segmento</h3><div id="accountSegmentCompanies" aria-live="polite"></div></div>
@@ -1047,7 +1050,8 @@ function renderSegmentAnalysis(available,visible,filters){
  const rows=[...visible].sort((a,b)=>String(a.company_name||'').localeCompare(String(b.company_name||''),'pt-BR'));
  const body=rows.map(a=>{
   const priority=readPriority(a),temperature=manualTemp(a);
-  return '<tr><td>'+accountButton(a,a.company_name||a.source_company_name||'Empresa')+'</td><td>'+text(manualTempLabels[temperature]||'Sem classificação')+'</td><td>'+text(priority==='outside'?'Fora da fila':priority+' · '+priorityBands[priority].label)+'</td></tr>';
+  const name=a.company_name||a.source_company_name||'Empresa',id=String(a.company_id),active=filters.get('company')?.value===id;
+  return '<tr data-company-row class="segment-company-row'+(active?' is-selected':'')+'"><td><button type="button" class="segment-company-filter"'+filterAttributes('company',id,name,active)+' title="Filtrar toda a visão por esta empresa">'+text(name)+'</button></td><td>'+text(manualTempLabels[temperature]||'Sem classificação')+'</td><td>'+text(priority==='outside'?'Fora da fila':priority+' · '+priorityBands[priority].label)+'</td></tr>';
  }).join('');
  $('#accountSegmentCompanies').innerHTML=body?'<p class="legend">'+rows.length+' empresa(s)</p><div class="table-wrap"><table><thead><tr><th>Empresa</th><th>Temperatura</th><th>Prioridade</th></tr></thead><tbody>'+body+'</tbody></table></div>':'<p class="legend">Nenhuma empresa nos filtros atuais.</p>';
 }
@@ -1114,6 +1118,7 @@ function leadScoreChart(intelligence,weights){
 
 const segmentOf=a=>{const value=String(a.segment||'').trim();return !value||/^a identificar$/i.test(value)?'__unclassified__':value;};
 const accountCategories={
+ company:[a=>String(a.company_id),{}],
  mapState:[a=>String(a.state||"").trim().toUpperCase(),{}],
  mapCity:[a=>a.municipality?String(a.municipality).trim()+(a.state?" / "+String(a.state).trim().toUpperCase():""):"",{}],
  segment:[segmentOf,{__unclassified__:'Sem segmento'}],
@@ -1613,6 +1618,10 @@ async function saveAccountDetail(form){
  finally{submit.disabled=false;}
 }
 
+$('#base').addEventListener('click',event=>{
+ const row=event.target.closest('[data-company-row]');
+ if(row&&!event.target.closest('button,a,input,select'))row.querySelector('button').click();
+});
 $('#base').addEventListener('click',event=>{
  const button=event.target.closest('[data-account-filter],[data-remove-account-filter],[data-clear-account-filters],[data-account-show-results]');
  if(!button)return;
@@ -3220,6 +3229,7 @@ function recordMapClick(uf){
  renderMapAnalysis();
 }
 function selectMapState(uf,fromMap=false){
+ accountSelections.delete('company');
  if(fromMap)recordMapClick(uf);
  if(mnMap.filters.get('mapState')?.value===uf)accountSelections.delete('mapState');
  else accountSelections.set('mapState',{value:uf,label:uf});
@@ -3228,13 +3238,13 @@ function selectMapState(uf,fromMap=false){
 }
 function renderMapAnalysis(){
  if(!window.MN_ESTADOS)return;
- const counts={};for(const a of accounts){const uf=String(a.state||'').trim().toUpperCase();if(uf)counts[uf]=(counts[uf]||0)+1;}
+ const counts={};for(const a of mnMap.rows){const uf=String(a.state||'').trim().toUpperCase();if(uf)counts[uf]=(counts[uf]||0)+1;}
  const ufs=Object.keys(MN_ESTADOS.centers),total=Object.values(mapClickCounts).reduce((a,b)=>a+b,0);
  const selected=mnMap.filters.get('mapState')?.value;
  const values=mapMetric==='clicks'?mapClickCounts:counts;
  const ranked=ufs.sort((a,b)=>(values[b]||0)-(values[a]||0)||a.localeCompare(b));
  const max=Math.max(1,...ranked.map(uf=>values[uf]||0));
- $('#mapAnalysisSummary').textContent=mapMetric==='clicks'?total+' clique(s) nesta sessão':accounts.length+' empresas na carteira · por UF cadastrada';
+ $('#mapAnalysisSummary').textContent=mapMetric==='clicks'?total+' clique(s) nesta sessão':mnMap.rows.length+' empresas nos filtros atuais · por UF cadastrada';
  $('#mapAnalysisRows').innerHTML=ranked.map(uf=>{
   const n=values[uf]||0;
   return '<button type="button" class="map-analysis-row" data-map-analysis-uf="'+uf+'" aria-pressed="'+(selected===uf)+'" aria-label="'+uf+', '+n+' '+(mapMetric==='clicks'?'cliques':'empresas')+'"><span>'+uf+'</span><span class="map-analysis-track"><i style="width:'+100*n/max+'%"></i></span><b>'+n+'</b></button>';
@@ -3244,13 +3254,17 @@ function mapStatePaths(feature){
  return feature.geometry.coordinates.map(poly=>poly.map(ring=>ring.map(([x,y],i)=>(i?'L':'M')+x+' '+(-y)).join(' ')+' Z').join(' ')).join(' ');
 }
 function mapSelectedState(){return mnMap.filters.get('mapState')?.value;}
+function mapHighlightedState(){
+ const id=mnMap.filters.get('company')?.value;
+ return id?String(accounts.find(a=>String(a.company_id)===id)?.state||'').trim().toUpperCase():mapSelectedState();
+}
 function stateBounds(uf){
  return window.MN_ESTADOS?.features.find(f=>f.properties.uf===uf)?.geometry.coordinates.flat(2)||[];
 }
 function drawBrazilPreview(located){
  const canvas=$('#accountMapCanvas'),selected=mapSelectedState();
  let x=-75,y=-6,w=42,h=42;
- const statePoints=selected&&!mnMap.filters.has('mapCity')?stateBounds(selected):[];
+ const statePoints=selected&&!mnMap.filters.has('mapCity')&&!mnMap.filters.has('company')?stateBounds(selected):[];
  const points=statePoints.length?statePoints:mnMap.filters.size?located.map(([,p])=>[p.lng,p.lat]):[];
  if(points.length){
   const xs=points.map(p=>p[0]),ys=points.map(p=>-p[1]);
@@ -3261,7 +3275,7 @@ function drawBrazilPreview(located){
  const radius=w/160;
  const shapes=MN_ESTADOS.features.map(f=>{
   const uf=f.properties.uf;
-  return '<path class="map-state-shape'+(selected===uf?' is-selected':'')+'" tabindex="0" role="button" aria-label="Filtrar '+uf+'" data-map-uf="'+uf+'" d="'+mapStatePaths(f)+'" fill="#303b3b" fill-rule="evenodd" stroke="#bd9b56" stroke-width="'+w/650+'"><title>'+uf+'</title></path>';
+  return '<path class="map-state-shape'+(mapHighlightedState()===uf?' is-selected':'')+'" tabindex="0" role="button" aria-label="Filtrar '+uf+'" data-map-uf="'+uf+'" d="'+mapStatePaths(f)+'" fill="#303b3b" fill-rule="evenodd" stroke="#bd9b56" stroke-width="'+w/650+'"><title>'+uf+'</title></path>';
  }).join('');
  const labels=Object.entries(MN_ESTADOS.centers).map(([uf,[lng,lat]])=>'<text class="map-state-label" x="'+lng+'" y="'+(-lat)+'" font-size="'+w/75+'" text-anchor="middle" dominant-baseline="central">'+uf+'</text>').join('');
  canvas.innerHTML='<svg viewBox="'+[x,y,w,h].join(' ')+'" width="100%" height="100%" role="group" aria-label="Mapa dos estados do Brasil">'+shapes+labels+
@@ -3307,13 +3321,14 @@ function drawCommercialMap(force=false){
  mnMap.signature=signature;mnMap.previewZoom=1;
  if(mnMap.provider==='google'){
   installGoogleStates();
+  mnMap.googleStates.setStyle(f=>({fillColor:f.getProperty('uf')===mapHighlightedState()?'#725b2d':'#303b3b',fillOpacity:f.getProperty('uf')===mapHighlightedState()?0.45:0.12,strokeColor:'#c8a258',strokeWeight:1,clickable:true}));
   for(const marker of mnMap.markers)marker.setMap(null);
   mnMap.markers=[];const bounds=new google.maps.LatLngBounds();
   for(const [a,p] of located){
    const marker=new google.maps.Marker({map:mnMap.map,position:{lat:p.lat,lng:p.lng},title:a.__mapGroup?a.__mapGroup.length+' empresas':a.company_name||'Empresa',label:a.__mapGroup?{text:String(a.__mapGroup.length),color:'#17130b',fontWeight:'bold'}:undefined,icon:{path:google.maps.SymbolPath.CIRCLE,scale:a.__mapGroup?12:7,fillColor:'#e7bf64',fillOpacity:1,strokeColor:'#30230c',strokeWeight:2}});
    const info=new google.maps.InfoWindow({content:mapPopup(a,p)});marker.addListener('click',()=>{recordMapClick(a.state);info.open({map:mnMap.map,anchor:marker});});mnMap.markers.push(marker);bounds.extend({lat:p.lat,lng:p.lng});
   }
-  const statePoints=mapSelectedState()&&!mnMap.filters.has('mapCity')?stateBounds(mapSelectedState()):[];
+  const statePoints=mapSelectedState()&&!mnMap.filters.has('mapCity')&&!mnMap.filters.has('company')?stateBounds(mapSelectedState()):[];
   if(statePoints.length){const stateBox=new google.maps.LatLngBounds();for(const [lng,lat] of statePoints)stateBox.extend({lat,lng});mnMap.map.fitBounds(stateBox,30);}
   else if(located.length===1){mnMap.map.setCenter({lat:located[0][1].lat,lng:located[0][1].lng});mnMap.map.setZoom(11);}
   else if(located.length>1)mnMap.map.fitBounds(bounds,45);
@@ -3338,6 +3353,7 @@ for(const [id,group,label] of mapFilters){
  });
 }
 $('#mapClear').addEventListener('click',()=>{
+ accountSelections.delete('company');
  for(const [,group] of mapFilters)accountSelections.delete(group);
  $('#accountStatusFilter').value='';renderAccounts();
 });
