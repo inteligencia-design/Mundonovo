@@ -254,6 +254,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #base .segment-bar{display:grid;grid-template-columns:minmax(105px,1fr) minmax(55px,1fr) 34px;align-items:center;gap:8px;text-align:left;width:100%}
 .segment-bar b{text-align:right}.segment-companies{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px}.segment-companies h3{margin:0 0 6px;color:var(--gold)}.segment-companies th{position:sticky;top:0;background:#191b20}.segment-companies td{font-size:13px;vertical-align:top}
 @media(max-width:850px){.segment-analysis-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Segmentos e empresas compartilham o mesmo card. */
+.segment-analysis-grid{height:336px;gap:16px;align-items:stretch}
+#accountSegmentChart{max-height:none;min-height:0;overflow:auto}
+.segment-companies{border:0;border-radius:0;padding:0 0 0 12px;display:flex;flex-direction:column;min-height:0;min-width:0}
+#accountSegmentCompanies{min-height:0;overflow:auto;flex:1}
+.segment-companies .table-wrap{max-height:none;overflow:visible}
+.segment-footer{border-top:1px solid var(--line);margin-top:8px;padding-top:5px}
+#base .segment-unclassified{grid-template-columns:1fr auto}
+@media(max-width:850px){.segment-analysis-grid{height:auto}.segment-analysis-grid #accountSegmentChart,.segment-companies{height:336px;max-height:336px}.segment-companies{padding-left:0}}
 </style>
 <body>
 <div class="shell">
@@ -308,6 +318,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <div id="accountSegmentChart" aria-label="Empresas por segmento"></div>
         <div class="segment-companies"><h3 id="accountSegmentTitle">Empresas do segmento</h3><div id="accountSegmentCompanies" aria-live="polite"></div></div>
       </div>
+      <div class="segment-footer" id="accountSegmentUnclassified"></div>
     </article>
     
 <article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><nav id="accountClassificationTabs" class="account-subnav" aria-label="Classificações comerciais"><button type="button" data-classification-tab="temperature" aria-pressed="true">Temperatura</button><button type="button" data-classification-tab="segment" aria-pressed="false">Segmento / CNAE</button></nav><div id="leadTemperatureControls"><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Informe o CNPJ para consultar os dados cadastrais. Confira os dados e selecione Salvar na linha. O segmento é sugerido pelo CNAE principal. Para empresas sem CNPJ, pesquise pelo nome e confira a matriz.</p><div><button type="button" id="researchMissingCnae" hidden>Consultar CNAE dos cadastros sem segmento</button> <span id="researchCnaeStatus" class="legend" role="status"></span></div><div class="lead-filters" aria-label="Filtros da classificação">
@@ -978,9 +989,10 @@ let temperatureChartMode='manualTemperature';
 function renderSegmentAnalysis(available,visible,filters){
  const counts=tally(available,segmentOf),selected=filters.get('segment')?.value;
  const label=value=>value==='__unclassified__'?'Sem segmento':value;
- const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]||label(a[0]).localeCompare(label(b[0]),'pt-BR'));
- if(selected&&!Object.hasOwn(counts,selected))entries.push([selected,0]);
+ const entries=Object.entries(counts).filter(([value])=>value!=='__unclassified__').sort((a,b)=>b[1]-a[1]||label(a[0]).localeCompare(label(b[0]),'pt-BR'));
+ if(selected&&selected!=='__unclassified__'&&!Object.hasOwn(counts,selected))entries.push([selected,0]);
  const max=Math.max(1,...entries.map(([,n])=>n));
+ $('#accountSegmentUnclassified').innerHTML='<button type="button" class="account-viz-row segment-bar segment-unclassified"'+filterAttributes('segment','__unclassified__','Sem segmento',selected==='__unclassified__')+'><span>Sem segmento</span><b>'+chartNumber.format(counts.__unclassified__||0)+'</b></button>';
  $('#accountSegmentChart').innerHTML=entries.map(([value,count])=>
   '<button type="button" class="account-viz-row segment-bar"'+filterAttributes('segment',value,label(value),selected===value)+'>'+
   '<span>'+text(label(value))+'</span><span class="account-bar" aria-hidden="true"><i style="width:'+(100*count/max)+'%"></i></span><b>'+chartNumber.format(count)+'</b></button>'
