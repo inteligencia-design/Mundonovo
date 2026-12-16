@@ -663,7 +663,6 @@ def main():
  if not ordered:
   raise RuntimeError("Nenhuma notícia com link direto disponível; mantendo a última publicação.")
  translate_titles(ordered)
- api_key=os.environ.get("PIXABAY_API_KEY", "").strip()
  image_dir=ROOT/"data"/"news-images"
  image_dir.mkdir(parents=True,exist_ok=True)
  base="./data/news-images/"
@@ -672,117 +671,26 @@ def main():
  try:
   previous={n["id"]:n.get("image") for n in json.loads(OUT.read_text(encoding="utf-8"))["news"]}
  except (OSError,ValueError,KeyError,TypeError): pass
- identities=set(); digests=set(); used=set(); pools={}; attempts=0; count=0; stopped=False; failures=0
- economy_counts={}; economy_authors={}; theme_counts={}; aviation_authors=set()
- economy_total=sum(n["category"]=="Economia Brasileira" for n in ordered)
- visual_limit=max(2,(economy_total+5)//6)
- def economy_allowed(photo):
-  v=economy_visual(photo); a=photo.get("author","")
-  return economy_counts.get(v,0)<visual_limit and economy_authors.get(a,0)<max(2,(economy_total+9)//10)
- def economy_record(photo):
-  v=economy_visual(photo); a=photo.get("author","")
-  economy_counts[v]=economy_counts.get(v,0)+1; economy_authors[a]=economy_authors.get(a,0)+1
- # Preserve existing assignments before allocating new photographs.
+ from publisher_news_images import save_publisher_cover
+ count=0
+ pending=[]
  for item in ordered:
   item.pop("image",None)
   photo=previous.get(item["id"])
-  if not isinstance(photo,dict) or not photo_relevant(photo,item): continue
-  if item["category"]=="Aviação" and photo.get("author") in aviation_authors:continue
-  # Retain valid unique photographs.
-  identity=photo_identity(photo,item["category"])
-  if not identity or identity in identities:continue
-  url=photo.get("url","")
-  for legacy in legacy_bases:
-   if url.startswith(legacy):url=base+url.removeprefix(legacy);break
-  filename=url.removeprefix(base)
-  if url.startswith(base) and re.fullmatch(r"[a-f0-9]{24}\.jpg",filename) and filename not in used and (image_dir/filename).is_file():
-   digest=hashlib.sha256((image_dir/filename).read_bytes()).digest()
-   if digest in digests:continue
-   digests.add(digest); identities.add(identity)
-   item["image"]=dict(photo,url=url,relevance_score=round(photo_topic_score(photo,item))); used.add(filename); count+=1
-   if item["category"]=="Aviação":aviation_authors.add(photo.get("author"))
-   if item["category"]=="Economia Brasileira":economy_record(photo)
- priority={}; category_counts={}
- for item in sorted(ordered,key=lambda n:{"Alto":0,"Médio":1,"Baixo":2}.get(n.get("impact"),3)):
-  category=item["category"]
-  priority[item["id"]]=category_counts.get(category,0)
-  category_counts[category]=priority[item["id"]]+1
- for item in sorted(ordered,key=lambda n:(priority[n["id"]],n["category"] not in ("Comércio exterior","Economia Brasileira","Logística"))):
-  if "image" in item or stopped or not api_key: continue
-  category=item["category"]
-  country=COUNTRY_PHOTOS.get(item["id"])
-  query=country[1] if country else category
-  if category=="Economia Brasileira":
-   theme=economy_theme(item); queries=ECONOMY_QUERIES[theme]; offset=theme_counts.get(theme,0)%len(queries); theme_counts[theme]=theme_counts.get(theme,0)+1
-   queries=queries[offset:]+queries[:offset]
-  elif category=="Conflitos Internacionais":
-   headline=item.get("title_original","").lower()
-   if re.search(r"ceasefire|peace|diploma|cessar|negocia|alto el fuego",headline):queries=["diplomatic meeting","international flags","conference room"]
-   elif re.search(r"shipping|maritime|hormuz|red sea|mar[ií]tim|frete",headline):queries=["oil tanker sea","oil tanker port","world map"]
-   elif re.search(r"sanction|san[cç]|sancion|embargo",headline):queries=["international flags","world map","government building"]
-   else:queries=["world map diplomacy","international flags","city skyline","humanitarian aid"]
-  else:queries=[query]
-  regions=photo_regions(item)
-  if regions:
-   themes={"Economia Brasileira":{"fiscal":"government finance","rates":"central bank","prices":"supermarket","markets":"stock exchange","trade":"industry","currency":"currency","general":"economy"}[economy_theme(item)] if category=="Economia Brasileira" else "", "Óleo de palma":"oil palm plantation","Soja":"soybean field","Conflitos Internacionais":"diplomacy flags","Logística":"oil tanker","Petróleo":"oil refinery","Biodiesel":"biofuel","Câmbio":"currency","Comércio exterior":"trade"}
-   queries=[PHOTO_QUERY[name]+" "+themes.get(category,"") for name in regions]
-  if category=="Comércio exterior":
-   theme=trade_photo_theme(item)[0]
-   fallback={"semiconductor factory":["semiconductor","microchip","electronics","circuit board"],"grain export agriculture":["grain silo","wheat harvest","agriculture","grain"],"industrial factory":["factory","manufacturing","industrial production"],"international trade cargo port":["cargo port","customs","freight","shipping port"]}
-   queries=[PHOTO_QUERY[name]+" "+theme for name in regions]+fallback.get(theme,[theme])
-  if category=="Economia Brasileira":
-   neutral={"fiscal":["government building","finance"],"rates":["central bank","interest rates","finance chart"],"prices":["supermarket","food market"],"markets":["stock market","financial chart"],"trade":["cargo port","factory"],"currency":["brazilian real","currency exchange"],"general":["finance","business meeting"]}
-   queries+=ECONOMY_QUERIES[economy_theme(item)]+neutral[economy_theme(item)]
-  if category=="Aviação":
-   queries=aviation_theme(item)[0]
-  if category=="Logística":
-   queries+=["bulk carrier","grain terminal","cargo ship port","freight ship"]
-  queries=photo_title_queries(item)+queries
-  candidates=[]
-  for query in dict.fromkeys(queries):
-   if query not in pools:pools[query]=pixabay_images(query,api_key)
-   candidates.extend(pools[query])
-  if category=="Economia Brasileira":
-   candidates.sort(key=lambda p:(economy_counts.get(economy_visual(p),0),economy_authors.get(p.get("author",""),0)))
-  candidates.sort(key=lambda p:photo_topic_score(p,item),reverse=True)
-  for photo in candidates:
-   if not photo_relevant(photo,item):continue
-   if category=="Aviação" and photo.get("author") in aviation_authors:continue
-   # Prefer diversity through candidate sorting.
-   if country:
-    if not re.search(country[2],photo["page"]+" "+photo.get("tags",""),re.I):continue
-    photo=dict(photo,illustrative_country=country[0])
-   identity=photo_identity(photo,category)
-   if not identity or identity in identities:continue
-   filename=hashlib.sha256(identity.encode()).hexdigest()[:24]+".jpg"
-   if filename in used: continue
-   used.add(filename)
-   target=image_dir/filename
-   try:
-    if not target.exists():
-     if attempts>=len(ordered)+30: stopped=True; break
-     attempts+=1
-     req=urllib.request.Request(photo["url"],headers={"User-Agent":"Mozilla/5.0","Accept":"image/jpeg,image/*;q=0.9,*/*;q=0.1"})
-     with urllib.request.urlopen(req,timeout=15) as response:
-      content=response.read(5_000_001)
-     if len(content)>5_000_000 or not content.startswith(b"\xff\xd8"):
-      print("Imagem inválida ou acima do limite"); continue
-     target.write_bytes(content)
-    digest=hashlib.sha256(target.read_bytes()).digest()
-    if digest in digests:continue
-    identities.add(identity); digests.add(digest)
-    item["image"]={"illustrative_country":photo.get("illustrative_country"),"tags":photo.get("tags",""),"url":base+filename,"page":photo["page"],"author":photo["author"],"relevance_score":round(photo_topic_score(photo,item))}
-    if category=="Economia Brasileira":economy_record(photo)
-    if category=="Aviação":aviation_authors.add(photo.get("author"))
-    count+=1; failures=0; break
-   except urllib.error.HTTPError as exc:
-    print("Falha no download: HTTP",exc.code); failures+=1
-    if exc.code in (403,429): stopped=True; break
-    if failures>=5: failures=0; break
-   except Exception as exc:
-    print("Falha ao baixar imagem:",type(exc).__name__); failures+=1
-    if failures>=5: failures=0; break
- print("Pixabay: downloads tentados",attempts,"notícias com imagens",count,"de",len(ordered))
+  if isinstance(photo,dict) and photo.get("kind")=="publisher":
+   url=photo.get("url","")
+   filename=url.removeprefix(base)
+   if url.startswith(base) and re.fullmatch(r"[a-f0-9]{24}\.jpg",filename) and (image_dir/filename).is_file() and photo.get("page")==item.get("url"):
+    item["image"]=photo
+    count+=1
+    continue
+  pending.append(item)
+ with ThreadPoolExecutor(max_workers=8) as pool:
+  for item,photo in zip(pending,pool.map(lambda n:save_publisher_cover(n,image_dir),pending)):
+   if photo:
+    item["image"]=photo
+    count+=1
+ print("Capas dos veículos:",count,"de",len(ordered))
  payload={"updated_at_utc":NOW.isoformat(),"feed":"Feeds dos veículos com links diretos; descoberta via Google News RSS","limitations":"Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.","errors":errors,"coverage_7d":coverage,"news":ordered}
  OUT.parent.mkdir(exist_ok=True)
  OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
