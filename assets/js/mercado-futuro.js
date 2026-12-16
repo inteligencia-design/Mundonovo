@@ -21,8 +21,8 @@
     }
     if(!items.length)root.append(el('p','Sem manchetes disponíveis para esta categoria.','muted'));
   }
-  const status = {estimated:'Projeção de referência',reference:'Referência sem validação',stale:'Série desatualizada',insufficient:'Histórico insuficiente',needs_review:'Tipo de cotação a validar'};
-  const methods = {naive:'Último valor',mean:'Média móvel',drift:'Deriva',seasonal:'Sazonal'};
+  const status = {estimated:'Projeção de referência',reference:'Estimativa com validação limitada',stale:'Série desatualizada',insufficient:'Histórico insuficiente',needs_review:'Tipo de cotação a validar'};
+  const methods = {naive:'Último valor',mean:'Média móvel',drift:'Deriva',seasonal:'Sazonal',ensemble:'Combinação de modelos'};
   function renderCorrelations(a){
     const root=$('correlations');root.replaceChildren();
     if(a.status!=='estimated'){root.append(el('p','Série sem projeção validada para comparação.','muted'));return;}
@@ -87,7 +87,7 @@
       const label=p.kind+' · '+dateLabel(p.date),value=number.format(p.value)+' '+unit;
       const title=el('small',label),strong=el('strong',value);
       tip.replaceChildren(title,strong);
-      if(p.kind==='Projeção'||p.kind==='Projeção interpolada'){
+      if(Number.isFinite(p.lower)&&Number.isFinite(p.upper)){
         tip.append(el('small','Faixa '+number.format(p.lower)+' – '+number.format(p.upper)));
       }
       tip.hidden=false;
@@ -142,10 +142,10 @@
     c.onpointermove=c.onpointerdown=c.onpointerleave=null;
     const last=a.history?.at(-1);
     const hist=(a.history||[]).filter(p=>last && time(p.date)>=time(last.date)-state.days*86400000);
-    const future=(a.horizons||[]).filter(h=>h.status==='estimated');
+    const future=(a.horizons||[]).filter(h=>['estimated','reference'].includes(h.status) && Number.isFinite(h.central));
     if(!hist.length){c.append(text(30,45,'Histórico indisponível'));return;}
     const dates=[...hist.map(p=>time(p.date)),...future.map(p=>time(p.target))];
-    const values=[...hist.map(p=>p.value),...future.flatMap(p=>[p.lower,p.upper,p.central])];
+    const values=[...hist.map(p=>p.value),...future.flatMap(p=>[p.lower,p.upper,p.central].filter(Number.isFinite))];
     const xmin=Math.min(...dates),xmax=Math.max(...dates),lo=Math.min(...values),hi=Math.max(...values);
     const x=d=>66+(time(d)-xmin)/Math.max(1,xmax-xmin)*635;
     const range=Math.max(hi-lo,Math.abs(hi)*.01,1e-9);
@@ -159,7 +159,7 @@
     if(future.length){
       const upper=[last,...future.map(p=>({date:p.target,value:p.upper}))];
       const lower=[last,...future.map(p=>({date:p.target,value:p.lower}))];
-      c.append(svg('polygon',{points:coords([...upper,...lower.reverse()]),fill:'#e5c48733'}));
+      if(future.every(p=>Number.isFinite(p.lower)&&Number.isFinite(p.upper))) c.append(svg('polygon',{points:coords([...upper,...lower.reverse()]),fill:'#e5c48733'}));
       line([last,...future.map(p=>({date:p.target,value:p.central}))],'#fff','6 4');
       c.append(svg('line',{x1:x(last.date),x2:x(last.date),y1:15,y2:222,stroke:'#78858a','stroke-dasharray':'3 4'}));
     }
@@ -180,7 +180,7 @@
     $('source').replaceChildren(document.createTextNode(a.source+' · '+(a.last_date?dateLabel(a.last_date):'sem data')+' '));
     if(a.source_url && /^https:\/\//.test(a.source_url)){const link=el('a','Fonte');link.href=a.source_url;link.target='_blank';link.rel='noopener noreferrer';$('source').append(link);}
     if(a.refresh_error)$('source').append(document.createTextNode(' · Última consulta falhou'));
-    $('status').textContent=(status[a.status]||'Sem dados')+' · Faixas empíricas, sujeitas a mudanças de regime.';
+    $('status').textContent=(status[a.status]||'Sem dados')+' · Combinação de tendência amortecida, reversão à média e referência histórica. Faixas empíricas quando há validação suficiente.';
     $('future-unit').textContent=a.unit+' · valores centrais estimados';
     $('metrics').replaceChildren();
     $('horizons').replaceChildren();
@@ -190,12 +190,12 @@
       const n=el('div',undefined,'metric');
       n.append(el('small',days+' dias'),el('strong',usable?fmt(h.central):'—'));
       if(usable){
-        const label=h.status==='reference'?'Referência sem validação':(methods[h.method]||'Modelo estimado')+' · '+pct(h.change_pct);
+        const label=(h.status==='reference'?'Validação limitada':methods[h.method]||'Modelo estimado')+' · '+pct(h.change_pct);
         n.append(el('small',label,'metric-note '+tone(h.change_pct)));
       }else n.append(el('small',status[a.status]||'Dados insuficientes','metric-note'));
       $('metrics').append(n);
       const tr=el('tr');
-      for(const value of [days+'d',fmt(usable?h.lower:undefined),fmt(usable?h.central:undefined),fmt(usable?h.upper:undefined),usable?(h.status==='reference'?'Referência sem validação':methods[h.method]||'Estimado'):'—'])tr.append(el('td',value));
+      for(const value of [days+'d',fmt(usable?h.lower:undefined),fmt(usable?h.central:undefined),fmt(usable?h.upper:undefined),usable?(h.status==='reference'?'Estimativa com validação limitada':methods[h.method]||'Estimado'):'—'])tr.append(el('td',value));
       $('horizons').append(tr);
     }
     $('signals').replaceChildren();

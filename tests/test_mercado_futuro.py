@@ -23,14 +23,17 @@ class ForecastTests(unittest.TestCase):
               {"date":"2026-01-02","value":float("nan")},{"date":"2026-01-03","value":-1}]
         self.assertEqual(f.normalize(rows,"history",dt.date(2026,1,5),"daily"),[(dt.date(2026,1,1),2)])
 
-    def test_constant_series_uses_naive(self):
+    def test_constant_series_stays_constant(self):
         start=dt.date(2025,1,1)
         points=[(start+dt.timedelta(days=i),100.0) for i in range(450)]
         result=f.evaluate(points,"daily",points[-1][0])
         self.assertEqual(len(result["horizons"]),5)
         for h in result["horizons"]:
-            self.assertEqual(h["method"],"naive")
-            self.assertEqual((h["lower"],h["central"],h["upper"]),(100,100,100))
+            self.assertEqual(h["method"],"ensemble")
+            self.assertAlmostEqual(h["central"],100)
+            if h["status"] == "estimated":
+                self.assertAlmostEqual(h["lower"],100)
+                self.assertAlmostEqual(h["upper"],100)
 
     def test_unvalidated_horizons_are_labeled_reference(self):
         start=dt.date(2025,1,1)
@@ -41,6 +44,17 @@ class ForecastTests(unittest.TestCase):
             self.assertEqual(h["status"],"reference")
             self.assertEqual(h["central"],100)
             self.assertNotIn("lower",h)
+            self.assertEqual(h["validation"],"limited")
+
+    def test_damped_trend_varies_by_horizon(self):
+        start=dt.date(2025,1,1)
+        points=[(start+dt.timedelta(days=i),100*1.001**i) for i in range(450)]
+        result=f.evaluate(points,"daily",points[-1][0])
+        values=[h["central"] for h in result["horizons"]]
+        self.assertTrue(all(v > points[-1][1] for v in values))
+        self.assertGreater(max(values) - min(values), 0.01)
+        for h in result["horizons"]:
+            self.assertAlmostEqual(sum(h["weights"].values()),1)
 
     def test_short_series_has_no_estimate(self):
         result=f.evaluate([(dt.date(2026,1,1),10)],"daily",dt.date(2026,1,1))

@@ -106,30 +106,49 @@ def steps(start, end, frequency):
         return max(1, (end.year - start.year) * 12 + end.month - start.month)
     if frequency == "weekly":
         return max(1, round(days / 7))
-    return max(1, sum((start + dt.timedelta(days=i)).weekday() < 5 for i in range(1, days + 1)))
+    weeks, remainder = divmod(days, 7)
+    return max(1, weeks * 5 + sum((start + dt.timedelta(days=i)).weekday() < 5
+                                 for i in range(1, remainder + 1)))
 
 def prediction(history, target, frequency, method):
     values = [v for _, v in history]
     last = values[-1]
-    if method == "mean":
-        n = 3 if frequency == "monthly" else 20
-        return sum(values[-n:]) / min(n, len(values))
-    if method == "drift":
-        n = min(6 if frequency == "monthly" else 20, len(values) - 1)
-        slope = (math.log(last) - math.log(values[-1-n])) / n
-        exponent = max(-2, min(2, slope * steps(history[-1][0], target, frequency)))
-        return last * math.exp(exponent)
+    if method in ("trend_short", "trend_long"):
+        windows = {"daily": (20, 60), "weekly": (8, 26), "monthly": (6, 24)}
+        n = min(len(values), windows[frequency][method == "trend_long"])
+        logs = [math.log(v) for v in values[-n:]]
+        midpoint = (n - 1) / 2
+        slope = sum((i - midpoint) * v for i, v in enumerate(logs)) / sum((i - midpoint)**2 for i in range(n))
+        k = steps(history[-1][0], target, frequency)
+        decay = max(2, n / 2)
+        damped_steps = decay * (1 - math.exp(-k / decay))
+        return last * math.exp(max(-0.5, min(0.5, slope * damped_steps)))
+    if method == "reversion":
+        n = {"daily": 60, "weekly": 26, "monthly": 12}[frequency]
+        baseline = sum(math.log(v) for v in values[-n:]) / min(n, len(values))
+        k = steps(history[-1][0], target, frequency)
+        return math.exp(math.log(last) + (baseline - math.log(last)) * (1 - math.exp(-k / n)))
     if method == "seasonal":
-        target_month = target.year * 12 + target.month
+        month = target.year * 12 + target.month
         for date, value in reversed(history):
-            if date.year * 12 + date.month == target_month - 12:
-                return value
+            if date.year * 12 + date.month == month - 12:
+                return math.sqrt(last * value)
         return last
     return last
 
 def quantile(values, p):
     values = sorted(values)
     return values[round((len(values) - 1) * p)]
+
+def ensemble_weights(samples, methods):
+    scores = {m: sum(abs(row["pred"][m] - row["actual"]) for row in samples) / len(samples)
+              for m in methods}
+    best = min(scores.values())
+    if best <= 1e-12:
+        return {m: float(m == min(scores, key=scores.get)) for m in methods}
+    raw = {m: math.exp(-4 * min(10, scores[m] / best - 1)) for m in methods}
+    total = sum(raw.values())
+    return {m: w / total for m, w in raw.items()}
 
 def evaluate(points, frequency, cutoff):
     if not points:
@@ -145,50 +164,46 @@ def evaluate(points, frequency, cutoff):
     if len(points) < min_train:
         return {**base, "status": "insufficient", "horizons": []}
     dates = [p[0] for p in points]
-    methods = ["naive", "mean", "drift"] + (["seasonal"] if frequency == "monthly" else [])
+    methods = ["naive", "trend_short", "trend_long", "reversion"] + (["seasonal"] if frequency == "monthly" else [])
     horizons = []
     for days in HORIZONS:
-        errors = {m: [] for m in methods}
-        for i in range(max(min_train - 1, len(points) - 400), len(points) - 1):
+        samples = []
+        for i in range(max(min_train - 1, len(points) - 240), len(points) - 1):
             target = dates[i] + dt.timedelta(days=days)
             j = bisect.bisect_left(dates, target, lo=i + 1)
             if j >= len(points) or (dates[j] - target).days > tolerance:
                 continue
             train = points[:i+1]
-            for method in methods:
-                pred = prediction(train, target, frequency, method)
-                actual = points[j][1]
-                recent = [v for _, v in train[-31:]]
-                scale = sum(abs(b-a) for a,b in zip(recent,recent[1:])) / max(1,len(recent)-1)
-                errors[method].append((abs(actual - pred), math.log(actual / pred), pred-actual,
-                                       actual, pred, train[-1][1], scale))
-        n = len(errors["naive"])
+            samples.append({"origin": dates[i], "end": dates[j], "actual": points[j][1],
+                            "last": train[-1][1],
+                            "pred": {m: prediction(train, target, frequency, m) for m in methods}})
         target = cutoff + dt.timedelta(days=days)
-        if n < 20:
-            horizons.append({"days": days, "target": target.isoformat(), "status": "reference",
-                             "origins": n, "central": last_value, "change_pct": 0, "method": "naive"})
-            continue
-        scores = {m: sum(x[0] for x in errors[m]) / n for m in methods}
-        best = min(scores, key=scores.get)
-        # Exige melhoria mínima para trocar a referência simples.
-        method = best if scores[best] < scores["naive"] * 0.95 else "naive"
-        central = prediction(points, target, frequency, method)
-        residuals = [x[1] for x in errors[method]]
-        low, high = quantile(residuals, .1), quantile(residuals, .9)
-        selected = errors[method]
-        scaled = [x[0]/x[6] for x in selected if x[6] > 0]
-        directional = sum((x[4] > x[5]) == (x[3] > x[5]) for x in selected) / n
-        horizons.append({"days": days, "target": target.isoformat(), "status": "estimated",
-                         "central": central, "lower": central * math.exp(low), "upper": central * math.exp(high),
-                         "change_pct": 100 * (central / last_value - 1), "method": method,
-                         "origins": n, "mae": scores[method], "naive_mae": scores["naive"],
-                         "nominal_interval": 0.8,
-                         "rmse": math.sqrt(sum(x[2]**2 for x in selected)/n),
-                         "bias": sum(x[2] for x in selected)/n,
-                         "mase": sum(scaled)/len(scaled) if scaled else None,
-                         "wape": sum(x[0] for x in selected)/sum(abs(x[3]) for x in selected),
-                         "direction_accuracy": directional,
-                         "calibration_coverage": sum(low <= x[1] <= high for x in selected)/n})
+        split = int(len(samples) * .7)
+        holdout = samples[split:]
+        training = [s for s in samples[:split] if holdout and s["end"] < holdout[0]["origin"]]
+        independent = len(training) >= 20 and len(holdout) >= 20
+        calibration = training if independent else samples
+        weights = ensemble_weights(calibration, methods) if calibration else {m: float(m == "naive") for m in methods}
+        central = sum(weights[m] * prediction(points, target, frequency, m) for m in methods)
+        h = {"days": days, "target": target.isoformat(), "status": "estimated" if independent else "reference",
+             "central": central, "change_pct": 100 * (central / last_value - 1), "method": "ensemble",
+             "origins": len(holdout) if independent else len(samples), "weights": weights,
+             "validation": "holdout" if independent else "limited"}
+        if independent:
+            pairs = [(s["actual"], sum(weights[m] * s["pred"][m] for m in methods), s["last"]) for s in holdout]
+            residuals = [math.log(a / p) for a, p, _ in pairs]
+            low, high = quantile(residuals, .1), quantile(residuals, .9)
+            n = len(pairs)
+            mae = sum(abs(a-p) for a,p,_ in pairs) / n
+            naive_mae = sum(abs(a-l) for a,_,l in pairs) / n
+            scale = sum(abs(b[1]-a[1]) for a,b in zip(points, points[1:])) / max(1,len(points)-1)
+            h.update(lower=central * math.exp(low), upper=central * math.exp(high), nominal_interval=.8,
+                     mae=mae, naive_mae=naive_mae, rmse=math.sqrt(sum((p-a)**2 for a,p,_ in pairs)/n),
+                     bias=sum(p-a for a,p,_ in pairs)/n, mase=mae/scale if scale else None,
+                     wape=sum(abs(a-p) for a,p,_ in pairs)/sum(a for a,_,_ in pairs),
+                     direction_accuracy=sum((p>l)==(a>l) for a,p,l in pairs)/n,
+                     calibration_coverage=sum(low <= r <= high for r in residuals)/n)
+        horizons.append(h)
     return {**base, "status": "estimated" if any(h["status"] == "estimated" for h in horizons) else "reference",
             "horizons": horizons}
 
@@ -220,8 +235,8 @@ def main():
         assets.append({"id": key, "name": name, "unit": unit, "frequency": frequency,
                        "source": source.get("source") or source.get("market") or "Fonte não identificada",
                        "source_url": url, "refresh_error": errors.get(key) or (cached.get("refresh_error") if not fresh and not errors else None), **result})
-    payload = {"schema_version": 1, "generated_at": now.isoformat(), "cutoff": cutoff.isoformat(),
-               "method_note": "Referências univariadas; intervalos empíricos de erros retrospectivos, sujeitos a mudança de regime.",
+    payload = {"schema_version": 1, "model_version": 2, "generated_at": now.isoformat(), "cutoff": cutoff.isoformat(),
+               "method_note": "Combinação de tendências amortecidas, reversão à média e referência ingênua. Pesos calibrados por erro histórico; intervalos empíricos sujeitos a mudança de regime.",
                "assets": assets}
     write_json(DATA / "mercado-futuro.json", payload)
     print("Mercado futuro:", len(assets), "séries;", len(errors), "falhas de coleta externa.")
