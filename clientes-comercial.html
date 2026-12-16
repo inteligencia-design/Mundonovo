@@ -230,6 +230,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  .rail nav button:focus-visible::after,.rail-home:focus-visible::after{transform:translate(-50%,0)}
 }
 @media(prefers-reduced-motion:reduce){.rail nav button::after,.rail-home::after{transition:none}}
+
+/* Barra lateral transparente. */
+.rail{border-color:transparent!important}
+.rail-divider{background:transparent!important}
+.rail nav button,.rail-home,
+.rail nav button:hover,.rail-home:hover,
+.rail nav button[aria-pressed=true],.rail nav button:focus-visible,.rail-home:focus-visible{
+ border-color:transparent!important;box-shadow:none!important;outline:none!important;
+}
+.rail nav button,.rail-home{background:transparent!important}
+.rail nav button:hover,.rail-home:hover,.rail nav button[aria-pressed=true]{
+ background:rgba(255,255,255,.07)!important
+}
+.rail nav button:focus-visible,.rail-home:focus-visible{background:rgba(255,255,255,.15)!important}
+.rail nav button::after,.rail-home::after{
+ border:0!important;box-shadow:none!important;border-radius:8px!important;
+ background:rgba(15,19,24,.62)!important;backdrop-filter:blur(8px);color:#f6e4b6
+}
 </style>
 <body>
 <div class="shell">
