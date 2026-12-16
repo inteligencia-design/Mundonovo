@@ -974,7 +974,8 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
   const points=prices.get(file);
   const latest=points?.at(-1),prev=points?.at(-2);
   if(!latest)return null;
-  return [label,latest.value,unit,latest.date.split('-').reverse().join('/'),source,url,prev?(latest.value/prev.value-1)*100:null];
+  const comparison=file==='cpo-history.json'?latest.previous:prev?.value;
+  return [label,latest.value,unit,latest.date.split('-').reverse().join('/'),source,url,Number.isFinite(comparison)&&comparison>0?(latest.value/comparison-1)*100:null,file==='cpo-history.json'?'ajuste anterior do mesmo vencimento':undefined];
  }
  function render(){
   setItems(assetTape,entries(assets).map(([name,note])=>{
@@ -1016,8 +1017,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  function parse(file,data){
   let rows;
   if(file==='cpo-history.json'){
-   const p=data.latest?.selected;
-   rows=p?[{value:p.previous_myr_per_tonne},{value:p.settlement_myr_per_tonne,date:p.date}]:[];
+   rows=(data.observations||[]).map(row=>({date:row.date,value:row.selected?.settlement_myr_per_tonne,previous:row.selected?.previous_myr_per_tonne}));
   }else if(file==='usda-soybean-oil.json'){
    rows=(data.history||[]).map(row=>({date:row.period_end,value:row.price}));
   }else{
