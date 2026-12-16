@@ -1,49 +1,130 @@
 {
-  "updated_at_utc": "2026-12-16T19:31:06.340455+00:00",
+  "updated_at_utc": "2026-12-16T20:19:37.088937+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests",
-    "Economia Brasileira: HTTP Error 429: Too Many Requests",
-    "Soja: HTTP Error 429: Too Many Requests",
-    "Biodiesel: HTTP Error 429: Too Many Requests",
-    "Biodiesel: HTTP Error 429: Too Many Requests",
-    "Câmbio: HTTP Error 429: Too Many Requests",
-    "Comércio exterior: HTTP Error 429: Too Many Requests",
-    "Comércio exterior: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 0,
-      "Comércio exterior": 31,
+      "Comércio exterior": 25,
       "Conflitos Internacionais": 0,
-      "Câmbio": 10,
-      "Economia Brasileira": 61,
-      "Logística": 16,
-      "Mercado Financeiro Global": 88,
-      "Petróleo": 13,
+      "Câmbio": 9,
+      "Economia Brasileira": 46,
+      "Logística": 13,
+      "Mercado Financeiro Global": 79,
+      "Petróleo": 10,
       "Soja": 12,
       "Óleo de palma": 11
     },
     "region": {
-      "Global": 175,
+      "Global": 153,
       "Malásia": 4,
       "Indonésia": 1,
       "China": 0,
       "Índia": 0,
-      "Brasil": 63,
+      "Brasil": 48,
       "Estados Unidos": 1,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 16,
-      "Baixo": 226
+      "Médio": 15,
+      "Baixo": 190
     }
   },
   "news": [
+    {
+      "id": "514486f789ade27d50",
+      "title_original": "Dólar fecha próximo da estabilidade, Ibovespa avança e juros futuros recuam em dia de baixa liquidez",
+      "title_pt": "Dólar fecha próximo da estabilidade, Ibovespa avança e juros futuros recuam em dia de baixa liquidez",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/ao-vivo/2023/06/16/dolar-avanca-e-ibovespa-recua-em-dia-de-correcao-siga-os-mercados.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-16T20:10:47+00:00",
+      "collected_at": "2026-12-16T20:19:37.088937+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "stock trading, investing, stock market, forex, finance, money, crypto, bitcoin, shiba, station, stock market, stock market, stock market, stock market, stock market, forex, forex, forex, crypto, crypto",
+        "url": "./data/news-images/dca3a5b33128768655ec5056.jpg",
+        "page": "https://pixabay.com/photos/stock-trading-investing-stock-market-6525084/",
+        "author": "sergeitokmakov",
+        "relevance_score": 42
+      }
+    },
+    {
+      "id": "e9ced725d10f28e325",
+      "title_original": "Petróleo recupera parte das perdas recentes em meio a tensões no Oriente Médio",
+      "title_pt": "Petróleo recupera parte das perdas recentes em meio a tensões no Oriente Médio",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/16/petroleo-recupera-parte-das-perdas-recentes-em-meio-a-tensoes-no-oriente-medio.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-16T20:03:18+00:00",
+      "collected_at": "2026-12-16T20:19:37.088937+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo"
+    },
+    {
+      "id": "5788c65dbbd9d55db3",
+      "title_original": "Governo diz buscar vacinas contra Mpox, mas relata entraves nas negociações",
+      "title_pt": "Governo diz buscar vacinas contra Mpox, mas relata entraves nas negociações",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/politica/governo-diz-buscar-vacinas-contra-mpox-mas-relata-entraves-nas-negociacoes/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T19:57:36+00:00",
+      "collected_at": "2026-12-16T20:19:37.088937+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "peace, quiet, conversations, peace talks, talk, country, government, president, collaboration, war, human, people, communication, to speak, minister, human rights, revolution, binding, trust, conflict, exchange, negotiate, character, battle, challenged, human rights, human rights, human rights, human rights, human rights",
+        "url": "./data/news-images/bd039dc850fb59a9b3ee8da8.jpg",
+        "page": "https://pixabay.com/photos/peace-quiet-conversations-7245626/",
+        "author": "viarami",
+        "relevance_score": 42
+      }
+    },
     {
       "id": "3c9bee6d1e179e39c2",
       "title_original": "EUA enviam tropas para Guantánamo em meio a tensões crescentes com Cuba e advertências de ação iminente, segundo informações de fontes do Pentágono.",
@@ -90,7 +171,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "money, real, brazilian currency, ballots, wage, fifty reals, one hundred reais, economy, savings, budget, real money, note, financial education, brazilian money, finances, income, money, money, money, real, economy, budget, budget, budget, budget, budget, Brazil, State of São Paulo, Suzano",
+        "url": "./data/news-images/9bb6db365aa66fe32af71ef0.jpg",
+        "page": "https://pixabay.com/photos/money-real-brazilian-currency-2387280/",
+        "author": "lkzmiranda",
+        "relevance_score": 44
+      }
     },
     {
       "id": "667a0133f48dd79afa",
@@ -138,7 +227,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "brazil nuts, acrid chestnut, i will play, tururi, bertholletia excelsa, health, brazil nuts, brazil nuts, brazil nuts, brazil nuts, brazil nuts",
+        "url": "./data/news-images/441e209db66ca408373a3b4a.jpg",
+        "page": "https://pixabay.com/photos/brazil-nuts-acrid-chestnut-638972/",
+        "author": "Gadini",
+        "relevance_score": 31
+      }
     },
     {
       "id": "4391eb25a2db7a015f",
@@ -210,7 +307,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "business meeting, handshake, managers, at the negotiating table, business deal, meeting in office, negotiation, collaboration, competition, working group, communication, electric lights, company, agreement, strategic planning, leadership, attempt to reach an agreement, successful negotiations, boardroom, maturity, trust",
+        "url": "./data/news-images/12af016e69e870f620627a36.jpg",
+        "page": "https://pixabay.com/photos/business-meeting-handshake-managers-10448876/",
+        "author": "geralt",
+        "relevance_score": 42
+      }
     },
     {
       "id": "7a1e208002908a6c48",
@@ -292,7 +397,15 @@
       "source_type": "Google News RSS (agregador)",
       "discovery_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNWEZtdUtUZ3ZtekRmVFBNbVI0aGc3UEliQjM2V0JXcDh6dXh5c2V0bmc2M1M4Vm1uekRidENwM1NmcXFhUVh1djdXT3lHdTY4TGJ0bm5pVy0zN2FNLUY5U2Y3NnJacjdLenZUeWNFNmszR1JrWFBrWDRDbWtQOTNWQTFhN3RPNk1jT19GbmxVcUFGZjB1blViemhTZlFrOUxZN19zZjJpdGFzY05zZTVKWW80MUdxQjI5allmYVVBMkJIcW16YjdxWk0yTVgxOUROMkNjVnotYzdyQdIB6AFBVV95cUxOOGJ5aU9PcGNTQU5TYm5JVlFuWEVSV3Z1eU9JMVZHaG11dmV3al83SEpnT3ZDUjhnbFYzSHFEcDY2NWZDaTBrMDdMMzFiVkE5cXBuZnNHLW5nUDNvUjEzUTduX1BSNzJUcHVBeDFNdmlmV3pvWVZPZW1QZ3RxZVNQV2o0S2ZZVTNoU1VvWXVrV3lHWHoxdXUzcFlLMUFhVkdjQTluR3FSMDlfT3lqOV9oeDZlNHlUbGcwRUVQN1h0dU53ZUFzTm9zNHFfbW5XNmpFc0YtQjhDcUJnWTR2NWNBZWlmRDNjRTky?oc=5",
       "publisher_url": "https://valor.globo.com",
-      "link_kind": "article"
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "euro-sculpture, euro sign, artwork, frankfurt, ottmar hörl, plastic neon sign, neon sign, the euro sign and the stars, european central bank, willy-brandt-platz, blue, yellow, stars, eurozone, blue yellow, frankfurt am main germany, eurozone, eurozone, eurozone, eurozone, eurozone",
+        "url": "./data/news-images/b09d60c25b9684a58b8a3c88.jpg",
+        "page": "https://pixabay.com/photos/euro-sculpture-euro-sign-artwork-2867935/",
+        "author": "Hans",
+        "relevance_score": 42
+      }
     },
     {
       "id": "4e1decb709e1e62ccf",
@@ -390,7 +503,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "tanker ship, vlcc vessel, oil industry, anchorage area, fujirah, vessel, chemical tanker, import, export, m t gladiator, freight, cargo, transport, shipping, logistic, commercial, blue industry, tanker ship, tanker ship, chemical tanker, chemical tanker, chemical tanker, chemical tanker, chemical tanker, import, import, export, export, export",
+        "url": "./data/news-images/c847e80f2064ad6d3d45cc6a.jpg",
+        "page": "https://pixabay.com/photos/tanker-ship-vlcc-vessel-oil-industry-5117014/",
+        "author": "Capt-M",
+        "relevance_score": 49
+      }
     },
     {
       "id": "d1acf3897691b33753",
@@ -522,7 +643,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "tax, paperwork, accounting, business, finance, budget, economy, taxation, financial, accountant, open book, spectacles, irs, taxpayer, specs, glasses, reference book, law book, learn, study, student, knowledge, swot, read, tax, tax, tax, accounting, accounting, accounting, accounting, accounting, budget, budget, economy, economy, accountant, irs, swot",
+        "url": "./data/news-images/fec2e2918c808aab8bfe9070.jpg",
+        "page": "https://pixabay.com/photos/tax-paperwork-accounting-business-739107/",
+        "author": "stevepb",
+        "relevance_score": 36
+      }
     },
     {
       "id": "9ef9c3bcff42f3c553",
@@ -674,7 +803,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "cargo, nature, sea, ship, export, trade",
+        "url": "./data/news-images/defa937892122caafce8b24a.jpg",
+        "page": "https://pixabay.com/photos/cargo-sea-ship-export-trade-5401583/",
+        "author": "awadpalestine",
+        "relevance_score": 32
+      }
     },
     {
       "id": "fbfbf66f985e1424a3",
@@ -698,7 +835,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "stethoscope, hospital, doctor, health, medicine, healthcare, clinic, medical, physician, sick, gray health, gray hospital, gray medical, gray doctors, gray medicine, gray healthcare, hospital, hospital, hospital, doctor, doctor, doctor, doctor, doctor, health, healthcare, medical",
+        "url": "./data/news-images/a41a7f702397ce0a51323333.jpg",
+        "page": "https://pixabay.com/photos/stethoscope-hospital-doctor-health-840125/",
+        "author": "Parentingupstream",
+        "relevance_score": 36
+      }
     },
     {
       "id": "183de1afa11aad0dcd",
@@ -722,7 +867,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "mumbai, india, the central bank, bombay, building, finance, bank, mumbai, mumbai, mumbai, mumbai, mumbai",
+        "url": "./data/news-images/df8789475bf812e6da8096d2.jpg",
+        "page": "https://pixabay.com/photos/mumbai-india-the-central-bank-4660039/",
+        "author": "DenisStreltsov",
+        "relevance_score": 53
+      }
     },
     {
       "id": "de2c0c6a5ae484bed1",
@@ -748,7 +901,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "refinery, oil, industry, gas, silhouette, oil refinery, crude oil, mineral oil, factory, architecture, production, petrochemicals, cables, pipeline, chemical, fuel, industrial plant, refinery, gas, oil refinery, crude oil, crude oil, crude oil, crude oil, crude oil, pipeline",
+        "url": "./data/news-images/b18a834a0ed73ccba099049d.jpg",
+        "page": "https://pixabay.com/photos/refinery-oil-industry-gas-3613526/",
+        "author": "SatyaPrem",
+        "relevance_score": 49
+      }
     },
     {
       "id": "1c6af00027db26df86",
@@ -849,32 +1010,6 @@
       "source_type": "RSS do veículo"
     },
     {
-      "id": "2ea34d03000a1418a0",
-      "title_original": "Ataque ao Porto de Santos expõe riscos a grandes eventos - Valor Econômico",
-      "title_pt": "Ataque ao Porto de Santos expõe riscos a grandes eventos - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/16/ataque-ao-porto-de-santos-expoe-riscos-a-grandes-eventos-1.ghtml",
-      "published_at": "2026-12-16T15:24:08+00:00",
-      "collected_at": "2026-12-16T19:31:06.340455+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Logística",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOemVfZlJ3dmswUzJQZTh3ejlvRGduZFdaTG5oWEcyMEc4YmQtLWg4WTJOb2ZWWGpEdVNQQ2piSFpRaEhnNlpGazhwVGlRalRIMU5tZmUyNUtuaENrWEtudldtVGxPNW40UkpacUNUZzFVdDgza1FoOXZZdUR0ZVBtcGlVN2V1Mkw2d3lVb1YwekVIMWRnbnZmTHQzWGhKQjZ6R1cwQkpJclF6dUw0N0lJdFdqTGZQTzlpY2lLSXRjWnQ1d9IB0AFBVV95cUxNTkxFVnhRYUVxVkRGTmpNRXNIcXhqMUtKYWl3SUxkRlZsckE5OG1seS1JOG03dmdkdmlIaHdqQURzTU9XcG1ETkNfMkpyNHdWUER2alJJMW1HQk9scHU1NzZuam0wYkVNZUhRUkpJcGFWdEV1VDUwREJfaGloWWpNMXBVODBzWXVBaTBlN1plNnZBX0JXdHpVYUs0Qi1Lay1hT2ZIbWtYeUhqYm5lc1FFSkQ3XzVseDg5ODQyY0ZpVzNWRjNja3FVU0RIUjRaVHdP?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article"
-    },
-    {
       "id": "a583acb77a92530a46",
       "title_original": "Brasília Se Destaca com Imagens Impressionantes no #FotodoDia e Conquista Corações nas Redes Sociais",
       "title_pt": "Brasília Se Destaca com Imagens Impressionantes no #FotodoDia e Conquista Corações nas Redes Sociais",
@@ -968,7 +1103,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "truck, plane, tr, transportation, transport, cargo, shipping, ship, business, delivery, logistic, freight, trade, export, international, airplane, vehicle, truck, truck, truck, cargo, cargo, delivery, logistic, freight, freight, export, export, export, export, export",
+        "url": "./data/news-images/662893aa676165153ba6619a.jpg",
+        "page": "https://pixabay.com/photos/truck-plane-tr-transportation-3385184/",
+        "author": "Tumisu",
+        "relevance_score": 36
+      }
     },
     {
       "id": "dcff026f48e9bb7a0a",
@@ -992,7 +1135,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "accounting, report, credit card, payment, charge, calculator, pen, math, finance, commerce, percentage, tax, refund, documents, business, insurance, accounting, accounting, accounting, accounting, accounting, report, payment, calculator, math, math, math, finance, tax, tax, refund, insurance, insurance",
+        "url": "./data/news-images/009977df5975d084b81891cb.jpg",
+        "page": "https://pixabay.com/photos/accounting-report-credit-card-761599/",
+        "author": "777546",
+        "relevance_score": 33
+      }
     },
     {
       "id": "418bb9d85a1ebc1b1f",
@@ -1016,7 +1167,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "accountant, accounting, adviser, advisor, arithmetic, assets, banking, bills, business, businessman, calculation, calculator, closeup, college, commerce, contract, deadline, dealing, deals, economics, engineer, estimate, exams, finance, financial, funding, homework, income, investment, macro, mathematics, office, paperwork, pen, professional, revise, savings, science, secretarial, study, tax, transaction, university, work, accounting, calculator, calculator, calculator, calculator, calculator, estimate, finance, tax, tax, tax",
+        "url": "./data/news-images/551f8c62bb00e66cbbb12ea0.jpg",
+        "page": "https://pixabay.com/photos/accountant-accounting-adviser-1238598/",
+        "author": "Shutterbug26",
+        "relevance_score": 59
+      }
     },
     {
       "id": "bddb96701e11c40ed0",
@@ -1064,7 +1223,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "blur, chart, computer, data, finance, graph, growth, line graph, stock exchange, stock market, technology, trading, data, finance, finance, graph, stock market, stock market, stock market, stock market, stock market, trading, trading, trading, trading",
+        "url": "./data/news-images/c56be0552a5ddb3161590cd9.jpg",
+        "page": "https://pixabay.com/photos/blur-chart-computer-data-finance-1853262/",
+        "author": "Pexels",
+        "relevance_score": 49
+      }
     },
     {
       "id": "304f107896c9d12315",
@@ -1232,7 +1399,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "city of london, bank, london, england, city, architecture, building, finance, uk, office, landmark, urban, downtown, modern, business, banking, bank, london, london, london, london, london, finance",
+        "url": "./data/news-images/04d991db7402ecd0b7eba8a5.jpg",
+        "page": "https://pixabay.com/photos/city-of-london-bank-london-england-4481399/",
+        "author": "KaiPilger",
+        "relevance_score": 36
+      }
     },
     {
       "id": "bf725c2ee02a2f00cf",
@@ -1332,7 +1507,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "soy, hairs, pods, end of summer, floors, glycine max, farming, landscape, plantation, sheets, food, green, fields, nature, soybean, crops, grain, soy, soybean, soybean, soybean, soybean, soybean",
+        "url": "./data/news-images/cee66ce298454da1f5ec5372.jpg",
+        "page": "https://pixabay.com/photos/soy-hairs-pods-end-of-summer-964324/",
+        "author": "jcesar2015",
+        "relevance_score": 53
+      }
     },
     {
       "id": "9a05eae6a19a50713f",
@@ -1356,7 +1539,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "businessman, founding, financing, plan, quality, strategy, team, production planning, steering, structural organization, work process, finance, business administration, work organization, flow of information, information logistics, information management, business informatics, logistics, glass, glass pane, organization chart, intelligent, networked, control, check, taxes, wifi, button, automation, things, internet, interface, turn on, switch off, industry, energy, power, digital, digitization, technology, hand, touch, finger, man, theme, issue, truth, character, future, collaboration, stud, quality, quality, quality, quality, quality, finance, business administration, logistics, taxes, automation, automation",
+        "url": "./data/news-images/d47587d5863e0bd02511cd19.jpg",
+        "page": "https://pixabay.com/photos/businessman-founding-financing-plan-3300907/",
+        "author": "geralt",
+        "relevance_score": 44
+      }
     },
     {
       "id": "2c31ee60de12a0feb8",
@@ -1380,7 +1571,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "typewriter, words, paper, message, made in china, production, manufactured, product, transport, trade, market, import, mockup, made in china, made in china, made in china, made in china, made in china, import, import, import, import",
+        "url": "./data/news-images/19fa64ce01976e009789864e.jpg",
+        "page": "https://pixabay.com/photos/typewriter-words-paper-message-5531887/",
+        "author": "viarami",
+        "relevance_score": 36
+      }
     },
     {
       "id": "3c667a26f2c72ef621",
@@ -1464,7 +1663,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "mockup, typewriter, word, offshore, company, office, letter box, government, collaboration, multinational, control, tax evasion, account, business, founded, bank, auditor, letterbox company, group, globalization, virtual, chancellery, lawyer, company address, offshore, offshore, offshore, offshore, offshore, multinational, tax evasion, tax evasion, tax evasion, tax evasion, tax evasion",
+        "url": "./data/news-images/1a33c685f124a7d59ba8d0f3.jpg",
+        "page": "https://pixabay.com/photos/mockup-typewriter-word-offshore-5285842/",
+        "author": "viarami",
+        "relevance_score": 42
+      }
     },
     {
       "id": "4c75ea37d91a82e5ae",
@@ -1490,7 +1697,15 @@
       "source_type": "Google News RSS (agregador)",
       "discovery_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQV0w0LVZDQkJkbjJfenE1bFE1aVBUclROSXJ2Q2JHUkNLUktzX2Z4blB1TnZsTTBVcjl0ZVFzN1U1bzJmaHJ2UXExbWFPTzA4Qm5zSTg2NUxPTWtLcmdZeHBhcE5sRGt0cHVkYUttWVktN2xZc3ZVUGhjVTFSUlJWSlNUYUM2a2hmbnpkMHp6Ynh4UXpkWDY4TXE5b1E2ZEs5T1ZlUzNubFRrWGYyNWNCWl9LUkpCc21sTHd1MTY5N3pva2N4eWphSmluRdIB2gFBVV95cUxQUWk1Q18yYVN0Y2RpZG1pM3R0cDZXcEZ0UE5nV0VHS1VxMjRDczdhZkI1YUhLdmFlcTBnSm5VRkx5RHE4TUtvT0tUekN6X0lOTDM3U0JVZ2RFS2lWXy1XRklOTlcxNjRwZWNlZXJRSlNIeW5kMm0xSGFpUzdEMy10eWRIcEJfalhIR1RNN3RIZzlmRjhmNjQyc2Y2MVUwT0RDV3VRZUJHNUNxejZLY1NTRW9yMUFoclVoaDhCTG1xTUhxSmVmcGdIbUFCYmRkdno5dzBpNXFjT3VaQQ?oc=5",
       "publisher_url": "https://valor.globo.com",
-      "link_kind": "article"
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "coins, money, banknotes, currency, gold",
+        "url": "./data/news-images/69ae051aa2bdd7dea0c5d466.jpg",
+        "page": "https://pixabay.com/photos/coins-money-banknotes-currency-7007802/",
+        "author": "gosiak1980",
+        "relevance_score": 53
+      }
     },
     {
       "id": "52441a92de457c2c88",
@@ -1550,7 +1765,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ölpferd, oil pump, support financially, crude oil, fuel, industry, oil, energy, power, equipment, technology, oilfield, environment, hdr, high dynamic range, contrast, crude oil, crude oil, crude oil, crude oil, crude oil",
+        "url": "./data/news-images/d75a4b9120af5a6ff76d699d.jpg",
+        "page": "https://pixabay.com/photos/%C3%B6lpferd-oil-pump-support-financially-3807678/",
+        "author": "distelAPPArath",
+        "relevance_score": 36
+      }
     },
     {
       "id": "e7081245ea16c6de64",
@@ -1574,7 +1797,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "gas tanker, ship, sea, gas carrier, maritime, nautical, shipping, nature, ocean",
+        "url": "./data/news-images/a80ef938445d922c007facf3.jpg",
+        "page": "https://pixabay.com/photos/gas-tanker-ship-sea-gas-carrier-6367981/",
+        "author": "Gaz_Chapp",
+        "relevance_score": 45
+      }
     },
     {
       "id": "50266950d42513259e",
@@ -1598,7 +1829,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "vat, tax rate, purchasing, tax consultant, taxes, tax office, tax return, business tax, money, euro, finance, tax evasion, tax assessment, property tax, taxpayers, economy, products, sales tax reduction, percent, percentage, were, trade, reverse charge, vat, vat, vat, vat, vat",
+        "url": "./data/news-images/7e3801b28c8d71f63fdf2cad.jpg",
+        "page": "https://pixabay.com/photos/vat-tax-rate-purchasing-5279689/",
+        "author": "viarami",
+        "relevance_score": 49
+      }
     },
     {
       "id": "ae8dcf1f79690bc092",
@@ -1646,7 +1885,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "bundestag, german flag, parliament, federal election, germany, capital city, flag, nature, architecture, banner, building, government district, berlin, government, germany flag, city, politics, government building, german, flutter, clouds, facade, story, sightseeing",
+        "url": "./data/news-images/3c16233056703a12cd5898a9.jpg",
+        "page": "https://pixabay.com/photos/bundestag-german-flag-parliament-2463236/",
+        "author": "Felix-Mittermeier",
+        "relevance_score": 32
+      }
     },
     {
       "id": "081bf9620186bf8eef",
@@ -1672,7 +1919,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "harvest, harvester, teamwork, harvesting, soybean, agriculture, farming, farm, working, team, picking, connected, connect, side by side, soybean, soybean, soybean, soybean, soybean",
+        "url": "./data/news-images/105da4e2d2f129f4d6e41168.jpg",
+        "page": "https://pixabay.com/photos/harvest-harvester-teamwork-1825170/",
+        "author": "CJ",
+        "relevance_score": 49
+      }
     },
     {
       "id": "315028d089bc461a4b",
@@ -1696,7 +1951,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "stock market, charts, graphs, finance, money, stocks, macbook, computer, laptop, business, work, office, stock market, stock market, stock market, stock market, stock market",
+        "url": "./data/news-images/b76e7d023a0672399f0e48fe.jpg",
+        "page": "https://pixabay.com/photos/stock-market-charts-graphs-finance-2616931/",
+        "author": "StockSnap",
+        "relevance_score": 49
+      }
     },
     {
       "id": "5649f1de905f7a37f2",
@@ -1720,7 +1983,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "morocco, safi, silo, storage, harbour, harbor, food, trade, trading, store, architecture, building, safi, safi, safi, safi, safi, trading",
+        "url": "./data/news-images/056114dd42046d0d75d7d53b.jpg",
+        "page": "https://pixabay.com/photos/morocco-safi-silo-storage-harbour-4810133/",
+        "author": "2427999",
+        "relevance_score": 32
+      }
     },
     {
       "id": "a7d01e5672209b959e",
@@ -1778,7 +2049,15 @@
       "source_type": "Google News RSS (agregador)",
       "discovery_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNb0x3ZXpKb3RaTlNmeGJZMGZrWkcwVV9DQVkxSmViYWpYa25kNFBZNXpmSkJ3MFM1TEhzbUdFbkxGOV9FMEJFTUdmV3hqMmVEMHI4V3VFUGw2SEgxT0VUNmQ0VmpUSzZFNlNZd0VTS3dxY2JHRWxEeGR4RlpadjUtMW00Tm9ZdWhnLWlfVGJGblAzTzAwUGJjVzNCMVc0UC1FQmwydWdVTERpUWhjcV93NHFCWmdzaUFtOE1XOVdMMNIBzgFBVV95cUxNVHRmcHdpVGlXc2dwU2NPUTdRWEp4NU9hN3RmUndzMVFJeUhmbGhtTjRWR01YNzlSX2g2eXJPTEJHOHRfUlQ0dVVMUDFjdTBmT0FPaWhDUkxWWkU2WUc0Qno3dVNpQnlmTmpvMmV1ZDRrUFZydmRQZUwzXzJFUzdOTDZ2T3k0WHVNbjlVWUNId00zYWhPVkhtVEVOM3RtemNwbVduUEpqT0NuUENaaDFsY1c0bW91RWlrZ05manQyYWxXdjBEN0ZQeFFoOGE5dw?oc=5",
       "publisher_url": "https://valor.globo.com",
-      "link_kind": "article"
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "vote, abstimmung, election, votes, policy, choice, government, campaign, president, democracy, driver, politician, vote, vote, election, election, election, election, election, campaign, campaign",
+        "url": "./data/news-images/dd929919323102ec9ad8cc1e.jpg",
+        "page": "https://pixabay.com/photos/vote-abstimmung-election-votes-3932253/",
+        "author": "RGY23",
+        "relevance_score": 36
+      }
     },
     {
       "id": "4aab436425fd00060f",
@@ -1826,7 +2105,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ships, the transport of the fuel, oil, petroleum, the refinery, fuel, gas, power, commercial, technology, dock, tanker, industry, charge, porto, transport, industrial, petroleum, petroleum, petroleum, petroleum, petroleum",
+        "url": "./data/news-images/ce53c5c0f28b87deb35ef84b.jpg",
+        "page": "https://pixabay.com/photos/ships-the-transport-of-the-fuel-oil-4426675/",
+        "author": "Marcos-Photographer",
+        "relevance_score": 32
+      }
     },
     {
       "id": "df43d29de53f5fd613",
@@ -1908,7 +2195,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ballot box, democracy, politics, poll, voting, ballot, federal election, state election, european elections, the day of the election, say, urnengang, popular vote, government, ballot box, ballot box, ballot box, ballot box, ballot box, democracy, poll, voting, voting, voting, voting, ballot, ballot, ballot",
+        "url": "./data/news-images/b5fd6a7e1163c97a0c85d9db.jpg",
+        "page": "https://pixabay.com/photos/ballot-box-democracy-politics-poll-4933481/",
+        "author": "planet_fox",
+        "relevance_score": 36
+      }
     },
     {
       "id": "3382d819bdc8213437",
@@ -1990,7 +2285,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "architecture, tree, outdoors, home, horizontal, sky, no person, nature, trip, summer, housing, street, roof, john person, brazil, the governor's palace, government, palace, construction, bird, sparrow, window, birdie, facade, clouds",
+        "url": "./data/news-images/0e6f0fd8c96b6b0dc7261365.jpg",
+        "page": "https://pixabay.com/photos/architecture-tree-outdoors-home-3105167/",
+        "author": "isaquelopess",
+        "relevance_score": 41
+      }
     },
     {
       "id": "e076cfcc4217cd0f97",
@@ -2014,7 +2317,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "negotiation, future, peace, businessman, globe, world, cool backgrounds, europe, wallpaper 4k, asia, africa, usa, man, woman, men's suit, industry 4, web, network, points, hand, wallpaper hd, free background, free wallpaper, finger, communication, networking, networked, logistics, machine, conductor tracks, internet, connection, 4k wallpaper 1920x1080, exchange, 4k wallpaper, desktop backgrounds, world wide web, computer, intelligence, objects, sensors, household, office, laptop wallpaper, finance, business, planning, smart, background, panorama, company, honeycomb, hexagon, alternative, thought process, present, organization, perspective, arrow, direction, systematics, rethinking, past, understanding, letters, construction, windows wallpaper, building, to build, chance, full hd wallpaper, beautiful wallpaper, way out, rise, edit, hd wallpaper, work, mac wallpaper, hope",
+        "url": "./data/news-images/d7148e174816f8d906994ba6.jpg",
+        "page": "https://pixabay.com/photos/negotiation-future-peace-3280345/",
+        "author": "geralt",
+        "relevance_score": 42
+      }
     },
     {
       "id": "945da8112b2c95d973",
@@ -2096,7 +2407,15 @@
       "source_type": "Google News RSS (agregador)",
       "discovery_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcE9FNy1pTzZLZjJOVDZTUnVaeFczSExRNGN0aG8wT1d4SVhZZFFlVmVfWkN0TUs3ZEtxaGM0OHJsamNRWGQ0SHFzVTRGbWtzeHZLYW1QTkZnTFl2V3pEUE4wcUF5eWZMTVBWUHl5VVRZdDZyYmh4ZUs0T09jb0RfXzlhOGNfa05PWjk2TjA3NGJNWi0tcGEteVluTURBLTdUQ2xxX3JJSXFJVzg2Rmt5OHBUVUFtSEFKanloczhjb3F5Zw?oc=5",
       "publisher_url": "https://agenciabrasil.ebc.com.br",
-      "link_kind": "article"
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "money, financial, grades, real, brazil money, savings, economy, finances, coins, wage, brazilian currency, ballot, budget, income, financial education, financial, financial, financial, budget, budget, budget, budget, budget, income, financial education, financial education, financial education",
+        "url": "./data/news-images/1b22b7a9870e50fb24faae95.jpg",
+        "page": "https://pixabay.com/photos/money-financial-grades-real-1632057/",
+        "author": "joaogbjunior",
+        "relevance_score": 41
+      }
     },
     {
       "id": "81a235ebc0131649cb",
@@ -2120,7 +2439,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "brazilian bank note, fifty real note, banknote, dollar bill, brazil, currency, paper money, money, seem, currency of brazil, jaguar, brl, banco central do brasil, cinquenta reais, beige, detail, cutout, brazilian money, brazilian fifty real bill, brazil, brazil, brazil, brazil, brazil, jaguar, jaguar, jaguar, jaguar, brl, brl",
+        "url": "./data/news-images/e4429bca505fa97066ed0769.jpg",
+        "page": "https://pixabay.com/photos/brazilian-bank-note-fifty-real-note-1139100/",
+        "author": "ASSY",
+        "relevance_score": 42
+      }
     },
     {
       "id": "86b5cdca63d4238c5f",
@@ -2254,7 +2581,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "interests, investment, growing, money, coins, stack, pile, gold, profit, loan, credit, wealth, assets, savings, finance, graph, equity, budget, euro, dollar, tax, bank, debt, economy, rich, graph, equity, equity, budget, budget, budget, budget, budget",
+        "url": "./data/news-images/1394cc30e01cb1b66bd01121.jpg",
+        "page": "https://pixabay.com/photos/interests-investment-growing-money-4786422/",
+        "author": "Tumisu",
+        "relevance_score": 49
+      }
     },
     {
       "id": "c882cc508160fb75cc",
@@ -2278,7 +2613,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "calipers, minus interest, miniature figures, 1 euro, money, devaluation, digital, millimeter, minus, inflation, review, calliper, measuring technology, interest charges, precision, interest rate, currency, coin, purchasing power, worth, monetary value, security, miniature, creative, model construction figure, inflation, inflation, interest rate, interest rate, interest rate, interest rate, interest rate",
+        "url": "./data/news-images/ac2704f7df1850a16b63921c.jpg",
+        "page": "https://pixabay.com/photos/calipers-minus-interest-4017104/",
+        "author": "wir_sind_klein",
+        "relevance_score": 42
+      }
     },
     {
       "id": "ef5fd8e69f425d5983",
@@ -2398,7 +2741,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "online banking, online, bank, banking, username, password, computer, laptop, finance, money, pay, transaction, financial, credit, online banking, online banking, online banking, online banking, online banking",
+        "url": "./data/news-images/5e8e43ebf4ca9ee02e9bc9c6.jpg",
+        "page": "https://pixabay.com/photos/online-banking-online-bank-banking-3559760/",
+        "author": "Tumisu",
+        "relevance_score": 42
+      }
     },
     {
       "id": "fa6d7b92ddb39b3640",
@@ -2526,7 +2877,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "shares, dax, diagram, interest charges, index, money, finance, fund, capital, business, stock market index, bank, course history, development, world market, market, inflation, deflation, economic crisis, stability, currency, exchange, startup, investments, credit, inflation, inflation, inflation, inflation, inflation",
+        "url": "./data/news-images/5419a9a781ac0a3ab157fe61.jpg",
+        "page": "https://pixabay.com/photos/shares-dax-diagram-interest-charges-5279686/",
+        "author": "viarami",
+        "relevance_score": 59
+      }
     },
     {
       "id": "74c24edadeeaa1bbc6",
@@ -2550,7 +2909,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "stock market, trading, stocks, derivatives, gains, bitcoin, crypto, currency, blockchain, nature, investing, banking, cryptocurrency, dow, nasdaq, options, futures, wallstreetbets, amc, gme, sunrise, sunset, shiba",
+        "url": "./data/news-images/a45f573a166f2d18fe2c1b54.jpg",
+        "page": "https://pixabay.com/photos/stock-market-trading-stocks-6531146/",
+        "author": "sergeitokmakov",
+        "relevance_score": 42
+      }
     },
     {
       "id": "16a9ef64087acf01d4",
@@ -2648,7 +3015,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "federal chancellery, federal government, nature, government, berlin, building, architecture, government district, germany, sunset, dusk, Berlin, Germany",
+        "url": "./data/news-images/32c817bbf53cb6db6239b843.jpg",
+        "page": "https://pixabay.com/photos/federal-chancellery-637999/",
+        "author": "LoboStudioHamburg",
+        "relevance_score": 36
+      }
     },
     {
       "id": "8dbbcd0fbf8a611059",
@@ -2884,7 +3259,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ecb, european central bank, money, bank, frankfurt, financial metropolis, bank ford, euro, eu, european union, financial, financial institution, skyscraper, skyline, main metropolis, ffm, hesse, currency, finance, skyscrapers, architecture, bank building, europe, ecb, ecb, ecb, ecb, ecb, european union, european union",
+        "url": "./data/news-images/78e7a79c4f63b4a8c3d51657.jpg",
+        "page": "https://pixabay.com/photos/ecb-european-central-bank-money-5377160/",
+        "author": "alexanderjungmann",
+        "relevance_score": 53
+      }
     },
     {
       "id": "3a4955c1ca05f067ba",
@@ -2908,7 +3291,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "audit, inspection, examination, accounting, auditor, financial, document, research, verify, review, investigation, tax, analysis, assessment, magnifying, glass, finances, statement, annual, report, blue finance, blue zoom, blue research, blue document, blue accounting, audit, audit, audit, audit, audit",
+        "url": "./data/news-images/e950712cb7341abf2aaaef64.jpg",
+        "page": "https://pixabay.com/photos/audit-inspection-examination-4189560/",
+        "author": "Tumisu",
+        "relevance_score": 36
+      }
     },
     {
       "id": "a0d7ed1c04a78000e5",
@@ -2992,7 +3383,15 @@
       "source_type": "Google News RSS (agregador)",
       "discovery_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaV9XRHFiaWJNdzluQTEtRmIzN01Cb3FaczRXbzVxVDlUVElOamVUOWFKbTh3Z2VQV1JBSWttQ1dqNzFLTVByZHJvX09nZ2p4c0ZLNnE2cC10Z3NaSmxrSDdUeWVDenhSM09PbFFQMnR0N3BJWWRuLWVLaXpNYVV0VDg5S2EzanhKYXB5bXk5R25qYXRsOHF1SXRtVUYySFMzX21SbmJ1T1ptRS1mTjF5cHlQQ2I5RlFpbmRYdTZ0bjlMa19vc3NEVEE5TUhIbGN4RWtYbTNHZW1mZ9IB6AFBVV95cUxQRGdXQVRwME1FWnVBZUNsSzk0TEQtOHppeUFOc3lhVU1LaWY4T0FrdWdmTHNsSEl2WF80MTJ6TnJkdnNKTjBlNlRGOWNhUzJXbTRXRW1oOUF4eWpQU2lUdFRlWG84NzhFVjI4a21pNl8weHlyVU84Q2VDaWoydUN1MGpRbmx3U2FxVnZVTVp1ajh1UlRMdUl6N1VVOFVfbEo0Ym5FbWJwMjZZQ1J1WkR6OEFyUjV6U1ZWWUVmRF9vN1phT1l6Yi1mblE3dU5Bc05qdGx6X3pHOXhKYzBqbzFMUUtIaDM2d1c2?oc=5",
       "publisher_url": "https://valor.globo.com",
-      "link_kind": "article"
+      "link_kind": "article",
+      "image": {
+        "illustrative_country": null,
+        "tags": "cryptocurrency, business, finance, money, wealth, gold, cash, monetary, investment, ethereum, ripple, bitcoin, digital, digital asset, currency, exchange, crypto, virtual, sd card, memory, coin, cryptography, cryptocurrency, bitcoin, crypto, crypto, crypto, crypto, crypto",
+        "url": "./data/news-images/744c639993ef2231285b2bf7.jpg",
+        "page": "https://pixabay.com/photos/cryptocurrency-business-finance-3085139/",
+        "author": "WorldSpectrum",
+        "relevance_score": 53
+      }
     },
     {
       "id": "5241537a266fe35ac8",
@@ -3050,7 +3449,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "freight train, block train, open-plan car, bulk, electric locomotive, br185, br 185, private railway, main line, taxiway, railroad, rail transport, münsterland, bombardier, traxx",
+        "url": "./data/news-images/fcd5416976fea0a3de8f2c41.jpg",
+        "page": "https://pixabay.com/photos/freight-train-block-train-4066186/",
+        "author": "hpgruesen",
+        "relevance_score": 36
+      }
     },
     {
       "id": "72c8541f2362397e5c",
@@ -3334,7 +3741,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ukraine, russia, flags, conflict, war, diplomacy, peace, territories, ukraine, conflict, conflict, conflict, conflict, conflict, diplomacy",
+        "url": "./data/news-images/ee80f5b3669f6dd0c5655851.jpg",
+        "page": "https://pixabay.com/photos/ukraine-russia-flags-conflict-war-7480294/",
+        "author": "Tumisu",
+        "relevance_score": 33
+      }
     },
     {
       "id": "99de701fe9ec26ba78",
@@ -3408,7 +3823,15 @@
       "commercial_analysis": null,
       "verification": "Título, data e endereço conferidos no editor.",
       "language": "en",
-      "source_type": "Boletim direto do editor"
+      "source_type": "Boletim direto do editor",
+      "image": {
+        "illustrative_country": null,
+        "tags": "palm oil, oil, palm, agriculture, tropical, food, fruit, seed, industry, green, red, plantation, malaysia, raw, asia, tree, freshness, nature, nut, biodiesel, harvest, farm, resources, fresh, vegetable, crop, leaf, cooking, flora, energy, commodity, estate, rural, orange, cut, conservation, country, produce, growth, palm oil, palm oil, palm oil, palm oil, palm oil",
+        "url": "./data/news-images/7c9a67fe21ecfd1f33fb4790.jpg",
+        "page": "https://pixabay.com/photos/palm-oil-oil-palm-agriculture-1022012/",
+        "author": "feelphotoz",
+        "relevance_score": 49
+      }
     },
     {
       "id": "934ef93f3edbbd428f",
@@ -3480,7 +3903,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "truck, engine, transportation, vehicle, convoy, protest, democracy, canada, convoy, convoy, convoy, convoy, convoy, protest",
+        "url": "./data/news-images/9a585c5af2e1bec88fe8a67b.jpg",
+        "page": "https://pixabay.com/photos/truck-engine-transportation-vehicle-7000389/",
+        "author": "ottawagraphics",
+        "relevance_score": 42
+      }
     },
     {
       "id": "1218a143be2cc3a449",
@@ -3528,7 +3959,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "docks, ship, seaside, international, loading, nature, water, nautical, export, shipping, transportation, transport, vessel, cargo",
+        "url": "./data/news-images/10fe0bc913c6144a460a73e7.jpg",
+        "page": "https://pixabay.com/photos/docks-ship-seaside-international-1776364/",
+        "author": "lovnpeace",
+        "relevance_score": 32
+      }
     },
     {
       "id": "47392507b1feb13ad0",
@@ -3754,7 +4193,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "currencies, finance, business, pounds, money, dollars, euro, dollar, cash, trade, banknotes, mix, mixture, various, variety, international, foreign exchange, pounds, pounds, pounds, foreign exchange, foreign exchange, foreign exchange, foreign exchange, foreign exchange",
+        "url": "./data/news-images/10cc127477a395df6c83bcaf.jpg",
+        "page": "https://pixabay.com/photos/currencies-finance-business-pounds-69522/",
+        "author": "PublicDomainPictures",
+        "relevance_score": 32
+      }
     },
     {
       "id": "f59cc0f6fe94d91672",
@@ -3834,7 +4281,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "taxes, tax consultant, tax return, justice, law, justitia, jurisdiction, paragraphs, taxes, taxes, taxes, justice, law, law, law, law, law",
+        "url": "./data/news-images/cee3d60803f49b864166ef7d.jpg",
+        "page": "https://pixabay.com/photos/taxes-tax-consultant-tax-return-4326713/",
+        "author": "wal_172619",
+        "relevance_score": 36
+      }
     },
     {
       "id": "030d72036fe678557e",
@@ -4118,7 +4573,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "ecb, european central bank, frankfurt, skyscraper, construction site, ecb, ecb, ecb, ecb, ecb",
+        "url": "./data/news-images/9315bdd41dda7c271f2238e4.jpg",
+        "page": "https://pixabay.com/photos/ecb-european-central-bank-frankfurt-197239/",
+        "author": "khfalk",
+        "relevance_score": 49
+      }
     },
     {
       "id": "1e0dd3434cb1b84572",
@@ -4142,7 +4605,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "scow, truckers, road, winter, snow, white, blue sky, car, winter road, russia, forest, cold, winter landscape, shadow, tsarskoe selo, the way home, forest road, machine, frost, nature, car wallpapers, weather",
+        "url": "./data/news-images/8eae80dda7f86174325006a9.jpg",
+        "page": "https://pixabay.com/photos/scow-truckers-road-winter-snow-1403262/",
+        "author": "xusenru",
+        "relevance_score": 38
+      }
     },
     {
       "id": "05ec2ef03167817ca2",
@@ -4262,7 +4733,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "jamaica, coalition, miniature figures, toy, negotiation, coalition negotiations, exploratory, exploratory conversation, politics, government, people, not ludo, merkel, game characters, satire, cartoon, funny, humor, original, green, yellow, red, black, cdu, csu, fdp, alliance, grand coalition",
+        "url": "./data/news-images/6ce131ffbbdba61a0e70cf73.jpg",
+        "page": "https://pixabay.com/photos/jamaica-coalition-miniature-figures-2950986/",
+        "author": "wir_sind_klein",
+        "relevance_score": 42
+      }
     },
     {
       "id": "859f114e3fd8c28d19",
@@ -4334,7 +4813,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "people, woman, rally, protest, unite, signage, banners, empowerment, trump, government, politics, brown banner, protest, protest, protest, protest, protest, politics, politics",
+        "url": "./data/news-images/0920c11f737ff36e0b91f6f5.jpg",
+        "page": "https://pixabay.com/photos/people-woman-rally-protest-unite-2575608/",
+        "author": "StockSnap",
+        "relevance_score": 42
+      }
     },
     {
       "id": "c2791cdd1008eb00d3",
@@ -4416,7 +4903,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "demonstration, protest, flag, crisis, politics, peace, ukraine, europe, germany, nation, ukraine, ukraine, ukraine, ukraine, ukraine",
+        "url": "./data/news-images/a0f54f3dfd6ab922eb3cb224.jpg",
+        "page": "https://pixabay.com/photos/demonstration-protest-flag-crisis-7035471/",
+        "author": "SamuelFJohanns",
+        "relevance_score": 49
+      }
     },
     {
       "id": "2d81d94b59aaef283e",
@@ -4440,7 +4935,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "moscow, ministry, russia, mid, capital, nature, diplomacy, cases, foreign, sky, structure, skyscrapers, architecture, tower, city",
+        "url": "./data/news-images/0ad54761afa4ff3c141da67a.jpg",
+        "page": "https://pixabay.com/photos/moscow-ministry-russia-mid-capital-4338561/",
+        "author": "kazac-maksim",
+        "relevance_score": 38
+      }
     },
     {
       "id": "90bd9c3a8a8334833d",
@@ -4536,7 +5039,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "cart, tram, isolated, shopping, supermarket, shopping cart, sale, shop, basket, economy, model, 3d, 3d model, sketch, e-commerce, buy, web, icon, website, cart, supermarket, shopping cart, shopping cart, shopping cart, shopping cart, shopping cart, e-commerce",
+        "url": "./data/news-images/80ecc4069118b789d3b46773.jpg",
+        "page": "https://pixabay.com/photos/cart-tram-isolated-shopping-3248227/",
+        "author": "7898250",
+        "relevance_score": 42
+      }
     },
     {
       "id": "140856810247b6db89",
@@ -4632,7 +5143,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "girls, pretty girls, vietnam, the country, people, photographers, supermarket, trolley, hair, smile, fashion, model, gray smile, people, people, people, people, people, supermarket, supermarket, supermarket, supermarket, fashion, model",
+        "url": "./data/news-images/4aa79099bfb3dc25fb6ce88a.jpg",
+        "page": "https://pixabay.com/photos/girls-pretty-girls-vietnam-5021801/",
+        "author": "nghi123mt",
+        "relevance_score": 42
+      }
     },
     {
       "id": "5272f0fbb8daf6c5aa",
@@ -4872,7 +5391,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "war, soldiers, marines, okinawa battle, may 1945, japan, operation code name iceberg, fighting at wana ridge, second world war, 2nd world war, man, men, military, soldier, submachine gun, armed, musket, battle on grave ground, tombs, dead trees, fire, destruction, war, war, war, war, war",
+        "url": "./data/news-images/56260bac2893b22c266ed886.jpg",
+        "page": "https://pixabay.com/photos/war-soldiers-marines-okinawa-battle-1172111/",
+        "author": "janeb13",
+        "relevance_score": 38
+      }
     },
     {
       "id": "5a892395732a77a4c8",
@@ -4896,55 +5423,15 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "8e6e6a1f0584bbc5df",
-      "title_original": "Rogério Siqueira defende humanização nas relações de trabalho e destaca a importância do respeito e valorização no esporte durante Conferência Nacional da Indústria do Futebol",
-      "title_pt": "Rogério Siqueira defende humanização nas relações de trabalho e destaca a importância do respeito e valorização no esporte durante Conferência Nacional da Indústria do Futebol",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/rogerio-siqueira-defende-humanizacao-nas-relacoes-de-trabalho-e-destaca-a-importancia-do-respeito-e-valorizacao-no-esporte-durante-conferencia-nacional-da-industria-do-futebol/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T13:45:27+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "537986b20d417b1f68",
-      "title_original": "Condições Climáticas no Alto Sertão Apresentam Variações Significativas de Temperatura e Probabilidade de Chuvas para Esta Sexta-feira, 11 de Novembro.",
-      "title_pt": "Condições Climáticas no Alto Sertão Apresentam Variações Significativas de Temperatura e Probabilidade de Chuvas para Esta Sexta-feira, 11 de Novembro.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/condicoes-climaticas-no-alto-sertao-apresentam-variacoes-significativas-de-temperatura-e-probabilidade-de-chuvas-para-esta-sexta-feira-11-de-novembro/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T13:26:11+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "illustrative_country": null,
+        "tags": "supermarket, shelf, blur, yogurt, milk, shopping, retail, grocery, food, shop, market, store, merchandise, goods, buy, products, butter, dairy, zoom background, brown shopping, brown zoom, brown shop, brown grocery, brown groceries, brown market, supermarket, supermarket, supermarket, supermarket, supermarket, grocery, grocery",
+        "url": "./data/news-images/671cd09019c5fb7cea59e945.jpg",
+        "page": "https://pixabay.com/photos/supermarket-shelf-blur-yogurt-milk-4052658/",
+        "author": "Squirrel_photos",
+        "relevance_score": 36
+      }
     },
     {
       "id": "editorial-20261211-1",
@@ -5039,7 +5526,15 @@
       "commercial_analysis": null,
       "verification": "Artigo consultado; data de publicação confirmada, horário não informado neste registro.",
       "language": "en",
-      "source_type": "Curadoria editorial"
+      "source_type": "Curadoria editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "palm, oil, fruit, background, ripe, red, produce, agriculture, crop, commodity, indonesia, asia, energy, agricultural, industrial, malaysia, palm oil, industry, cooking, oil palm, freshness, nut, resources, seed, tropical, food, yellow, raw material, oil industry, harvest, palm tree, cooking oil, incomplete, orange, vegetable oil, nature, area, conservation, cultivated, environmental, merchandise, brown energy, palm oil, palm oil, palm oil, palm oil, palm oil",
+        "url": "./data/news-images/ee36788599f5af74d40681f7.jpg",
+        "page": "https://pixabay.com/photos/palm-oil-fruit-background-ripe-1464654/",
+        "author": "tristantan",
+        "relevance_score": 32
+      }
     },
     {
       "id": "editorial-20261211-5",
@@ -5065,7 +5560,15 @@
       "commercial_analysis": null,
       "verification": "Artigo consultado; data de publicação confirmada, horário não informado neste registro.",
       "language": "en",
-      "source_type": "Curadoria editorial"
+      "source_type": "Curadoria editorial",
+      "image": {
+        "illustrative_country": null,
+        "tags": "palm, oil, fruit, background, ripe, red, produce, agriculture, crop, commodity, indonesia, asia, energy, agricultural, industrial, malaysia, palm oil, industry, cooking, oil palm, freshness, nut, resources, seed, tropical, food, yellow, raw material, oil industry, harvest, palm tree, cooking oil, incomplete, orange, vegetable oil, nature, area, conservation, cultivated, environmental, merchandise, palm oil, palm oil, palm oil, palm oil, palm oil",
+        "url": "./data/news-images/4ed02280dce2c6fc9f928936.jpg",
+        "page": "https://pixabay.com/photos/palm-oil-fruit-background-ripe-1464660/",
+        "author": "tristantan",
+        "relevance_score": 32
+      }
     },
     {
       "id": "editorial-20261211-6",
