@@ -2324,8 +2324,7 @@ if(screen==='quotes'){
   }
   const hero=doc.querySelector('#executive-section-4 > .exec18-hero');
   if(hero){
-   const earth=new URL('./assets/card11-earth.webp',publishedAssets).href;
-   hero.style.setProperty('background',cardLighting+',url('+JSON.stringify(earth)+') center 40% / cover no-repeat #101416','important');
+   hero.style.setProperty('background',cardLighting+','+marketImage+' center / cover no-repeat #101416','important');
    hero.querySelector(':scope > p')?.remove();
   }
  }
@@ -2406,7 +2405,7 @@ if(screen==='home'){
    if(updated!==original)style.textContent=updated;
   }
   const marketCard=doc.querySelector('.portal-card[data-card-source="?page=intelligence"]');
-  marketCard?.style.setProperty('--banner','url('+JSON.stringify(new URL('./assets/card11-earth.webp',publishedAssets).href)+')');
+  marketCard?.style.setProperty('--banner',marketImage);
   const newsCard=[...doc.querySelectorAll('.portal-card[data-card-source]')].find(card=>
    new URL(card.dataset.cardSource,base).searchParams.get('page')==='news'
    || card.textContent.includes(window.mnPortalBannerCopy.news[0]));
