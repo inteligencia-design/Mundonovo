@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Coleta RSS pública, sem scraping de matérias nem análise inventada."""
 import os
+from functools import lru_cache
 from concurrent.futures import ThreadPoolExecutor
 import unicodedata
 from difflib import SequenceMatcher
@@ -295,7 +296,56 @@ def aviation_allowed(photo,item):
   return bool(re.search(r"refuel|fueling|fuelling|fuel truck|tank truck|tank vehicle",desc))
  return bool(re.search(pattern,desc))
 
+# Correspondência temática entre o título e os metadados do Pixabay.
+PHOTO_TOPICS=[["oil palm plantation","palma|palm oil|oil palm|palm plantation|sawit|palm tree|palm*"],["soybean field","soja|soybean*|soy oil|soybeans|soy"],["crude oil refinery","petroleo|crude oil|brent|wti|opec|oil refinery|petroleum"],["biodiesel biofuel","biodiesel|biofuel*|biocombust*|etanol|ethanol"],["cargo port shipping","porto*|portuario*|cargo port|shipping|harbour|harbor|puerto*"],["freight logistics","frete*|freight|logistic*|transporte|transport*|shipping"],["cargo ship","navio*|ship*|vessel*|tanker*|barco*|maritime|maritim*"],["commercial aircraft airport","aviacao|aviation|aeronave*|aircraft|airplane*|airline*|aviao|avioes"],["airport terminal","aeroporto*|airport*|aeropuerto*|runway"],["stock market trading","bolsa de valores|stock market|stocks|ibovespa|equity|acoes|wall street|trading screen"],["central bank interest rates","selic|copom|juros|interest rate*|central bank|banco central|federal reserve"],["currency exchange banknotes","dolar*|dollar*|cambio|currency|forex|real brasileiro|euro"],["government fiscal budget","fiscal|orcamento|budget|governo|government|congresso|congress|parliament"],["tax documents finance","imposto*|tax*|tribut*|tarifa*|tariff*"],["inflation prices supermarket","inflacao|inflation|ipca|supermarket*|supermercado*|custo de vida"],["bank finance","banco*|bank*|financ*|credito|credit|fintech*"],["trade exports imports","export*|import*|comercio exterior|international trade|trade"],["factory industrial production","industria*|factory|manufactur*|fabrica*|industrial production"],["semiconductor microchip","semicondutor*|semiconductor*|microchip*|chip*|circuit board"],["data center servers","data center*|server*|centro de dados|computacao"],["artificial intelligence","inteligencia artificial|artificial intelligence|ai model*"],["wheat grain harvest","trigo|wheat|grain*|cereal*|colheita|harvest*|silo*"],["corn maize field","milho|corn|maize"],["agriculture farm field","agricultur*|agropecuari*|farm*|crop*|lavoura*|plantacao|harvest*"],["drought dry landscape","seca|drought|estiagem|dry season"],["rain flooding storm","chuva*|rain*|enchente*|flood*|tempestade*|storm*"],["wind turbines","eolica*|wind turbine*|wind power"],["solar panels","solar|photovoltaic*|fotovoltaic*"],["electric power grid","eletric*|electric*|power grid|energia eletrica|hydropower|hidreletric*"],["gas pipeline","gasoduto*|natural gas|gas pipeline|lng|gnl"],["war military soldiers","guerra|war|militar*|military|troops|tropas|soldier*|soldado*|invasao|invasion"],["diplomacy negotiations","diplom*|negociac*|negotiation*|cessar fogo|ceasefire|peace talks"],["protest demonstrations","protest*|manifestac*|demonstration*"],["government election voting","eleic*|election*|votacao|voting|presidente|president*"],["sanctions embargo","sancoe*|sancion*|sanction*|embargo*"],["hospital health medicine","hospital*|saude|health|medic*|vacina*|vaccine*"],["food supermarket","alimento*|food|grocer*|supermarket*|supermercado*"],["steel metal factory","aco|steel|metalurg*|metal*|siderurg*"],["gold mining","ouro|gold|mineracao|mining"],["coffee plantation","cafe|coffee"],["sugar cane plantation","acucar|sugar|cana de acucar"],["rubber plantation","borracha|rubber"],["construction buildings","construc*|construction|imovel*|housing|building*"],["retail shopping","varejo|retail|shopping|consumo|consumer*"],["education school","educac*|education|escola*|school*|universit*"],["technology computer","tecnologia|technology|computer*|software|digital"],["fire wildfire smoke","incendio*|wildfire*|fire|smoke"],["earthquake disaster","terremoto*|earthquake*|sismo*"],["rail train transport","ferrovia*|railway|railroad|train*|trem"],["truck road freight","caminhao|truck*|rodovia*|road freight"],["Brazil flag","brasil|brazil*|brasilia"],["Malaysia Kuala Lumpur","malasia|malaysia*|kuala lumpur"],["Indonesia Jakarta","indonesia*|jakarta|sumatra|borneo"],["China Beijing","china|chinese|beijing|shanghai"],["United States Washington","estados unidos|united states|usa|washington|american"],["India New Delhi","india|indian|delhi|mumbai"],["Argentina Buenos Aires","argentina|argentine*|buenos aires"],["Russia Moscow","russia*|russia|moscow|moscou"],["Ukraine Kyiv","ucrania|ukraine|kyiv|kiev"],["Iran Tehran","ira|iran*|tehran|tera"],["Israel Jerusalem","israel*|jerusalem"],["France Paris","franca|france|paris"],["Germany Berlin","alemanha|germany|berlin"],["Japan Tokyo","japao|japan*|tokyo"],["United Kingdom London","reino unido|united kingdom|britain|london"],["Middle East Gulf","oriente medio|middle east|hormuz|persian gulf"]]
+PHOTO_STOP=set(["a","o","os","as","de","da","do","das","dos","em","na","no","nas","nos","para","por","com","e","ou","um","uma","ao","aos","que","se","na","pela","pelo","pelas","pelos","sobre","entre","mais","menos","tem","sao","ser","esta","estao","foi","ser","seu","sua","seus","suas","ate","apos","antes","durante","como","diz","disse","deve","podem","pode","novo","nova","novos","novas","hoje","ontem","semana","semanas","mes","meses","ano","anos","sobe","sobem","subiu","cai","caem","caiu","queda","quedas","alta","altas","baixa","baixas","cresce","crescimento","recua","avanca","avanco","aumenta","aumento","reduz","reducao","aponta","mostra","ve","veja","saiba","confira","mercado","mercados","preco","precos","valor","valores","futuro","futuros","noticias","said","says","the","a","an","in","on","at","to","of","for","and","or","by","with","from","is","are","as","after","before","over","under","amid","new","latest","news","today","week","year","years","rises","rise","rising","falls","fall","falling","up","down","high","low","prices","price","market","markets"])
+PHOTO_MIN_SCORE=30
+
+@lru_cache(maxsize=100000)
+def photo_normalize(value):
+ value=unicodedata.normalize("NFKD",value or "")
+ value="".join(ch for ch in value if not unicodedata.combining(ch))
+ return " ".join(re.findall(r"[a-z0-9]+",value.lower()))
+
+@lru_cache(maxsize=500000)
+def photo_term_matches(text, term):
+ prefix=term.endswith("*")
+ value=photo_normalize(term[:-1] if prefix else term)
+ if not value:return False
+ pattern=re.escape(value).replace(r"\ ",r" +")+(r"[a-z0-9]*" if prefix else "")
+ return re.search(r"(?:^| )"+pattern+r"(?: |$)",text) is not None
+
+def photo_topic_score(photo,item):
+ title=photo_normalize(item.get("title_pt") or item.get("title_original"))
+ description=photo_normalize(urllib.parse.unquote(photo.get("page") or "")+" "+(photo.get("tags") or ""))
+ geo_start=next(i for i,(query,_) in enumerate(PHOTO_TOPICS) if query=="Brazil flag")
+ hits=[];covered=set()
+ for i,(_,aliases) in enumerate(PHOTO_TOPICS):
+  terms=[t for t in aliases.split("|") if photo_term_matches(title,t)]
+  if not terms:continue
+  for term in terms:
+   words=photo_normalize(term.removesuffix("*")).split()
+   for token in title.split():
+    if token in words or (term.endswith("*") and token.startswith(words[-1])):covered.add(token)
+  hits.append((i,any(photo_term_matches(description,t) for t in aliases.split("|"))))
+ geo={i for i,_ in hits if i>=geo_start}
+ photo_geo={i for i,(_,aliases) in enumerate(PHOTO_TOPICS) if i>=geo_start and any(photo_term_matches(description,t) for t in aliases.split("|"))}
+ if geo and photo_geo and not geo.intersection(photo_geo):return 0
+ if not any(i<geo_start and matched for i,matched in hits):return 0
+ unknown=len({t for t in title.split() if len(t)>=4 and t not in covered and t not in PHOTO_STOP})
+ weight=lambda i: .7 if i>=geo_start else 1
+ return 100*sum(weight(i) for i,matched in hits if matched)/(sum(weight(i) for i,_ in hits)+min(8,unknown)*.35)
+
+def photo_title_queries(item):
+ title=photo_normalize(item.get("title_pt") or item.get("title_original"))
+ queries=[]
+ for query,aliases in PHOTO_TOPICS:
+  if query=="Brazil flag":break
+  if any(photo_term_matches(title,t) for t in aliases.split("|")):queries.append(query)
+ return queries[:2]
+
 def photo_relevant(photo,item):
+ if photo_topic_score(photo,item)<PHOTO_MIN_SCORE:return False
  description=urllib.parse.unquote(photo.get("page","")+" "+photo.get("tags","")).replace("-"," ").lower()
  regions=photo_regions(item)
  if item["category"]=="Aviação":
@@ -612,6 +662,7 @@ def main():
  ordered=sorted(reserved.values(),key=lambda article:article["published_at"],reverse=True)
  if not ordered:
   raise RuntimeError("Nenhuma notícia com link direto disponível; mantendo a última publicação.")
+ translate_titles(ordered)
  api_key=os.environ.get("PIXABAY_API_KEY", "").strip()
  image_dir=ROOT/"data"/"news-images"
  image_dir.mkdir(parents=True,exist_ok=True)
@@ -648,7 +699,7 @@ def main():
    digest=hashlib.sha256((image_dir/filename).read_bytes()).digest()
    if digest in digests:continue
    digests.add(digest); identities.add(identity)
-   item["image"]=dict(photo,url=url); used.add(filename); count+=1
+   item["image"]=dict(photo,url=url,relevance_score=round(photo_topic_score(photo,item))); used.add(filename); count+=1
    if item["category"]=="Aviação":aviation_authors.add(photo.get("author"))
    if item["category"]=="Economia Brasileira":economy_record(photo)
  priority={}; category_counts={}
@@ -686,12 +737,14 @@ def main():
    queries=aviation_theme(item)[0]
   if category=="Logística":
    queries+=["bulk carrier","grain terminal","cargo ship port","freight ship"]
+  queries=photo_title_queries(item)+queries
   candidates=[]
   for query in dict.fromkeys(queries):
    if query not in pools:pools[query]=pixabay_images(query,api_key)
    candidates.extend(pools[query])
   if category=="Economia Brasileira":
    candidates.sort(key=lambda p:(economy_counts.get(economy_visual(p),0),economy_authors.get(p.get("author",""),0)))
+  candidates.sort(key=lambda p:photo_topic_score(p,item),reverse=True)
   for photo in candidates:
    if not photo_relevant(photo,item):continue
    if category=="Aviação" and photo.get("author") in aviation_authors:continue
@@ -718,7 +771,7 @@ def main():
     digest=hashlib.sha256(target.read_bytes()).digest()
     if digest in digests:continue
     identities.add(identity); digests.add(digest)
-    item["image"]={"illustrative_country":photo.get("illustrative_country"),"tags":photo.get("tags",""),"url":base+filename,"page":photo["page"],"author":photo["author"]}
+    item["image"]={"illustrative_country":photo.get("illustrative_country"),"tags":photo.get("tags",""),"url":base+filename,"page":photo["page"],"author":photo["author"],"relevance_score":round(photo_topic_score(photo,item))}
     if category=="Economia Brasileira":economy_record(photo)
     if category=="Aviação":aviation_authors.add(photo.get("author"))
     count+=1; failures=0; break
@@ -730,7 +783,6 @@ def main():
     print("Falha ao baixar imagem:",type(exc).__name__); failures+=1
     if failures>=5: failures=0; break
  print("Pixabay: downloads tentados",attempts,"notícias com imagens",count,"de",len(ordered))
- translate_titles(ordered)
  payload={"updated_at_utc":NOW.isoformat(),"feed":"Feeds dos veículos com links diretos; descoberta via Google News RSS","limitations":"Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.","errors":errors,"coverage_7d":coverage,"news":ordered}
  OUT.parent.mkdir(exist_ok=True)
  OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
