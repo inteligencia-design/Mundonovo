@@ -248,6 +248,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  border:0!important;box-shadow:none!important;border-radius:8px!important;
  background:rgba(15,19,24,.62)!important;backdrop-filter:blur(8px);color:#f6e4b6
 }
+
+.segment-analysis-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+#accountSegmentChart,.segment-companies .table-wrap{max-height:420px;overflow:auto}
+#base .segment-bar{display:grid;grid-template-columns:minmax(105px,1fr) minmax(55px,1fr) 34px;align-items:center;gap:8px;text-align:left;width:100%}
+.segment-bar b{text-align:right}.segment-companies{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px}.segment-companies h3{margin:0 0 6px;color:var(--gold)}.segment-companies th{position:sticky;top:0;background:#191b20}.segment-companies td{font-size:13px;vertical-align:top}
+@media(max-width:850px){.segment-analysis-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <body>
 <div class="shell">
@@ -295,6 +301,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <article class="box"><h2>Pirâmide de prioridade comercial</h2><div id="accountPriorityPyramid"></div></article>
       <article class="box"><h2>Temperatura comercial</h2><div id="accountTemperatureDonut"></div></article>
     </section>
+    <article class="box segment-analysis" id="accountSegmentAnalysis" hidden>
+      <h2>Análise de segmentos</h2>
+      <p class="legend">Selecione um segmento para filtrar a carteira e consultar as empresas.</p>
+      <div class="segment-analysis-grid">
+        <div id="accountSegmentChart" aria-label="Empresas por segmento"></div>
+        <div class="segment-companies"><h3 id="accountSegmentTitle">Empresas do segmento</h3><div id="accountSegmentCompanies" aria-live="polite"></div></div>
+      </div>
+    </article>
     
 <article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><nav id="accountClassificationTabs" class="account-subnav" aria-label="Classificações comerciais"><button type="button" data-classification-tab="temperature" aria-pressed="true">Temperatura</button><button type="button" data-classification-tab="segment" aria-pressed="false">Segmento / CNAE</button></nav><div id="leadTemperatureControls"><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Informe o CNPJ para consultar os dados cadastrais. Confira os dados e selecione Salvar na linha. O segmento é sugerido pelo CNAE principal. Para empresas sem CNPJ, pesquise pelo nome e confira a matriz.</p><div><button type="button" id="researchMissingCnae" hidden>Consultar CNAE dos cadastros sem segmento</button> <span id="researchCnaeStatus" class="legend" role="status"></span></div><div class="lead-filters" aria-label="Filtros da classificação">
 <label>Cidade <input id="leadFilterCity" type="search" placeholder="Buscar cidade"></label>
@@ -960,6 +974,27 @@ const readPriority=a=>Object.hasOwn(priorityBands,a.priority?.value)?a.priority.
 const chartNumber=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
 const chartPercent=new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:1});
 let temperatureChartMode='manualTemperature';
+
+function renderSegmentAnalysis(available,visible,filters){
+ const counts=tally(available,segmentOf),selected=filters.get('segment')?.value;
+ const label=value=>value==='__unclassified__'?'Sem segmento':value;
+ const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]||label(a[0]).localeCompare(label(b[0]),'pt-BR'));
+ if(selected&&!Object.hasOwn(counts,selected))entries.push([selected,0]);
+ const max=Math.max(1,...entries.map(([,n])=>n));
+ $('#accountSegmentChart').innerHTML=entries.map(([value,count])=>
+  '<button type="button" class="account-viz-row segment-bar"'+filterAttributes('segment',value,label(value),selected===value)+'>'+
+  '<span>'+text(label(value))+'</span><span class="account-bar" aria-hidden="true"><i style="width:'+(100*count/max)+'%"></i></span><b>'+chartNumber.format(count)+'</b></button>'
+ ).join('')||'<p class="legend">Sem segmentos nos filtros atuais.</p>';
+ $('#accountSegmentTitle').textContent=selected?label(selected):'Empresas do segmento';
+ if(!selected){$('#accountSegmentCompanies').innerHTML='<p class="legend">Selecione uma barra para ver as empresas, a temperatura comercial e a prioridade.</p>';return;}
+ const rows=[...visible].sort((a,b)=>String(a.company_name||'').localeCompare(String(b.company_name||''),'pt-BR'));
+ const body=rows.map(a=>{
+  const priority=readPriority(a),temperature=manualTemp(a);
+  return '<tr><td>'+accountButton(a,a.company_name||a.source_company_name||'Empresa')+'</td><td>'+text(manualTempLabels[temperature]||'Sem classificação')+'</td><td>'+text(priority==='outside'?'Fora da fila':priority+' · '+priorityBands[priority].label)+'</td></tr>';
+ }).join('');
+ $('#accountSegmentCompanies').innerHTML=body?'<p class="legend">'+rows.length+' empresa(s)</p><div class="table-wrap"><table><thead><tr><th>Empresa</th><th>Temperatura</th><th>Prioridade</th></tr></thead><tbody>'+body+'</tbody></table></div>':'<p class="legend">Nenhuma empresa nos filtros atuais.</p>';
+}
+
 function renderPriorityPyramid(counts,filters){
  const rows=Object.entries(priorityBands).map(([id,{label,color,top,bottom,glow,hoverGlow}])=>{
   const selected=filters.get('priority')?.value===id;
@@ -1020,7 +1055,9 @@ function leadScoreChart(intelligence,weights){
   (factors?'<div class="score-factors">'+factors+'</div>':'')+'</section>';
 }
 
+const segmentOf=a=>{const value=String(a.segment||'').trim();return !value||/^a identificar$/i.test(value)?'__unclassified__':value;};
 const accountCategories={
+ segment:[segmentOf,{__unclassified__:'Sem segmento'}],
  manualTemperature:[manualTemp,manualTempLabels],
  lifecycle:[a=>a.lifecycle_stage||'L0',lifeLabels],
  origin:[a=>a.intelligence?.origin_category||'unknown',originLabels],
@@ -1089,6 +1126,7 @@ function renderAccountMetrics(visible,matched,filters,indexed){
  const quality=qualitySummary(visible);
  const facetAccounts=group=>matched.filter(a=>accountMatchesFilters(a,filters,indexed,group));
  const priorityCounts=tally(facetAccounts('priority'),readPriority);
+ renderSegmentAnalysis(facetAccounts('segment'),visible,filters);
  const temperatureGroup=temperatureChartMode==='manualTemperature'?'manualTemperature':'temperature';
  const temperatureAccounts=facetAccounts(temperatureGroup);
  const chartCounts=temperatureChartMode==='manualTemperature'
@@ -1160,6 +1198,7 @@ function renderAccounts(){
  $('#accountSettingsPanel').hidden=!settings;
  $('#accountMetrics').hidden=!overview;
  $('#accountInsightCharts').hidden=!overview;
+ $('#accountSegmentAnalysis').hidden=!overview;
  $('#accountRadarPanel').hidden=!radar;
  $('#accountTable').closest('article').hidden=settings||accountScope==='radar';
  $('#accountScopeDescription').textContent=accountScopes.find(([id])=>id===accountScope)?.[1]||'';
