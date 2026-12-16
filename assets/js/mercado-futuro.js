@@ -183,7 +183,7 @@
     $('status').textContent=(status[a.status]||'Sem dados')+' · Combinação de tendência amortecida, reversão à média e referência histórica. As faixas históricas indicativas têm validação limitada.';
     $('future-unit').textContent=a.unit+' · valores centrais estimados';
     const scenario=(a.horizons||[]).some(h=>h.band_method==='historical_scenario');
-    $('band-note').textContent=scenario?'Faixas indicativas dos percentis 10 e 90 dos retornos históricos, centrados na projeção. As janelas se sobrepõem e a série é curta. Os limites não representam probabilidade validada.':'Limites disponíveis quando há dados suficientes para estimar a faixa.';
+    $('band-note').textContent='Variações de cada limite em relação à última cotação disponível. '+(scenario?'Cenários históricos usam percentis de retornos em janelas sobrepostas e têm validação limitada.':'Faixas estimadas a partir dos erros históricos do modelo.');
     $('metrics').replaceChildren();
     $('horizons').replaceChildren();
     for(const days of [30,60,90,120]){
@@ -197,7 +197,16 @@
       }else n.append(el('small',status[a.status]||'Dados insuficientes','metric-note'));
       $('metrics').append(n);
       const tr=el('tr');
-      for(const value of [days+'d',fmt(usable?h.lower:undefined),fmt(usable?h.central:undefined),fmt(usable?h.upper:undefined),usable?(h.band_method==='historical_scenario'?'Cenário histórico · '+h.band_samples+' janelas':h.status==='reference'?'Estimativa com validação limitada':methods[h.method]||'Estimado'):'—'])tr.append(el('td',value));
+      tr.append(el('td',days+'d'));
+      for(const value of [usable?h.lower:undefined,usable?h.central:undefined,usable?h.upper:undefined]){
+        const cell=el('td',fmt(value));
+        if(Number.isFinite(value)&&Number.isFinite(a.last_value)&&a.last_value>0){
+          const delta=100*(value/a.last_value-1);
+          cell.append(el('small',pct(delta),'metric-note '+tone(delta)));
+        }
+        tr.append(cell);
+      }
+      tr.append(el('td',usable?(h.band_method==='historical_scenario'?'Cenário histórico · '+h.band_samples+' janelas':h.status==='reference'?'Estimativa com validação limitada':methods[h.method]||'Estimado'):'—'));
       $('horizons').append(tr);
     }
     $('signals').replaceChildren();

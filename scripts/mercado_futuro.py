@@ -207,14 +207,14 @@ def evaluate(points, frequency, cutoff):
     return {**base, "status": "estimated" if any(h["status"] == "estimated" for h in horizons) else "reference",
             "horizons": horizons}
 
-def historical_scenario_band(points, days, central):
+def historical_scenario_band(points, days, central, frequency="daily"):
     """Faixa descritiva de retornos sobrepostos, sem validação preditiva."""
     dates = [d for d, _ in points]
     returns = []
     for i in range(max(0, len(points) - 500), len(points) - 1):
         target = dates[i] + dt.timedelta(days=days)
         j = bisect.bisect_left(dates, target, lo=i + 1)
-        if j < len(points) and (dates[j] - target).days <= 7:
+        if j < len(points) and (dates[j] - target).days <= {"daily": 7, "weekly": 10, "monthly": 35}[frequency]:
             returns.append(math.log(points[j][1] / points[i][1]))
     if len(returns) < 8:
         return {}
@@ -246,17 +246,17 @@ def main():
             points = cached_points
             source = cached
         result = evaluate(points, frequency, cutoff)
-        if key == "fcpo":
+        if key in ("fcpo", "brent", "wti", "oleo-soja"):
             for horizon in result.get("horizons", []):
                 if "lower" not in horizon:
-                    horizon.update(historical_scenario_band(points, horizon["days"], horizon["central"]))
+                    horizon.update(historical_scenario_band(points, horizon["days"], horizon["central"], frequency))
         if key == "soja-usda" and raw.get("filters", {}).get("quote_type") == "Basis":
             result = {**result, "status": "needs_review", "horizons": []}
         url = source.get("source_url") or (raw.get("observations") or [{}])[-1].get("source_url")
         assets.append({"id": key, "name": name, "unit": unit, "frequency": frequency,
                        "source": source.get("source") or source.get("market") or "Fonte não identificada",
                        "source_url": url, "refresh_error": errors.get(key) or (cached.get("refresh_error") if not fresh and not errors else None), **result})
-    payload = {"schema_version": 1, "model_version": 3, "generated_at": now.isoformat(), "cutoff": cutoff.isoformat(),
+    payload = {"schema_version": 1, "model_version": 4, "generated_at": now.isoformat(), "cutoff": cutoff.isoformat(),
                "method_note": "Combinação de tendências amortecidas, reversão à média e referência ingênua. Pesos calibrados por erro histórico; intervalos empíricos sujeitos a mudança de regime.",
                "assets": assets}
     write_json(DATA / "mercado-futuro.json", payload)
