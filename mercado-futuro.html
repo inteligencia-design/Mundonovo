@@ -5,9 +5,9 @@
 <title>Mercado Futuro · Mundo Novo</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1215;--panel:#141c20;--line:#344047;--gold:#e5c487;--muted:#aebbc0;--text:#f3f1e9;--green:#79cbb1;--red:#ef9c86}
-html{min-height:100%;background:linear-gradient(#080d1699,#080d16ad),url("assets/card11-earth.webp") center center/cover fixed no-repeat #0c1215}
+html{min-height:100%;background:url("assets/card11-earth.webp") center center/cover fixed no-repeat #0c1215}
 *{box-sizing:border-box}body{margin:0;background:transparent;color:var(--text);font:15px/1.45 Arial,sans-serif}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,50px);letter-spacing:.02em}h2{font-size:22px}h3{font-size:17px}small,.muted{color:var(--muted)}a{color:var(--gold)}
-.exec18-hero{padding:20px clamp(18px,3vw,46px);background:linear-gradient(90deg,#080b10e8,#080b1070),url("https://cdn.pixabay.com/photo/2016/12/13/22/15/chart-1905225_960_720.jpg") center/cover}
+.exec18-hero{padding:20px clamp(18px,3vw,46px);background:transparent}
 main{max-width:1800px;margin:auto;padding:18px clamp(14px,2.5vw,40px) 40px;display:grid;gap:18px}
 .section-head,.row,.legend,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.section-head{justify-content:space-between;align-items:flex-start}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-weight:bold}
 .panel{background:#141c20dc;border:1px solid var(--line);border-radius:14px;padding:clamp(13px,1.5vw,22px);min-width:0}.market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
@@ -25,6 +25,8 @@ button,select{font:inherit;color:inherit;background:#1c252a;border:1px solid #44
 .corr-track{position:relative;height:8px;border-radius:6px;background:#303c42;margin:9px 0 4px}.corr-track:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #fff}.corr-track i{position:absolute;height:100%;border-radius:5px;background:var(--gold)}
 @media(max-width:900px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-grid,.climate-grid{grid-template-columns:1fr}.region-list{max-height:260px}}
 @media(max-width:440px){.market{grid-template-columns:1fr}.market .spark{display:none}.metrics,.climate-stats{grid-template-columns:1fr}.market-grid{gap:5px}}
+.exec18-hero{background:transparent}
+body{text-shadow:0 1px 3px #000}
 </style>
 <script defer src="assets/js/mercado-futuro.js?v=2"></script>
 </head>
