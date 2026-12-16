@@ -1481,6 +1481,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   doc.documentElement.style.setProperty('background','transparent','important');
   doc.body.style.setProperty('background','transparent','important');
  }
+ if(screen==='intelligence'){
+  const earth=new URL('./assets/card11-earth.webp',publishedAssets).href;
+  doc.documentElement.style.setProperty('background',
+    'url('+JSON.stringify(earth)+') center center/cover fixed no-repeat #0c1215','important');
+ }
  if(screen==='quotes'||screen==='news'){
   // O iframe cobre toda a tela, inclusive as margens laterais em zoom reduzido.
   const earth=new URL('./assets/card11-earth.webp',publishedAssets).href;
