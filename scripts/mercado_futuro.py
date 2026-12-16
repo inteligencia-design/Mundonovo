@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 UTC = dt.timezone.utc
-HORIZONS = (30, 60, 90)
+HORIZONS = (30, 60, 90, 120, 180)
 
 SPECS = [
     ("usd-brl", "Dólar / real", "usd-brl-open-history.json", "BRL/USD", "daily", "history"),
@@ -165,7 +165,8 @@ def evaluate(points, frequency, cutoff):
         n = len(errors["naive"])
         target = cutoff + dt.timedelta(days=days)
         if n < 20:
-            horizons.append({"days": days, "target": target.isoformat(), "status": "insufficient", "origins": n})
+            horizons.append({"days": days, "target": target.isoformat(), "status": "reference",
+                             "origins": n, "central": last_value, "change_pct": 0, "method": "naive"})
             continue
         scores = {m: sum(x[0] for x in errors[m]) / n for m in methods}
         best = min(scores, key=scores.get)
@@ -188,7 +189,7 @@ def evaluate(points, frequency, cutoff):
                          "wape": sum(x[0] for x in selected)/sum(abs(x[3]) for x in selected),
                          "direction_accuracy": directional,
                          "calibration_coverage": sum(low <= x[1] <= high for x in selected)/n})
-    return {**base, "status": "estimated" if any(h["status"] == "estimated" for h in horizons) else "insufficient",
+    return {**base, "status": "estimated" if any(h["status"] == "estimated" for h in horizons) else "reference",
             "horizons": horizons}
 
 def main():

@@ -21,7 +21,7 @@
     }
     if(!items.length)root.append(el('p','Sem manchetes disponíveis para esta categoria.','muted'));
   }
-  const status = {estimated:'Projeção de referência',stale:'Série desatualizada',insufficient:'Histórico insuficiente',needs_review:'Tipo de cotação a validar'};
+  const status = {estimated:'Projeção de referência',reference:'Referência sem validação',stale:'Série desatualizada',insufficient:'Histórico insuficiente',needs_review:'Tipo de cotação a validar'};
   const methods = {naive:'Último valor',mean:'Média móvel',drift:'Deriva',seasonal:'Sazonal'};
   function renderCorrelations(a){
     const root=$('correlations');root.replaceChildren();
@@ -181,13 +181,23 @@
     if(a.source_url && /^https:\/\//.test(a.source_url)){const link=el('a','Fonte');link.href=a.source_url;link.target='_blank';link.rel='noopener noreferrer';$('source').append(link);}
     if(a.refresh_error)$('source').append(document.createTextNode(' · Última consulta falhou'));
     $('status').textContent=(status[a.status]||'Sem dados')+' · Faixas empíricas, sujeitas a mudanças de regime.';
+    $('future-unit').textContent=a.unit+' · valores centrais estimados';
     $('metrics').replaceChildren();
     $('horizons').replaceChildren();
-    for(const h of a.horizons.filter(h=>h.status==='estimated')){
-      const n=el('div',undefined,'metric');n.append(el('small',h.days+' dias'),el('strong',fmt(h.central)),el('small',pct(h.change_pct)+' · '+methods[h.method],tone(h.change_pct)));$('metrics').append(n);
-      const tr=el('tr');for(const value of [h.days+'d',fmt(h.lower),fmt(h.central),fmt(h.upper),methods[h.method]])tr.append(el('td',value));$('horizons').append(tr);
+    for(const days of [30,60,90,120,180]){
+      const h=(a.horizons||[]).find(x=>x.days===days);
+      const usable=h && ['estimated','reference'].includes(h.status) && Number.isFinite(h.central);
+      const n=el('div',undefined,'metric');
+      n.append(el('small',days+' dias'),el('strong',usable?fmt(h.central):'—'));
+      if(usable){
+        const label=h.status==='reference'?'Referência sem validação':(methods[h.method]||'Modelo estimado')+' · '+pct(h.change_pct);
+        n.append(el('small',label,'metric-note '+tone(h.change_pct)));
+      }else n.append(el('small',status[a.status]||'Dados insuficientes','metric-note'));
+      $('metrics').append(n);
+      const tr=el('tr');
+      for(const value of [days+'d',fmt(usable?h.lower:undefined),fmt(usable?h.central:undefined),fmt(usable?h.upper:undefined),usable?(h.status==='reference'?'Referência sem validação':methods[h.method]||'Estimado'):'—'])tr.append(el('td',value));
+      $('horizons').append(tr);
     }
-    if(!$('metrics').children.length)$('metrics').append(el('p','Projeção indisponível para esta série.','muted'));
     $('signals').replaceChildren();
     for(const days of [7,30,90]){
       const v=change(a.history||[],days,a.frequency);
