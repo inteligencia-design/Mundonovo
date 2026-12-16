@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T17:32:01.513353+00:00",
+  "generated_at": "2026-12-16T19:37:16.135Z",
   "cutoff": "2026-12-16",
   "method_note": "Combinação de tendências amortecidas, reversão à média e referência ingênua. Pesos calibrados por erro histórico; intervalos empíricos sujeitos a mudança de regime.",
   "assets": [
@@ -2337,11 +2337,11 @@
       "name": "Palma · FCPO",
       "unit": "MYR/t",
       "frequency": "daily",
-      "source": "Bursa Malaysia Derivatives",
-      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261208.csv",
+      "source": "Bursa Malaysia Derivatives · liquidação FCPO",
+      "source_url": "https://www.bursamalaysia.com/misc/missftp/derivative/derivative_trading_statistic_20261216.csv",
       "refresh_error": null,
-      "last_date": "2026-12-08",
-      "last_value": 4138,
+      "last_date": "2026-12-16",
+      "last_value": 4459,
       "history": [
         {
           "date": "2026-07-16",
@@ -2742,6 +2742,30 @@
         {
           "date": "2026-12-08",
           "value": 4138
+        },
+        {
+          "date": "2026-12-09",
+          "value": 4148
+        },
+        {
+          "date": "2026-12-10",
+          "value": 4262
+        },
+        {
+          "date": "2026-12-11",
+          "value": 4263
+        },
+        {
+          "date": "2026-12-14",
+          "value": 4297
+        },
+        {
+          "date": "2026-12-15",
+          "value": 4314
+        },
+        {
+          "date": "2026-12-16",
+          "value": 4459
         }
       ],
       "status": "reference",
@@ -2750,15 +2774,15 @@
           "days": 30,
           "target": "2027-01-15",
           "status": "reference",
-          "central": 4120.572454552395,
-          "change_pct": -0.4211586623394048,
+          "central": 4433.727828015569,
+          "change_pct": -0.5667677054144726,
           "method": "ensemble",
-          "origins": 45,
+          "origins": 50,
           "weights": {
-            "naive": 0.30564658400644856,
-            "trend_short": 0.20440352046196178,
-            "trend_long": 0.21008635097505401,
-            "reversion": 0.27986354455653567
+            "naive": 0.30714387597484377,
+            "trend_short": 0.2123376331440398,
+            "trend_long": 0.236913704430467,
+            "reversion": 0.24360478645064948
           },
           "validation": "limited"
         },
@@ -2766,15 +2790,15 @@
           "days": 60,
           "target": "2027-02-14",
           "status": "reference",
-          "central": 4121.553961118678,
-          "change_pct": -0.39743931564335533,
+          "central": 4460.630577410283,
+          "change_pct": 0.03656823077557991,
           "method": "ensemble",
-          "origins": 25,
+          "origins": 30,
           "weights": {
-            "naive": 0.25616865246818593,
-            "trend_short": 0.4325315292156059,
-            "trend_long": 0.07810117672735059,
-            "reversion": 0.23319864158885756
+            "naive": 0.23712059129729005,
+            "trend_short": 0.4747312460300426,
+            "trend_long": 0.08345658113274906,
+            "reversion": 0.20469158153991826
           },
           "validation": "limited"
         },
@@ -2782,15 +2806,15 @@
           "days": 90,
           "target": "2027-03-16",
           "status": "reference",
-          "central": 4269.858673668143,
-          "change_pct": 3.186531504788359,
+          "central": 4457.839574545545,
+          "change_pct": -0.026024343001918027,
           "method": "ensemble",
-          "origins": 4,
+          "origins": 9,
           "weights": {
-            "naive": 0.25325925686681816,
-            "trend_short": 0.09875315015077155,
-            "trend_long": 0.06719801081550099,
-            "reversion": 0.5807895821669093
+            "naive": 0.27132728442018655,
+            "trend_short": 0.14682831463091398,
+            "trend_long": 0.06603781627956969,
+            "reversion": 0.5158065846693298
           },
           "validation": "limited"
         },
@@ -2798,7 +2822,7 @@
           "days": 120,
           "target": "2027-04-15",
           "status": "reference",
-          "central": 4138,
+          "central": 4459,
           "change_pct": 0,
           "method": "ensemble",
           "origins": 0,
