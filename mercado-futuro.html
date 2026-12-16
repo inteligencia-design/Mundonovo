@@ -93,7 +93,8 @@ body{text-shadow:0 1px 3px #000}
 @media(min-width:801px){#climate-outlook .outlook-grid>div:nth-child(2){padding-top:55px}}
 </style>
 <style>
-.summary-footer{display:flex;justify-content:center;margin:18px 0 8px}
+.summary-footer{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.summary-footer a{color:#e5c487;font-size:13px}
 .summary-footer button,.summary-dialog button{border:1px solid #8a713d;background:#202a2e;color:#f5e4bd;border-radius:9px;padding:10px 16px;cursor:pointer}
 .summary-dialog{color:#f3f1e9;background:#141c20;border:1px solid #8a713d;border-radius:15px;width:min(560px,94vw);max-height:92vh;overflow:auto;padding:18px}
 .summary-dialog::backdrop{background:#060b10bd}.summary-head,.summary-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -101,7 +102,7 @@ body{text-shadow:0 1px 3px #000}
 .summary-dialog canvas{display:block;width:auto;max-width:100%;height:auto;max-height:43vh;margin:10px auto;border-radius:8px}
 .summary-dialog textarea{margin-top:10px;resize:vertical}.summary-dialog [role=status]{color:#aebbc0;font-size:12px}
 </style>
-<script defer src="assets/js/mercado-export.js?v=instagram-1"></script>
+<script defer src="assets/js/mercado-export.js?v=instagram-2"></script>
 </head>
 <body>
 <section id="executive-section-4"><div class="exec18-hero"><h1>MERCADO FUTURO</h1></div></section>
@@ -179,6 +180,6 @@ body{text-shadow:0 1px 3px #000}
  <p class="note">Resultados retrospectivos de seleção e calibração. A cobertura ainda não foi validada em teste independente.</p>
  <div class="scroll"><table><thead><tr><th>Prazo</th><th>Origens</th><th>MAE</th><th>RMSE</th><th>MASE</th><th>WAPE</th><th>Viés</th><th>Direção</th><th>Cobertura</th></tr></thead><tbody id="validation"></tbody></table></div>
 </details></section>
-<footer class="summary-footer"><button type="button" id="export-summary">Exportar resumo para Instagram</button></footer>
+<footer class="summary-footer"><button type="button" id="export-summary">Exportar resumo para Instagram</button><a href="stories/latest.mp4" download>Baixar Story diário · MP4</a><a href="stories/latest.txt" download>Legenda diária</a></footer>
 </main>
 </body></html>

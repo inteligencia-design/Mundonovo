@@ -22,11 +22,13 @@
     const palm=cpo.status==='fulfilled' ? cpo.value.latest : null;
     const dollar=assets.find(a=>a.id==='usd-brl');
     const palmValue=palm?.selected?.settlement_myr_per_tonne;
+    const palmHistory=cpo.status==='fulfilled'?(cpo.value.observations||[]).slice(-35).map(x=>x.selected?.settlement_myr_per_tonne):[];
+    const dollarHistory=(dollar?.history||[]).slice(-35).map(x=>x.value);
     const cards=[
       {label:'PALMA · FCPO',value:Number.isFinite(palmValue)?fmt(palmValue)+' MYR/t':'Indisponível',
-       detail:palm?'Bursa Malaysia · '+date(palm.date):'Sem cotação disponível'},
+       detail:palm?'Bursa Malaysia · '+date(palm.date):'Sem cotação disponível',series:palmHistory,change:palm?.selected?.previous_myr_per_tonne>0?100*(palmValue/palm.selected.previous_myr_per_tonne-1):null},
       {label:'DÓLAR · REAL',value:Number.isFinite(dollar?.last_value)?'R$ '+fmt(dollar.last_value):'Indisponível',
-       detail:dollar?'BCB / PTAX · '+date(dollar.last_date):'Sem cotação disponível'}
+       detail:dollar?'BCB / PTAX · '+date(dollar.last_date):'Sem cotação disponível',series:dollarHistory,change:dollarHistory.length>1?100*(dollarHistory.at(-1)/dollarHistory.at(-2)-1):null}
     ];
     const now=Date.now(), seen=new Set(), categories=new Set();
     const items=(news.status==='fulfilled'?news.value.news||[]:[]).filter(n=>{
@@ -46,7 +48,7 @@
     for(let i=0;i<2;i++){
       const n=selected[i];
       cards.push(n?{label:'NOTÍCIA · '+n.category.toUpperCase(),value:n.title_pt||n.title_original,
-        detail:(n.source||'Fonte')+' · '+date(n.published_at),url:n.url,category:n.category}:
+        detail:(n.source||'Fonte')+' · '+date(n.published_at),url:n.url,category:n.category,image:n.image?.relevance_score>=30?n.image.url:null,credit:n.image?.author}:
         {label:'ACONTECIMENTO',value:'Sem notícia recente disponível',detail:'Últimas 24 horas'});
     }
     return {date:brDate(),cards};
@@ -91,6 +93,7 @@
       lines[maxLines-1]=last+'…';
     }
     lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH,maxW));
+    return lines.length;
   }
   async function render(canvas,format,data,layer='all'){
     const [w,h]=sizes[format]||sizes.story;canvas.width=w;canvas.height=h;
@@ -116,6 +119,10 @@
     ctx.fillText(data.date,W/2,titleY+(short?23:38));ctx.textAlign='left';
     const y0=titleY+(short?38:story?90:62),bottom=H-(story?190:short?35:70);
     const gap=short?12:24,cw=(W-2*margin-gap)/2,ch=(bottom-y0-gap)/2;
+    const photos=story?await Promise.all(data.cards.map(async c=>{
+      if(typeof c.image!=='string'||!/^\.\/data\/news-images\/[a-f0-9]+\.jpg$/i.test(c.image))return null;
+      try{return await image(c.image);}catch{return null;}
+    })):[];
     data.cards.forEach((card,i)=>{
       const x=margin+(i%2)*(cw+gap),y=y0+Math.floor(i/2)*(ch+gap);
       rounded(ctx,x,y,cw,ch,short?12:22,'rgba(15,28,34,.94)','#8a713d');
@@ -125,13 +132,35 @@
       ctx.font='bold '+labelSize+'px Arial, sans-serif';
       wrap(ctx,card.label,ix,y+pad+labelSize,iw,labelSize+2,1);
       ctx.fillStyle='#f8f4ea';
-      const valSize=i<2?(short?32:story?46:38):(short?19:story?31:25);
+      const valSize=i<2?(short?32:story?46:38):(short?19:story?36:25);
       ctx.font='bold '+valSize+'px Arial, sans-serif';
       const sourceY=y+ch-pad;
       const valueY=y+pad+labelSize+(short?29:story?62:47);
       const lineH=valSize*1.2;
       const maxLines=Math.max(1,Math.floor((sourceY-(short?22:34)-valueY)/lineH)+1);
-      wrap(ctx,card.value,ix,valueY,iw,lineH,Math.min(i<2?3:5,maxLines));
+      const lineCount=wrap(ctx,card.value,ix,valueY,iw,lineH,Math.min(i<2?3:5,maxLines));
+      if(story&&i<2&&Array.isArray(card.series)){
+        if(Number.isFinite(card.change)){
+          ctx.fillStyle=card.change>=0?'#79cbb1':'#ef9c86';ctx.font='bold 25px Arial, sans-serif';
+          ctx.fillText((card.change>=0?'+':'')+fmt(card.change)+'% · sessão',ix,valueY+45,iw);
+        }
+        const vals=card.series.filter(Number.isFinite),topY=valueY+85,botY=sourceY-42;
+        if(vals.length>2&&botY>topY){
+          const lo=Math.min(...vals),hi=Math.max(...vals),span=Math.max(hi-lo,1e-8);
+          ctx.strokeStyle='#e4c37c';ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();
+          vals.forEach((v,j)=>{const px=ix+j/(vals.length-1)*iw,py=botY-(v-lo)/span*(botY-topY);if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);});ctx.stroke();
+        }
+      }
+      if(story&&i>=2&&photos[i]){
+        const photoY=valueY+(lineCount-1)*lineH+22,photoH=Math.min(220,sourceY-35-photoY);
+        if(photoH>=80){
+          const img=photos[i],scale=Math.max(iw/img.width,photoH/img.height);
+          ctx.save();rounded(ctx,ix,photoY,iw,photoH,12,null,null);ctx.clip();
+          ctx.drawImage(img,ix+(iw-img.width*scale)/2,photoY+(photoH-img.height*scale)/2,img.width*scale,img.height*scale);ctx.restore();
+          ctx.fillStyle='#b1c0c4';ctx.font='14px Arial, sans-serif';
+          wrap(ctx,'Imagem ilustrativa · Pixabay'+(card.credit?' · '+card.credit:''),ix,photoY+photoH+17,iw,16,1);
+        }
+      }
       ctx.fillStyle='#b1c0c4';ctx.font=(short?13:story?19:16)+'px Arial, sans-serif';
       wrap(ctx,card.detail,ix,sourceY,iw,20,1);
     });
