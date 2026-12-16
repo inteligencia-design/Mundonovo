@@ -300,11 +300,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <label>Cidade <input id="leadFilterCity" type="search" placeholder="Buscar cidade"></label>
 <label>UF <select id="leadFilterState"><option value="">Todas</option></select></label>
 <label>Situação <select id="leadFilterStatus"><option value="">Todas</option></select></label>
+<label>CNPJ <input id="leadFilterCnpj" type="search" placeholder="Buscar CNPJ"></label>
 <label>CNAE <input id="leadFilterCnae" type="search" placeholder="Código ou atividade"></label>
 <label>Segmento <select id="leadFilterSegment"><option value="">Todos</option></select></label>
 <label>Temperatura <select id="leadTemperatureFilter"><option value="">Todas</option></select></label>
 <label>Prioridade <select id="leadFilterPriority"><option value="">Todas</option></select></label>
-<label>Dados ausentes <select id="leadFilterMissing"><option value="">Qualquer cadastro</option><option value="city">Sem cidade</option><option value="state">Sem UF</option><option value="cnae">Sem CNAE</option><option value="segment">Sem segmento</option><option value="temperature">Sem temperatura</option></select></label>
+<label>Dados ausentes <select id="leadFilterMissing"><option value="">Qualquer cadastro</option><option value="cnpj">Sem CNPJ</option><option value="city">Sem cidade</option><option value="state">Sem UF</option><option value="cnae">Sem CNAE</option><option value="segment">Sem segmento</option><option value="temperature">Sem temperatura</option></select></label>
 <button type="button" id="clearLeadFilters">Limpar filtros</button></div><p id="leadTemperatureStatus" class="legend" role="status"></p></div><div id="segmentClassificationControls" hidden><p class="legend">Classifique os clientes sem segmento. Use o CNAE principal confirmado em fonte pública; se o nome ou cadastro não permitir identificação segura, deixe pendente.</p><label><input type="checkbox" id="showAllSegments"> Mostrar também os já classificados</label><p id="segmentClassificationStatus" class="legend" role="status"></p></div><div id="accountTable"></div></article>
     <article class="box" id="accountRadarPanel"><div class="bar"><h2>Radar e próximas ações</h2><div class="d-flex"><label>Prioridade comercial <select id="accountRadarPriorityFilter" aria-label="Filtrar Radar pela prioridade comercial"><option value="">Todas as prioridades</option><option value="P1">P1 · Imediata</option><option value="P2">P2 · Alta prioridade</option><option value="P3">P3 · Desenvolvimento</option><option value="P4">P4 · Nutrição e recuperação</option><option value="P5">P5 · Mapeamento</option><option value="outside">Fora da fila</option></select></label><span class="legend" id="accountRadarCount"></span></div></div><div id="accountRadar" class="account-radar-list"></div></article>
     <article class="box" id="accountSettingsPanel" hidden><div class="bar"><div><h2>Configurações de classificação</h2><p class="legend">Regras versionadas; ajuste, simule e aplique com acesso gerencial.</p></div><button id="previewAccountRules" type="button">Simular regras</button></div><div id="accountRuleEditor"></div><p id="accountRulePreview" class="legend" role="status"></p><button id="saveAccountRules" class="primary" type="button" hidden>Aplicar nova versão</button></article>
@@ -729,11 +730,12 @@ function syncLeadFilters(){
  fillLeadFilter('#leadFilterPriority',[...Object.entries(priorityBands).map(([id,v])=>[id,id+' · '+v.label]),['outside','Fora da fila']],'Todas');
 }
 function leadFilterValues(){
- return {city:key($('#leadFilterCity').value),state:$('#leadFilterState').value,status:$('#leadFilterStatus').value,cnae:key($('#leadFilterCnae').value),segment:$('#leadFilterSegment').value,temperature:$('#leadTemperatureFilter').value,priority:$('#leadFilterPriority').value,missing:$('#leadFilterMissing').value};
+ return {cnpj:normalizeLeadCnpj($('#leadFilterCnpj').value),city:key($('#leadFilterCity').value),state:$('#leadFilterState').value,status:$('#leadFilterStatus').value,cnae:key($('#leadFilterCnae').value),segment:$('#leadFilterSegment').value,temperature:$('#leadTemperatureFilter').value,priority:$('#leadFilterPriority').value,missing:$('#leadFilterMissing').value};
 }
 function matchesLeadFilters(a,f){
- const missing={city:!String(a.municipality||'').trim(),state:!String(a.state||'').trim(),cnae:!String(a.cnae||a.intelligence?.field_overrides?.cnae||'').trim(),segment:!String(a.segment||'').trim()||/^a identificar$/i.test(String(a.segment).trim()),temperature:manualTemp(a)==='unknown'};
+ const missing={cnpj:!/^[A-Z0-9]{12}\d{2}$/.test(normalizeLeadCnpj(a.cnpj||a.intelligence?.field_overrides?.cnpj)),city:!String(a.municipality||'').trim(),state:!String(a.state||'').trim(),cnae:!String(a.cnae||a.intelligence?.field_overrides?.cnae||'').trim(),segment:!String(a.segment||'').trim()||/^a identificar$/i.test(String(a.segment).trim()),temperature:manualTemp(a)==='unknown'};
  if(f.missing&&!missing[f.missing])return false;
+ if(f.cnpj&&!normalizeLeadCnpj(a.cnpj||a.intelligence?.field_overrides?.cnpj).includes(f.cnpj))return false;
  if(f.city&&!key(a.municipality).includes(f.city))return false;
  if(f.state&&key(a.state)!==key(f.state))return false;
  if(f.status&&a.account_status!==f.status)return false;
@@ -1543,7 +1545,7 @@ $('#base').addEventListener('click',event=>{
  const replacement=group&&[...$('#base').querySelectorAll('[data-account-filter]')].find(el=>el.dataset.accountFilter===group&&el.dataset.filterValue===value&&el.textContent.trim().startsWith(label));
  (replacement||$('#accountFilterBar').querySelector('[data-clear-account-filters]')||search).focus({preventScroll:true});
 });
-const leadFilterIds=['leadFilterCity','leadFilterState','leadFilterStatus','leadFilterCnae','leadFilterSegment','leadTemperatureFilter','leadFilterPriority','leadFilterMissing'];
+const leadFilterIds=['leadFilterCnpj','leadFilterCity','leadFilterState','leadFilterStatus','leadFilterCnae','leadFilterSegment','leadTemperatureFilter','leadFilterPriority','leadFilterMissing'];
 for(const id of leadFilterIds){
  const el=$('#'+id);
  el.addEventListener(el.tagName==='INPUT'?'input':'change',()=>renderAccounts());
