@@ -253,7 +253,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <article class="box"><h2>Temperatura comercial</h2><div id="accountTemperatureDonut"></div></article>
     </section>
     
-<article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><nav id="accountClassificationTabs" class="account-subnav" aria-label="Classificações comerciais"><button type="button" data-classification-tab="temperature" aria-pressed="true">Temperatura</button><button type="button" data-classification-tab="segment" aria-pressed="false">Segmento / CNAE</button></nav><div id="leadTemperatureControls"><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Edite os dados de cada empresa e selecione Salvar na linha. Ao informar o CNAE, o segmento sugerido pode ser ajustado antes de salvar.</p><div class="lead-filters" aria-label="Filtros da classificação">
+<article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><nav id="accountClassificationTabs" class="account-subnav" aria-label="Classificações comerciais"><button type="button" data-classification-tab="temperature" aria-pressed="true">Temperatura</button><button type="button" data-classification-tab="segment" aria-pressed="false">Segmento / CNAE</button></nav><div id="leadTemperatureControls"><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Edite os dados de cada empresa e selecione Salvar na linha. O segmento é sugerido pelo CNAE principal. Para empresas sem CNPJ, pesquise pelo nome e confira a matriz.</p><div><button type="button" id="researchMissingCnae" hidden>Consultar CNAE dos cadastros sem segmento</button> <span id="researchCnaeStatus" class="legend" role="status"></span></div><div class="lead-filters" aria-label="Filtros da classificação">
 <label>Cidade <input id="leadFilterCity" type="search" placeholder="Buscar cidade"></label>
 <label>UF <select id="leadFilterState"><option value="">Todas</option></select></label>
 <label>Situação <select id="leadFilterStatus"><option value="">Todas</option></select></label>
@@ -632,6 +632,47 @@ function suggestedLeadSegment(value){
  const divisions={'01':'Agroindústria e nutrição animal','03':'Agroindústria e nutrição animal','10':'Alimentos e bebidas','11':'Alimentos e bebidas','16':'Madeira e produtos florestais','19':'Bioenergia e combustíveis','20':'Química e insumos industriais','21':'Saúde e farmacêutica','27':'Iluminação e materiais elétricos','28':'Máquinas e equipamentos industriais','46':'Distribuição, comércio e logística','49':'Distribuição, comércio e logística','52':'Distribuição, comércio e logística'};
  return divisions[division]||'';
 }
+const missingLeadSegment=a=>!String(a.segment||'').trim()||/^a identificar$/i.test(String(a.segment).trim());
+function matrixCnpj(root){
+ let base=root+'0001';
+ const digit=(s,weights)=>{let r=[...s].reduce((sum,c,i)=>sum+Number(c)*weights[i],0)%11;return r<2?0:11-r;};
+ base+=digit(base,[5,4,3,2,9,8,7,6,5,4,3,2]);
+ return base+digit(base,[6,5,4,3,2,9,8,7,6,5,4,3,2]);
+}
+async function lookupLeadMatrix(cnpj){
+ const digits=String(cnpj||'').replace(/\D/g,'');
+ if(digits.length!==14)throw Error('CNPJ ausente. Pesquise pelo nome e confira a matriz.');
+ const query=async id=>{const r=await fetch('https://brasilapi.com.br/api/cnpj/v1/'+id,{signal:AbortSignal.timeout(10000)});if(r.status===429)throw Error('Limite de consultas atingido. Tente novamente mais tarde.');if(!r.ok)throw Error('Consulta pública indisponível ou CNPJ não encontrado.');return r.json();};
+ let data=await query(digits);
+ if(Number(data.identificador_matriz_filial)!==1){
+  const matrix=matrixCnpj(digits.slice(0,8));if(matrix===digits)throw Error('Matriz não confirmada.');
+  data=await query(matrix);
+ }
+ if(Number(data.identificador_matriz_filial)!==1||String(data.cnpj||'').replace(/\D/g,'').slice(0,8)!==digits.slice(0,8))throw Error('Matriz não confirmada.');
+ const code=String(data.cnae_fiscal||'').padStart(7,'0');
+ if(!/^\d{7}$/.test(code)||!suggestedLeadSegment(code))throw Error('CNAE sem segmento automático. Classifique manualmente.');
+ return {cnae:code.slice(0,2)+'.'+code.slice(2,4)+'-'+code[4]+'/'+code.slice(5),segment:suggestedLeadSegment(code),source:'https://brasilapi.com.br/api/cnpj/v1/'+String(data.cnpj).replace(/\D/g,'')};
+}
+async function researchMissingLeads(){
+ const button=$('#researchMissingCnae'),status=$('#researchCnaeStatus');
+ if(!canWrite||button.disabled)return;
+ const pending=accounts.filter(a=>missingLeadSegment(a)&&String(a.cnpj||'').replace(/\D/g,'').length===14);
+ button.disabled=true;let saved=0,skipped=0;
+ try{
+  for(const a of pending){
+   if(!missingLeadSegment(a)){skipped++;continue;}
+   status.textContent='Consultando '+(saved+skipped+1)+' de '+pending.length+'…';
+   try{
+    const result=await lookupLeadMatrix(a.cnpj);
+    if(!missingLeadSegment(a)){skipped++;continue;}
+    const overrides={...(a.intelligence?.field_overrides||{}),cnae:result.cnae,segment:result.segment};
+    const res=await request('account-profile-save',{company_id:a.company_id,version:a.intelligence?.version||0,profile:{field_overrides:overrides,field_metadata:{...(a.intelligence?.field_metadata||{}),last_edit:{source:result.source,quality:'public_source'}}}});
+    a.intelligence=res.profile;Object.assign(a,{cnae:result.cnae,segment:result.segment});saved++;
+   }catch(error){skipped++;if(String(error.message).includes('Limite de consultas'))break;}
+   await new Promise(resolve=>setTimeout(resolve,650));
+  }
+ }finally{button.disabled=false;renderAccounts();status.textContent=saved+' salvos · '+skipped+' não classificados nesta consulta. Cadastros sem CNPJ exigem pesquisa pelo nome.';}
+}
 function leadOptions(options,selected,placeholder){
  const list=[...options];if(selected&&!list.includes(selected))list.push(selected);
  return (placeholder===undefined?'':'<option value="">'+text(placeholder)+'</option>')+list.map(v=>'<option value="'+text(v)+'"'+(v===selected?' selected':'')+'>'+text(v)+'</option>').join('');
@@ -676,6 +717,7 @@ function renderLeadTemperatures(visible){
  visible=visible.filter(a=>matchesLeadFilters(a,leadFilterValues()));
  const classified=accounts.filter(a=>manualTemp(a)!=='unknown').length;
  $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas · '+classified+' temperaturas classificadas';
+ $('#researchMissingCnae').hidden=!canWrite;
  $('#leadTemperatureSummary').textContent=canWrite?'Base compartilhada de edição. Os campos existentes são mantidos.':'Acesso somente para consulta.';
  $('#accountTable').innerHTML=table(['Empresa','Cidade','UF','Situação','CNAE principal','Segmento','Temperatura','Prioridade',''],visible.map(a=>{
   const name=a.company_name||a.source_company_name||'Nome não identificado';
@@ -685,7 +727,7 @@ function renderLeadTemperatures(visible){
   if(!canWrite)return [accountButton(a),accountValue(a.municipality),accountValue(a.state),accountValue(a.account_status),accountValue(a.cnae),accountValue(a.segment),text(manualTempLabels[value]),accountValue(priority||a.priority?.value),''];
   const temp='<select data-lead-field="temperature" aria-label="Temperatura de '+text(name)+'">'+Object.entries(manualTempLabels).map(([k,v])=>'<option value="'+k+'"'+(value===k?' selected':'')+'>'+text(v)+'</option>').join('')+'</select>';
   const prio='<select data-lead-field="priority" aria-label="Prioridade de '+text(name)+'"><option value="">Automática</option>'+Object.entries(priorityBands).map(([k,v])=>'<option value="'+k+'"'+(priority===k?' selected':'')+'>'+text(k+' · '+v.label)+'</option>').join('')+'</select>';
-  return [accountButton(a),input('municipality',a.municipality,'Cidade',100),select('state',brazilStates,a.state||'','UF'),select('account_status',leadStatuses,a.account_status||'','Selecionar'),input('cnae',a.cnae||a.intelligence?.field_overrides?.cnae,'Ex.: 10.41-4/00',180)+'<button type="button" class="lead-suggest" data-suggest-lead> Sugerir segmento </button>',select('segment',segmentChoices,a.segment||'','Selecionar segmento'),temp,prio,'<button type="button" class="primary" data-save-lead="'+text(a.company_id)+'">Salvar</button><span class="lead-row-status" role="status"></span>'];
+  return [accountButton(a),input('municipality',a.municipality,'Cidade',100),select('state',brazilStates,a.state||'','UF'),select('account_status',leadStatuses,a.account_status||'','Selecionar'),input('cnae',a.cnae||a.intelligence?.field_overrides?.cnae,'Ex.: 10.41-4/00',180)+'<button type="button" class="lead-suggest" data-suggest-lead> Sugerir segmento </button>'+(missingLeadSegment(a)?'<a class="lead-suggest" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(name+' empresa CNAE principal matriz '+(a.cnpj||''))+'">Pesquisar matriz no Google</a>':'')+(a.intelligence?.segment_research?.source?'<a class="lead-suggest" target="_blank" rel="noopener noreferrer" href="'+text(a.intelligence.segment_research.source)+'">Ver fonte pesquisada</a>':''),select('segment',segmentChoices,a.segment||'','Selecionar segmento'),temp,prio,'<button type="button" class="primary" data-save-lead="'+text(a.company_id)+'">Salvar</button><span class="lead-row-status" role="status"></span>'];
  }));
  $('#accountTable').querySelectorAll('tbody tr').forEach((row,i)=>{
   const id=String(visible[i].company_id);row.dataset.leadRow=id;
@@ -1438,6 +1480,7 @@ for(const id of leadFilterIds){
  const el=$('#'+id);
  el.addEventListener(el.tagName==='INPUT'?'input':'change',()=>renderAccounts());
 }
+$('#researchMissingCnae').addEventListener('click',()=>void researchMissingLeads());
 $('#clearLeadFilters').addEventListener('click',()=>{
  for(const id of leadFilterIds)$('#'+id).value='';
  $('#accountSearch').value='';$('#accountStatusFilter').value='';renderAccounts();
