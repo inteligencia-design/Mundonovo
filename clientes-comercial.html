@@ -3179,6 +3179,7 @@ function renderCommercialMap(visible,filters){
  drawCommercialMap();
 }
 function mapPopup(a,p){
+ if(a.__mapGroup)return '<div style="max-height:260px;overflow:auto"><strong>'+a.__mapGroup.length+' empresas nesta localização</strong>'+a.__mapGroup.map(item=>'<hr>'+mapPopup(item,p)).join('')+'</div>';
  const name=a.company_name||a.source_company_name||'Empresa';
  const priority=readPriority(a),temp=manualTemp(a);
  const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapAddress(a)||name);
@@ -3219,23 +3220,26 @@ function drawBrazilPreview(located){
 }
 function drawCommercialMap(force=false){
  if(!mnMap.ready)return;
- const located=mnMap.rows.map(a=>[a,mapPoint(a)]).filter(([,p])=>p);
- const signature=JSON.stringify(located.map(([a,p])=>[mapId(a),p.lat,p.lng,p.kind]));
+ const raw=mnMap.rows.map(a=>[a,mapPoint(a)]).filter(([,p])=>p);
+ const groups=new Map();
+ for(const [a,p] of raw){const id=p.lat+'|'+p.lng;if(!groups.has(id))groups.set(id,[[],p]);groups.get(id)[0].push(a);}
+ const located=[...groups.values()].map(([members,p])=>[members.length===1?members[0]:{...members[0],__mapGroup:members},p]);
+ const signature=JSON.stringify(raw.map(([a,p])=>[mapId(a),p.lat,p.lng,p.kind]));
  if(!force&&signature===mnMap.signature)return;
  mnMap.signature=signature;mnMap.previewZoom=1;
  if(mnMap.provider==='google'){
   for(const marker of mnMap.markers)marker.setMap(null);
   mnMap.markers=[];const bounds=new google.maps.LatLngBounds();
   for(const [a,p] of located){
-   const marker=new google.maps.Marker({map:mnMap.map,position:{lat:p.lat,lng:p.lng},title:a.company_name||'Empresa',icon:{path:google.maps.SymbolPath.CIRCLE,scale:7,fillColor:'#e7bf64',fillOpacity:1,strokeColor:'#30230c',strokeWeight:2}});
+   const marker=new google.maps.Marker({map:mnMap.map,position:{lat:p.lat,lng:p.lng},title:a.__mapGroup?a.__mapGroup.length+' empresas':a.company_name||'Empresa',label:a.__mapGroup?{text:String(a.__mapGroup.length),color:'#17130b',fontWeight:'bold'}:undefined,icon:{path:google.maps.SymbolPath.CIRCLE,scale:a.__mapGroup?12:7,fillColor:'#e7bf64',fillOpacity:1,strokeColor:'#30230c',strokeWeight:2}});
    const info=new google.maps.InfoWindow({content:mapPopup(a,p)});marker.addListener('click',()=>info.open({map:mnMap.map,anchor:marker}));mnMap.markers.push(marker);bounds.extend({lat:p.lat,lng:p.lng});
   }
   if(located.length===1){mnMap.map.setCenter({lat:located[0][1].lat,lng:located[0][1].lng});mnMap.map.setZoom(11);}
   else if(located.length>1){mnMap.map.fitBounds(bounds,45);google.maps.event.addListenerOnce(mnMap.map,'idle',()=>{if(mnMap.map.getZoom()>12)mnMap.map.setZoom(12);});}
   else{mnMap.map.setCenter({lat:-14,lng:-53});mnMap.map.setZoom(4);}
  }else drawBrazilPreview(located);
- const approximate=located.filter(([,p])=>p.kind.includes('aproximado')).length;
- $('#accountMapStatus').textContent=located.length+' de '+mnMap.rows.length+' empresas no mapa · '+approximate+' por município · '+(mnMap.provider==='google'?'Google Maps':'Mapa de municípios')+'. '+(mnMap.rows.length-located.length)+' sem localização suficiente.';
+ const approximate=raw.filter(([,p])=>p.kind.includes('aproximado')).length;
+ $('#accountMapStatus').textContent=raw.length+' de '+mnMap.rows.length+' empresas no mapa · '+approximate+' por município · '+(mnMap.provider==='google'?'Google Maps':'Mapa de municípios')+'. '+(mnMap.rows.length-raw.length)+' sem localização suficiente.';
  $('#mapGeocode').hidden=mnMap.provider!=='google';
 }
 for(const [id,group,label] of mapFilters){
