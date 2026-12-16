@@ -67,8 +67,79 @@
     n.append(svg('polyline',{points:vals.map((v,i)=>(2+i/(vals.length-1)*70)+','+(35-(v-lo)/Math.max(hi-lo,1e-9)*30)).join(' '),fill:'none',stroke:'#e5c487','stroke-width':2,'stroke-linejoin':'round'}));
     return n;
   }
+  function attachChartInspector(c, hist, future, x, y, xmin, xmax, unit) {
+    const wrap=$('market-chart-wrap'),tip=$('chart-tip'),live=$('chart-live');
+    const guide=svg('g',{'aria-hidden':'true','pointer-events':'none'});
+    const vertical=svg('line',{y1:15,y2:222,stroke:'#e5c487','stroke-width':1.5,'stroke-dasharray':'5 4'});
+    const horizontal=svg('line',{x1:66,x2:701,stroke:'#e5c487','stroke-width':1,'stroke-dasharray':'3 5',opacity:.7});
+    const dot=svg('circle',{r:5,fill:'#e5c487',stroke:'#10171d','stroke-width':2});
+    guide.append(vertical,horizontal,dot);guide.setAttribute('visibility','hidden');c.append(guide);
+    const last=hist.at(-1), points=[...hist.map(p=>({...p,kind:'Histórico'})),
+      ...future.map(p=>({date:p.target,value:p.central,lower:p.lower,upper:p.upper,kind:'Projeção'}))];
+    const number=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:4});
+    let index=-1, touch=false;
+    const hide=()=>{guide.setAttribute('visibility','hidden');tip.hidden=true;index=-1;live.textContent='';};
+    const show=(p,announce=false)=>{
+      const px=x(p.date),py=y(p.value);
+      vertical.setAttribute('x1',px);vertical.setAttribute('x2',px);
+      horizontal.setAttribute('y1',py);horizontal.setAttribute('y2',py);
+      dot.setAttribute('cx',px);dot.setAttribute('cy',py);guide.setAttribute('visibility','visible');
+      const label=p.kind+' · '+dateLabel(p.date),value=number.format(p.value)+' '+unit;
+      const title=el('small',label),strong=el('strong',value);
+      tip.replaceChildren(title,strong);
+      if(p.kind==='Projeção'||p.kind==='Projeção interpolada'){
+        tip.append(el('small','Faixa '+number.format(p.lower)+' – '+number.format(p.upper)));
+      }
+      tip.hidden=false;
+      const matrix=c.getScreenCTM();if(!matrix)return;
+      const pt=c.createSVGPoint();pt.x=px;pt.y=py;
+      const screen=pt.matrixTransform(matrix),box=wrap.getBoundingClientRect();
+      const left=screen.x-box.left,top=screen.y-box.top;
+      const width=tip.offsetWidth,height=tip.offsetHeight;
+      tip.style.left=Math.max(4,Math.min(box.width-width-4,left+14+width>box.width?left-width-14:left+14))+'px';
+      tip.style.top=Math.max(4,Math.min(box.height-height-4,top-height-12))+'px';
+      if(announce)live.textContent=label+', '+value+(p.lower!=null?', faixa '+number.format(p.lower)+' a '+number.format(p.upper):'');
+    };
+    const nearest=(arr,t)=>{
+      let lo=0,hi=arr.length-1;
+      while(lo<hi){const mid=(lo+hi)>>1;if(time(arr[mid].date)<t)lo=mid+1;else hi=mid;}
+      return lo>0 && t-time(arr[lo-1].date)<time(arr[lo].date)-t?lo-1:lo;
+    };
+    const inspect=e=>{
+      const matrix=c.getScreenCTM();if(!matrix)return;
+      const pt=c.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+      const local=pt.matrixTransform(matrix.inverse());
+      const t=xmin+Math.max(0,Math.min(1,(local.x-66)/635))*(xmax-xmin);
+      if(t<=time(last.date)||!future.length){
+        index=nearest(points.slice(0,hist.length),t);show(points[index]);return;
+      }
+      const knots=[{date:last.date,value:last.value,lower:last.value,upper:last.value},
+        ...future.map(h=>({date:h.target,value:h.central,lower:h.lower,upper:h.upper}))];
+      let j=1;while(j<knots.length-1&&time(knots[j].date)<t)j++;
+      const a=knots[j-1],b=knots[j],f=Math.max(0,Math.min(1,(t-time(a.date))/(time(b.date)-time(a.date)||1)));
+      const mix=k=>a[k]+f*(b[k]-a[k]);
+      const date=new Date(time(a.date)+f*(time(b.date)-time(a.date))).toISOString().slice(0,10);
+      index=-1;show({date,value:mix('value'),lower:mix('lower'),upper:mix('upper'),kind:'Projeção interpolada'});
+    };
+    c.onpointermove=e=>{if(e.pointerType!=='touch'||touch)inspect(e);};
+    c.onpointerdown=e=>{touch=e.pointerType==='touch';inspect(e);};
+    c.onpointerleave=()=>{if(!touch)hide();};
+    wrap.onkeydown=e=>{
+      if(e.key==='Escape'){touch=false;hide();return;}
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();touch=false;
+      if(index<0)index=hist.length-1;
+      index=e.key==='Home'?0:e.key==='End'?points.length-1:
+        Math.max(0,Math.min(points.length-1,index+(e.key==='ArrowRight'?1:-1)));
+      show(points[index],true);
+    };
+    wrap.onblur=()=>{touch=false;hide();};
+    wrap.chartHide=()=>{touch=false;hide();};
+  }
   function drawMarket(a) {
     const c=$('chart');c.replaceChildren();
+    $('market-chart-wrap').chartHide?.();
+    c.onpointermove=c.onpointerdown=c.onpointerleave=null;
     const last=a.history?.at(-1);
     const hist=(a.history||[]).filter(p=>last && time(p.date)>=time(last.date)-state.days*86400000);
     const future=(a.horizons||[]).filter(h=>h.status==='estimated');
@@ -94,7 +165,7 @@
     }
     line(hist,'#e5c487');
     for(const d of [hist[0].date,...future.filter((_,i)=>i!==1).map(p=>p.target)])c.append(text(x(d),248,d.slice(5,7)+'/'+d.slice(2,4),'middle'));
-    for(const p of hist){const dot=svg('circle',{cx:x(p.date),cy:y(p.value),r:4,fill:'transparent'});const title=svg('title');title.textContent=dateLabel(p.date)+' · '+fmt(p.value);dot.append(title);c.append(dot);}
+    attachChartInspector(c,hist,future,x,y,xmin,xmax,a.unit);
   }
   function signal(label,value,description,amount) {
     const n=el('div',undefined,'signal'),v=el('strong',value,amount===undefined?'flat':tone(amount));
@@ -176,6 +247,7 @@
     c.append(text(42,190,dateLabel(days[0].date)),text(600,190,dateLabel(days.at(-1).date),'end'));
     $('climate-note').textContent='Chuva esperada no período '+fmt(s.expected_rain_mm)+' mm · anomalia '+pct(s.rain_anomaly_pct)+' · temperatura '+(s.temp_anomaly_c>=0?'+':'')+fmt(s.temp_anomaly_c)+' °C versus climatologia. '+s.days+' dias válidos. Ponto de grade aproximado.';
   }
+  document.addEventListener('pointerdown',e=>{if(!$('market-chart-wrap').contains(e.target))$('market-chart-wrap').chartHide?.();});
   for(const b of $('period').querySelectorAll('button'))b.onclick=()=>{state.days=Number(b.dataset.days);for(const x of $('period').children)x.setAttribute('aria-pressed',String(x===b));if(state.asset)drawMarket(state.asset);};
   $('crop').onchange=renderRegions;
   const load = path => fetch(new URL(path,document.baseURI),{cache:'no-cache',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error();return r.json();});
