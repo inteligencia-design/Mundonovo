@@ -18,16 +18,18 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validar metodologia
-        run: python -m unittest discover -s tests -p 'test_mercado_futuro.py'
+        run: python -m unittest discover -s tests -p 'test_mercado_*.py'
       - name: Atualizar fontes públicas e recalcular
         env:
           REFRESH_OFFICIAL: '1'
         run: python scripts/mercado_futuro.py
+      - name: Atualizar radar climático NASA
+        run: python scripts/mercado_clima.py
       - name: Salvar somente a análise
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/mercado-futuro.json
+          git add data/mercado-futuro.json data/mercado-clima.json
           if ! git diff --cached --quiet; then
             git commit -m "data: atualizar Mercado Futuro"
             for attempt in 1 2 3 4; do

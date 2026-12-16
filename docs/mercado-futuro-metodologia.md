@@ -75,6 +75,10 @@ Testar retornos e variações estacionárias, correlações móveis e defasagens
 
 ## 6. Clima e agricultura
 
+O radar atual consulta a API NASA POWER para oito pontos agrícolas representativos. A chuva e a temperatura dos últimos 30 dias são comparadas à climatologia mensal de 1991–2020, ponderada pelos dias disponíveis. A anomalia de chuva é a diferença percentual em relação à média esperada. A umidade relativa do solo é o índice GWETROOT, não um volume de água medido em campo. Os pontos de grade não representam médias estaduais ou nacionais.
+
+A coleta diária conserva a última observação em caso de falha e sinaliza o cache. Previsões sazonais, balanço hídrico por cultura e efeitos de produtividade ainda exigem integração e validação.
+
 Proposta para integração futura
 
 1. Georreferenciar regiões produtoras com área e calendário da cultura, distinguindo palma perene e soja anual.

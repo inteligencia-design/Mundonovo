@@ -1,50 +1,211 @@
 (() => {
   const $ = id => document.getElementById(id);
   const fmt = n => Number.isFinite(n) ? n.toLocaleString('pt-BR',{maximumFractionDigits:2}) : '—';
-  const labels = {naive:'Último valor',mean:'Média móvel',drift:'Deriva',seasonal:'Sazonal'};
-  const status = {estimated:'Projeção de referência',stale:'Série desatualizada',insufficient:'Histórico insuficiente',needs_review:'Tipo de cotação a validar'};
-  const el = (tag,text) => {const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
-  const svg = (tag,attrs) => {const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
-  function chart(asset) {
-    const c=$('chart');c.replaceChildren();
-    const hist=(asset.history||[]).filter(p=>p.date>=new Date(Date.now()-183*86400000).toISOString().slice(0,10));
-    const future=(asset.horizons||[]).filter(h=>h.status==='estimated');
-    if(!hist.length){c.append(svg('text',{x:30,y:50,fill:'#bbb'}));c.lastChild.textContent='Sem histórico recente para o gráfico.';return;}
-    const time=s=>Date.parse(s), dates=[...hist.map(p=>time(p.date)),...future.map(p=>time(p.target))];
-    const vals=[...hist.map(p=>p.value),...future.flatMap(p=>[p.lower,p.upper,p.central])];
-    const xmin=Math.min(...dates),xmax=Math.max(...dates),lo=Math.min(...vals),hi=Math.max(...vals);
-    const x=d=>75+(time(d)-xmin)/Math.max(1,xmax-xmin)*800;
-    const y=v=>275-(v-lo)/Math.max(hi-lo,Math.abs(hi)*.01,1e-8)*240;
-    for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4,yy=y(v);c.append(svg('line',{x1:75,x2:875,y1:yy,y2:yy,stroke:'#ffffff22'}));const t=svg('text',{x:67,y:yy+4,fill:'#bbc2c4','font-size':12,'text-anchor':'end'});t.textContent=fmt(v);c.append(t);}
-    const line=(points,key,col,dash='')=>c.append(svg('polyline',{points:points.map(p=>x(p.date)+','+y(p[key])).join(' '),fill:'none',stroke:col,'stroke-width':2.5,'stroke-dasharray':dash,'stroke-linejoin':'round'}));
-    if(future.length){const last=hist.at(-1),upper=[last,...future.map(p=>({date:p.target,value:p.upper}))],lower=[last,...future.map(p=>({date:p.target,value:p.lower}))];c.append(svg('polygon',{points:[...upper,...lower.reverse()].map(p=>x(p.date)+','+y(p.value)).join(' '),fill:'#d9b76b44'}));line([last,...future.map(p=>({date:p.target,value:p.central}))],'value','#fff','7 5');}
-    line(hist,'value','#e4c58d');
-    for(const d of [hist[0].date,...future.map(p=>p.target)]){const t=svg('text',{x:x(d),y:305,fill:'#bbc2c4','font-size':12,'text-anchor':'middle'});t.textContent=d.slice(0,7);c.append(t);}
-  }
-  function show(a) {
-    $('title').textContent=a.name+' · '+a.unit;$('status').textContent=status[a.status]||'Sem dados';
-    $('source').replaceChildren(document.createTextNode('Referência: '+(a.last_date||'—')+' · '+a.source+' '));
-    if(a.source_url&&/^https:\/\//.test(a.source_url)){const link=el('a','Consultar fonte');link.href=a.source_url;link.target='_blank';link.rel='noopener noreferrer';$('source').append(link);}
-    if(a.refresh_error)$('source').append(document.createTextNode(' · Última consulta externa falhou.'));
-    $('metrics').replaceChildren();
-    for(const [label,value] of [['Última observação',fmt(a.last_value)],...a.horizons.filter(h=>h.status==='estimated').map(h=>[h.days+' dias',fmt(h.central)])]){const n=el('div');n.className='metric';n.append(el('small',label),el('strong',value));$('metrics').append(n);}
-    $('rows').replaceChildren();
-    for(const h of a.horizons){const tr=el('tr');for(const v of [h.days+' dias',fmt(h.lower),fmt(h.central),fmt(h.upper),labels[h.method]||'—',h.status==='estimated'?h.origins+' origens · MAE '+fmt(h.mae):'Dados insuficientes'])tr.append(el('td',v));$('rows').append(tr);}
-    if(!a.horizons.length){const tr=el('tr');const td=el('td','Sem projeção disponível para esta série.');td.colSpan=6;tr.append(td);$('rows').append(tr);}
-    $('validation').replaceChildren();
-    const pct=n=>Number.isFinite(n)?fmt(n*100)+'%':'—';
-    for(const h of a.horizons.filter(h=>h.status==='estimated')){
-      const tr=el('tr');
-      for(const value of [h.days+' dias',fmt(h.rmse),fmt(h.mase),pct(h.wape),fmt(h.bias),pct(h.direction_accuracy),pct(h.calibration_coverage)])tr.append(el('td',value));
-      $('validation').append(tr);
+  const pct = n => Number.isFinite(n) ? (n>0?'+':'')+fmt(n)+'%' : '—';
+  const el = (tag,text,cls) => {const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+  const svg = (tag,attrs={}) => {const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
+  const text = (x,y,value,anchor='start') => {const n=svg('text',{x,y,fill:'#aebbc0','font-size':11,'text-anchor':anchor});n.textContent=value;return n;};
+  const time = s => Date.parse(s);
+  const dateLabel = s => {const [y,m,d]=s.split('-');return d+'/'+m+'/'+y;};
+  const tone = n => n>0?'up':n<0?'down':'flat';
+  const state = {assets:[],regions:[],news:[],asset:null,region:null,days:180};
+  const categories = {'usd-brl':'Câmbio','usd-myr':'Câmbio',fcpo:'Óleo de palma',brent:'Petróleo',wti:'Petróleo','soja-maringa':'Soja','soja-usda':'Soja','oleo-soja':'Soja'};
+  function renderNews(){
+    const root=$('market-news');root.replaceChildren();
+    const category=categories[state.asset?.id];
+    const items=state.news.filter(n=>n.category===category && /^https:\/\//.test(n.url||'') && n.published_at && (n.title_pt||n.title_original)).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).slice(0,4);
+    for(const n of items){
+      const card=el('article',undefined,'news-item'),a=el('a',n.title_pt||n.title_original);
+      a.href=n.url;a.target='_blank';a.rel='noopener noreferrer';
+      card.append(a,el('small',(n.source||'Fonte')+' · '+new Date(n.published_at).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})));root.append(card);
     }
-    if(!$('validation').children.length){const tr=el('tr');const td=el('td','Sem métricas disponíveis.');td.colSpan=7;tr.append(td);$('validation').append(tr);}
-    chart(a);
-    for(const b of $('assets').children)b.setAttribute('aria-pressed',String(b.dataset.id===a.id));
+    if(!items.length)root.append(el('p','Sem manchetes disponíveis para esta categoria.','muted'));
   }
-  fetch(new URL('data/mercado-futuro.json',document.baseURI),{cache:'no-cache',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{
-    if(!Array.isArray(d.assets)||!d.assets.length)throw Error();
-    $('stamp').textContent='Análise gerada em '+new Date(d.generated_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+' · horário de Brasília';
-    for(const a of d.assets){const b=el('button',a.name);b.type='button';b.dataset.id=a.id;b.onclick=()=>show(a);$('assets').append(b);}show(d.assets[0]);
-  }).catch(()=>{$('stamp').textContent='Análise indisponível. Verifique a última execução diária.';});
+  const status = {estimated:'Projeção de referência',stale:'Série desatualizada',insufficient:'Histórico insuficiente',needs_review:'Tipo de cotação a validar'};
+  const methods = {naive:'Último valor',mean:'Média móvel',drift:'Deriva',seasonal:'Sazonal'};
+  function renderCorrelations(a){
+    const root=$('correlations');root.replaceChildren();
+    if(a.status!=='estimated'){root.append(el('p','Série sem projeção validada para comparação.','muted'));return;}
+    const pairs=[];
+    for(const b of state.assets){
+      if(a.id===b.id||b.status!=='estimated'||a.frequency!==b.frequency)continue;
+      const other=new Map((b.history||[]).map(p=>[p.date,p.value]));
+      const last=a.history?.at(-1);
+      if(!last)continue;
+      const common=a.history.filter(p=>time(p.date)>=time(last.date)-90*86400000&&other.has(p.date));
+      if(common.length<21 || time(last.date)-time(common.at(-1).date)>10*86400000)continue;
+      const x=[],y=[];
+      for(let i=1;i<common.length;i++){
+        x.push(Math.log(common[i].value/common[i-1].value));
+        y.push(Math.log(other.get(common[i].date)/other.get(common[i-1].date)));
+      }
+      const mx=x.reduce((s,v)=>s+v,0)/x.length,my=y.reduce((s,v)=>s+v,0)/y.length;
+      let cov=0,vx=0,vy=0;
+      for(let i=0;i<x.length;i++){cov+=(x[i]-mx)*(y[i]-my);vx+=(x[i]-mx)**2;vy+=(y[i]-my)**2;}
+      if(vx>0&&vy>0)pairs.push({name:b.name,r:cov/Math.sqrt(vx*vy),n:x.length});
+    }
+    pairs.sort((a,b)=>Math.abs(b.r)-Math.abs(a.r));
+    for(const p of pairs.slice(0,4)){
+      const card=el('div',undefined,'metric');card.append(el('small',p.name),el('strong',fmt(p.r)));
+      const track=el('div',undefined,'corr-track'),bar=el('i');
+      bar.style.left=(p.r<0?50+50*p.r:50)+'%';bar.style.width=(50*Math.abs(p.r))+'%';track.append(bar);
+      card.append(track,el('small',p.n+' retornos comuns'));root.append(card);
+    }
+    if(!pairs.length)root.append(el('p','Amostra comum insuficiente para esta frequência.','muted'));
+  }
+  function change(history,days,frequency) {
+    if(!history.length)return null;
+    const last=history.at(-1), target=time(last.date)-days*86400000;
+    const prior=history.findLast(p=>time(p.date)<=target);
+    const tolerance={daily:7,weekly:10,monthly:35}[frequency]*86400000;
+    return prior && target-time(prior.date)<=tolerance ? 100*(last.value/prior.value-1) : null;
+  }
+  function spark(history) {
+    const n=svg('svg',{viewBox:'0 0 74 40',class:'spark','aria-hidden':'true'});
+    const a=history.slice(-40);if(a.length<2)return n;
+    const vals=a.map(p=>p.value),lo=Math.min(...vals),hi=Math.max(...vals);
+    n.append(svg('polyline',{points:vals.map((v,i)=>(2+i/(vals.length-1)*70)+','+(35-(v-lo)/Math.max(hi-lo,1e-9)*30)).join(' '),fill:'none',stroke:'#e5c487','stroke-width':2,'stroke-linejoin':'round'}));
+    return n;
+  }
+  function drawMarket(a) {
+    const c=$('chart');c.replaceChildren();
+    const last=a.history?.at(-1);
+    const hist=(a.history||[]).filter(p=>last && time(p.date)>=time(last.date)-state.days*86400000);
+    const future=(a.horizons||[]).filter(h=>h.status==='estimated');
+    if(!hist.length){c.append(text(30,45,'Histórico indisponível'));return;}
+    const dates=[...hist.map(p=>time(p.date)),...future.map(p=>time(p.target))];
+    const values=[...hist.map(p=>p.value),...future.flatMap(p=>[p.lower,p.upper,p.central])];
+    const xmin=Math.min(...dates),xmax=Math.max(...dates),lo=Math.min(...values),hi=Math.max(...values);
+    const x=d=>66+(time(d)-xmin)/Math.max(1,xmax-xmin)*635;
+    const range=Math.max(hi-lo,Math.abs(hi)*.01,1e-9);
+    const y=v=>222-(v-lo)/range*200;
+    for(let i=0;i<=4;i++){
+      const v=lo+range*i/4,yy=y(v);
+      c.append(svg('line',{x1:66,x2:701,y1:yy,y2:yy,stroke:'#354148'}),text(60,yy+4,fmt(v),'end'));
+    }
+    const coords=points=>points.map(p=>x(p.date)+','+y(p.value)).join(' ');
+    const line=(points,color,dash='')=>c.append(svg('polyline',{points:coords(points),fill:'none',stroke:color,'stroke-width':2.5,'stroke-linejoin':'round','stroke-dasharray':dash}));
+    if(future.length){
+      const upper=[last,...future.map(p=>({date:p.target,value:p.upper}))];
+      const lower=[last,...future.map(p=>({date:p.target,value:p.lower}))];
+      c.append(svg('polygon',{points:coords([...upper,...lower.reverse()]),fill:'#e5c48733'}));
+      line([last,...future.map(p=>({date:p.target,value:p.central}))],'#fff','6 4');
+      c.append(svg('line',{x1:x(last.date),x2:x(last.date),y1:15,y2:222,stroke:'#78858a','stroke-dasharray':'3 4'}));
+    }
+    line(hist,'#e5c487');
+    for(const d of [hist[0].date,...future.filter((_,i)=>i!==1).map(p=>p.target)])c.append(text(x(d),248,d.slice(5,7)+'/'+d.slice(2,4),'middle'));
+    for(const p of hist){const dot=svg('circle',{cx:x(p.date),cy:y(p.value),r:4,fill:'transparent'});const title=svg('title');title.textContent=dateLabel(p.date)+' · '+fmt(p.value);dot.append(title);c.append(dot);}
+  }
+  function signal(label,value,description,amount) {
+    const n=el('div',undefined,'signal'),v=el('strong',value,amount===undefined?'flat':tone(amount));
+    n.append(v,el('span',label));
+    if(description)n.append(el('small',description));
+    return n;
+  }
+  function showAsset(a) {
+    state.asset=a;
+    for(const b of $('assets').children)b.setAttribute('aria-pressed',String(b.dataset.id===a.id));
+    $('title').textContent=a.name+' · '+a.unit;
+    $('source').replaceChildren(document.createTextNode(a.source+' · '+(a.last_date?dateLabel(a.last_date):'sem data')+' '));
+    if(a.source_url && /^https:\/\//.test(a.source_url)){const link=el('a','Fonte');link.href=a.source_url;link.target='_blank';link.rel='noopener noreferrer';$('source').append(link);}
+    if(a.refresh_error)$('source').append(document.createTextNode(' · Última consulta falhou'));
+    $('status').textContent=(status[a.status]||'Sem dados')+' · Faixas empíricas, sujeitas a mudanças de regime.';
+    $('metrics').replaceChildren();
+    $('horizons').replaceChildren();
+    for(const h of a.horizons.filter(h=>h.status==='estimated')){
+      const n=el('div',undefined,'metric');n.append(el('small',h.days+' dias'),el('strong',fmt(h.central)),el('small',pct(h.change_pct)+' · '+methods[h.method],tone(h.change_pct)));$('metrics').append(n);
+      const tr=el('tr');for(const value of [h.days+'d',fmt(h.lower),fmt(h.central),fmt(h.upper),methods[h.method]])tr.append(el('td',value));$('horizons').append(tr);
+    }
+    if(!$('metrics').children.length)$('metrics').append(el('p','Projeção indisponível para esta série.','muted'));
+    $('signals').replaceChildren();
+    for(const days of [7,30,90]){
+      const v=change(a.history||[],days,a.frequency);
+      $('signals').append(signal('Variação '+days+'d',pct(v),null,v===null?0:v));
+    }
+    const hist=a.history||[],last=hist.at(-1);
+    const recent=last?hist.filter(p=>time(p.date)>=time(last.date)-90*86400000):[];
+    if(recent.length>=3){
+      const vals=recent.map(p=>p.value),lo=Math.min(...vals),hi=Math.max(...vals);
+      const n=signal('Faixa observada · 90d',fmt(lo)+' – '+fmt(hi));
+      const bar=el('div',undefined,'bar'),fill=el('i');fill.style.width=(hi===lo?100:100*(last.value-lo)/(hi-lo))+'%';bar.append(fill);n.append(bar);$('signals').append(n);
+      const returns=vals.slice(1).map((v,i)=>Math.log(v/vals[i]));
+      const mean=returns.reduce((s,v)=>s+v,0)/returns.length;
+      const sd=Math.sqrt(returns.reduce((s,v)=>s+(v-mean)**2,0)/(returns.length-1));
+      const annual=100*sd*Math.sqrt({daily:252,weekly:52,monthly:12}[a.frequency]);
+      $('signals').append(signal('Volatilidade anualizada',pct(annual),'Amostra dos últimos 90 dias.'));
+    }
+    $('validation').replaceChildren();
+    for(const h of a.horizons.filter(h=>h.status==='estimated')){
+      const tr=el('tr');for(const v of [h.days+'d',h.origins,fmt(h.mae),fmt(h.rmse),fmt(h.mase),pct(100*h.wape),fmt(h.bias),pct(100*h.direction_accuracy),pct(100*h.calibration_coverage)])tr.append(el('td',v));$('validation').append(tr);
+    }
+    drawMarket(a);
+    renderCorrelations(a);
+    renderNews();
+    const crop=['fcpo'].includes(a.id)?'Palma':['soja-maringa','soja-usda','oleo-soja'].includes(a.id)?'Soja':'';
+    if(crop && state.regions.length){$('crop').value=crop;renderRegions();}
+  }
+  function renderRegions(){
+    const crop=$('crop').value,regions=state.regions.filter(r=>!crop||r.crop===crop);
+    $('regions').replaceChildren();
+    if(!regions.some(r=>r.id===state.region?.id))state.region=regions[0]||null;
+    for(const r of regions){
+      const b=el('button',undefined,'region');b.type='button';b.setAttribute('aria-pressed',String(r.id===state.region?.id));
+      b.append(el('span',r.name),el('b',pct(r.stats?.rain_anomaly_pct)),el('small',r.crop+' · '+(r.last_date?dateLabel(r.last_date):'sem dados')+(r.status==='cached'?' · cache':'')));
+      b.onclick=()=>{state.region=r;renderRegions();};$('regions').append(b);
+    }
+    if(state.region)drawClimate(state.region);
+  }
+  const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  function drawClimate(r){
+    $('region-title').textContent=r.name;
+    $('climate-stats').replaceChildren();
+    const s=r.stats;
+    $('climate-extra').textContent=s?'Chuva 7d · '+fmt(s.rain_last_7)+' mm | Maior sequência seca (<1 mm/dia) · '+fmt(s.dry_streak)+' dias | Extremos · '+fmt(s.min_c)+' a '+fmt(s.max_c)+' °C'+(s.solar_mean==null?'':' | Radiação média · '+fmt(s.solar_mean)+' MJ/m²/dia'):'';
+    for(const [label,value] of [['Chuva · 30d',s?fmt(s.rain_mm)+' mm':'—'],['Temperatura',s?fmt(s.temp_c)+' °C':'—'],['Umidade relativa do solo',s?.soil_fraction!=null?fmt(s.soil_fraction*100)+'%':'—']]){
+      const n=el('div',undefined,'metric');n.append(el('small',label),el('strong',value));$('climate-stats').append(n);
+    }
+    const c=$('climate-chart');c.replaceChildren();
+    const days=r.history||[];
+    if(!days.length){c.append(text(30,40,'Dados indisponíveis'));$('climate-note').textContent='Sem observações válidas.';return;}
+    const max=Math.max(1,...days.map(d=>d.rain),...months.map(m=>r.baseline?.[m]?.rain||0));
+    const x=i=>42+i*(558/days.length),y=v=>165-v/max*140;
+    for(let i=0;i<=3;i++){const v=max*i/3,yy=y(v);c.append(svg('line',{x1:42,x2:600,y1:yy,y2:yy,stroke:'#354148'}),text(37,yy+4,fmt(v),'end'));}
+    days.forEach((d,i)=>{const bar=svg('rect',{x:x(i)+2,y:y(d.rain),width:Math.max(2,558/days.length-4),height:165-y(d.rain),rx:2,fill:'#e5c487'});const title=svg('title');title.textContent=dateLabel(d.date)+' · '+fmt(d.rain)+' mm';bar.append(title);c.append(bar);});
+    const norm=days.map((d,i)=>{const m=months[Number(d.date.slice(5,7))-1];return (x(i)+558/days.length/2)+','+y(r.baseline[m].rain);});
+    c.append(svg('polyline',{points:norm.join(' '),fill:'none',stroke:'#fff','stroke-width':2,'stroke-dasharray':'5 3'}));
+    c.append(text(42,190,dateLabel(days[0].date)),text(600,190,dateLabel(days.at(-1).date),'end'));
+    $('climate-note').textContent='Chuva esperada no período '+fmt(s.expected_rain_mm)+' mm · anomalia '+pct(s.rain_anomaly_pct)+' · temperatura '+(s.temp_anomaly_c>=0?'+':'')+fmt(s.temp_anomaly_c)+' °C versus climatologia. '+s.days+' dias válidos. Ponto de grade aproximado.';
+  }
+  for(const b of $('period').querySelectorAll('button'))b.onclick=()=>{state.days=Number(b.dataset.days);for(const x of $('period').children)x.setAttribute('aria-pressed',String(x===b));if(state.asset)drawMarket(state.asset);};
+  $('crop').onchange=renderRegions;
+  const load = path => fetch(new URL(path,document.baseURI),{cache:'no-cache',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error();return r.json();});
+  load('data/mercado-futuro.json').then(d=>{
+    state.assets=d.assets||[];
+    $('stamp').textContent='Gerado em '+new Date(d.generated_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
+    for(const a of state.assets){
+      const b=el('button',undefined,'market');b.type='button';b.dataset.id=a.id;
+      const v=change(a.history||[],30,a.frequency);
+      b.append(el('small',a.name),el('strong',fmt(a.last_value)),el('small',pct(v)+' · 30d',tone(v)),spark(a.history||[]));
+      b.onclick=()=>showAsset(a);$('assets').append(b);
+    }
+    if(state.assets.length)showAsset(state.assets[0]);
+  }).catch(()=>{$('stamp').textContent='Análise de mercado indisponível.';});
+  load('data/mercado-clima.json').then(d=>{
+    state.regions=d.regions||[];
+    const cached=state.regions.filter(r=>r.status!=='ok').length;
+    $('climate-quick-stamp').textContent='NASA POWER · base '+d.baseline_period+(cached?' · '+cached+' pontos sem atualização':'');
+    for(const r of state.regions){
+      const b=el('button',undefined,'climate-chip');b.type='button';
+      b.append(el('span',r.name),el('b',pct(r.stats?.rain_anomaly_pct)));
+      b.onclick=()=>{$('crop').value=r.crop;state.region=r;renderRegions();$('climate-detail').scrollIntoView({behavior:'smooth',block:'start'});};
+      $('climate-quick').append(b);
+    }
+    $('climate-stamp').replaceChildren(document.createTextNode('NASA POWER · base '+d.baseline_period+' · dados por ponto, sujeitos a atraso. '));
+    const a=el('a','Metodologia');a.href=d.source_url;a.target='_blank';a.rel='noopener noreferrer';$('climate-stamp').append(a);
+    if(state.asset && ['fcpo','soja-maringa','soja-usda','oleo-soja'].includes(state.asset.id))$('crop').value=state.asset.id==='fcpo'?'Palma':'Soja';
+    renderRegions();
+  }).catch(()=>{$('climate-stamp').textContent='Dados climáticos indisponíveis. Consulte a próxima atualização.';});
+  load('data/market-news.json').then(d=>{
+    state.news=d.news||[];$('news-stamp').textContent=d.updated_at_utc?'Feed: '+new Date(d.updated_at_utc).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'}):'';renderNews();
+  }).catch(()=>{$('market-news').textContent='Feed de notícias indisponível.';});
 })();

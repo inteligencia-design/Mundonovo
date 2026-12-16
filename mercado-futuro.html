@@ -1,46 +1,87 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mercado Futuro · Mundo Novo</title>
 <style>
-:root{color-scheme:dark;--bg:#101719;--panel:#171e22;--gold:#e4c58d;--muted:#b9c1c4;--line:#685a3f}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial,sans-serif;color:#f5f3ed;background:transparent}
-.exec18-hero{min-height:150px;padding:24px clamp(18px,3vw,46px);background:linear-gradient(90deg,#080b10e8,#080b1070),url("https://cdn.pixabay.com/photo/2016/12/13/22/15/chart-1905225_960_720.jpg") center/cover}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,52px)}h2{font-size:23px}h3{font-size:17px}
-main{padding:20px clamp(14px,2.5vw,40px) 40px;max-width:1800px;margin:auto}
-.muted,small{color:var(--muted)}.panel{background:#11181ce8;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
-.toolbar,.asset-list,.metrics{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button,select{font:inherit;color:inherit;background:#1c2226;border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
-button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#30291c}
-button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.metric{flex:1 1 160px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:12px;background:#1a2125}
-.metric strong{display:block;font-size:24px;color:var(--gold)}.metric small{display:block}
-svg.chart{width:100%;height:auto;display:block;margin:12px 0;overflow:visible}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ffffff22}th{color:var(--gold);font-size:13px}
-a{color:var(--gold)}.scroll{overflow:auto}.status{color:var(--gold)}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.dot{display:inline-block;width:18px;height:3px;vertical-align:middle;background:var(--gold);margin-right:6px}.band{height:10px;background:#d9b76b55}
-@media(max-width:600px){.panel{padding:12px}button{padding:7px 10px}.metric strong{font-size:20px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{color-scheme:dark;--bg:#0c1215;--panel:#141c20;--line:#344047;--gold:#e5c487;--muted:#aebbc0;--text:#f3f1e9;--green:#79cbb1;--red:#ef9c86}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Arial,sans-serif}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,50px);letter-spacing:.02em}h2{font-size:22px}h3{font-size:17px}small,.muted{color:var(--muted)}a{color:var(--gold)}
+.exec18-hero{min-height:145px;padding:24px clamp(18px,3vw,46px);background:linear-gradient(90deg,#080b10e8,#080b1070),url("https://cdn.pixabay.com/photo/2016/12/13/22/15/chart-1905225_960_720.jpg") center/cover}
+main{max-width:1800px;margin:auto;padding:18px clamp(14px,2.5vw,40px) 40px;display:grid;gap:18px}
+.section-head,.row,.legend,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.section-head{justify-content:space-between;align-items:flex-start}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-weight:bold}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(13px,1.5vw,22px);min-width:0}.market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+button,select{font:inherit;color:inherit;background:#1c252a;border:1px solid #445057;border-radius:8px;padding:8px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--gold)}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.market{display:grid;grid-template-columns:1fr 74px;text-align:left;gap:4px 8px;align-items:center;padding:12px;min-width:0;background:#192227}.market[aria-pressed=true],.region[aria-pressed=true],.tabs button[aria-pressed=true]{border-color:var(--gold);background:#2b271e}
+.market small{font-size:12px}.market strong{font-size:22px;line-height:1.15}.market .spark{grid-column:2;grid-row:1/4;width:74px;height:40px}.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--muted)}
+.analysis-grid,.climate-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(240px,1fr);gap:14px;align-items:start}.analysis-grid>.panel,.climate-grid>.panel{height:100%}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.metric{background:#1c252a;border:1px solid #36434a;border-radius:9px;padding:10px;min-width:0}.metric strong{display:block;color:var(--gold);font-size:21px}.metric small{font-size:12px}
+.chart{width:100%;height:auto;display:block;overflow:visible}.legend{font-size:12px;color:var(--muted);gap:16px}.swatch{display:inline-block;width:16px;height:3px;margin-right:5px;vertical-align:middle;background:var(--gold)}.swatch.band{height:9px;background:#7f704e}.swatch.white{background:white}
+.tabs{gap:5px}.tabs button{padding:5px 9px;font-size:12px}.signal{padding:10px 0;border-bottom:1px solid var(--line)}.signal:last-child{border:0}.signal strong{float:right}.bar{height:7px;border-radius:8px;background:#303c42;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:8px;background:var(--gold)}
+.climate-grid{grid-template-columns:minmax(250px,1fr) minmax(0,1.65fr)}.region-list{display:grid;gap:6px;max-height:430px;overflow:auto;margin-top:10px}.region{display:grid;grid-template-columns:1fr auto;gap:3px;text-align:left;padding:9px 10px}.region small{grid-column:1/-1}.region b{color:var(--gold)}
+.climate-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.note{font-size:13px;color:var(--muted);margin-top:8px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--gold)}details summary{cursor:pointer;color:var(--gold)}
+.signal small{display:block}.news-item{padding:12px;border:1px solid var(--line);border-radius:9px;background:#192227}.news-item a{font-size:14px;font-weight:bold}.news-item small{display:block;margin-top:6px}
+.climate-strip{display:flex;gap:7px;overflow:auto;padding:9px 0 2px}.climate-chip{flex:none;text-align:left;padding:7px 10px;font-size:12px}.climate-chip b{display:block;color:var(--gold)}
+.corr-track{position:relative;height:8px;border-radius:6px;background:#303c42;margin:9px 0 4px}.corr-track:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #fff}.corr-track i{position:absolute;height:100%;border-radius:5px;background:var(--gold)}
+@media(max-width:900px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-grid,.climate-grid{grid-template-columns:1fr}.region-list{max-height:260px}}
+@media(max-width:440px){.market{grid-template-columns:1fr}.market .spark{display:none}.metrics,.climate-stats{grid-template-columns:1fr}.market-grid{gap:5px}}
 </style>
-<script defer src="assets/js/mercado-futuro.js"></script>
+<script defer src="assets/js/mercado-futuro.js?v=2"></script>
 </head>
 <body>
-<section id="executive-section-4"><div class="exec18-hero"><h1>MERCADO FUTURO</h1><p>Histórico e projeções de referência para 30, 60 e 90 dias.</p></div></section>
+<section id="executive-section-4"><div class="exec18-hero"><h1>MERCADO FUTURO</h1><p>Preços, projeções e inteligência climática para a cadeia de commodities.</p></div></section>
 <main>
-<p id="stamp" class="muted" role="status">Carregando a última análise disponível…</p>
-<section class="panel"><h2>Mercados monitorados</h2><div id="assets" class="asset-list" style="margin-top:12px"></div></section>
-<section class="panel"><div class="toolbar"><h2 id="title">Histórico e projeção</h2><span id="status" class="status"></span></div>
-<p id="source" class="muted"></p><div id="metrics" class="metrics" style="margin-top:14px"></div>
-<svg id="chart" class="chart" viewBox="0 0 900 320" role="img" aria-label="Histórico e projeção de preço"></svg>
-<div class="legend"><span><i class="dot"></i>Histórico</span><span><i class="dot" style="background:#fff"></i>Projeção central</span><span><i class="dot band"></i>Faixa empírica</span></div>
+<section class="panel">
+ <div class="section-head"><div><div class="eyebrow">Mercados</div><h2>Visão dos ativos</h2></div><small id="stamp" role="status">Carregando análise…</small></div>
+ <div class="market-grid" id="assets"></div>
 </section>
-<section class="panel"><h2>Horizontes de previsão</h2><div class="scroll"><table><thead><tr><th>Prazo</th><th>Inferior</th><th>Central</th><th>Superior</th><th>Modelo</th><th>Validação</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="muted" style="margin-top:12px">Faixas baseadas em erros retrospectivos. Não representam garantias ou probabilidades de eventos. Preços podem mudar de regime.</p></section>
-<section class="panel"><details><summary style="cursor:pointer;color:var(--gold)">Métricas de validação por prazo</summary>
-<p class="muted">Resultados retrospectivos de seleção e calibração. A cobertura ainda não foi validada em teste independente.</p>
-<div class="scroll"><table><thead><tr><th>Prazo</th><th>RMSE</th><th>MASE</th><th>WAPE</th><th>Viés</th><th>Direção</th><th>Cobertura</th></tr></thead><tbody id="validation"></tbody></table></div>
+<section class="panel">
+ <div class="section-head"><div><div class="eyebrow">Clima · anomalia de chuva</div><h2>Radar agrícola</h2></div><small id="climate-quick-stamp">Carregando regiões…</small></div>
+ <div class="climate-strip" id="climate-quick"></div>
+</section>
+<section class="analysis-grid">
+ <div class="panel">
+  <div class="section-head"><div><div class="eyebrow">Histórico e projeção</div><h2 id="title">Preço</h2><p class="muted" id="source"></p></div>
+   <div class="tabs" id="period" aria-label="Histórico"><button data-days="90">90d</button><button data-days="180" aria-pressed="true">180d</button><button data-days="365">1 ano</button></div>
+  </div>
+  <svg id="chart" class="chart" viewBox="0 0 720 260" role="img" aria-label="Histórico e projeção do ativo"></svg>
+  <div class="legend"><span><i class="swatch"></i>Histórico</span><span><i class="swatch white"></i>Projeção</span><span><i class="swatch band"></i>Faixa empírica</span></div>
+  <div id="metrics" class="metrics"></div>
+  <p id="status" class="note"></p>
+  <details style="margin-top:10px"><summary>Faixas e modelos por prazo</summary>
+   <div class="scroll"><table><thead><tr><th>Prazo</th><th>Inferior</th><th>Central</th><th>Superior</th><th>Modelo</th></tr></thead><tbody id="horizons"></tbody></table></div>
+  </details>
+ </div>
+ <aside class="panel"><div class="eyebrow">Leitura do ativo</div><h2>Indicadores</h2><div id="signals"></div>
+ <p class="note">Variações calculadas até a última observação disponível. Volatilidade histórica não prevê o próximo movimento.</p></aside>
+</section>
+<section class="panel" id="climate-detail">
+ <div class="section-head"><div><div class="eyebrow">Agrometeorologia</div><h2>Radar climático</h2><p class="muted">Observações de pontos agrícolas representativos nos últimos 30 dias. Não inclui previsão sazonal.</p></div>
+ <select id="crop" aria-label="Cultura"><option value="">Todas as culturas</option><option>Soja</option><option>Palma</option></select></div>
+ <p class="note" id="climate-stamp" role="status">Carregando dados climáticos…</p>
+ <div class="climate-grid" style="margin-top:12px">
+  <div class="panel"><h3>Regiões monitoradas</h3><div class="region-list" id="regions"></div></div>
+  <div class="panel"><div class="eyebrow">Detalhe regional</div><h3 id="region-title">Selecione uma região</h3>
+   <div class="climate-stats" id="climate-stats"></div>
+   <div id="climate-extra" class="note"></div>
+   <svg id="climate-chart" class="chart" viewBox="0 0 620 200" role="img" aria-label="Chuva diária e referência climatológica"></svg>
+   <div class="legend"><span><i class="swatch"></i>Chuva diária</span><span><i class="swatch white"></i>Média diária climatológica do mês</span></div>
+   <p class="note" id="climate-note"></p>
+  </div>
+ </div>
+</section>
+<section class="panel">
+ <div class="eyebrow">Relações entre ativos</div><h2>Correlação de movimentos</h2>
+ <p class="note">Retornos logarítmicos em datas comuns dos últimos 90 dias. Correlação varia de −1 a +1 e não indica causalidade.</p>
+ <div id="correlations" class="market-grid"></div>
+</section>
+<section class="panel">
+ <div class="section-head"><div><div class="eyebrow">Contexto de mercado</div><h2>Notícias relacionadas</h2></div><small id="news-stamp"></small></div>
+ <div id="market-news" class="market-grid"></div>
+ <p class="note">Seleção por categoria do feed existente. A manchete não determina a direção do preço.</p>
+</section>
+<section class="panel"><details><summary>Métricas de validação da previsão</summary>
+ <p class="note">Resultados retrospectivos de seleção e calibração. A cobertura ainda não foi validada em teste independente.</p>
+ <div class="scroll"><table><thead><tr><th>Prazo</th><th>Origens</th><th>MAE</th><th>RMSE</th><th>MASE</th><th>WAPE</th><th>Viés</th><th>Direção</th><th>Cobertura</th></tr></thead><tbody id="validation"></tbody></table></div>
 </details></section>
 </main>
 </body></html>

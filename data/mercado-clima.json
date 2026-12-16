@@ -1,0 +1,2768 @@
+{
+  "generated_at": "2026-12-16T17:43:55.022635+00:00",
+  "source": "NASA POWER",
+  "source_url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+  "baseline_period": "1991–2020",
+  "regions": [
+    {
+      "id": "parana",
+      "name": "Paraná · Maringá",
+      "lat": -23.42,
+      "lon": -51.94,
+      "crop": "Soja",
+      "baseline": {
+        "JAN": {
+          "rain": 6.76,
+          "temp": 25.1
+        },
+        "FEB": {
+          "rain": 6.08,
+          "temp": 24.78
+        },
+        "MAR": {
+          "rain": 4.36,
+          "temp": 24.08
+        },
+        "APR": {
+          "rain": 3.05,
+          "temp": 22.48
+        },
+        "MAY": {
+          "rain": 3.76,
+          "temp": 19.13
+        },
+        "JUN": {
+          "rain": 3.18,
+          "temp": 17.58
+        },
+        "JUL": {
+          "rain": 2.31,
+          "temp": 17.19
+        },
+        "AUG": {
+          "rain": 1.97,
+          "temp": 19.21
+        },
+        "SEP": {
+          "rain": 3.89,
+          "temp": 21.86
+        },
+        "OCT": {
+          "rain": 5.19,
+          "temp": 23.68
+        },
+        "NOV": {
+          "rain": 4.66,
+          "temp": 24.36
+        },
+        "DEC": {
+          "rain": 5.87,
+          "temp": 25.28
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-12",
+          "rain": 1.17,
+          "temp": 25.04,
+          "soil": 0.86,
+          "min": 19.96,
+          "max": 30.24,
+          "solar": null
+        },
+        {
+          "date": "2026-11-13",
+          "rain": 0.63,
+          "temp": 26.6,
+          "soil": 0.85,
+          "min": 21.78,
+          "max": 31.52,
+          "solar": null
+        },
+        {
+          "date": "2026-11-14",
+          "rain": 3.86,
+          "temp": 25.06,
+          "soil": 0.84,
+          "min": 18.86,
+          "max": 29.77,
+          "solar": null
+        },
+        {
+          "date": "2026-11-15",
+          "rain": 4.96,
+          "temp": 25.86,
+          "soil": 0.84,
+          "min": 21.97,
+          "max": 30.01,
+          "solar": null
+        },
+        {
+          "date": "2026-11-16",
+          "rain": 1.71,
+          "temp": 25.36,
+          "soil": 0.84,
+          "min": 20.83,
+          "max": 30.54,
+          "solar": null
+        },
+        {
+          "date": "2026-11-17",
+          "rain": 5.54,
+          "temp": 24.59,
+          "soil": 0.83,
+          "min": 19.57,
+          "max": 29.17,
+          "solar": null
+        },
+        {
+          "date": "2026-11-18",
+          "rain": 1.58,
+          "temp": 25.31,
+          "soil": 0.83,
+          "min": 21.34,
+          "max": 29.37,
+          "solar": null
+        },
+        {
+          "date": "2026-11-19",
+          "rain": 0.16,
+          "temp": 26.12,
+          "soil": 0.82,
+          "min": 21.42,
+          "max": 30.35,
+          "solar": null
+        },
+        {
+          "date": "2026-11-20",
+          "rain": 5.25,
+          "temp": 26.33,
+          "soil": 0.81,
+          "min": 22.76,
+          "max": 29.78,
+          "solar": null
+        },
+        {
+          "date": "2026-11-21",
+          "rain": 8.23,
+          "temp": 25.5,
+          "soil": 0.82,
+          "min": 22.36,
+          "max": 29.42,
+          "solar": null
+        },
+        {
+          "date": "2026-11-22",
+          "rain": 0.22,
+          "temp": 25.66,
+          "soil": 0.82,
+          "min": 22.4,
+          "max": 29.62,
+          "solar": null
+        },
+        {
+          "date": "2026-11-23",
+          "rain": 4.15,
+          "temp": 26.03,
+          "soil": 0.81,
+          "min": 22.77,
+          "max": 29.66,
+          "solar": null
+        },
+        {
+          "date": "2026-11-24",
+          "rain": 7.82,
+          "temp": 25.51,
+          "soil": 0.82,
+          "min": 23.19,
+          "max": 28.55,
+          "solar": null
+        },
+        {
+          "date": "2026-11-25",
+          "rain": 11.31,
+          "temp": 25.57,
+          "soil": 0.83,
+          "min": 22.97,
+          "max": 29.27,
+          "solar": null
+        },
+        {
+          "date": "2026-11-26",
+          "rain": 3.8,
+          "temp": 24.32,
+          "soil": 0.83,
+          "min": 22.3,
+          "max": 26.27,
+          "solar": null
+        },
+        {
+          "date": "2026-11-27",
+          "rain": 1.06,
+          "temp": 21.89,
+          "soil": 0.83,
+          "min": 16.96,
+          "max": 26.47,
+          "solar": null
+        },
+        {
+          "date": "2026-11-28",
+          "rain": 0.55,
+          "temp": 23.26,
+          "soil": 0.82,
+          "min": 18.85,
+          "max": 29.5,
+          "solar": null
+        },
+        {
+          "date": "2026-11-29",
+          "rain": 0.4,
+          "temp": 24.5,
+          "soil": 0.81,
+          "min": 18.51,
+          "max": 30.31,
+          "solar": null
+        },
+        {
+          "date": "2026-11-30",
+          "rain": 9.64,
+          "temp": 23.97,
+          "soil": 0.8,
+          "min": 20.09,
+          "max": 27.42,
+          "solar": null
+        },
+        {
+          "date": "2026-12-01",
+          "rain": 11.39,
+          "temp": 24.27,
+          "soil": 0.82,
+          "min": 20.46,
+          "max": 28.32,
+          "solar": null
+        },
+        {
+          "date": "2026-12-02",
+          "rain": 10.5,
+          "temp": 25.05,
+          "soil": 0.76,
+          "min": 21.59,
+          "max": 28.71,
+          "solar": null
+        },
+        {
+          "date": "2026-12-03",
+          "rain": 3.89,
+          "temp": 23.92,
+          "soil": 0.76,
+          "min": 21.17,
+          "max": 27.71,
+          "solar": null
+        },
+        {
+          "date": "2026-12-04",
+          "rain": 0.32,
+          "temp": 22.45,
+          "soil": 0.75,
+          "min": 17.74,
+          "max": 27.19,
+          "solar": null
+        },
+        {
+          "date": "2026-12-05",
+          "rain": 16.44,
+          "temp": 19.98,
+          "soil": 0.75,
+          "min": 18.2,
+          "max": 22.03,
+          "solar": null
+        },
+        {
+          "date": "2026-12-06",
+          "rain": 14.75,
+          "temp": 20.95,
+          "soil": 0.76,
+          "min": 18.13,
+          "max": 24.61,
+          "solar": null
+        },
+        {
+          "date": "2026-12-07",
+          "rain": 16.39,
+          "temp": 23.68,
+          "soil": 0.79,
+          "min": 21.22,
+          "max": 27.58,
+          "solar": null
+        },
+        {
+          "date": "2026-12-08",
+          "rain": 9.14,
+          "temp": 24.37,
+          "soil": 0.79,
+          "min": 21.07,
+          "max": 28.75,
+          "solar": null
+        },
+        {
+          "date": "2026-12-09",
+          "rain": 17.35,
+          "temp": 24.21,
+          "soil": 0.8,
+          "min": 21.27,
+          "max": 28.14,
+          "solar": null
+        },
+        {
+          "date": "2026-12-10",
+          "rain": 5.88,
+          "temp": 24.85,
+          "soil": 0.8,
+          "min": 21.0,
+          "max": 28.72,
+          "solar": null
+        },
+        {
+          "date": "2026-12-11",
+          "rain": 4.07,
+          "temp": 25.51,
+          "soil": 0.79,
+          "min": 21.6,
+          "max": 29.35,
+          "solar": null
+        }
+      ],
+      "stats": {
+        "rain_mm": 182.2,
+        "expected_rain_mm": 153.1,
+        "rain_anomaly_pct": 19.0,
+        "temp_c": 24.5,
+        "temp_anomaly_c": -0.2,
+        "soil_fraction": 0.809,
+        "days": 30,
+        "dry_streak": 2,
+        "rain_last_7": 84.0,
+        "max_c": 31.5,
+        "min_c": 17.0,
+        "solar_mean": null
+      },
+      "last_date": "2026-12-11",
+      "status": "ok"
+    },
+    {
+      "id": "mato-grosso",
+      "name": "Mato Grosso · Sorriso",
+      "lat": -12.55,
+      "lon": -55.72,
+      "crop": "Soja",
+      "baseline": {
+        "JAN": {
+          "rain": 8.91,
+          "temp": 24.49
+        },
+        "FEB": {
+          "rain": 9.9,
+          "temp": 24.58
+        },
+        "MAR": {
+          "rain": 7.63,
+          "temp": 24.68
+        },
+        "APR": {
+          "rain": 4.08,
+          "temp": 24.56
+        },
+        "MAY": {
+          "rain": 0.9,
+          "temp": 23.84
+        },
+        "JUN": {
+          "rain": 0.28,
+          "temp": 23.68
+        },
+        "JUL": {
+          "rain": 0.14,
+          "temp": 24.67
+        },
+        "AUG": {
+          "rain": 0.27,
+          "temp": 27.22
+        },
+        "SEP": {
+          "rain": 1.82,
+          "temp": 28.91
+        },
+        "OCT": {
+          "rain": 4.7,
+          "temp": 27.81
+        },
+        "NOV": {
+          "rain": 7.15,
+          "temp": 25.83
+        },
+        "DEC": {
+          "rain": 8.37,
+          "temp": 24.85
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-12",
+          "rain": 1.72,
+          "temp": 27.34,
+          "soil": 0.66,
+          "min": 23.54,
+          "max": 31.9,
+          "solar": null
+        },
+        {
+          "date": "2026-11-13",
+          "rain": 0.87,
+          "temp": 29.48,
+          "soil": 0.65,
+          "min": 22.98,
+          "max": 36.98,
+          "solar": null
+        },
+        {
+          "date": "2026-11-14",
+          "rain": 0.8,
+          "temp": 30.08,
+          "soil": 0.64,
+          "min": 24.11,
+          "max": 36.37,
+          "solar": null
+        },
+        {
+          "date": "2026-11-15",
+          "rain": 3.56,
+          "temp": 29.12,
+          "soil": 0.64,
+          "min": 23.68,
+          "max": 35.4,
+          "solar": null
+        },
+        {
+          "date": "2026-11-16",
+          "rain": 13.18,
+          "temp": 25.98,
+          "soil": 0.65,
+          "min": 24.05,
+          "max": 28.72,
+          "solar": null
+        },
+        {
+          "date": "2026-11-17",
+          "rain": 6.79,
+          "temp": 26.09,
+          "soil": 0.66,
+          "min": 23.68,
+          "max": 30.32,
+          "solar": null
+        },
+        {
+          "date": "2026-11-18",
+          "rain": 9.37,
+          "temp": 26.48,
+          "soil": 0.66,
+          "min": 23.3,
+          "max": 31.55,
+          "solar": null
+        },
+        {
+          "date": "2026-11-19",
+          "rain": 4.26,
+          "temp": 26.94,
+          "soil": 0.67,
+          "min": 23.08,
+          "max": 32.66,
+          "solar": null
+        },
+        {
+          "date": "2026-11-20",
+          "rain": 9.02,
+          "temp": 27.99,
+          "soil": 0.66,
+          "min": 23.06,
+          "max": 33.97,
+          "solar": null
+        },
+        {
+          "date": "2026-11-21",
+          "rain": 3.84,
+          "temp": 27.51,
+          "soil": 0.67,
+          "min": 23.71,
+          "max": 32.23,
+          "solar": null
+        },
+        {
+          "date": "2026-11-22",
+          "rain": 3.46,
+          "temp": 27.89,
+          "soil": 0.66,
+          "min": 23.23,
+          "max": 34.57,
+          "solar": null
+        },
+        {
+          "date": "2026-11-23",
+          "rain": 5.8,
+          "temp": 27.99,
+          "soil": 0.66,
+          "min": 23.39,
+          "max": 34.23,
+          "solar": null
+        },
+        {
+          "date": "2026-11-24",
+          "rain": 7.41,
+          "temp": 27.5,
+          "soil": 0.66,
+          "min": 24.22,
+          "max": 32.63,
+          "solar": null
+        },
+        {
+          "date": "2026-11-25",
+          "rain": 4.03,
+          "temp": 28.3,
+          "soil": 0.67,
+          "min": 24.37,
+          "max": 34.65,
+          "solar": null
+        },
+        {
+          "date": "2026-11-26",
+          "rain": 17.22,
+          "temp": 27.87,
+          "soil": 0.67,
+          "min": 24.41,
+          "max": 31.85,
+          "solar": null
+        },
+        {
+          "date": "2026-11-27",
+          "rain": 18.6,
+          "temp": 26.87,
+          "soil": 0.71,
+          "min": 22.85,
+          "max": 31.6,
+          "solar": null
+        },
+        {
+          "date": "2026-11-28",
+          "rain": 11.94,
+          "temp": 28.44,
+          "soil": 0.7,
+          "min": 25.49,
+          "max": 31.99,
+          "solar": null
+        },
+        {
+          "date": "2026-11-29",
+          "rain": 7.52,
+          "temp": 26.18,
+          "soil": 0.71,
+          "min": 23.61,
+          "max": 29.93,
+          "solar": null
+        },
+        {
+          "date": "2026-11-30",
+          "rain": 3.13,
+          "temp": 26.68,
+          "soil": 0.7,
+          "min": 23.5,
+          "max": 30.44,
+          "solar": null
+        },
+        {
+          "date": "2026-12-01",
+          "rain": 1.24,
+          "temp": 27.34,
+          "soil": 0.69,
+          "min": 23.05,
+          "max": 32.17,
+          "solar": null
+        },
+        {
+          "date": "2026-12-02",
+          "rain": 0.49,
+          "temp": 30.47,
+          "soil": 0.53,
+          "min": 24.52,
+          "max": 36.44,
+          "solar": null
+        },
+        {
+          "date": "2026-12-03",
+          "rain": 6.07,
+          "temp": 29.36,
+          "soil": 0.53,
+          "min": 23.95,
+          "max": 35.29,
+          "solar": null
+        },
+        {
+          "date": "2026-12-04",
+          "rain": 5.44,
+          "temp": 28.12,
+          "soil": 0.53,
+          "min": 23.04,
+          "max": 34.15,
+          "solar": null
+        },
+        {
+          "date": "2026-12-05",
+          "rain": 10.61,
+          "temp": 28.51,
+          "soil": 0.54,
+          "min": 23.47,
+          "max": 34.31,
+          "solar": null
+        },
+        {
+          "date": "2026-12-06",
+          "rain": 8.39,
+          "temp": 28.15,
+          "soil": 0.54,
+          "min": 23.65,
+          "max": 32.76,
+          "solar": null
+        },
+        {
+          "date": "2026-12-07",
+          "rain": 9.55,
+          "temp": 25.86,
+          "soil": 0.56,
+          "min": 23.77,
+          "max": 27.81,
+          "solar": null
+        },
+        {
+          "date": "2026-12-08",
+          "rain": 2.16,
+          "temp": 26.98,
+          "soil": 0.55,
+          "min": 22.13,
+          "max": 32.65,
+          "solar": null
+        },
+        {
+          "date": "2026-12-09",
+          "rain": 7.59,
+          "temp": 27.15,
+          "soil": 0.55,
+          "min": 23.93,
+          "max": 31.31,
+          "solar": null
+        },
+        {
+          "date": "2026-12-10",
+          "rain": 2.9,
+          "temp": 28.34,
+          "soil": 0.55,
+          "min": 22.92,
+          "max": 34.38,
+          "solar": null
+        },
+        {
+          "date": "2026-12-11",
+          "rain": 3.43,
+          "temp": 28.63,
+          "soil": 0.54,
+          "min": 23.84,
+          "max": 33.93,
+          "solar": null
+        }
+      ],
+      "stats": {
+        "rain_mm": 190.4,
+        "expected_rain_mm": 227.9,
+        "rain_anomaly_pct": -16.5,
+        "temp_c": 27.8,
+        "temp_anomaly_c": 2.3,
+        "soil_fraction": 0.627,
+        "days": 30,
+        "dry_streak": 2,
+        "rain_last_7": 44.6,
+        "max_c": 37.0,
+        "min_c": 22.1,
+        "solar_mean": null
+      },
+      "last_date": "2026-12-11",
+      "status": "ok"
+    },
+    {
+      "id": "rs",
+      "name": "Rio Grande do Sul · Passo Fundo",
+      "lat": -28.26,
+      "lon": -52.41,
+      "crop": "Soja",
+      "baseline": {
+        "JAN": {
+          "rain": 5.12,
+          "temp": 22.62
+        },
+        "FEB": {
+          "rain": 4.78,
+          "temp": 22.41
+        },
+        "MAR": {
+          "rain": 3.98,
+          "temp": 21.14
+        },
+        "APR": {
+          "rain": 4.52,
+          "temp": 18.47
+        },
+        "MAY": {
+          "rain": 4.32,
+          "temp": 14.85
+        },
+        "JUN": {
+          "rain": 4.77,
+          "temp": 12.99
+        },
+        "JUL": {
+          "rain": 4.7,
+          "temp": 12.2
+        },
+        "AUG": {
+          "rain": 3.8,
+          "temp": 13.96
+        },
+        "SEP": {
+          "rain": 5.17,
+          "temp": 15.77
+        },
+        "OCT": {
+          "rain": 7.01,
+          "temp": 18.42
+        },
+        "NOV": {
+          "rain": 4.79,
+          "temp": 19.99
+        },
+        "DEC": {
+          "rain": 5.0,
+          "temp": 21.96
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-12",
+          "rain": 2.6,
+          "temp": 21.64,
+          "soil": 0.8,
+          "min": 15.83,
+          "max": 28.21,
+          "solar": null
+        },
+        {
+          "date": "2026-11-13",
+          "rain": 0.03,
+          "temp": 21.36,
+          "soil": 0.8,
+          "min": 15.61,
+          "max": 28.48,
+          "solar": null
+        },
+        {
+          "date": "2026-11-14",
+          "rain": 0.02,
+          "temp": 22.39,
+          "soil": 0.79,
+          "min": 17.31,
+          "max": 28.35,
+          "solar": null
+        },
+        {
+          "date": "2026-11-15",
+          "rain": 0.37,
+          "temp": 23.72,
+          "soil": 0.79,
+          "min": 18.99,
+          "max": 28.75,
+          "solar": null
+        },
+        {
+          "date": "2026-11-16",
+          "rain": 0.03,
+          "temp": 23.14,
+          "soil": 0.78,
+          "min": 17.01,
+          "max": 30.26,
+          "solar": null
+        },
+        {
+          "date": "2026-11-17",
+          "rain": 7.23,
+          "temp": 22.55,
+          "soil": 0.78,
+          "min": 18.41,
+          "max": 27.97,
+          "solar": null
+        },
+        {
+          "date": "2026-11-18",
+          "rain": 4.79,
+          "temp": 23.55,
+          "soil": 0.79,
+          "min": 19.05,
+          "max": 29.03,
+          "solar": null
+        },
+        {
+          "date": "2026-11-19",
+          "rain": 14.21,
+          "temp": 23.74,
+          "soil": 0.79,
+          "min": 19.09,
+          "max": 27.6,
+          "solar": null
+        },
+        {
+          "date": "2026-11-20",
+          "rain": 40.75,
+          "temp": 22.13,
+          "soil": 0.84,
+          "min": 19.53,
+          "max": 25.96,
+          "solar": null
+        },
+        {
+          "date": "2026-11-21",
+          "rain": 6.17,
+          "temp": 23.28,
+          "soil": 0.85,
+          "min": 19.2,
+          "max": 28.7,
+          "solar": null
+        },
+        {
+          "date": "2026-11-22",
+          "rain": 10.17,
+          "temp": 22.65,
+          "soil": 0.85,
+          "min": 19.5,
+          "max": 28.01,
+          "solar": null
+        },
+        {
+          "date": "2026-11-23",
+          "rain": 0.11,
+          "temp": 22.6,
+          "soil": 0.83,
+          "min": 16.63,
+          "max": 29.06,
+          "solar": null
+        },
+        {
+          "date": "2026-11-24",
+          "rain": 127.73,
+          "temp": 21.87,
+          "soil": 0.84,
+          "min": 18.0,
+          "max": 26.68,
+          "solar": null
+        },
+        {
+          "date": "2026-11-25",
+          "rain": 0.54,
+          "temp": 20.74,
+          "soil": 0.85,
+          "min": 17.41,
+          "max": 24.85,
+          "solar": null
+        },
+        {
+          "date": "2026-11-26",
+          "rain": 0.04,
+          "temp": 20.08,
+          "soil": 0.84,
+          "min": 15.92,
+          "max": 26.0,
+          "solar": null
+        },
+        {
+          "date": "2026-11-27",
+          "rain": 2.12,
+          "temp": 19.85,
+          "soil": 0.83,
+          "min": 15.41,
+          "max": 26.58,
+          "solar": null
+        },
+        {
+          "date": "2026-11-28",
+          "rain": 4.33,
+          "temp": 20.74,
+          "soil": 0.83,
+          "min": 15.9,
+          "max": 26.86,
+          "solar": null
+        },
+        {
+          "date": "2026-11-29",
+          "rain": 0.0,
+          "temp": 22.09,
+          "soil": 0.82,
+          "min": 15.94,
+          "max": 28.29,
+          "solar": null
+        },
+        {
+          "date": "2026-11-30",
+          "rain": 1.01,
+          "temp": 23.96,
+          "soil": 0.81,
+          "min": 18.67,
+          "max": 29.11,
+          "solar": null
+        },
+        {
+          "date": "2026-12-01",
+          "rain": 2.38,
+          "temp": 24.04,
+          "soil": 0.81,
+          "min": 20.19,
+          "max": 27.36,
+          "solar": null
+        },
+        {
+          "date": "2026-12-02",
+          "rain": 16.09,
+          "temp": 22.41,
+          "soil": 0.9,
+          "min": 18.42,
+          "max": 23.92,
+          "solar": null
+        },
+        {
+          "date": "2026-12-03",
+          "rain": 0.24,
+          "temp": 17.04,
+          "soil": 0.9,
+          "min": 12.81,
+          "max": 21.58,
+          "solar": null
+        },
+        {
+          "date": "2026-12-04",
+          "rain": 0.0,
+          "temp": 16.46,
+          "soil": 0.89,
+          "min": 9.69,
+          "max": 23.62,
+          "solar": null
+        },
+        {
+          "date": "2026-12-05",
+          "rain": 0.49,
+          "temp": 19.92,
+          "soil": 0.88,
+          "min": 13.51,
+          "max": 26.97,
+          "solar": null
+        },
+        {
+          "date": "2026-12-06",
+          "rain": 9.98,
+          "temp": 20.76,
+          "soil": 0.88,
+          "min": 16.61,
+          "max": 25.49,
+          "solar": null
+        },
+        {
+          "date": "2026-12-07",
+          "rain": 5.24,
+          "temp": 21.56,
+          "soil": 0.89,
+          "min": 18.2,
+          "max": 26.39,
+          "solar": null
+        },
+        {
+          "date": "2026-12-08",
+          "rain": 3.49,
+          "temp": 22.04,
+          "soil": 0.88,
+          "min": 16.0,
+          "max": 27.93,
+          "solar": null
+        },
+        {
+          "date": "2026-12-09",
+          "rain": 7.14,
+          "temp": 20.1,
+          "soil": 0.87,
+          "min": 18.83,
+          "max": 21.54,
+          "solar": null
+        },
+        {
+          "date": "2026-12-10",
+          "rain": 5.3,
+          "temp": 21.88,
+          "soil": 0.88,
+          "min": 18.95,
+          "max": 26.87,
+          "solar": null
+        },
+        {
+          "date": "2026-12-11",
+          "rain": 24.23,
+          "temp": 19.34,
+          "soil": 0.89,
+          "min": 17.74,
+          "max": 21.18,
+          "solar": null
+        }
+      ],
+      "stats": {
+        "rain_mm": 296.8,
+        "expected_rain_mm": 146.0,
+        "rain_anomaly_pct": 103.3,
+        "temp_c": 21.6,
+        "temp_anomaly_c": 0.9,
+        "soil_fraction": 0.839,
+        "days": 30,
+        "dry_streak": 4,
+        "rain_last_7": 55.9,
+        "max_c": 30.3,
+        "min_c": 9.7,
+        "solar_mean": null
+      },
+      "last_date": "2026-12-11",
+      "status": "ok"
+    },
+    {
+      "id": "iowa",
+      "name": "EUA · Iowa",
+      "lat": 42.03,
+      "lon": -93.62,
+      "crop": "Soja",
+      "baseline": {
+        "JAN": {
+          "rain": 0.77,
+          "temp": -6.92
+        },
+        "FEB": {
+          "rain": 0.95,
+          "temp": -4.07
+        },
+        "MAR": {
+          "rain": 1.57,
+          "temp": 2.59
+        },
+        "APR": {
+          "rain": 3.0,
+          "temp": 9.39
+        },
+        "MAY": {
+          "rain": 3.75,
+          "temp": 15.99
+        },
+        "JUN": {
+          "rain": 4.39,
+          "temp": 21.55
+        },
+        "JUL": {
+          "rain": 3.41,
+          "temp": 23.82
+        },
+        "AUG": {
+          "rain": 3.51,
+          "temp": 22.68
+        },
+        "SEP": {
+          "rain": 2.77,
+          "temp": 18.17
+        },
+        "OCT": {
+          "rain": 2.15,
+          "temp": 10.39
+        },
+        "NOV": {
+          "rain": 1.46,
+          "temp": 2.37
+        },
+        "DEC": {
+          "rain": 1.09,
+          "temp": -4.0
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-12",
+          "rain": 0.0,
+          "temp": 4.3,
+          "soil": 0.58,
+          "min": -0.29,
+          "max": 9.62,
+          "solar": null
+        },
+        {
+          "date": "2026-11-13",
+          "rain": 0.0,
+          "temp": -0.47,
+          "soil": 0.58,
+          "min": -4.71,
+          "max": 5.83,
+          "solar": null
+        },
+        {
+          "date": "2026-11-14",
+          "rain": 0.04,
+          "temp": 0.63,
+          "soil": 0.58,
+          "min": -3.18,
+          "max": 7.71,
+          "solar": null
+        },
+        {
+          "date": "2026-11-15",
+          "rain": 0.07,
+          "temp": 1.31,
+          "soil": 0.57,
+          "min": -3.3,
+          "max": 9.8,
+          "solar": null
+        },
+        {
+          "date": "2026-11-16",
+          "rain": 0.0,
+          "temp": 2.74,
+          "soil": 0.57,
+          "min": -2.69,
+          "max": 12.9,
+          "solar": null
+        },
+        {
+          "date": "2026-11-17",
+          "rain": 0.0,
+          "temp": 5.48,
+          "soil": 0.57,
+          "min": -0.15,
+          "max": 14.05,
+          "solar": null
+        },
+        {
+          "date": "2026-11-18",
+          "rain": 0.0,
+          "temp": 6.82,
+          "soil": 0.57,
+          "min": 1.94,
+          "max": 15.32,
+          "solar": null
+        },
+        {
+          "date": "2026-11-19",
+          "rain": 0.0,
+          "temp": 9.43,
+          "soil": 0.57,
+          "min": 4.23,
+          "max": 17.38,
+          "solar": null
+        },
+        {
+          "date": "2026-11-20",
+          "rain": 0.0,
+          "temp": 11.4,
+          "soil": 0.57,
+          "min": 7.37,
+          "max": 19.03,
+          "solar": null
+        },
+        {
+          "date": "2026-11-21",
+          "rain": 1.22,
+          "temp": 14.1,
+          "soil": 0.57,
+          "min": 11.38,
+          "max": 16.81,
+          "solar": null
+        },
+        {
+          "date": "2026-11-22",
+          "rain": 19.13,
+          "temp": 6.07,
+          "soil": 0.59,
+          "min": 2.03,
+          "max": 13.15,
+          "solar": null
+        },
+        {
+          "date": "2026-11-23",
+          "rain": 0.04,
+          "temp": -1.52,
+          "soil": 0.59,
+          "min": -4.89,
+          "max": 1.55,
+          "solar": null
+        },
+        {
+          "date": "2026-11-24",
+          "rain": 0.0,
+          "temp": -2.98,
+          "soil": 0.59,
+          "min": -5.32,
+          "max": 0.87,
+          "solar": null
+        },
+        {
+          "date": "2026-11-25",
+          "rain": 0.0,
+          "temp": -0.95,
+          "soil": 0.59,
+          "min": -2.55,
+          "max": 2.69,
+          "solar": null
+        },
+        {
+          "date": "2026-11-26",
+          "rain": 0.01,
+          "temp": -0.74,
+          "soil": 0.59,
+          "min": -2.74,
+          "max": 2.82,
+          "solar": null
+        },
+        {
+          "date": "2026-11-27",
+          "rain": 0.0,
+          "temp": -0.2,
+          "soil": 0.58,
+          "min": -4.28,
+          "max": 7.24,
+          "solar": null
+        },
+        {
+          "date": "2026-11-28",
+          "rain": 0.4,
+          "temp": 4.08,
+          "soil": 0.58,
+          "min": 0.6,
+          "max": 11.53,
+          "solar": null
+        },
+        {
+          "date": "2026-11-29",
+          "rain": 1.82,
+          "temp": 3.99,
+          "soil": 0.59,
+          "min": 1.05,
+          "max": 6.7,
+          "solar": null
+        },
+        {
+          "date": "2026-11-30",
+          "rain": 0.0,
+          "temp": 1.07,
+          "soil": 0.58,
+          "min": -3.73,
+          "max": 9.77,
+          "solar": null
+        },
+        {
+          "date": "2026-12-01",
+          "rain": 0.0,
+          "temp": 3.81,
+          "soil": 0.58,
+          "min": 0.25,
+          "max": 9.81,
+          "solar": null
+        },
+        {
+          "date": "2026-12-02",
+          "rain": 0.12,
+          "temp": 4.72,
+          "soil": 0.72,
+          "min": 0.86,
+          "max": 12.13,
+          "solar": null
+        },
+        {
+          "date": "2026-12-03",
+          "rain": 0.36,
+          "temp": 7.58,
+          "soil": 0.72,
+          "min": 4.93,
+          "max": 12.32,
+          "solar": null
+        },
+        {
+          "date": "2026-12-04",
+          "rain": 22.42,
+          "temp": 11.0,
+          "soil": 0.74,
+          "min": 9.76,
+          "max": 13.48,
+          "solar": null
+        },
+        {
+          "date": "2026-12-05",
+          "rain": 0.18,
+          "temp": 8.1,
+          "soil": 0.74,
+          "min": 6.37,
+          "max": 9.81,
+          "solar": null
+        },
+        {
+          "date": "2026-12-06",
+          "rain": 5.32,
+          "temp": 6.06,
+          "soil": 0.74,
+          "min": 3.06,
+          "max": 7.72,
+          "solar": null
+        },
+        {
+          "date": "2026-12-07",
+          "rain": 0.0,
+          "temp": 0.83,
+          "soil": 0.74,
+          "min": -3.91,
+          "max": 7.58,
+          "solar": null
+        },
+        {
+          "date": "2026-12-08",
+          "rain": 0.06,
+          "temp": 0.69,
+          "soil": 0.74,
+          "min": -2.87,
+          "max": 7.2,
+          "solar": null
+        },
+        {
+          "date": "2026-12-09",
+          "rain": 0.0,
+          "temp": 1.46,
+          "soil": 0.74,
+          "min": -3.32,
+          "max": 9.05,
+          "solar": null
+        },
+        {
+          "date": "2026-12-10",
+          "rain": 0.09,
+          "temp": 2.97,
+          "soil": 0.74,
+          "min": -0.85,
+          "max": 6.51,
+          "solar": null
+        },
+        {
+          "date": "2026-12-11",
+          "rain": 0.0,
+          "temp": 2.34,
+          "soil": 0.73,
+          "min": -1.46,
+          "max": 10.9,
+          "solar": null
+        }
+      ],
+      "stats": {
+        "rain_mm": 51.3,
+        "expected_rain_mm": 39.7,
+        "rain_anomaly_pct": 29.1,
+        "temp_c": 3.8,
+        "temp_anomaly_c": 3.8,
+        "soil_fraction": 0.631,
+        "days": 30,
+        "dry_streak": 9,
+        "rain_last_7": 5.7,
+        "max_c": 19.0,
+        "min_c": -5.3,
+        "solar_mean": null
+      },
+      "last_date": "2026-12-11",
+      "status": "ok"
+    },
+    {
+      "id": "pampa",
+      "name": "Argentina · Rosario",
+      "lat": -32.95,
+      "lon": -60.65,
+      "crop": "Soja",
+      "baseline": {
+        "JAN": {
+          "rain": 3.91,
+          "temp": 25.83
+        },
+        "FEB": {
+          "rain": 4.5,
+          "temp": 24.32
+        },
+        "MAR": {
+          "rain": 4.41,
+          "temp": 22.07
+        },
+        "APR": {
+          "rain": 4.14,
+          "temp": 17.8
+        },
+        "MAY": {
+          "rain": 1.86,
+          "temp": 14.04
+        },
+        "JUN": {
+          "rain": 0.97,
+          "temp": 10.83
+        },
+        "JUL": {
+          "rain": 0.75,
+          "temp": 9.86
+        },
+        "AUG": {
+          "rain": 1.18,
+          "temp": 12.14
+        },
+        "SEP": {
+          "rain": 1.7,
+          "temp": 14.9
+        },
+        "OCT": {
+          "rain": 3.85,
+          "temp": 18.47
+        },
+        "NOV": {
+          "rain": 3.77,
+          "temp": 21.64
+        },
+        "DEC": {
+          "rain": 4.54,
+          "temp": 24.33
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-12",
+          "rain": 0.0,
+          "temp": 25.68,
+          "soil": 0.65,
+          "min": 17.94,
+          "max": 33.57,
+          "solar": null
+        },
+        {
+          "date": "2026-11-13",
+          "rain": 0.81,
+          "temp": 26.77,
+          "soil": 0.64,
+          "min": 19.58,
+          "max": 34.23,
+          "solar": null
+        },
+        {
+          "date": "2026-11-14",
+          "rain": 4.92,
+          "temp": 25.96,
+          "soil": 0.65,
+          "min": 20.92,
+          "max": 31.93,
+          "solar": null
+        },
+        {
+          "date": "2026-11-15",
+          "rain": 0.0,
+          "temp": 24.22,
+          "soil": 0.64,
+          "min": 16.7,
+          "max": 31.2,
+          "solar": null
+        },
+        {
+          "date": "2026-11-16",
+          "rain": 0.43,
+          "temp": 25.25,
+          "soil": 0.64,
+          "min": 18.14,
+          "max": 33.26,
+          "solar": null
+        },
+        {
+          "date": "2026-11-17",
+          "rain": 15.55,
+          "temp": 24.34,
+          "soil": 0.66,
+          "min": 18.35,
+          "max": 30.11,
+          "solar": null
+        },
+        {
+          "date": "2026-11-18",
+          "rain": 0.19,
+          "temp": 22.13,
+          "soil": 0.66,
+          "min": 18.36,
+          "max": 28.87,
+          "solar": null
+        },
+        {
+          "date": "2026-11-19",
+          "rain": 0.32,
+          "temp": 23.11,
+          "soil": 0.65,
+          "min": 17.58,
+          "max": 31.11,
+          "solar": null
+        },
+        {
+          "date": "2026-11-20",
+          "rain": 2.21,
+          "temp": 22.45,
+          "soil": 0.65,
+          "min": 17.93,
+          "max": 27.71,
+          "solar": null
+        },
+        {
+          "date": "2026-11-21",
+          "rain": 3.98,
+          "temp": 22.12,
+          "soil": 0.65,
+          "min": 16.41,
+          "max": 29.05,
+          "solar": null
+        },
+        {
+          "date": "2026-11-22",
+          "rain": 1.16,
+          "temp": 20.14,
+          "soil": 0.65,
+          "min": 13.13,
+          "max": 29.29,
+          "solar": null
+        },
+        {
+          "date": "2026-11-23",
+          "rain": 0.32,
+          "temp": 22.29,
+          "soil": 0.65,
+          "min": 16.38,
+          "max": 29.75,
+          "solar": null
+        },
+        {
+          "date": "2026-11-24",
+          "rain": 2.68,
+          "temp": 21.99,
+          "soil": 0.65,
+          "min": 16.2,
+          "max": 30.5,
+          "solar": null
+        },
+        {
+          "date": "2026-11-25",
+          "rain": 0.0,
+          "temp": 21.89,
+          "soil": 0.64,
+          "min": 12.65,
+          "max": 31.39,
+          "solar": null
+        },
+        {
+          "date": "2026-11-26",
+          "rain": 0.0,
+          "temp": 22.9,
+          "soil": 0.64,
+          "min": 15.33,
+          "max": 30.82,
+          "solar": null
+        },
+        {
+          "date": "2026-11-27",
+          "rain": 0.0,
+          "temp": 24.94,
+          "soil": 0.63,
+          "min": 16.11,
+          "max": 33.84,
+          "solar": null
+        },
+        {
+          "date": "2026-11-28",
+          "rain": 0.0,
+          "temp": 26.26,
+          "soil": 0.63,
+          "min": 17.81,
+          "max": 34.76,
+          "solar": null
+        },
+        {
+          "date": "2026-11-29",
+          "rain": 0.0,
+          "temp": 26.73,
+          "soil": 0.62,
+          "min": 17.52,
+          "max": 35.89,
+          "solar": null
+        },
+        {
+          "date": "2026-11-30",
+          "rain": 0.0,
+          "temp": 27.87,
+          "soil": 0.62,
+          "min": 19.08,
+          "max": 36.33,
+          "solar": null
+        },
+        {
+          "date": "2026-12-01",
+          "rain": 13.76,
+          "temp": 25.46,
+          "soil": 0.63,
+          "min": 21.9,
+          "max": 29.77,
+          "solar": null
+        },
+        {
+          "date": "2026-12-02",
+          "rain": 0.0,
+          "temp": 22.6,
+          "soil": 0.37,
+          "min": 19.28,
+          "max": 25.75,
+          "solar": null
+        },
+        {
+          "date": "2026-12-03",
+          "rain": 0.0,
+          "temp": 20.49,
+          "soil": 0.37,
+          "min": 13.41,
+          "max": 27.63,
+          "solar": null
+        },
+        {
+          "date": "2026-12-04",
+          "rain": 0.0,
+          "temp": 23.0,
+          "soil": 0.37,
+          "min": 13.98,
+          "max": 31.71,
+          "solar": null
+        },
+        {
+          "date": "2026-12-05",
+          "rain": 0.0,
+          "temp": 24.0,
+          "soil": 0.37,
+          "min": 18.47,
+          "max": 28.73,
+          "solar": null
+        },
+        {
+          "date": "2026-12-06",
+          "rain": 1.24,
+          "temp": 25.86,
+          "soil": 0.37,
+          "min": 18.93,
+          "max": 33.27,
+          "solar": null
+        },
+        {
+          "date": "2026-12-07",
+          "rain": 0.84,
+          "temp": 29.23,
+          "soil": 0.37,
+          "min": 22.03,
+          "max": 36.94,
+          "solar": null
+        },
+        {
+          "date": "2026-12-08",
+          "rain": 5.94,
+          "temp": 24.86,
+          "soil": 0.37,
+          "min": 19.68,
+          "max": 30.1,
+          "solar": null
+        },
+        {
+          "date": "2026-12-09",
+          "rain": 10.13,
+          "temp": 23.36,
+          "soil": 0.38,
+          "min": 19.84,
+          "max": 28.49,
+          "solar": null
+        },
+        {
+          "date": "2026-12-10",
+          "rain": 0.0,
+          "temp": 24.53,
+          "soil": 0.39,
+          "min": 17.22,
+          "max": 32.63,
+          "solar": null
+        },
+        {
+          "date": "2026-12-11",
+          "rain": 0.38,
+          "temp": 25.82,
+          "soil": 0.38,
+          "min": 20.86,
+          "max": 31.85,
+          "solar": null
+        }
+      ],
+      "stats": {
+        "rain_mm": 64.9,
+        "expected_rain_mm": 121.6,
+        "rain_anomaly_pct": -46.6,
+        "temp_c": 24.2,
+        "temp_anomaly_c": 1.6,
+        "soil_fraction": 0.553,
+        "days": 30,
+        "dry_streak": 6,
+        "rain_last_7": 18.5,
+        "max_c": 36.9,
+        "min_c": 12.7,
+        "solar_mean": null
+      },
+      "last_date": "2026-12-11",
+      "status": "ok"
+    },
+    {
+      "id": "sabah",
+      "name": "Malásia · Sabah",
+      "lat": 5.84,
+      "lon": 118.12,
+      "crop": "Palma",
+      "baseline": {
+        "JAN": {
+          "rain": 10.8,
+          "temp": 26.39
+        },
+        "FEB": {
+          "rain": 8.46,
+          "temp": 26.37
+        },
+        "MAR": {
+          "rain": 5.88,
+          "temp": 26.84
+        },
+        "APR": {
+          "rain": 4.48,
+          "temp": 27.61
+        },
+        "MAY": {
+          "rain": 4.63,
+          "temp": 27.79
+        },
+        "JUN": {
+          "rain": 6.28,
+          "temp": 27.4
+        },
+        "JUL": {
+          "rain": 6.7,
+          "temp": 27.15
+        },
+        "AUG": {
+          "rain": 7.08,
+          "temp": 27.23
+        },
+        "SEP": {
+          "rain": 7.5,
+          "temp": 27.29
+        },
+        "OCT": {
+          "rain": 9.0,
+          "temp": 27.21
+        },
+        "NOV": {
+          "rain": 8.98,
+          "temp": 27.08
+        },
+        "DEC": {
+          "rain": 11.54,
+          "temp": 26.83
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-12",
+          "rain": 1.56,
+          "temp": 28.14,
+          "soil": 0.89,
+          "min": 27.56,
+          "max": 28.91,
+          "solar": null
+        },
+        {
+          "date": "2026-11-13",
+          "rain": 13.98,
+          "temp": 27.59,
+          "soil": 0.9,
+          "min": 27.25,
+          "max": 28.09,
+          "solar": null
+        },
+        {
+          "date": "2026-11-14",
+          "rain": 1.88,
+          "temp": 28.24,
+          "soil": 0.9,
+          "min": 27.63,
+          "max": 29.54,
+          "solar": null
+        },
+        {
+          "date": "2026-11-15",
+          "rain": 0.85,
+          "temp": 28.57,
+          "soil": 0.89,
+          "min": 27.71,
+          "max": 29.75,
+          "solar": null
+        },
+        {
+          "date": "2026-11-16",
+          "rain": 2.58,
+          "temp": 28.45,
+          "soil": 0.88,
+          "min": 27.77,
+          "max": 29.69,
+          "solar": null
+        },
+        {
+          "date": "2026-11-17",
+          "rain": 4.28,
+          "temp": 28.04,
+          "soil": 0.88,
+          "min": 27.65,
+          "max": 28.65,
+          "solar": null
+        },
+        {
+          "date": "2026-11-18",
+          "rain": 2.19,
+          "temp": 28.63,
+          "soil": 0.88,
+          "min": 27.72,
+          "max": 29.92,
+          "solar": null
+        },
+        {
+          "date": "2026-11-19",
+          "rain": 18.74,
+          "temp": 28.32,
+          "soil": 0.89,
+          "min": 27.82,
+          "max": 29.15,
+          "solar": null
+        },
+        {
+          "date": "2026-11-20",
+          "rain": 15.83,
+          "temp": 27.45,
+          "soil": 0.9,
+          "min": 26.65,
+          "max": 28.48,
+          "solar": null
+        },
+        {
+          "date": "2026-11-21",
+          "rain": 7.94,
+          "temp": 27.09,
+          "soil": 0.91,
+          "min": 26.57,
+          "max": 27.84,
+          "solar": null
+        },
+        {
+          "date": "2026-11-22",
+          "rain": 8.79,
+          "temp": 27.26,
+          "soil": 0.91,
+          "min": 26.87,
+          "max": 27.99,
+          "solar": null
+        },
+        {
+          "date": "2026-11-23",
+          "rain": 9.53,
+          "temp": 27.83,
+          "soil": 0.9,
+          "min": 27.34,
+          "max": 28.85,
+          "solar": null
+        },
+        {
+          "date": "2026-11-24",
+          "rain": 13.87,
+          "temp": 27.77,
+          "soil": 0.91,
+          "min": 27.11,
+          "max": 28.79,
+          "solar": null
+        },
+        {
+          "date": "2026-11-25",
+          "rain": 10.05,
+          "temp": 27.68,
+          "soil": 0.92,
+          "min": 26.86,
+          "max": 28.77,
+          "solar": null
+        },
+        {
+          "date": "2026-11-26",
+          "rain": 2.79,
+          "temp": 28.04,
+          "soil": 0.91,
+          "min": 27.42,
+          "max": 29.26,
+          "solar": null
+        },
+        {
+          "date": "2026-11-27",
+          "rain": 0.9,
+          "temp": 28.2,
+          "soil": 0.91,
+          "min": 27.26,
+          "max": 29.7,
+          "solar": null
+        },
+        {
+          "date": "2026-11-28",
+          "rain": 5.41,
+          "temp": 27.97,
+          "soil": 0.9,
+          "min": 26.78,
+          "max": 29.56,
+          "solar": null
+        },
+        {
+          "date": "2026-11-29",
+          "rain": 3.05,
+          "temp": 28.15,
+          "soil": 0.89,
+          "min": 27.63,
+          "max": 29.33,
+          "solar": null
+        },
+        {
+          "date": "2026-11-30",
+          "rain": 7.38,
+          "temp": 28.05,
+          "soil": 0.89,
+          "min": 27.34,
+          "max": 29.3,
+          "solar": null
+        },
+        {
+          "date": "2026-12-01",
+          "rain": 15.35,
+          "temp": 28.3,
+          "soil": 0.9,
+          "min": 27.79,
+          "max": 29.37,
+          "solar": null
+        },
+        {
+          "date": "2026-12-02",
+          "rain": 10.79,
+          "temp": 28.43,
+          "soil": 0.83,
+          "min": 27.75,
+          "max": 29.16,
+          "solar": null
+        },
+        {
+          "date": "2026-12-03",
+          "rain": 10.03,
+          "temp": 28.48,
+          "soil": 0.83,
+          "min": 27.62,
+          "max": 29.75,
+          "solar": null
+        },
+        {
+          "date": "2026-12-04",
+          "rain": 6.14,
+          "temp": 28.47,
+          "soil": 0.83,
+          "min": 27.38,
+          "max": 30.1,
+          "solar": null
+        },
+        {
+          "date": "2026-12-05",
+          "rain": 7.2,
+          "temp": 28.6,
+          "soil": 0.83,
+          "min": 27.61,
+          "max": 30.19,
+          "solar": null
+        },
+        {
+          "date": "2026-12-06",
+          "rain": 5.42,
+          "temp": 28.6,
+          "soil": 0.83,
+          "min": 28.08,
+          "max": 29.83,
+          "solar": null
+        },
+        {
+          "date": "2026-12-07",
+          "rain": 7.21,
+          "temp": 28.51,
+          "soil": 0.83,
+          "min": 27.61,
+          "max": 29.85,
+          "solar": null
+        },
+        {
+          "date": "2026-12-08",
+          "rain": 2.65,
+          "temp": 28.61,
+          "soil": 0.82,
+          "min": 27.77,
+          "max": 29.8,
+          "solar": null
+        },
+        {
+          "date": "2026-12-09",
+          "rain": 6.7,
+          "temp": 28.68,
+          "soil": 0.81,
+          "min": 28.0,
+          "max": 29.85,
+          "solar": null
+        },
+        {
+          "date": "2026-12-10",
+          "rain": 5.84,
+          "temp": 28.51,
+          "soil": 0.82,
+          "min": 27.49,
+          "max": 29.7,
+          "solar": null
+        },
+        {
+          "date": "2026-12-11",
+          "rain": 2.46,
+          "temp": 28.56,
+          "soil": 0.81,
+          "min": 27.36,
+          "max": 30.06,
+          "solar": null
+        }
+      ],
+      "stats": {
+        "rain_mm": 211.4,
+        "expected_rain_mm": 297.6,
+        "rain_anomaly_pct": -29.0,
+        "temp_c": 28.2,
+        "temp_anomaly_c": 1.2,
+        "soil_fraction": 0.873,
+        "days": 30,
+        "dry_streak": 1,
+        "rain_last_7": 37.5,
+        "max_c": 30.2,
+        "min_c": 26.6,
+        "solar_mean": null
+      },
+      "last_date": "2026-12-11",
+      "status": "ok"
+    },
+    {
+      "id": "johor",
+      "name": "Malásia · Johor",
+      "lat": 1.85,
+      "lon": 103.09,
+      "crop": "Palma",
+      "baseline": {
+        "JAN": {
+          "rain": 5.86,
+          "temp": 25.44
+        },
+        "FEB": {
+          "rain": 3.58,
+          "temp": 25.77
+        },
+        "MAR": {
+          "rain": 5.03,
+          "temp": 26.64
+        },
+        "APR": {
+          "rain": 6.03,
+          "temp": 27.42
+        },
+        "MAY": {
+          "rain": 5.68,
+          "temp": 27.55
+        },
+        "JUN": {
+          "rain": 5.23,
+          "temp": 27.03
+        },
+        "JUL": {
+          "rain": 5.83,
+          "temp": 26.55
+        },
+        "AUG": {
+          "rain": 6.08,
+          "temp": 26.5
+        },
+        "SEP": {
+          "rain": 5.43,
+          "temp": 26.6
+        },
+        "OCT": {
+          "rain": 6.45,
+          "temp": 26.75
+        },
+        "NOV": {
+          "rain": 8.88,
+          "temp": 26.39
+        },
+        "DEC": {
+          "rain": 9.21,
+          "temp": 25.75
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-12",
+          "rain": 168.4,
+          "temp": 27.62,
+          "soil": 1.0,
+          "min": 25.95,
+          "max": 30.54,
+          "solar": null
+        },
+        {
+          "date": "2026-11-13",
+          "rain": 63.55,
+          "temp": 28.57,
+          "soil": 1.0,
+          "min": 25.61,
+          "max": 32.69,
+          "solar": null
+        },
+        {
+          "date": "2026-11-14",
+          "rain": 1.21,
+          "temp": 27.05,
+          "soil": 1.0,
+          "min": 24.97,
+          "max": 29.39,
+          "solar": null
+        },
+        {
+          "date": "2026-11-15",
+          "rain": 1.67,
+          "temp": 27.16,
+          "soil": 0.99,
+          "min": 25.41,
+          "max": 29.75,
+          "solar": null
+        },
+        {
+          "date": "2026-11-16",
+          "rain": 4.01,
+          "temp": 26.7,
+          "soil": 0.99,
+          "min": 24.66,
+          "max": 29.14,
+          "solar": null
+        },
+        {
+          "date": "2026-11-17",
+          "rain": 79.42,
+          "temp": 27.96,
+          "soil": 1.0,
+          "min": 25.84,
+          "max": 31.06,
+          "solar": null
+        },
+        {
+          "date": "2026-11-18",
+          "rain": 43.43,
+          "temp": 28.06,
+          "soil": 1.0,
+          "min": 25.82,
+          "max": 31.75,
+          "solar": null
+        },
+        {
+          "date": "2026-11-19",
+          "rain": 89.94,
+          "temp": 26.32,
+          "soil": 1.0,
+          "min": 24.22,
+          "max": 29.18,
+          "solar": null
+        },
+        {
+          "date": "2026-11-20",
+          "rain": 168.54,
+          "temp": 27.98,
+          "soil": 1.0,
+          "min": 24.3,
+          "max": 31.65,
+          "solar": null
+        },
+        {
+          "date": "2026-11-21",
+          "rain": 88.4,
+          "temp": 26.23,
+          "soil": 1.0,
+          "min": 24.65,
+          "max": 27.85,
+          "solar": null
+        },
+        {
+          "date": "2026-11-22",
+          "rain": 127.82,
+          "temp": 27.19,
+          "soil": 1.0,
+          "min": 25.37,
+          "max": 29.36,
+          "solar": null
+        },
+        {
+          "date": "2026-11-23",
+          "rain": 4.48,
+          "temp": 27.73,
+          "soil": 1.0,
+          "min": 25.19,
+          "max": 30.76,
+          "solar": null
+        },
+        {
+          "date": "2026-11-24",
+          "rain": 182.97,
+          "temp": 27.89,
+          "soil": 1.0,
+          "min": 26.08,
+          "max": 31.42,
+          "solar": null
+        },
+        {
+          "date": "2026-11-25",
+          "rain": 163.05,
+          "temp": 26.65,
+          "soil": 1.0,
+          "min": 25.38,
+          "max": 27.89,
+          "solar": null
+        },
+        {
+          "date": "2026-11-26",
+          "rain": 54.04,
+          "temp": 27.38,
+          "soil": 1.0,
+          "min": 25.36,
+          "max": 29.87,
+          "solar": null
+        },
+        {
+          "date": "2026-11-27",
+          "rain": 10.69,
+          "temp": 27.23,
+          "soil": 1.0,
+          "min": 25.16,
+          "max": 30.61,
+          "solar": null
+        },
+        {
+          "date": "2026-11-28",
+          "rain": 5.29,
+          "temp": 26.99,
+          "soil": 1.0,
+          "min": 24.42,
+          "max": 30.8,
+          "solar": null
+        },
+        {
+          "date": "2026-11-29",
+          "rain": 144.37,
+          "temp": 26.87,
+          "soil": 1.0,
+          "min": 25.21,
+          "max": 29.5,
+          "solar": null
+        },
+        {
+          "date": "2026-11-30",
+          "rain": 232.84,
+          "temp": 27.04,
+          "soil": 1.0,
+          "min": 24.85,
+          "max": 29.7,
+          "solar": null
+        },
+        {
+          "date": "2026-12-01",
+          "rain": 97.09,
+          "temp": 27.49,
+          "soil": 1.0,
+          "min": 24.35,
+          "max": 31.44,
+          "solar": null
+        },
+        {
+          "date": "2026-12-02",
+          "rain": 5.87,
+          "temp": 27.55,
+          "soil": 0.95,
+          "min": 25.34,
+          "max": 31.04,
+          "solar": null
+        },
+        {
+          "date": "2026-12-03",
+          "rain": 7.01,
+          "temp": 27.54,
+          "soil": 0.94,
+          "min": 25.49,
+          "max": 31.27,
+          "solar": null
+        },
+        {
+          "date": "2026-12-04",
+          "rain": 10.25,
+          "temp": 27.78,
+          "soil": 0.94,
+          "min": 25.66,
+          "max": 30.72,
+          "solar": null
+        },
+        {
+          "date": "2026-12-05",
+          "rain": 7.78,
+          "temp": 27.42,
+          "soil": 0.93,
+          "min": 25.28,
+          "max": 30.92,
+          "solar": null
+        },
+        {
+          "date": "2026-12-06",
+          "rain": 10.68,
+          "temp": 27.75,
+          "soil": 0.93,
+          "min": 25.66,
+          "max": 31.11,
+          "solar": null
+        },
+        {
+          "date": "2026-12-07",
+          "rain": 11.11,
+          "temp": 27.63,
+          "soil": 0.93,
+          "min": 26.02,
+          "max": 29.95,
+          "solar": null
+        },
+        {
+          "date": "2026-12-08",
+          "rain": 5.11,
+          "temp": 27.41,
+          "soil": 0.93,
+          "min": 25.41,
+          "max": 30.2,
+          "solar": null
+        },
+        {
+          "date": "2026-12-09",
+          "rain": 5.97,
+          "temp": 27.49,
+          "soil": 0.92,
+          "min": 25.1,
+          "max": 30.98,
+          "solar": null
+        },
+        {
+          "date": "2026-12-10",
+          "rain": 6.75,
+          "temp": 27.66,
+          "soil": 0.92,
+          "min": 25.71,
+          "max": 30.91,
+          "solar": null
+        },
+        {
+          "date": "2026-12-11",
+          "rain": 15.39,
+          "temp": 27.93,
+          "soil": 0.92,
+          "min": 25.76,
+          "max": 31.31,
+          "solar": null
+        }
+      ],
+      "stats": {
+        "rain_mm": 1817.1,
+        "expected_rain_mm": 270.0,
+        "rain_anomaly_pct": 572.9,
+        "temp_c": 27.4,
+        "temp_anomaly_c": 1.3,
+        "soil_fraction": 0.976,
+        "days": 30,
+        "dry_streak": 0,
+        "rain_last_7": 62.8,
+        "max_c": 32.7,
+        "min_c": 24.2,
+        "solar_mean": null
+      },
+      "last_date": "2026-12-11",
+      "status": "ok"
+    },
+    {
+      "id": "sumatra",
+      "name": "Indonésia · Sumatra",
+      "lat": 2.99,
+      "lon": 99.06,
+      "crop": "Palma",
+      "baseline": {
+        "JAN": {
+          "rain": 5.46,
+          "temp": 21.45
+        },
+        "FEB": {
+          "rain": 4.87,
+          "temp": 21.81
+        },
+        "MAR": {
+          "rain": 5.96,
+          "temp": 22.22
+        },
+        "APR": {
+          "rain": 6.34,
+          "temp": 22.61
+        },
+        "MAY": {
+          "rain": 7.06,
+          "temp": 22.63
+        },
+        "JUN": {
+          "rain": 5.44,
+          "temp": 22.06
+        },
+        "JUL": {
+          "rain": 6.32,
+          "temp": 21.72
+        },
+        "AUG": {
+          "rain": 7.95,
+          "temp": 21.73
+        },
+        "SEP": {
+          "rain": 9.59,
+          "temp": 21.8
+        },
+        "OCT": {
+          "rain": 10.86,
+          "temp": 21.71
+        },
+        "NOV": {
+          "rain": 10.23,
+          "temp": 21.61
+        },
+        "DEC": {
+          "rain": 9.13,
+          "temp": 21.39
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-12",
+          "rain": 2.99,
+          "temp": 22.61,
+          "soil": 0.95,
+          "min": 20.24,
+          "max": 25.45,
+          "solar": null
+        },
+        {
+          "date": "2026-11-13",
+          "rain": 2.03,
+          "temp": 23.14,
+          "soil": 0.95,
+          "min": 21.44,
+          "max": 25.11,
+          "solar": null
+        },
+        {
+          "date": "2026-11-14",
+          "rain": 9.35,
+          "temp": 23.02,
+          "soil": 0.95,
+          "min": 21.77,
+          "max": 24.67,
+          "solar": null
+        },
+        {
+          "date": "2026-11-15",
+          "rain": 11.72,
+          "temp": 21.59,
+          "soil": 0.95,
+          "min": 20.24,
+          "max": 23.29,
+          "solar": null
+        },
+        {
+          "date": "2026-11-16",
+          "rain": 9.83,
+          "temp": 21.94,
+          "soil": 0.96,
+          "min": 20.23,
+          "max": 24.53,
+          "solar": null
+        },
+        {
+          "date": "2026-11-17",
+          "rain": 41.21,
+          "temp": 21.98,
+          "soil": 0.96,
+          "min": 20.19,
+          "max": 24.77,
+          "solar": null
+        },
+        {
+          "date": "2026-11-18",
+          "rain": 33.39,
+          "temp": 21.61,
+          "soil": 0.97,
+          "min": 20.08,
+          "max": 23.22,
+          "solar": null
+        },
+        {
+          "date": "2026-11-19",
+          "rain": 6.17,
+          "temp": 21.85,
+          "soil": 0.97,
+          "min": 20.12,
+          "max": 24.5,
+          "solar": null
+        },
+        {
+          "date": "2026-11-20",
+          "rain": 3.64,
+          "temp": 22.32,
+          "soil": 0.97,
+          "min": 20.24,
+          "max": 25.22,
+          "solar": null
+        },
+        {
+          "date": "2026-11-21",
+          "rain": 3.53,
+          "temp": 22.56,
+          "soil": 0.97,
+          "min": 20.4,
+          "max": 24.87,
+          "solar": null
+        },
+        {
+          "date": "2026-11-22",
+          "rain": 2.32,
+          "temp": 22.55,
+          "soil": 0.97,
+          "min": 20.64,
+          "max": 24.43,
+          "solar": null
+        },
+        {
+          "date": "2026-11-23",
+          "rain": 8.77,
+          "temp": 23.15,
+          "soil": 0.97,
+          "min": 20.8,
+          "max": 26.06,
+          "solar": null
+        },
+        {
+          "date": "2026-11-24",
+          "rain": 8.54,
+          "temp": 24.01,
+          "soil": 0.96,
+          "min": 21.99,
+          "max": 27.83,
+          "solar": null
+        },
+        {
+          "date": "2026-11-25",
+          "rain": 4.88,
+          "temp": 21.77,
+          "soil": 0.96,
+          "min": 19.71,
+          "max": 24.11,
+          "solar": null
+        },
+        {
+          "date": "2026-11-26",
+          "rain": 10.37,
+          "temp": 22.6,
+          "soil": 0.96,
+          "min": 20.51,
+          "max": 25.35,
+          "solar": null
+        },
+        {
+          "date": "2026-11-27",
+          "rain": 8.75,
+          "temp": 22.25,
+          "soil": 0.96,
+          "min": 21.1,
+          "max": 23.91,
+          "solar": null
+        },
+        {
+          "date": "2026-11-28",
+          "rain": 8.79,
+          "temp": 21.75,
+          "soil": 0.97,
+          "min": 20.0,
+          "max": 23.45,
+          "solar": null
+        },
+        {
+          "date": "2026-11-29",
+          "rain": 2.41,
+          "temp": 22.97,
+          "soil": 0.96,
+          "min": 20.2,
+          "max": 27.12,
+          "solar": null
+        },
+        {
+          "date": "2026-11-30",
+          "rain": 8.56,
+          "temp": 22.63,
+          "soil": 0.96,
+          "min": 19.54,
+          "max": 26.08,
+          "solar": null
+        },
+        {
+          "date": "2026-12-01",
+          "rain": 31.34,
+          "temp": 23.45,
+          "soil": 0.97,
+          "min": 20.25,
+          "max": 26.74,
+          "solar": null
+        },
+        {
+          "date": "2026-12-02",
+          "rain": 2.52,
+          "temp": 23.5,
+          "soil": 0.88,
+          "min": 21.76,
+          "max": 26.19,
+          "solar": null
+        },
+        {
+          "date": "2026-12-03",
+          "rain": 13.14,
+          "temp": 23.98,
+          "soil": 0.87,
+          "min": 21.83,
+          "max": 26.48,
+          "solar": null
+        },
+        {
+          "date": "2026-12-04",
+          "rain": 5.54,
+          "temp": 24.42,
+          "soil": 0.86,
+          "min": 22.69,
+          "max": 27.24,
+          "solar": null
+        },
+        {
+          "date": "2026-12-05",
+          "rain": 20.83,
+          "temp": 25.04,
+          "soil": 0.86,
+          "min": 22.72,
+          "max": 27.96,
+          "solar": null
+        },
+        {
+          "date": "2026-12-06",
+          "rain": 9.32,
+          "temp": 23.64,
+          "soil": 0.86,
+          "min": 22.05,
+          "max": 25.85,
+          "solar": null
+        },
+        {
+          "date": "2026-12-07",
+          "rain": 20.09,
+          "temp": 24.59,
+          "soil": 0.86,
+          "min": 22.45,
+          "max": 28.37,
+          "solar": null
+        },
+        {
+          "date": "2026-12-08",
+          "rain": 27.37,
+          "temp": 24.34,
+          "soil": 0.86,
+          "min": 22.62,
+          "max": 27.7,
+          "solar": null
+        },
+        {
+          "date": "2026-12-09",
+          "rain": 22.16,
+          "temp": 24.08,
+          "soil": 0.87,
+          "min": 22.15,
+          "max": 26.73,
+          "solar": null
+        },
+        {
+          "date": "2026-12-10",
+          "rain": 7.17,
+          "temp": 24.03,
+          "soil": 0.87,
+          "min": 22.03,
+          "max": 26.91,
+          "solar": null
+        },
+        {
+          "date": "2026-12-11",
+          "rain": 14.87,
+          "temp": 24.51,
+          "soil": 0.86,
+          "min": 22.43,
+          "max": 27.94,
+          "solar": null
+        }
+      ],
+      "stats": {
+        "rain_mm": 361.6,
+        "expected_rain_mm": 294.8,
+        "rain_anomaly_pct": 22.7,
+        "temp_c": 23.1,
+        "temp_anomaly_c": 1.5,
+        "soil_fraction": 0.93,
+        "days": 30,
+        "dry_streak": 0,
+        "rain_last_7": 121.8,
+        "max_c": 28.4,
+        "min_c": 19.5,
+        "solar_mean": null
+      },
+      "last_date": "2026-12-11",
+      "status": "ok"
+    }
+  ]
+}
