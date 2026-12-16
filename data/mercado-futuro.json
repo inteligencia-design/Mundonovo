@@ -2784,7 +2784,11 @@
             "trend_long": 0.236913704430467,
             "reversion": 0.24360478645064948
           },
-          "validation": "limited"
+          "validation": "limited",
+          "lower": 4160.603104739518,
+          "upper": 4790.959968909841,
+          "band_method": "historical_scenario",
+          "band_samples": 84
         },
         {
           "days": 60,
@@ -2800,7 +2804,11 @@
             "trend_long": 0.08345658113274906,
             "reversion": 0.20469158153991826
           },
-          "validation": "limited"
+          "validation": "limited",
+          "lower": 4086.5437824210294,
+          "upper": 4792.987165848691,
+          "band_method": "historical_scenario",
+          "band_samples": 64
         },
         {
           "days": 90,
@@ -2816,7 +2824,11 @@
             "trend_long": 0.06603781627956969,
             "reversion": 0.5158065846693298
           },
-          "validation": "limited"
+          "validation": "limited",
+          "lower": 4175.248159917351,
+          "upper": 5039.148648201278,
+          "band_method": "historical_scenario",
+          "band_samples": 43
         },
         {
           "days": 120,
@@ -2832,7 +2844,11 @@
             "trend_long": 0,
             "reversion": 0
           },
-          "validation": "limited"
+          "validation": "limited",
+          "lower": 4275.302390810541,
+          "upper": 4657.795786892977,
+          "band_method": "historical_scenario",
+          "band_samples": 24
         }
       ]
     },
@@ -7542,5 +7558,5 @@
       ]
     }
   ],
-  "model_version": 2
+  "model_version": 3
 }

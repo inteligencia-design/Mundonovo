@@ -42,7 +42,7 @@ body{text-shadow:0 1px 3px #000}
 .future-list .metric .metric-note{grid-column:1/-1;font-size:11px}
 .climate-overview{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 </style>
-<script defer src="assets/js/mercado-futuro.js?v=grid-clean-6"></script>
+<script defer src="assets/js/mercado-futuro.js?v=historical-bands-1"></script>
 <script defer src="assets/js/mercado-clima-outlook.js?v=1"></script>
 <style>
 .outlook-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr);gap:14px;margin-top:12px}
@@ -94,11 +94,11 @@ body{text-shadow:0 1px 3px #000}
    <span id="chart-live" class="sr-only" aria-live="polite"></span>
   </div>
   <p id="chart-help" class="chart-hint">Passe o mouse ou use as setas para consultar valores. No celular, toque no gráfico.</p>
-  <div class="legend"><span><i class="swatch"></i>Histórico</span><span><i class="swatch white"></i>Projeção</span><span><i class="swatch band"></i>Faixa empírica</span></div>
+  <div class="legend"><span><i class="swatch"></i>Histórico</span><span><i class="swatch white"></i>Projeção</span><span><i class="swatch band"></i>Faixa estimada</span></div>
   <p id="status" class="note"></p>
-  <details style="margin-top:10px"><summary>Faixas e modelos por prazo</summary>
+  <section class="horizon-table" style="margin-top:12px"><h3>Faixas e modelos por prazo</h3><p id="band-note" class="note"></p>
    <div class="scroll"><table><thead><tr><th>Prazo</th><th>Inferior</th><th>Central</th><th>Superior</th><th>Modelo</th></tr></thead><tbody id="horizons"></tbody></table></div>
-  </details>
+  </section>
  </div>
  <aside class="panel"><div class="eyebrow">Leitura do ativo</div><h2>Indicadores</h2><h3 class="future-title">Projeções por prazo</h3><small id="future-unit"></small><div id="metrics" class="future-list"></div><div id="signals"></div>
  <p class="note">Variações calculadas até a última observação disponível. Volatilidade histórica não prevê o próximo movimento.</p></aside>

@@ -180,8 +180,10 @@
     $('source').replaceChildren(document.createTextNode(a.source+' · '+(a.last_date?dateLabel(a.last_date):'sem data')+' '));
     if(a.source_url && /^https:\/\//.test(a.source_url)){const link=el('a','Fonte');link.href=a.source_url;link.target='_blank';link.rel='noopener noreferrer';$('source').append(link);}
     if(a.refresh_error)$('source').append(document.createTextNode(' · Última consulta falhou'));
-    $('status').textContent=(status[a.status]||'Sem dados')+' · Combinação de tendência amortecida, reversão à média e referência histórica. Faixas empíricas quando há validação suficiente.';
+    $('status').textContent=(status[a.status]||'Sem dados')+' · Combinação de tendência amortecida, reversão à média e referência histórica. As faixas históricas indicativas têm validação limitada.';
     $('future-unit').textContent=a.unit+' · valores centrais estimados';
+    const scenario=(a.horizons||[]).some(h=>h.band_method==='historical_scenario');
+    $('band-note').textContent=scenario?'Faixas indicativas dos percentis 10 e 90 dos retornos históricos, centrados na projeção. As janelas se sobrepõem e a série é curta. Os limites não representam probabilidade validada.':'Limites disponíveis quando há dados suficientes para estimar a faixa.';
     $('metrics').replaceChildren();
     $('horizons').replaceChildren();
     for(const days of [30,60,90,120]){
@@ -195,7 +197,7 @@
       }else n.append(el('small',status[a.status]||'Dados insuficientes','metric-note'));
       $('metrics').append(n);
       const tr=el('tr');
-      for(const value of [days+'d',fmt(usable?h.lower:undefined),fmt(usable?h.central:undefined),fmt(usable?h.upper:undefined),usable?(h.status==='reference'?'Estimativa com validação limitada':methods[h.method]||'Estimado'):'—'])tr.append(el('td',value));
+      for(const value of [days+'d',fmt(usable?h.lower:undefined),fmt(usable?h.central:undefined),fmt(usable?h.upper:undefined),usable?(h.band_method==='historical_scenario'?'Cenário histórico · '+h.band_samples+' janelas':h.status==='reference'?'Estimativa com validação limitada':methods[h.method]||'Estimado'):'—'])tr.append(el('td',value));
       $('horizons').append(tr);
     }
     $('signals').replaceChildren();
