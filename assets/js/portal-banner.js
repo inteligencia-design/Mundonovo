@@ -6,7 +6,7 @@
     quotes: ['MERCADO DE COMMODITIES', 'Preços e históricos de commodities, câmbio e petróleo.'],
     supply: ['OFERTA E DEMANDA GLOBAL', 'Malásia, Indonésia, China, Índia, produção, consumo e óleos concorrentes.', '#executive-section-2 > .exec18-hero'],
     news: ['NOTÍCIAS E ACONTECIMENTOS', 'Notícias globais e atualizações do setor.', '#news-section > .exec18-hero'],
-    intelligence: ['DINÂMICA DE MERCADO', 'Câmbio, oferta asiática e custos de importação.', '#executive-section-4 > .exec18-hero'],
+    intelligence: ['MERCADO FUTURO', 'Projeções de referência para 30, 60 e 90 dias.', '#executive-section-4 > .exec18-hero'],
     calculator: ['COTAÇÕES', 'Simulação de preços, custos e margens.', '.pricing-hero'],
     stocks: ['OVERVIEW', 'Índices e desempenho dos mercados globais.', 'header.hero'],
     shipping: ['LINE UP', 'Navios, cargas e atracações na Cattalini.', '.logistics-hero'],

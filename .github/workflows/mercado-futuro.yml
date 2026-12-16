@@ -1,0 +1,44 @@
+name: Mercado Futuro · análise diária
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 9 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: mercado-futuro-daily
+  cancel-in-progress: false
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar metodologia
+        run: python -m unittest discover -s tests -p 'test_mercado_futuro.py'
+      - name: Atualizar fontes públicas e recalcular
+        env:
+          REFRESH_OFFICIAL: '1'
+        run: python scripts/mercado_futuro.py
+      - name: Salvar somente a análise
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mercado-futuro.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: atualizar Mercado Futuro"
+            for attempt in 1 2 3 4; do
+              git pull --rebase && git push && exit 0
+              if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+                git rebase --abort
+                echo "::error::Conflito ao atualizar a análise. Revisão necessária."
+                exit 1
+              fi
+              sleep $((attempt * 3))
+            done
+            echo "::error::Não foi possível salvar a análise após quatro tentativas."
+            exit 1
+          fi

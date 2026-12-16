@@ -1173,6 +1173,11 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  if(!response.ok)throw Error();
  if(!embeddedNewsTest)import('./assets/js/portal-alertas-plantao-v3.js').then(({startAlerts}) => startAlerts()).catch(() => {});
  let {html,integratedContracts,selectedModules}=await response.json();
+ if(screen==='intelligence'){
+  const forecast=await fetch(new URL('mercado-futuro.html',base),{cache:'no-cache',signal:AbortSignal.timeout(15000)});
+  if(!forecast.ok)throw Error('Mercado Futuro indisponivel');
+  html=await forecast.text();
+ }
  if(commercialMode&&!integratedContracts){notice.textContent='O Card 12 exige sessão integrada e autorização de Contratos.';const a=document.createElement('a');a.href=route('home');a.textContent='Voltar à Central';document.body.append(a);return;}
  if(screen==='contracts'&&integratedContracts){
    const oldModels="[['','Ficha sem modelo'],...data.filter(x=>x.approved).map(x=>[String(x.id),x.name+' · V'+x.version])]";
@@ -2137,7 +2142,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   const normalizeCardLabel=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
   const cardTitleChanges=[
    ['COTACOES INTERNACIONAIS','MERCADO DE COMMODITIES'],
-   ['INTELIGENCIA DE MERCADO','DINÂMICA DE MERCADO'],
+   ['INTELIGENCIA DE MERCADO','MERCADO FUTURO'],
+   ['DINAMICA DE MERCADO','MERCADO FUTURO'],
    ['CALCULADORA','COTAÇÕES'],
    ['BOLSAS DE VALORES','OVERVIEW'],
    ['BOLSA DE VALORES','OVERVIEW'],

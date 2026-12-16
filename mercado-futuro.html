@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado Futuro · Mundo Novo</title>
+<style>
+:root{color-scheme:dark;--bg:#101719;--panel:#171e22;--gold:#e4c58d;--muted:#b9c1c4;--line:#685a3f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial,sans-serif;color:#f5f3ed;background:transparent}
+.exec18-hero{min-height:150px;padding:24px clamp(18px,3vw,46px);background:linear-gradient(90deg,#080b10e8,#080b1070),url("https://cdn.pixabay.com/photo/2016/12/13/22/15/chart-1905225_960_720.jpg") center/cover}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,52px)}h2{font-size:23px}h3{font-size:17px}
+main{padding:20px clamp(14px,2.5vw,40px) 40px;max-width:1800px;margin:auto}
+.muted,small{color:var(--muted)}.panel{background:#11181ce8;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.toolbar,.asset-list,.metrics{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:inherit;background:#1c2226;border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#30291c}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.metric{flex:1 1 160px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:12px;background:#1a2125}
+.metric strong{display:block;font-size:24px;color:var(--gold)}.metric small{display:block}
+svg.chart{width:100%;height:auto;display:block;margin:12px 0;overflow:visible}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ffffff22}th{color:var(--gold);font-size:13px}
+a{color:var(--gold)}.scroll{overflow:auto}.status{color:var(--gold)}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:18px;height:3px;vertical-align:middle;background:var(--gold);margin-right:6px}.band{height:10px;background:#d9b76b55}
+@media(max-width:600px){.panel{padding:12px}button{padding:7px 10px}.metric strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script defer src="assets/js/mercado-futuro.js"></script>
+</head>
+<body>
+<section id="executive-section-4"><div class="exec18-hero"><h1>MERCADO FUTURO</h1><p>Histórico e projeções de referência para 30, 60 e 90 dias.</p></div></section>
+<main>
+<p id="stamp" class="muted" role="status">Carregando a última análise disponível…</p>
+<section class="panel"><h2>Mercados monitorados</h2><div id="assets" class="asset-list" style="margin-top:12px"></div></section>
+<section class="panel"><div class="toolbar"><h2 id="title">Histórico e projeção</h2><span id="status" class="status"></span></div>
+<p id="source" class="muted"></p><div id="metrics" class="metrics" style="margin-top:14px"></div>
+<svg id="chart" class="chart" viewBox="0 0 900 320" role="img" aria-label="Histórico e projeção de preço"></svg>
+<div class="legend"><span><i class="dot"></i>Histórico</span><span><i class="dot" style="background:#fff"></i>Projeção central</span><span><i class="dot band"></i>Faixa empírica</span></div>
+</section>
+<section class="panel"><h2>Horizontes de previsão</h2><div class="scroll"><table><thead><tr><th>Prazo</th><th>Inferior</th><th>Central</th><th>Superior</th><th>Modelo</th><th>Validação</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted" style="margin-top:12px">Faixas baseadas em erros retrospectivos. Não representam garantias ou probabilidades de eventos. Preços podem mudar de regime.</p></section>
+<section class="panel"><details><summary style="cursor:pointer;color:var(--gold)">Métricas de validação por prazo</summary>
+<p class="muted">Resultados retrospectivos de seleção e calibração. A cobertura ainda não foi validada em teste independente.</p>
+<div class="scroll"><table><thead><tr><th>Prazo</th><th>RMSE</th><th>MASE</th><th>WAPE</th><th>Viés</th><th>Direção</th><th>Cobertura</th></tr></thead><tbody id="validation"></tbody></table></div>
+</details></section>
+</main>
+</body></html>
