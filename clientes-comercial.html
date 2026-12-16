@@ -627,7 +627,7 @@ function suggestedLeadSegment(value){
  const match=String(value||'').trim().match(/^(\d{2})[.\s-]?(\d{2})[.\s-]?(\d)[/-]?(\d{2})(?:\D|$)/);
  if(!match)return '';
  const cls=match[1]+match[2],division=match[1];
- const specific={'1041':'Óleos vegetais e oleoquímica','1042':'Óleos vegetais e oleoquímica','1043':'Óleos vegetais e oleoquímica','2052':'Limpeza e saneantes','2062':'Limpeza e saneantes','2063':'Higiene pessoal e cosméticos','2073':'Tintas, revestimentos e construção'};
+ const specific={'1041':'Óleos vegetais e oleoquímica','1042':'Óleos vegetais e oleoquímica','1043':'Óleos vegetais e oleoquímica','2052':'Limpeza e saneantes','2062':'Limpeza e saneantes','2063':'Higiene pessoal e cosméticos','2073':'Tintas, revestimentos e construção','9411':'Associação setorial','9412':'Associação setorial','9420':'Associação setorial','9430':'Associação setorial','9499':'Associação setorial'};
  if(specific[cls])return specific[cls];
  const divisions={'01':'Agroindústria e nutrição animal','03':'Agroindústria e nutrição animal','10':'Alimentos e bebidas','11':'Alimentos e bebidas','16':'Madeira e produtos florestais','19':'Bioenergia e combustíveis','20':'Química e insumos industriais','21':'Saúde e farmacêutica','27':'Iluminação e materiais elétricos','28':'Máquinas e equipamentos industriais','46':'Distribuição, comércio e logística','49':'Distribuição, comércio e logística','52':'Distribuição, comércio e logística'};
  return divisions[division]||'';
@@ -692,16 +692,35 @@ function renderLeadTemperatures(visible){
   const draft=leadDrafts.get(id);if(draft)row.querySelectorAll('[data-lead-field]').forEach(el=>{if(Object.hasOwn(draft,el.dataset.leadField))el.value=draft[el.dataset.leadField];});
  });
 }
-function suggestLeadRow(row,force=false){
+async function suggestLeadRow(row,force=false){
  const code=row.querySelector('[data-lead-field="cnae"]'),segment=row.querySelector('[data-lead-field="segment"]');
  if(!code||!segment)return;
- const suggestion=suggestedLeadSegment(code.value);
  const notice=row.querySelector('.lead-row-status');
- if(!suggestion){notice.textContent='CNAE sem correspondência automática. Escolha o segmento.';return;}
- if(force||!segment.value||segment.value==='A identificar'||segment.value===segment.dataset.suggested){
-  segment.value=suggestion;segment.dataset.suggested=suggestion;
-  notice.textContent='Segmento sugerido pelo CNAE. Confira e salve.';
+ const value=code.value.trim();
+ const suggestion=suggestedLeadSegment(value);
+ if(suggestion){
+  if(force||!segment.value||segment.value==='A identificar'||segment.value===segment.dataset.suggested){
+   segment.value=suggestion;segment.dataset.suggested=suggestion;
+   const digits=value.match(/^\s*(\d{2})[.\s-]?(\d{2})[.\s-]?(\d)[/-]?(\d{2})(?:\D|$)/)?.slice(1,5).join('');
+   const descriptions={'9411100':'Atividades de organizações associativas patronais e empresariais','9412001':'Atividades de fiscalização profissional','9412099':'Outras atividades associativas profissionais','9420100':'Atividades de organizações sindicais','9430800':'Atividades de associações de defesa de direitos sociais','9499500':'Atividades associativas não especificadas anteriormente'};
+   notice.textContent=(descriptions[digits]?descriptions[digits]+' · ':'')+'Segmento sugerido. Confira e salve.';
+   if(force)rememberLeadDraft(segment);
+  }
+  return;
  }
+ if(!force)return;
+ const match=value.match(/^(\d{2})[.\s-]?(\d{2})[.\s-]?(\d)[/-]?(\d{2})(?:\D|$)/);
+ if(!match){notice.textContent='Informe os 7 dígitos do CNAE, por exemplo 94.11-1/00.';return;}
+ const digits=match.slice(1,5).join('');
+ notice.textContent='Consultando CNAE no IBGE…';
+ try{
+  const response=await fetch('https://servicodados.ibge.gov.br/api/v2/cnae/subclasses/'+digits,{signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw Error('consulta indisponível');
+  const data=await response.json();
+  if(code.value.trim()!==value)return;
+  const description=(Array.isArray(data)?data[0]:data)?.descricao;
+  notice.textContent=description?description+' · Selecione o segmento correspondente.':'CNAE não encontrado no IBGE. Confira o código.';
+ }catch{if(code.value.trim()===value)notice.textContent='Consulta ao IBGE indisponível. Confira o código e selecione o segmento.';}
 }
 async function saveLeadRow(button){
  const id=button.dataset.saveLead,a=accounts.find(x=>String(x.company_id)===id),row=button.closest('tr');
