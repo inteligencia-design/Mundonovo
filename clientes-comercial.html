@@ -264,6 +264,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .segment-footer{border-top:1px solid var(--line);margin-top:8px;padding-top:5px}
 #base .segment-unclassified{grid-template-columns:1fr auto}
 @media(max-width:850px){.segment-analysis-grid{height:auto}.segment-analysis-grid #accountSegmentChart,.segment-companies{height:336px;max-height:336px}.segment-companies{padding-left:0}}
+
+.commercial-map-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,260px);gap:18px;align-items:start}
+#accountMapCanvas{height:410px;min-height:280px;border:1px solid var(--line);border-radius:12px;background:#182326;z-index:0;overflow:hidden}
+.commercial-map-main{min-width:0}.commercial-map-filters{display:grid;gap:9px}.commercial-map-filters h3{margin:0;color:var(--gold)}
+.commercial-map-filters label{display:grid;gap:3px;color:var(--muted);font-size:12px}
+.commercial-map-filters select,.commercial-map-filters input{width:100%;min-width:0;padding:7px 9px}
+.commercial-map-filters details{border-top:1px solid var(--line);padding-top:8px}
+.commercial-map-filters summary{cursor:pointer;color:var(--gold)}.commercial-map-filters details button{margin-top:6px}
+#accountMapCanvas .leaflet-popup-content-wrapper,#accountMapCanvas .leaflet-popup-tip{background:#191a19;color:var(--ink)}
+#accountMapCanvas .leaflet-control-attribution{color:#222}
+.mn-map-pin{background:#e7bf64;border:2px solid #30230c;border-radius:50%;box-shadow:0 0 7px #e7bf6480}
+@media(max-width:850px){.commercial-map-layout{grid-template-columns:1fr}#accountMapCanvas{height:340px}.commercial-map-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.commercial-map-filters h3,.commercial-map-filters details{grid-column:1/-1}}
 </style>
 <body>
 <div class="shell">
@@ -321,6 +333,21 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <div class="segment-footer" id="accountSegmentUnclassified"></div>
     </article>
     
+<article class="box commercial-map" id="accountMapPanel" hidden>
+<h2>Mapa comercial do Brasil</h2>
+<p class="legend">Explore a carteira por localização. Pontos de município são aproximados.</p>
+<div class="commercial-map-layout">
+<div class="commercial-map-main"><div id="accountMapCanvas" role="region" aria-label="Mapa de empresas do Brasil"></div><p id="accountMapStatus" class="legend" role="status"></p></div>
+<aside class="commercial-map-filters" aria-label="Filtros do mapa"><h3>Filtros do mapa</h3>
+<label>UF <select id="mapState"></select></label><label>Cidade <select id="mapCity"></select></label>
+<label>Segmento <select id="mapSegment"></select></label><label>Temperatura <select id="mapTemperature"></select></label>
+<label>Prioridade <select id="mapPriority"></select></label><label>Situação <select id="mapStatus"></select></label>
+<button type="button" id="mapClear">Limpar filtros do mapa</button>
+<details><summary>Configurar Google Maps</summary><p class="legend">Use uma chave restrita a este site com Maps JavaScript API e Geocoding habilitadas.</p>
+<label>Chave da API <input id="mapGoogleKey" type="password" autocomplete="off" placeholder="Chave Google Maps"></label>
+<button type="button" id="mapSetKey">Ativar Google Maps</button>
+<button type="button" id="mapGeocode" hidden>Localizar endereços visíveis</button></details>
+</aside></div></article>
 <article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><nav id="accountClassificationTabs" class="account-subnav" aria-label="Classificações comerciais"><button type="button" data-classification-tab="temperature" aria-pressed="true">Temperatura</button><button type="button" data-classification-tab="segment" aria-pressed="false">Segmento / CNAE</button></nav><div id="leadTemperatureControls"><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Informe o CNPJ para consultar os dados cadastrais. Confira os dados e selecione Salvar na linha. O segmento é sugerido pelo CNAE principal. Para empresas sem CNPJ, pesquise pelo nome e confira a matriz.</p><div><button type="button" id="researchMissingCnae" hidden>Consultar CNAE dos cadastros sem segmento</button> <span id="researchCnaeStatus" class="legend" role="status"></span></div><div class="lead-filters" aria-label="Filtros da classificação">
 <label>Cidade <input id="leadFilterCity" type="search" placeholder="Buscar cidade"></label>
 <label>UF <select id="leadFilterState"><option value="">Todas</option></select></label>
@@ -1069,6 +1096,8 @@ function leadScoreChart(intelligence,weights){
 
 const segmentOf=a=>{const value=String(a.segment||'').trim();return !value||/^a identificar$/i.test(value)?'__unclassified__':value;};
 const accountCategories={
+ mapState:[a=>String(a.state||"").trim().toUpperCase(),{}],
+ mapCity:[a=>a.municipality?String(a.municipality).trim()+(a.state?" / "+String(a.state).trim().toUpperCase():""):"",{}],
  segment:[segmentOf,{__unclassified__:'Sem segmento'}],
  manualTemperature:[manualTemp,manualTempLabels],
  lifecycle:[a=>a.lifecycle_stage||'L0',lifeLabels],
@@ -1211,6 +1240,7 @@ function renderAccounts(){
  $('#accountMetrics').hidden=!overview;
  $('#accountInsightCharts').hidden=!overview;
  $('#accountSegmentAnalysis').hidden=!overview;
+ $('#accountMapPanel').hidden=!overview;
  $('#accountRadarPanel').hidden=!radar;
  $('#accountTable').closest('article').hidden=settings||accountScope==='radar';
  $('#accountScopeDescription').textContent=accountScopes.find(([id])=>id===accountScope)?.[1]||'';
@@ -1235,7 +1265,7 @@ function renderAccounts(){
  });
  const visible=editingTemperatures?matched.filter(a=>!filters.has('status')||a.account_status===filters.get('status').value):editingSegments?matched:matched.filter(account=>accountMatchesFilters(account,filters,indexed));
  renderAccountFilterBar(filters,visible);
- if(overview)renderAccountMetrics(visible,matched,filters,indexed);
+ if(overview){renderAccountMetrics(visible,matched,filters,indexed);renderCommercialMap(visible,filters);}
  if(radar)renderAccountRadar(visible,filters);
  if(editingTemperatures){
   // Os filtros da classificação são independentes dos gráficos da visão geral.
@@ -3060,6 +3090,186 @@ quoteForm.addEventListener('submit',async event=>{
   setQuoteStatus(savingDemoRevision?'Proposta ajustada salva nesta sessão.':asProposal?'Proposta publicada no funil de demonstração.':demoMode?'Cálculo salvo nesta sessão.':saved.sent_on?'Envio da proposta registrado.':'Cálculo salvo no CRM.');
  }catch(error){setQuoteStatus(error.message)}
  finally{quoteSubmit.disabled=false}
+});
+
+
+/* Mapa comercial */
+const mnMap={map:null,provider:'',markers:[],signature:'',points:new Map(),cache:new Map(),rows:[],filters:new Map(),starting:false,ready:false};
+const mapKeyName='mundonovo.maps.google.key';
+const mapFilters=[
+ ['mapState','mapState','UF',a=>String(a.state||'').trim().toUpperCase()],
+ ['mapCity','mapCity','Cidade',a=>a.municipality?String(a.municipality).trim()+(a.state?' / '+String(a.state).trim().toUpperCase():''):''],
+ ['mapSegment','segment','Segmento',segmentOf],
+ ['mapTemperature','manualTemperature','Temperatura',manualTemp],
+ ['mapPriority','priority','Prioridade',readPriority],
+ ['mapStatus','status','Situação',a=>a.account_status||'']
+];
+function mapLabel(group,value){
+ if(group==='segment'&&value==='__unclassified__')return 'Sem segmento';
+ if(group==='manualTemperature')return manualTempLabels[value]||value;
+ if(group==='priority')return value==='outside'?'Fora da fila':value+' · '+(priorityBands[value]?.label||'');
+ return value;
+}
+function mapScript(src){
+ return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=()=>reject(Error('Falha ao carregar o mapa.'));document.head.append(el);});
+}
+let mapCitiesPromise;
+function mapCities(){
+ if(window.MN_MUNICIPIOS)return Promise.resolve();
+ if(!mapCitiesPromise)mapCitiesPromise=mapScript('./assets/js/municipios-mn.js').catch(e=>{mapCitiesPromise=null;throw e;});
+ return mapCitiesPromise;
+}
+function cityPosition(a){
+ const city=key(a.municipality),uf=String(a.state||'').trim().toUpperCase();
+ if(!city||!uf)return null;
+ return mnMap.cities?.get(city+'|'+uf)||null;
+}
+function mapAddress(a){
+ return [a.address,a.municipality,a.state,a.postal_code||a.zip_code,'Brasil'].filter(Boolean).join(', ');
+}
+function mapId(a){return String(a.company_id);}
+function mapPoint(a){
+ const cached=mnMap.cache.get(mapId(a));if(cached)return cached;
+ const lat=Number(a.latitude??a.lat),lng=Number(a.longitude??a.lng);
+ if((a.latitude??a.lat)!=null&&(a.longitude??a.lng)!=null&&Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=-34&&lat<=6&&lng>=-75&&lng<=-32)return {lat,lng,kind:'Endereço cadastrado'};
+ const pos=cityPosition(a);return pos?{lat:pos[0],lng:pos[1],kind:'Centro do município (aproximado)'}:null;
+}
+async function startCommercialMap(){
+ if(mnMap.starting||mnMap.ready)return;
+ mnMap.starting=true;
+ try{
+  await mapCities();
+  mnMap.cities=new Map((window.MN_MUNICIPIOS||[]).map(([n,uf,lat,lng])=>[key(n)+'|'+uf,[lat,lng]]));
+  const apiKey=localStorage.getItem(mapKeyName)||'';
+  if(apiKey){
+   try{
+    if(!window.google?.maps?.Map){
+     await new Promise((resolve,reject)=>{
+      window.mnGoogleMapReady=resolve;
+      const el=document.createElement('script');
+      el.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(apiKey)+'&callback=mnGoogleMapReady&v=weekly';
+      el.onerror=()=>reject(Error('Google Maps indisponível.'));document.head.append(el);
+      setTimeout(()=>reject(Error('Google Maps não respondeu.')),15000);
+     });
+    }
+    mnMap.map=new google.maps.Map($('#accountMapCanvas'),{center:{lat:-14,lng:-53},zoom:4,styles:[
+     {elementType:'geometry',stylers:[{color:'#20282a'}]},
+     {elementType:'labels.text.fill',stylers:[{color:'#d7c699'}]},
+     {elementType:'labels.text.stroke',stylers:[{color:'#20282a'}]},
+     {featureType:'water',elementType:'geometry',stylers:[{color:'#132026'}]},
+     {featureType:'road',elementType:'geometry',stylers:[{color:'#49443a'}]}
+    ]});mnMap.provider='google';
+   }catch(e){$('#accountMapStatus').textContent=e.message+' Usando mapa alternativo.';}
+  }
+  if(!mnMap.map){
+   if(!window.L){
+    const link=document.createElement('link');link.rel='stylesheet';link.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(link);
+    await mapScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
+   }
+   mnMap.map=L.map('accountMapCanvas',{scrollWheelZoom:false}).setView([-14,-53],4);
+   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mnMap.map);
+   mnMap.provider='osm';
+  }
+  mnMap.ready=true;
+ }catch(e){$('#accountMapStatus').textContent='Não foi possível carregar o mapa. '+e.message;}
+ finally{mnMap.starting=false;if(mnMap.ready)drawCommercialMap(true);}
+}
+function renderCommercialMap(visible,filters){
+ mnMap.rows=visible;mnMap.filters=filters;
+ for(const [id,group,label,get] of mapFilters){
+  const el=$('#'+id);
+  const values=[...new Set(accounts.map(get).filter(Boolean))].sort((a,b)=>mapLabel(group,a).localeCompare(mapLabel(group,b),'pt-BR'));
+  const current=filters.get(group)?.value||'';
+  const signature=JSON.stringify(values);
+  if(el.dataset.options!==signature){
+   el.innerHTML='<option value="">Todos</option>'+values.map(v=>'<option value="'+text(v)+'">'+text(mapLabel(group,v))+'</option>').join('');
+   el.dataset.options=signature;
+  }
+  el.value=current;
+ }
+ $('#mapGeocode').hidden=mnMap.provider!=='google';
+ if(!mnMap.ready){void startCommercialMap();return;}
+ drawCommercialMap();
+}
+function mapPopup(a,p){
+ const name=a.company_name||a.source_company_name||'Empresa';
+ const priority=readPriority(a),temp=manualTemp(a);
+ const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapAddress(a)||name);
+ return '<div style="color:#29251c"><strong>'+text(name)+'</strong><br>'+text(a.municipality||'')+' / '+text(a.state||'')+
+  '<br>'+text(mapLabel('segment',segmentOf(a)))+'<br>'+text(mapLabel('manualTemperature',temp))+' · '+text(mapLabel('priority',priority))+
+  '<br><small>'+text(p.kind)+'</small><br><a href="'+text(url)+'" target="_blank" rel="noopener noreferrer">Abrir no Google Maps ↗</a></div>';
+}
+function drawCommercialMap(force=false){
+ if(!mnMap.ready)return;
+ const located=mnMap.rows.map(a=>[a,mapPoint(a)]).filter(([,p])=>p);
+ const signature=JSON.stringify(located.map(([a,p])=>[mapId(a),p.lat,p.lng,p.kind]));
+ if(!force&&signature===mnMap.signature)return;
+ mnMap.signature=signature;
+ for(const marker of mnMap.markers){if(mnMap.provider==='google')marker.setMap(null);else marker.remove();}
+ mnMap.markers=[];
+ const bounds=mnMap.provider==='google'?new google.maps.LatLngBounds():null;
+ const leafletBounds=[];
+ for(const [a,p] of located){
+  if(mnMap.provider==='google'){
+   const marker=new google.maps.Marker({map:mnMap.map,position:{lat:p.lat,lng:p.lng},title:a.company_name||'Empresa',icon:{path:google.maps.SymbolPath.CIRCLE,scale:7,fillColor:'#e7bf64',fillOpacity:1,strokeColor:'#30230c',strokeWeight:2}});
+   const info=new google.maps.InfoWindow({content:mapPopup(a,p)});marker.addListener('click',()=>info.open({map:mnMap.map,anchor:marker}));mnMap.markers.push(marker);bounds.extend({lat:p.lat,lng:p.lng});
+  }else{
+   const marker=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'mn-map-pin',iconSize:[13,13]})}).addTo(mnMap.map).bindPopup(mapPopup(a,p));
+   mnMap.markers.push(marker);leafletBounds.push([p.lat,p.lng]);
+  }
+ }
+ if(mnMap.provider==='google'){
+  if(located.length===1){mnMap.map.setCenter({lat:located[0][1].lat,lng:located[0][1].lng});mnMap.map.setZoom(11);}
+  else if(located.length>1){mnMap.map.fitBounds(bounds,45);google.maps.event.addListenerOnce(mnMap.map,'idle',()=>{if(mnMap.map.getZoom()>12)mnMap.map.setZoom(12);});}
+  else{mnMap.map.setCenter({lat:-14,lng:-53});mnMap.map.setZoom(4);}
+ }else{
+  mnMap.map.invalidateSize();
+  if(leafletBounds.length)mnMap.map.fitBounds(leafletBounds,{padding:[25,25],maxZoom:12});else mnMap.map.setView([-14,-53],4);
+ }
+ const approximate=located.filter(([,p])=>p.kind.includes('aproximado')).length;
+ $('#accountMapStatus').textContent=located.length+' de '+mnMap.rows.length+' empresas no mapa · '+approximate+' por município · '+(mnMap.provider==='google'?'Google Maps':'OpenStreetMap')+'. '+(mnMap.rows.length-located.length)+' sem localização suficiente.';
+ $('#mapGeocode').hidden=mnMap.provider!=='google';
+}
+for(const [id,group,label] of mapFilters){
+ $('#'+id).addEventListener('change',event=>{
+  const value=event.target.value;
+  if(group==='status')$('#accountStatusFilter').value=value;
+  else if(value)accountSelections.set(group,{value,label:mapLabel(group,value)});
+  else accountSelections.delete(group);
+  renderAccounts();
+ });
+}
+$('#mapClear').addEventListener('click',()=>{
+ for(const [,group] of mapFilters)accountSelections.delete(group);
+ $('#accountStatusFilter').value='';renderAccounts();
+});
+$('#mapSetKey').addEventListener('click',()=>{
+ const value=$('#mapGoogleKey').value.trim();
+ if(value)localStorage.setItem(mapKeyName,value);else localStorage.removeItem(mapKeyName);
+ location.reload();
+});
+$('#mapGeocode').addEventListener('click',async()=>{
+ if(mnMap.provider!=='google')return;
+ const rows=mnMap.rows.filter(a=>a.address&&a.municipality&&!mnMap.cache.has(mapId(a)));
+ if(!rows.length){$('#accountMapStatus').textContent='Nenhum endereço completo pendente nos filtros atuais.';return;}
+ if(!confirm('Enviar '+rows.length+' endereço(s) cadastrados ao Google para geocodificação? A API pode gerar cobrança.'))return;
+ const button=$('#mapGeocode');button.disabled=true;let done=0,found=0;
+ try{
+  const geocoder=new google.maps.Geocoder();
+  for(const a of rows){
+   try{
+    const result=await geocoder.geocode({address:mapAddress(a),region:'br',componentRestrictions:{country:'BR'}});
+    const match=result.results?.[0];
+    if(match&&!match.partial_match){
+     const pos=match.geometry.location;mnMap.cache.set(mapId(a),{lat:pos.lat(),lng:pos.lng(),kind:'Endereço localizado pelo Google'});found++;
+    }
+   }catch(error){if(/OVER_QUERY_LIMIT|REQUEST_DENIED|OVER_DAILY_LIMIT/i.test(String(error)))break;}
+   done++;$('#accountMapStatus').textContent='Localizando endereços · '+done+' de '+rows.length;
+   await new Promise(resolve=>setTimeout(resolve,250));
+  }
+  drawCommercialMap(true);
+  $('#accountMapStatus').textContent=found+' endereço(s) localizado(s) de '+done+' consultado(s). Os demais mantêm a localização disponível.';
+ }finally{button.disabled=false;}
 });
 
 try{if(canLoad()||demoMode){
