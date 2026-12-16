@@ -460,7 +460,7 @@ async function request(action,record){
  }
  const token=localStorage.getItem(sessionKey);
  if(!token){redirectLogin();throw Error('Entre novamente no portal.')}
- const payload=action.startsWith('quotes-')?{action,quote:record}:action.startsWith('negotiation-')?{action,deal:record}:['account-profile-save','account-record-save','account-record-archive','opportunity-intelligence-save','lifecycle-change','intelligence-rules-save','intelligence-rules-preview','connect-task-create'].includes(action)?{action,...record}:{action,deal:record};
+ const payload=action.startsWith('quotes-')?{action,quote:record}:action.startsWith('negotiation-')?{action,deal:record}:['account-cnae-lookup','account-profile-save','account-record-save','account-record-archive','opportunity-intelligence-save','lifecycle-change','intelligence-rules-save','intelligence-rules-preview','connect-task-create'].includes(action)?{action,...record}:{action,deal:record};
  const response=await fetch(endpoint,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(25000),
   headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload)});
  if(response.status===401){
@@ -639,39 +639,31 @@ function matrixCnpj(root){
  base+=digit(base,[5,4,3,2,9,8,7,6,5,4,3,2]);
  return base+digit(base,[6,5,4,3,2,9,8,7,6,5,4,3,2]);
 }
-async function lookupLeadMatrix(cnpj){
- const digits=String(cnpj||'').replace(/\D/g,'');
- if(digits.length!==14)throw Error('CNPJ ausente. Pesquise pelo nome e confira a matriz.');
- const query=async id=>{const r=await fetch('https://brasilapi.com.br/api/cnpj/v1/'+id,{signal:AbortSignal.timeout(10000)});if(r.status===429)throw Error('Limite de consultas atingido. Tente novamente mais tarde.');if(!r.ok)throw Error('Consulta pública indisponível ou CNPJ não encontrado.');return r.json();};
- let data=await query(digits);
- if(Number(data.identificador_matriz_filial)!==1){
-  const matrix=matrixCnpj(digits.slice(0,8));if(matrix===digits)throw Error('Matriz não confirmada.');
-  data=await query(matrix);
- }
- if(Number(data.identificador_matriz_filial)!==1||String(data.cnpj||'').replace(/\D/g,'').slice(0,8)!==digits.slice(0,8))throw Error('Matriz não confirmada.');
- const code=String(data.cnae_fiscal||'').padStart(7,'0');
- if(!/^\d{7}$/.test(code)||!suggestedLeadSegment(code))throw Error('CNAE sem segmento automático. Classifique manualmente.');
- return {cnae:code.slice(0,2)+'.'+code.slice(2,4)+'-'+code[4]+'/'+code.slice(5),segment:suggestedLeadSegment(code),source:'https://brasilapi.com.br/api/cnpj/v1/'+String(data.cnpj).replace(/\D/g,'')};
+async function lookupLeadMatrix(account){
+ const result=await request('account-cnae-lookup',{company_id:account.company_id});
+ const code=String(result.code||'');
+ if(!/^\d{7}$/.test(code)||!suggestedLeadSegment(code))throw Error('CNAE sem segmento automático.');
+ return {cnae:code.slice(0,2)+'.'+code.slice(2,4)+'-'+code[4]+'/'+code.slice(5),segment:suggestedLeadSegment(code),source:result.source};
 }
 async function researchMissingLeads(){
  const button=$('#researchMissingCnae'),status=$('#researchCnaeStatus');
  if(!canWrite||button.disabled)return;
  const pending=accounts.filter(a=>missingLeadSegment(a)&&String(a.cnpj||'').replace(/\D/g,'').length===14);
- button.disabled=true;let saved=0,skipped=0;
+ button.disabled=true;let saved=0,skipped=0,lastError='';
  try{
   for(const a of pending){
    if(!missingLeadSegment(a)){skipped++;continue;}
    status.textContent='Consultando '+(saved+skipped+1)+' de '+pending.length+'…';
    try{
-    const result=await lookupLeadMatrix(a.cnpj);
+    const result=await lookupLeadMatrix(a);
     if(!missingLeadSegment(a)){skipped++;continue;}
     const overrides={...(a.intelligence?.field_overrides||{}),cnae:result.cnae,segment:result.segment};
     const res=await request('account-profile-save',{company_id:a.company_id,version:a.intelligence?.version||0,profile:{field_overrides:overrides,field_metadata:{...(a.intelligence?.field_metadata||{}),last_edit:{source:result.source,quality:'public_source'}}}});
     a.intelligence=res.profile;Object.assign(a,{cnae:result.cnae,segment:result.segment});saved++;
-   }catch(error){skipped++;if(String(error.message).includes('Limite de consultas'))break;}
+   }catch(error){skipped++;lastError=error.message||'Consulta indisponível.';if(String(lastError).includes('Limite de consultas'))break;}
    await new Promise(resolve=>setTimeout(resolve,650));
   }
- }finally{button.disabled=false;renderAccounts();status.textContent=saved+' salvos · '+skipped+' não classificados nesta consulta. Cadastros sem CNPJ exigem pesquisa pelo nome.';}
+ }finally{button.disabled=false;renderAccounts();status.textContent=saved+' salvos · '+skipped+' não classificados nesta consulta. Cadastros sem CNPJ exigem pesquisa pelo nome.'+(lastError?' Última falha · '+lastError:'');}
 }
 function leadOptions(options,selected,placeholder){
  const list=[...options];if(selected&&!list.includes(selected))list.push(selected);
