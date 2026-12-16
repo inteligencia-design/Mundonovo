@@ -296,7 +296,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <article class="box"><h2>Temperatura comercial</h2><div id="accountTemperatureDonut"></div></article>
     </section>
     
-<article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><nav id="accountClassificationTabs" class="account-subnav" aria-label="Classificações comerciais"><button type="button" data-classification-tab="temperature" aria-pressed="true">Temperatura</button><button type="button" data-classification-tab="segment" aria-pressed="false">Segmento / CNAE</button></nav><div id="leadTemperatureControls"><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Edite os dados de cada empresa e selecione Salvar na linha. O segmento é sugerido pelo CNAE principal. Para empresas sem CNPJ, pesquise pelo nome e confira a matriz.</p><div><button type="button" id="researchMissingCnae" hidden>Consultar CNAE dos cadastros sem segmento</button> <span id="researchCnaeStatus" class="legend" role="status"></span></div><div class="lead-filters" aria-label="Filtros da classificação">
+<article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><nav id="accountClassificationTabs" class="account-subnav" aria-label="Classificações comerciais"><button type="button" data-classification-tab="temperature" aria-pressed="true">Temperatura</button><button type="button" data-classification-tab="segment" aria-pressed="false">Segmento / CNAE</button></nav><div id="leadTemperatureControls"><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Informe o CNPJ para consultar os dados cadastrais. Confira os dados e selecione Salvar na linha. O segmento é sugerido pelo CNAE principal. Para empresas sem CNPJ, pesquise pelo nome e confira a matriz.</p><div><button type="button" id="researchMissingCnae" hidden>Consultar CNAE dos cadastros sem segmento</button> <span id="researchCnaeStatus" class="legend" role="status"></span></div><div class="lead-filters" aria-label="Filtros da classificação">
 <label>Cidade <input id="leadFilterCity" type="search" placeholder="Buscar cidade"></label>
 <label>UF <select id="leadFilterState"><option value="">Todas</option></select></label>
 <label>Situação <select id="leadFilterStatus"><option value="">Todas</option></select></label>
@@ -503,7 +503,7 @@ async function request(action,record){
  }
  const token=localStorage.getItem(sessionKey);
  if(!token){redirectLogin();throw Error('Entre novamente no portal.')}
- const payload=action.startsWith('quotes-')?{action,quote:record}:action.startsWith('negotiation-')?{action,deal:record}:['account-cnae-lookup','account-profile-save','account-record-save','account-record-archive','opportunity-intelligence-save','lifecycle-change','intelligence-rules-save','intelligence-rules-preview','connect-task-create'].includes(action)?{action,...record}:{action,deal:record};
+ const payload=action.startsWith('quotes-')?{action,quote:record}:action.startsWith('negotiation-')?{action,deal:record}:['account-registry-lookup','account-cnae-lookup','account-profile-save','account-record-save','account-record-archive','opportunity-intelligence-save','lifecycle-change','intelligence-rules-save','intelligence-rules-preview','connect-task-create'].includes(action)?{action,...record}:{action,deal:record};
  const response=await fetch(endpoint,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(25000),
   headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload)});
  if(response.status===401){
@@ -664,6 +664,9 @@ function updateLeadTemperatureCount(visibleCount){
  $('#accountTableStatus').textContent=visibleCount+' de '+eligible.length+' leads e clientes com contrato · '+classified+' temperaturas classificadas';
 }
 const leadDrafts=new Map();
+const leadRegistryDrafts=new Map();
+const leadRegistryPending=new Set();
+const normalizeLeadCnpj=v=>String(v||'').toUpperCase().replace(/[.\/\-\s]/g,'');
 const brazilStates=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 const leadStatuses=['A prospectar','A confirmar','Ativo','Inativo','Sem classificação'];
 function suggestedLeadSegment(value){
@@ -754,15 +757,15 @@ function renderLeadTemperatures(visible){
  $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas · '+classified+' temperaturas classificadas';
  $('#researchMissingCnae').hidden=!canWrite;
  $('#leadTemperatureSummary').textContent=canWrite?'Base compartilhada de edição. Os campos existentes são mantidos.':'Acesso somente para consulta.';
- $('#accountTable').innerHTML=table(['Empresa','Cidade','UF','Situação','CNAE principal','Segmento','Temperatura','Prioridade',''],visible.map(a=>{
+ $('#accountTable').innerHTML=table(['Empresa','CNPJ','Cidade','UF','Situação','CNAE principal','Segmento','Temperatura','Prioridade',''],visible.map(a=>{
   const name=a.company_name||a.source_company_name||'Nome não identificado';
   const input=(field,value,placeholder,max)=>'<input data-lead-field="'+field+'" aria-label="'+text(field+' de '+name)+'" value="'+text(value||'')+'" placeholder="'+text(placeholder)+'" maxlength="'+max+'">';
   const select=(field,options,value,placeholder)=>'<select data-lead-field="'+field+'" aria-label="'+text(field+' de '+name)+'">'+leadOptions(options,value,placeholder)+'</select>';
   const value=manualTemp(a),priority=a.intelligence?.manual_priority||'';
-  if(!canWrite)return [accountButton(a),accountValue(a.municipality),accountValue(a.state),accountValue(a.account_status),accountValue(a.cnae),accountValue(a.segment),text(manualTempLabels[value]),accountValue(priority||a.priority?.value),''];
+  if(!canWrite)return [accountButton(a),accountValue(a.cnpj),accountValue(a.municipality),accountValue(a.state),accountValue(a.account_status),accountValue(a.cnae),accountValue(a.segment),text(manualTempLabels[value]),accountValue(priority||a.priority?.value),''];
   const temp='<select data-lead-field="temperature" aria-label="Temperatura de '+text(name)+'">'+Object.entries(manualTempLabels).map(([k,v])=>'<option value="'+k+'"'+(value===k?' selected':'')+'>'+text(v)+'</option>').join('')+'</select>';
   const prio='<select data-lead-field="priority" aria-label="Prioridade de '+text(name)+'"><option value="">Automática</option>'+Object.entries(priorityBands).map(([k,v])=>'<option value="'+k+'"'+(priority===k?' selected':'')+'>'+text(k+' · '+v.label)+'</option>').join('')+'</select>';
-  return [accountButton(a),input('municipality',a.municipality,'Cidade',100),select('state',brazilStates,a.state||'','UF'),select('account_status',leadStatuses,a.account_status||'','Selecionar'),input('cnae',a.cnae||a.intelligence?.field_overrides?.cnae,'Ex.: 10.41-4/00',180)+'<button type="button" class="lead-suggest" data-suggest-lead> Sugerir segmento </button>'+(missingLeadSegment(a)?'<a class="lead-suggest" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(name+' empresa CNAE principal matriz '+(a.cnpj||''))+'">Pesquisar matriz no Google</a>':'')+(a.intelligence?.segment_research?.source?'<a class="lead-suggest" target="_blank" rel="noopener noreferrer" href="'+text(a.intelligence.segment_research.source)+'">Ver fonte pesquisada</a>':''),select('segment',segmentChoices,a.segment||'','Selecionar segmento'),temp,prio,'<button type="button" class="primary" data-save-lead="'+text(a.company_id)+'">Salvar</button><span class="lead-row-status" role="status"></span>'];
+  return [accountButton(a),input('cnpj',a.cnpj,'Digite o CNPJ',18)+'<button type="button" class="lead-suggest" data-lookup-cnpj>Consultar CNPJ</button>',input('municipality',a.municipality,'Cidade',100),select('state',brazilStates,a.state||'','UF'),select('account_status',leadStatuses,a.account_status||'','Selecionar'),input('cnae',a.cnae||a.intelligence?.field_overrides?.cnae,'Ex.: 10.41-4/00',180)+'<button type="button" class="lead-suggest" data-suggest-lead> Sugerir segmento </button>'+(missingLeadSegment(a)?'<a class="lead-suggest" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(name+' empresa CNAE principal matriz '+(a.cnpj||''))+'">Pesquisar matriz no Google</a>':'')+(a.intelligence?.segment_research?.source?'<a class="lead-suggest" target="_blank" rel="noopener noreferrer" href="'+text(a.intelligence.segment_research.source)+'">Ver fonte pesquisada</a>':''),select('segment',segmentChoices,a.segment||'','Selecionar segmento'),temp,prio,'<button type="button" class="primary" data-save-lead="'+text(a.company_id)+'">Salvar</button><span class="lead-row-status" role="status"></span>'];
  }));
  $('#accountTable').querySelectorAll('tbody tr').forEach((row,i)=>{
   const id=String(visible[i].company_id);row.dataset.leadRow=id;
@@ -799,19 +802,49 @@ async function suggestLeadRow(row,force=false){
   notice.textContent=description?description+' · Selecione o segmento correspondente.':'CNAE não encontrado no IBGE. Confira o código.';
  }catch{if(code.value.trim()===value)notice.textContent='Consulta ao IBGE indisponível. Confira o código e selecione o segmento.';}
 }
+
+async function lookupLeadCnpj(row){
+ if(!row||!canWrite)return;
+ const id=row.dataset.leadRow,input=row.querySelector('[data-lead-field="cnpj"]'),notice=row.querySelector('.lead-row-status'),button=row.querySelector('[data-lookup-cnpj]');
+ const cnpj=normalizeLeadCnpj(input?.value);
+ if(!/^[A-Z0-9]{12}\d{2}$/.test(cnpj)){notice.textContent='Informe os 14 caracteres do CNPJ.';return;}
+ if(leadRegistryPending.has(id))return;
+ leadRegistryPending.add(id);button.disabled=true;notice.textContent='Consultando fontes públicas…';
+ try{
+  const result=await request('account-registry-lookup',{company_id:Number(id),cnpj});
+  if(!row.isConnected||normalizeLeadCnpj(input.value)!==cnpj)return;
+  const fields=result.fields||{};
+  leadRegistryDrafts.set(id,{cnpj,fields,source:result.source});
+  for(const k of ['municipality','state','cnae']){
+   const el=row.querySelector('[data-lead-field="'+k+'"]');if(el&&fields[k])el.value=fields[k];
+  }
+  const segment=row.querySelector('[data-lead-field="segment"]');
+  if(segment&&(!segment.value||/^a identificar$/i.test(segment.value))&&fields.cnae){
+   const suggested=suggestedLeadSegment(fields.cnae);if(suggested)segment.value=suggested;
+  }
+  rememberLeadDraft(input);
+  notice.textContent='Dados encontrados. Salve para atualizar Identificação.';
+ }catch(error){notice.textContent=error.message||'Consulta indisponível.';}
+ finally{leadRegistryPending.delete(id);button.disabled=false;}
+}
+
 async function saveLeadRow(button){
  const id=button.dataset.saveLead,a=accounts.find(x=>String(x.company_id)===id),row=button.closest('tr');
  if(!a||!canWrite||button.disabled)return;
  const get=field=>row.querySelector('[data-lead-field="'+field+'"]')?.value.trim()||'';
  const notice=row.querySelector('.lead-row-status');
- const current={municipality:a.municipality||'',state:a.state||'',account_status:a.account_status||'',cnae:a.cnae||a.intelligence?.field_overrides?.cnae||'',segment:a.segment||''};
+ const current={cnpj:a.cnpj||'',municipality:a.municipality||'',state:a.state||'',account_status:a.account_status||'',cnae:a.cnae||a.intelligence?.field_overrides?.cnae||'',segment:a.segment||''};
+ if(leadRegistryPending.has(id)){notice.textContent='Aguarde a consulta do CNPJ.';return;}
  const changes={};
  for(const field of Object.keys(current)){const value=get(field);if(value!==String(current[field]).trim())changes[field]=value;}
  if(changes.cnae&&!changes.segment&&(!current.segment||key(current.segment)==='a identificar')){
   const suggested=suggestedLeadSegment(changes.cnae);if(suggested){changes.segment=suggested;row.querySelector('[data-lead-field="segment"]').value=suggested;}
  }
+ const registry=leadRegistryDrafts.get(id);
+ if(registry&&registry.cnpj===normalizeLeadCnpj(get('cnpj'))){for(const [k,v] of Object.entries(registry.fields))if(!Object.hasOwn(current,k)&&v)changes[k]=v;}
  const patch={};
  if(Object.keys(changes).length)patch.field_overrides={...(a.intelligence?.field_overrides||{}),...changes};
+ if(registry&&registry.cnpj===normalizeLeadCnpj(get('cnpj')))patch.field_metadata={...a.intelligence?.field_metadata,last_edit:{source:registry.source,edited_at:new Date().toISOString()}};
  const temp=get('temperature'),priority=get('priority');
  if(temp!==manualTemp(a))patch.manual_temperature=temp==='unknown'?null:temp;
  if(priority!==(a.intelligence?.manual_priority||''))patch.manual_priority=priority||null;
@@ -819,7 +852,7 @@ async function saveLeadRow(button){
  button.disabled=true;notice.textContent='Salvando…';
  try{
   const result=await request('account-profile-save',{company_id:a.company_id,version:a.intelligence?.version||0,profile:patch});
-  a.intelligence=result.profile;Object.assign(a,changes);leadDrafts.delete(id);
+  a.intelligence=result.profile;Object.assign(a,changes);leadDrafts.delete(id);leadRegistryDrafts.delete(id);
   notice.textContent='Salvo.';
   if(Object.hasOwn(patch,'manual_priority')){try{await refreshAccountIntelligence({renderPage:false});}catch{notice.textContent='Salvo. Recarregue para atualizar a prioridade automática.';}}
  }catch(error){notice.textContent=error.message||'Não foi possível salvar.';}
@@ -1200,7 +1233,7 @@ function renderAccountRadar(visible,filters){
  ).join('')||'<p class="empty">Sem empresas para os filtros selecionados.</p>';
 }
 
-const identityFields={cnpj:'CNPJ',address:'Endereço',postal_code:'CEP',municipality:'Município',state:'UF',phones:'Telefones',emails:'E-mails',website:'Site',segment:'Segmento',additional_segments:'Segmentos adicionais',likely_application:'Aplicação provável',activity_description:'Atividade',country:'País',cnae:'CNAE',company_size:'Porte'};
+const identityFields={cnpj:'CNPJ',legal_name:'Razão social',trade_name:'Nome fantasia',state_registration:'Inscrição estadual',registry_status:'Situação cadastral',address:'Endereço',postal_code:'CEP',municipality:'Município',state:'UF',phones:'Telefones',emails:'E-mails',website:'Site',segment:'Segmento',additional_segments:'Segmentos adicionais',likely_application:'Aplicação provável',activity_description:'Atividade',country:'País',cnae:'CNAE',company_size:'Porte'};
 const recordForms={
  contact:['Contatos',{name:'Nome',title:'Cargo',department:'Área',buying_role:'Papel na compra',phone:'Telefone',email:'E-mail',preferred_channel:'Canal preferido',contact_restrictions:'Restrições de contato'},['name']],
  product_interest:['Produtos de interesse',{product:'Produto',category:'Categoria',subcategory:'Subcategoria',ncm:'NCM',specification:'Especificação',application:'Aplicação',unit:'Unidade',supplier:'Fornecedor atual'},['product']],
@@ -1521,11 +1554,13 @@ $('#clearLeadFilters').addEventListener('click',()=>{
  $('#accountSearch').value='';$('#accountStatusFilter').value='';renderAccounts();
 });
 $('#accountTable').addEventListener('input',event=>{
+ if(event.target.matches('[data-lead-field="cnpj"]')){const id=event.target.closest('tr')?.dataset.leadRow;const d=leadRegistryDrafts.get(id);if(d&&d.cnpj!==normalizeLeadCnpj(event.target.value))leadRegistryDrafts.delete(id);}
  if(event.target.matches('[data-lead-field="cnae"]'))suggestLeadRow(event.target.closest('tr'));
  if(event.target.matches('[data-lead-field="segment"]'))delete event.target.dataset.suggested;
  if(event.target.matches('[data-lead-field]'))rememberLeadDraft(event.target);
 });
 $('#accountTable').addEventListener('change',event=>{
+ if(event.target.matches('[data-lead-field="cnpj"]')&&/^[A-Z0-9]{12}\d{2}$/.test(normalizeLeadCnpj(event.target.value)))void lookupLeadCnpj(event.target.closest('tr'));
  if(event.target.matches('[data-lead-field]'))rememberLeadDraft(event.target);
  if(event.target.matches('[data-set-lead-temperature]'))void saveLeadTemperature(event.target);
  if(event.target.matches('[data-set-lead-priority]'))void saveLeadPriority(event.target);
@@ -1536,6 +1571,7 @@ $('#accountClassificationTabs').addEventListener('click',event=>{
 });
 $('#showAllSegments').addEventListener('change',()=>renderAccounts());
 $('#accountTable').addEventListener('click',event=>{
+ const lookup=event.target.closest('[data-lookup-cnpj]');if(lookup){void lookupLeadCnpj(lookup.closest('tr'));return;}
  const lead=event.target.closest('[data-save-lead]');if(lead){void saveLeadRow(lead);return;}
  const suggest=event.target.closest('[data-suggest-lead]');if(suggest){const row=suggest.closest('tr');suggestLeadRow(row,true);rememberLeadDraft(row.querySelector('[data-lead-field="segment"]'));return;}
  const button=event.target.closest('[data-save-account-segment]');if(button)void saveAccountSegment(button);
