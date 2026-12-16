@@ -1043,8 +1043,7 @@ function renderSegmentAnalysis(available,visible,filters){
   '<button type="button" class="account-viz-row segment-bar"'+filterAttributes('segment',value,label(value),selected===value)+'>'+
   '<span>'+text(label(value))+'</span><span class="account-bar" aria-hidden="true"><i style="width:'+(100*count/max)+'%"></i></span><b>'+chartNumber.format(count)+'</b></button>'
  ).join('')||'<p class="legend">Sem segmentos nos filtros atuais.</p>';
- $('#accountSegmentTitle').textContent=selected?label(selected):'Empresas do segmento';
- if(!selected){$('#accountSegmentCompanies').innerHTML='<p class="legend">Selecione uma barra para ver as empresas, a temperatura comercial e a prioridade.</p>';return;}
+ $('#accountSegmentTitle').textContent=selected?label(selected):'Todas as empresas';
  const rows=[...visible].sort((a,b)=>String(a.company_name||'').localeCompare(String(b.company_name||''),'pt-BR'));
  const body=rows.map(a=>{
   const priority=readPriority(a),temperature=manualTemp(a);
