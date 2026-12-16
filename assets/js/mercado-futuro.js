@@ -152,7 +152,7 @@
     const y=v=>222-(v-lo)/range*200;
     for(let i=0;i<=4;i++){
       const v=lo+range*i/4,yy=y(v);
-      c.append(svg('line',{x1:66,x2:701,y1:yy,y2:yy,stroke:'#354148'}),text(60,yy+4,fmt(v),'end'));
+      c.append(text(60,yy+4,fmt(v),'end'));
     }
     const coords=points=>points.map(p=>x(p.date)+','+y(p.value)).join(' ');
     const line=(points,color,dash='')=>c.append(svg('polyline',{points:coords(points),fill:'none',stroke:color,'stroke-width':2.5,'stroke-linejoin':'round','stroke-dasharray':dash}));
