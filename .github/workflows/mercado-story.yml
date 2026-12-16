@@ -1,0 +1,67 @@
+name: Gerar resumo Instagram
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5 20 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'assets/js/mercado-export.js'
+      - 'scripts/render_mercado_story.mjs'
+      - 'stories/render.html'
+      - '.github/workflows/mercado-story.yml'
+permissions:
+  contents: write
+concurrency:
+  group: mundo-novo-story
+  cancel-in-progress: false
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar ferramentas de renderização
+        run: |
+          npm install --prefix "$RUNNER_TEMP/story-tools" playwright
+          "$RUNNER_TEMP/story-tools/node_modules/.bin/playwright" install --with-deps chromium
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Gerar imagem e legenda
+        env:
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/story-tools/node_modules/playwright
+        run: node scripts/render_mercado_story.mjs
+      - name: Gerar vídeo vertical
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -filter_complex_threads 2 \
+            -i /tmp/mundo-novo-story/background.png -loop 1 -i /tmp/mundo-novo-story/overlay.png \
+            -filter_complex "[0:v]zoompan=z='1+0.025*(1-cos(2*PI*on/191))/2':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=192:s=1080x1920:fps=24[bg];[bg][1:v]overlay=shortest=1,format=yuv420p[out]" \
+            -map '[out]' -t 8 -r 24 -c:v libx264 -preset fast -crf 22 -threads 2 -movflags +faststart stories/latest.mp4
+          test -s stories/latest.png && test -s stories/latest.mp4 && test -s stories/latest.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resumo-instagram
+          path: |
+            stories/latest.png
+            stories/latest.mp4
+            stories/latest.txt
+          retention-days: 30
+      - name: Publicar arquivos para download
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f stories/latest.png stories/latest.mp4 stories/latest.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Atualiza resumo diário para Instagram"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
