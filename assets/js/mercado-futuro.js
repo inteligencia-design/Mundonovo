@@ -220,7 +220,6 @@
       const tr=el('tr');for(const v of [h.days+'d',h.origins,fmt(h.mae),fmt(h.rmse),fmt(h.mase),pct(100*h.wape),fmt(h.bias),pct(100*h.direction_accuracy),pct(100*h.calibration_coverage)])tr.append(el('td',v));$('validation').append(tr);
     }
     drawMarket(a);
-    renderCorrelations(a);
     renderNews();
     const crop=['fcpo'].includes(a.id)?'Palma':['soja-maringa','soja-usda','oleo-soja'].includes(a.id)?'Soja':'';
     if(crop && state.regions.length){$('crop').value=crop;renderRegions();}
@@ -276,7 +275,6 @@
   load('data/mercado-clima.json').then(d=>{
     state.regions=d.regions||[];
     const cached=state.regions.filter(r=>r.status!=='ok').length;
-    $('climate-quick-stamp').textContent='NASA POWER · base '+d.baseline_period+(cached?' · '+cached+' pontos sem atualização':'');
     for(const r of state.regions){
       const b=el('button',undefined,'climate-chip');b.type='button';
       b.append(el('span',r.name),el('b',pct(r.stats?.rain_anomaly_pct)));
