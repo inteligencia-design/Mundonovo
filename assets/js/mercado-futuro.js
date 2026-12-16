@@ -56,12 +56,12 @@
       link.href=n.url;link.target='_blank';link.rel='noopener noreferrer';
       const image=n.image||{};
       const isPublisherImage=image.kind==='publisher';
-      const localImage=/^\.\/data\/news-images\/[a-f0-9]+\.jpg$/i.test(image.url||'')
-        && (isPublisherImage||Number(image.relevance_score)>=30);
+      const imageFile=/^(?:\.\/)?data\/news-images\/([a-f0-9]+\.jpg)$/i.exec(image.url||'')?.[1];
+      const localImage=imageFile&&(isPublisherImage||image.relevance_score==null||Number(image.relevance_score)>=30);
       let photo=null;
       if(localImage){
         const frame=el('div',undefined,'news-photo'),img=el('img');
-        img.src=image.url;img.alt='';img.loading='lazy';img.decoding='async';
+        img.dataset.newsImage=imageFile;img.alt='';img.decoding='async';
         frame.append(img);card.append(frame);
         photo=el('small',undefined,'news-credit');
         if(isPublisherImage){
@@ -80,15 +80,18 @@
     }
     const copy=group.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.inert=true;
     track.append(group,copy);
-    for(const img of track.querySelectorAll('.news-photo img')){
-      const removePhoto=()=>{
+    newsViewport.append(track);
+    for(const img of track.querySelectorAll('img[data-news-image]')){
+      const file=img.dataset.newsImage;
+      const primary='https://inteligencia-design.github.io/Mundonovo/data/news-images/'+file;
+      const backup='https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/news-images/'+file;
+      img.addEventListener('error',()=>{
+        if(img.src===primary){img.src=backup;return;}
         img.closest('.news-item')?.querySelector('.news-credit')?.remove();
         img.closest('.news-photo')?.remove();
-      };
-      img.addEventListener('error',removePhoto,{once:true});
-      if(img.complete&&!img.naturalWidth)removePhoto();
+      });
+      img.src=primary;
     }
-    newsViewport.append(track);
     requestAnimationFrame(sizeNewsTrack);
   }
   const status = {estimated:'Projeção de referência',reference:'Estimativa com validação limitada',stale:'Série desatualizada',insufficient:'Histórico insuficiente',needs_review:'Tipo de cotação a validar'};
