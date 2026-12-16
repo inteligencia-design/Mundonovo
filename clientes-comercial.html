@@ -205,19 +205,44 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 .lead-suggest{display:block;margin-top:5px;padding:4px 7px;font-size:11px;color:var(--gold)}.lead-row-status{display:block;max-width:170px;font-size:11px;color:var(--muted);margin-top:4px}.lead-row-status:empty{display:none}#accountTable:has([data-lead-field]) td{vertical-align:top}#accountTable [data-lead-field="municipality"]{width:140px}#accountTable [data-lead-field="state"]{width:67px}#accountTable [data-lead-field="cnae"]{width:180px}#accountTable [data-lead-field="segment"]{width:205px}
 .lead-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end;margin:14px 0}.lead-filters label{display:grid;gap:5px;color:var(--muted);font-size:12px}.lead-filters input,.lead-filters select{width:100%;min-width:0;padding:8px 10px}.lead-filters button{justify-self:start;color:var(--gold)}
+
+/* Nomes dos módulos ao apontar ou navegar pelo teclado. */
+.rail{position:relative;z-index:20;overflow:visible}
+.rail nav,.rail nav button,.rail-home{overflow:visible}
+.rail nav button,.rail-home{position:relative}
+.rail nav button::after,.rail-home::after{
+ content:attr(aria-label);position:absolute;left:calc(100% - 1px);top:50%;
+ transform:translate(5px,-50%);padding:10px 14px;white-space:nowrap;
+ border:1px solid #b78d42;border-left:0;border-radius:0 9px 9px 0;
+ background:#18150f;color:#f4d181;font-size:13px;font-weight:650;line-height:1.3;
+ box-shadow:0 5px 18px #0008;opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .16s ease,transform .16s ease,visibility .16s;
+ z-index:2
+}
+.rail nav button:focus-visible::after,.rail-home:focus-visible::after{
+ opacity:1;visibility:visible;transform:translate(0,-50%)
+}
+@media(hover:hover) and (pointer:fine){
+ .rail nav button:hover::after,.rail-home:hover::after{opacity:1;visibility:visible;transform:translate(0,-50%)}
+}
+@media(max-width:690px){
+ .rail nav button::after,.rail-home::after{left:50%;top:calc(100% + 4px);transform:translate(-50%,4px);border:1px solid #b78d42;border-radius:8px}
+ .rail nav button:focus-visible::after,.rail-home:focus-visible::after{transform:translate(-50%,0)}
+}
+@media(prefers-reduced-motion:reduce){.rail nav button::after,.rail-home::after{transition:none}}
 </style>
 <body>
 <div class="shell">
 <aside class="rail">
   <nav aria-label="Ferramentas do Pipeline Comercial">
-    <button type="button" data-view="clientes" aria-pressed="true" aria-label="Clientes" title="Clientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.87"/></svg></button>
-    <button type="button" data-view="base" aria-pressed="false" aria-label="Base de clientes" title="Base de clientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16m4-11h5m-5 4h5m-5 4h4"/></svg></button>
-    <button type="button" data-view="agenda" aria-pressed="false" aria-label="Próximas ações" title="Próximas ações"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5"/></svg></button>
-    <button type="button" data-view="evolucao" aria-pressed="false" aria-label="Evolução" title="Evolução"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 15l5-5 4 3 5-7m-5 0h5v5"/></svg></button>
-    <button type="button" data-view="calculadora" aria-pressed="false" aria-label="Calculadora" title="Calculadora"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></button>
-  <button type="button" data-view="inteligencia" aria-pressed="false" aria-label="Inteligência Comercial" title="Inteligência Comercial"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15v-4m5 4V7m5 8V4"/><circle cx="7" cy="8" r="1"/><circle cx="12" cy="4" r="1"/></svg></button>
-<button type="button" data-view="estrategia" aria-pressed="false" aria-label="Análise Estratégica" title="Análise Estratégica"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M12 3v3M3 12h3"/></svg></button><button type="button" data-view="ofertas" aria-pressed="false" aria-label="Sugestão de Oferta de Preços" title="Sugestão de Oferta de Preços"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16l4-5 4 2 5-7m-4 0h4v4"/></svg></button><button type="button" data-view="invoice" aria-pressed="false" aria-label="Invoice" title="Invoice"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></button></nav><span class="rail-divider" aria-hidden="true"></span>
-  <a class="rail-home" href="portal-v7.html?page=home" aria-label="Central de Inteligência" title="Central de Inteligência"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8m-16-2v12h14V9M10 21v-7h4v7"/></svg></a>
+    <button type="button" data-view="clientes" aria-pressed="true" aria-label="Clientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.87"/></svg></button>
+    <button type="button" data-view="base" aria-pressed="false" aria-label="Base de clientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16m4-11h5m-5 4h5m-5 4h4"/></svg></button>
+    <button type="button" data-view="agenda" aria-pressed="false" aria-label="Próximas ações"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5"/></svg></button>
+    <button type="button" data-view="evolucao" aria-pressed="false" aria-label="Evolução"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 15l5-5 4 3 5-7m-5 0h5v5"/></svg></button>
+    <button type="button" data-view="calculadora" aria-pressed="false" aria-label="Calculadora"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></button>
+  <button type="button" data-view="inteligencia" aria-pressed="false" aria-label="Inteligência Comercial"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15v-4m5 4V7m5 8V4"/><circle cx="7" cy="8" r="1"/><circle cx="12" cy="4" r="1"/></svg></button>
+<button type="button" data-view="estrategia" aria-pressed="false" aria-label="Análise Estratégica"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M12 3v3M3 12h3"/></svg></button><button type="button" data-view="ofertas" aria-pressed="false" aria-label="Sugestão de Oferta de Preços"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16l4-5 4 2 5-7m-4 0h4v4"/></svg></button><button type="button" data-view="invoice" aria-pressed="false" aria-label="Invoice"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></button></nav><span class="rail-divider" aria-hidden="true"></span>
+  <a class="rail-home" href="portal-v7.html?page=home" aria-label="Central de Inteligência"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8m-16-2v12h14V9M10 21v-7h4v7"/></svg></a>
 </aside>
 <main>
   <header class="hero">
