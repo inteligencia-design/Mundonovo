@@ -41,8 +41,19 @@ body{text-shadow:0 1px 3px #000}
 .future-list .metric strong{font-size:18px;text-align:right;overflow-wrap:anywhere}
 .future-list .metric .metric-note{grid-column:1/-1;font-size:11px}
 .climate-overview{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.news-controls{display:flex;align-items:center;gap:10px}.news-controls button{padding:5px 10px;font-size:12px}
+.news-viewport{overflow:hidden;margin-top:12px;min-width:0}.news-track,.news-group{display:flex;width:max-content;align-items:stretch}
+.news-group{gap:9px;padding-right:9px;min-width:var(--news-viewport-width,0px)}
+.news-group .news-item{flex:0 0 clamp(225px,25vw,335px);white-space:normal;overflow-wrap:anywhere}
+.news-track.is-moving{animation:news-slide var(--news-duration,40s) linear infinite}
+@keyframes news-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.news-viewport:hover .news-track,.news-viewport.is-paused .news-track{animation-play-state:paused}
+.news-viewport:focus-within,.news-viewport.is-paused{overflow-x:auto}
+.news-viewport:focus-within .news-track,.news-viewport.is-paused .news-track{animation:none;transform:none}
+.news-viewport:focus-within [aria-hidden="true"],.news-viewport.is-paused [aria-hidden="true"]{display:none}
+@media(prefers-reduced-motion:reduce){.news-track.is-moving{animation:none}.news-viewport{overflow-x:auto}.news-group[aria-hidden="true"]{display:none}}
 </style>
-<script defer src="assets/js/mercado-futuro.js?v=historical-bands-2"></script>
+<script defer src="assets/js/mercado-futuro.js?v=news-carousel-48h-1"></script>
 <script defer src="assets/js/mercado-clima-outlook.js?v=1"></script>
 <style>
 .outlook-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr);gap:14px;margin-top:12px}
@@ -144,9 +155,9 @@ body{text-shadow:0 1px 3px #000}
  <p class="note">Cenário baseado nas médias climatológicas de 1991–2020 da NASA POWER. Chuva acumulada, temperatura média e umidade relativa da zona radicular (índice 0–1). Não representa previsão meteorológica sazonal. Limitação espacial da grade e incerteza aumentam com o prazo. Mapa base Natural Earth.</p>
 </section>
 <section class="panel">
- <div class="section-head"><div><div class="eyebrow">Contexto de mercado</div><h2>Notícias relacionadas</h2></div><small id="news-stamp"></small></div>
- <div id="market-news" class="market-grid"></div>
- <p class="note">Seleção por categoria do feed existente. A manchete não determina a direção do preço.</p>
+ <div class="section-head"><h2>Notícias e acontecimentos</h2><div class="news-controls"><small id="news-stamp"></small><button type="button" id="news-pause" aria-pressed="false">Pausar</button></div></div>
+ <div id="market-news" class="news-viewport" tabindex="0" aria-label="Notícias das últimas 48 horas"></div>
+ <p class="note">Últimas 48 horas · horários de Brasília. Passe o mouse sobre as notícias para pausar.</p>
 </section>
 <section class="panel"><details><summary>Métricas de validação da previsão</summary>
  <p class="note">Resultados retrospectivos de seleção e calibração. A cobertura ainda não foi validada em teste independente.</p>

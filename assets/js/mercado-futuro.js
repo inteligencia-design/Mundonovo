@@ -10,16 +10,57 @@
   const tone = n => n>0?'up':n<0?'down':'flat';
   const state = {assets:[],regions:[],news:[],asset:null,region:null,days:90};
   const categories = {'usd-brl':'Câmbio','usd-myr':'Câmbio',fcpo:'Óleo de palma',brent:'Petróleo',wti:'Petróleo','soja-maringa':'Soja','soja-usda':'Soja','oleo-soja':'Soja'};
+  let newsSignature='', newsPaused=false;
+  const newsViewport=$('market-news');
+  function sizeNewsTrack(){
+    const track=newsViewport.querySelector('.news-track');
+    const group=track?.querySelector('.news-group');
+    if(!track||!group)return;
+    const moving=group.getBoundingClientRect().width>newsViewport.clientWidth+1;
+    track.classList.toggle('is-moving',moving);
+    if(moving)track.style.setProperty('--news-duration',Math.max(18,group.getBoundingClientRect().width/32)+'s');
+  }
+  if('ResizeObserver' in window)new ResizeObserver(sizeNewsTrack).observe(newsViewport);
+  else window.addEventListener('resize',sizeNewsTrack);
+  $('news-pause').addEventListener('click',()=>{
+    newsPaused=!newsPaused;
+    newsViewport.classList.toggle('is-paused',newsPaused);
+    $('news-pause').setAttribute('aria-pressed',String(newsPaused));
+    $('news-pause').textContent=newsPaused?'Retomar':'Pausar';
+    newsViewport.scrollLeft=0;
+  });
   function renderNews(){
-    const root=$('market-news');root.replaceChildren();
-    const category=categories[state.asset?.id];
-    const items=state.news.filter(n=>n.category===category && /^https:\/\//.test(n.url||'') && n.published_at && (n.title_pt||n.title_original)).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).slice(0,4);
-    for(const n of items){
-      const card=el('article',undefined,'news-item'),a=el('a',n.title_pt||n.title_original);
-      a.href=n.url;a.target='_blank';a.rel='noopener noreferrer';
-      card.append(a,el('small',(n.source||'Fonte')+' · '+new Date(n.published_at).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})));root.append(card);
+    const now=Date.now(),category=categories[state.asset?.id];
+    const related=new Set([category,'Comércio exterior','Logística','Conflitos Internacionais','Economia Brasileira','Mercado Financeiro Global','Câmbio']);
+    const seen=new Set();
+    const items=state.news.filter(n=>{
+      const published=Date.parse(n.published_at);
+      return related.has(n.category)&&/^https:\/\//.test(n.url||'')&&
+        Number.isFinite(published)&&published<=now&&published>=now-48*3600000&&(n.title_pt||n.title_original);
+    }).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).filter(n=>{
+      const key=(n.title_pt||n.title_original).trim().toLocaleLowerCase('pt-BR');
+      if(seen.has(key))return false;seen.add(key);return true;
+    }).slice(0,20);
+    const signature=items.map(n=>n.id||n.url).join('|');
+    if(signature===newsSignature&&newsViewport.childNodes.length)return;
+    newsSignature=signature;
+    newsViewport.replaceChildren();
+    if(!items.length){
+      newsViewport.append(el('p','Nenhuma notícia das últimas 48 horas disponível no feed.','muted'));
+      $('news-pause').hidden=true;return;
     }
-    if(!items.length)root.append(el('p','Sem manchetes disponíveis para esta categoria.','muted'));
+    $('news-pause').hidden=false;
+    const track=el('div',undefined,'news-track'),group=el('div',undefined,'news-group');
+    for(const n of items){
+      const card=el('article',undefined,'news-item'),link=el('a',n.title_pt||n.title_original);
+      link.href=n.url;link.target='_blank';link.rel='noopener noreferrer';
+      const published=new Date(n.published_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      card.append(link,el('small',(n.source||'Fonte')+' · '+published+' · '+n.category));
+      group.append(card);
+    }
+    const copy=group.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.inert=true;
+    track.append(group,copy);newsViewport.append(track);
+    requestAnimationFrame(sizeNewsTrack);
   }
   const status = {estimated:'Projeção de referência',reference:'Estimativa com validação limitada',stale:'Série desatualizada',insufficient:'Histórico insuficiente',needs_review:'Tipo de cotação a validar'};
   const methods = {naive:'Último valor',mean:'Média móvel',drift:'Deriva',seasonal:'Sazonal',ensemble:'Combinação de modelos'};
@@ -297,7 +338,24 @@
     if(state.asset && ['fcpo','soja-maringa','soja-usda','oleo-soja'].includes(state.asset.id))$('crop').value=state.asset.id==='fcpo'?'Palma':'Soja';
     renderRegions();
   }).catch(()=>{$('climate-stamp').textContent='Dados climáticos indisponíveis. Consulte a próxima atualização.';});
-  load('data/market-news.json').then(d=>{
-    state.news=d.news||[];$('news-stamp').textContent=d.updated_at_utc?'Feed: '+new Date(d.updated_at_utc).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'}):'';renderNews();
-  }).catch(()=>{$('market-news').textContent='Feed de notícias indisponível.';});
+  let newsUpdated='',newsLoading=false;
+  async function refreshNews(){
+    if(newsLoading)return;
+    newsLoading=true;
+    try{
+      const d=await load('data/market-news.json');
+      if(d.updated_at_utc!==newsUpdated){
+        newsUpdated=d.updated_at_utc;state.news=d.news||[];
+      }
+      $('news-stamp').textContent=newsUpdated?'Coleta: '+new Date(newsUpdated).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+      renderNews();
+    }catch{
+      $('news-stamp').textContent='Falha na atualização do feed';
+      if(!state.news.length)$('market-news').textContent='Feed de notícias indisponível.';
+      else renderNews();
+    }finally{newsLoading=false;}
+  }
+  refreshNews();
+  setInterval(refreshNews,10*60*1000);
+  setInterval(renderNews,60*1000);
 })();
