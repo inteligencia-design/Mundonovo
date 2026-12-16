@@ -27,7 +27,7 @@ class ForecastTests(unittest.TestCase):
         start=dt.date(2025,1,1)
         points=[(start+dt.timedelta(days=i),100.0) for i in range(450)]
         result=f.evaluate(points,"daily",points[-1][0])
-        self.assertEqual(len(result["horizons"]),5)
+        self.assertEqual(len(result["horizons"]),4)
         for h in result["horizons"]:
             self.assertEqual(h["method"],"ensemble")
             self.assertAlmostEqual(h["central"],100)
@@ -39,7 +39,7 @@ class ForecastTests(unittest.TestCase):
         start=dt.date(2025,1,1)
         points=[(start+dt.timedelta(days=i),100.0) for i in range(40)]
         result=f.evaluate(points,"daily",points[-1][0])
-        self.assertEqual([h["days"] for h in result["horizons"]],[30,60,90,120,180])
+        self.assertEqual([h["days"] for h in result["horizons"]],[30,60,90,120])
         for h in result["horizons"]:
             self.assertEqual(h["status"],"reference")
             self.assertEqual(h["central"],100)

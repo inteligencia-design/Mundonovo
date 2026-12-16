@@ -25,11 +25,13 @@ jobs:
         run: python scripts/mercado_futuro.py
       - name: Atualizar radar climático NASA
         run: python scripts/mercado_clima.py
+      - name: Calcular cenários climatológicos
+        run: python scripts/mercado_clima_outlook.py
       - name: Salvar somente a análise
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/mercado-futuro.json data/mercado-clima.json
+          git add data/mercado-futuro.json data/mercado-clima.json data/mercado-clima-outlook.json
           if ! git diff --cached --quiet; then
             git commit -m "data: atualizar Mercado Futuro"
             for attempt in 1 2 3 4; do

@@ -8,7 +8,7 @@
   const time = s => Date.parse(s);
   const dateLabel = s => {const [y,m,d]=s.split('-');return d+'/'+m+'/'+y;};
   const tone = n => n>0?'up':n<0?'down':'flat';
-  const state = {assets:[],regions:[],news:[],asset:null,region:null,days:180};
+  const state = {assets:[],regions:[],news:[],asset:null,region:null,days:90};
   const categories = {'usd-brl':'Câmbio','usd-myr':'Câmbio',fcpo:'Óleo de palma',brent:'Petróleo',wti:'Petróleo','soja-maringa':'Soja','soja-usda':'Soja','oleo-soja':'Soja'};
   function renderNews(){
     const root=$('market-news');root.replaceChildren();
@@ -184,7 +184,7 @@
     $('future-unit').textContent=a.unit+' · valores centrais estimados';
     $('metrics').replaceChildren();
     $('horizons').replaceChildren();
-    for(const days of [30,60,90,120,180]){
+    for(const days of [30,60,90,120]){
       const h=(a.horizons||[]).find(x=>x.days===days);
       const usable=h && ['estimated','reference'].includes(h.status) && Number.isFinite(h.central);
       const n=el('div',undefined,'metric');
@@ -232,7 +232,7 @@
     for(const r of regions){
       const b=el('button',undefined,'region');b.type='button';b.setAttribute('aria-pressed',String(r.id===state.region?.id));
       b.append(el('span',r.name),el('b',pct(r.stats?.rain_anomaly_pct)),el('small',r.crop+' · '+(r.last_date?dateLabel(r.last_date):'sem dados')+(r.status==='cached'?' · cache':'')));
-      b.onclick=()=>{state.region=r;renderRegions();};$('regions').append(b);
+      b.onclick=()=>{state.region=r;renderRegions();document.dispatchEvent(new CustomEvent('climate-region-selected',{detail:r.id}));};$('regions').append(b);
     }
     if(state.region)drawClimate(state.region);
   }
@@ -260,9 +260,10 @@
   document.addEventListener('pointerdown',e=>{if(!$('market-chart-wrap').contains(e.target))$('market-chart-wrap').chartHide?.();});
   for(const b of $('period').querySelectorAll('button'))b.onclick=()=>{state.days=Number(b.dataset.days);for(const x of $('period').children)x.setAttribute('aria-pressed',String(x===b));if(state.asset)drawMarket(state.asset);};
   $('crop').onchange=renderRegions;
+  document.addEventListener('climate-outlook-select',e=>{const r=state.regions.find(x=>x.id===e.detail);if(r){$('crop').value=r.crop;state.region=r;renderRegions();}});
   const load = path => fetch(new URL(path,document.baseURI),{cache:'no-cache',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error();return r.json();});
   load('data/mercado-futuro.json').then(d=>{
-    state.assets=d.assets||[];
+    state.assets=(d.assets||[]).filter(a=>!["usd-myr","soja-usda"].includes(a.id));
     $('stamp').textContent='Gerado em '+new Date(d.generated_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
     for(const a of state.assets){
       const b=el('button',undefined,'market');b.type='button';b.dataset.id=a.id;
@@ -279,7 +280,7 @@
     for(const r of state.regions){
       const b=el('button',undefined,'climate-chip');b.type='button';
       b.append(el('span',r.name),el('b',pct(r.stats?.rain_anomaly_pct)));
-      b.onclick=()=>{$('crop').value=r.crop;state.region=r;renderRegions();$('climate-detail').scrollIntoView({behavior:'smooth',block:'start'});};
+      b.onclick=()=>{$('crop').value=r.crop;state.region=r;renderRegions();document.dispatchEvent(new CustomEvent('climate-region-selected',{detail:r.id}));$('climate-detail').scrollIntoView({behavior:'smooth',block:'start'});};
       $('climate-quick').append(b);
     }
     $('climate-stamp').replaceChildren(document.createTextNode('NASA POWER · base '+d.baseline_period+' · dados por ponto, sujeitos a atraso. '));

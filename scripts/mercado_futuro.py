@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 UTC = dt.timezone.utc
-HORIZONS = (30, 60, 90, 120, 180)
+HORIZONS = (30, 60, 90, 120)
 
 SPECS = [
     ("usd-brl", "Dólar / real", "usd-brl-open-history.json", "BRL/USD", "daily", "history"),

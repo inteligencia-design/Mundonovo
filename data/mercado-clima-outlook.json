@@ -1,0 +1,723 @@
+{
+  "generated_at": "2026-12-16T18:59:59.150029+00:00",
+  "start": "2026-12-16",
+  "baseline": "NASA POWER 1991–2020",
+  "regions": [
+    {
+      "id": "parana",
+      "name": "Paraná · Maringá",
+      "lat": -23.42,
+      "lon": -51.94,
+      "crop": "Soja",
+      "soil_normals": {
+        "JAN": 0.76,
+        "FEB": 0.78,
+        "MAR": 0.75,
+        "APR": 0.71,
+        "MAY": 0.71,
+        "JUN": 0.74,
+        "JUL": 0.74,
+        "AUG": 0.7,
+        "SEP": 0.69,
+        "OCT": 0.72,
+        "NOV": 0.71,
+        "DEC": 0.72
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 189.4,
+          "temp_c": 25.2,
+          "soil": 0.74,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 382.7,
+          "temp_c": 25.1,
+          "soil": 0.755,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 537.6,
+          "temp_c": 24.8,
+          "soil": 0.758,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 648.8,
+          "temp_c": 24.5,
+          "soil": 0.751,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "mato-grosso",
+      "name": "Mato Grosso · Sorriso",
+      "lat": -12.55,
+      "lon": -55.72,
+      "crop": "Soja",
+      "soil_normals": {
+        "JAN": 0.8,
+        "FEB": 0.84,
+        "MAR": 0.86,
+        "APR": 0.84,
+        "MAY": 0.76,
+        "JUN": 0.68,
+        "JUL": 0.63,
+        "AUG": 0.61,
+        "SEP": 0.61,
+        "OCT": 0.65,
+        "NOV": 0.7,
+        "DEC": 0.75
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 259.2,
+          "temp_c": 24.7,
+          "soil": 0.775,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 540.4,
+          "temp_c": 24.6,
+          "soil": 0.797,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 801.0,
+          "temp_c": 24.6,
+          "soil": 0.815,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 976.7,
+          "temp_c": 24.6,
+          "soil": 0.824,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "rs",
+      "name": "Rio Grande do Sul · Passo Fundo",
+      "lat": -28.26,
+      "lon": -52.41,
+      "crop": "Soja",
+      "soil_normals": {
+        "JAN": 0.77,
+        "FEB": 0.76,
+        "MAR": 0.75,
+        "APR": 0.76,
+        "MAY": 0.78,
+        "JUN": 0.81,
+        "JUL": 0.84,
+        "AUG": 0.85,
+        "SEP": 0.85,
+        "OCT": 0.85,
+        "NOV": 0.83,
+        "DEC": 0.79
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 151.8,
+          "temp_c": 22.3,
+          "soil": 0.78,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 300.6,
+          "temp_c": 22.4,
+          "soil": 0.773,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 431.2,
+          "temp_c": 22.2,
+          "soil": 0.767,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 558.7,
+          "temp_c": 21.6,
+          "soil": 0.764,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "iowa",
+      "name": "EUA · Iowa",
+      "lat": 42.03,
+      "lon": -93.62,
+      "crop": "Soja",
+      "soil_normals": {
+        "JAN": 0.53,
+        "FEB": 0.54,
+        "MAR": 0.55,
+        "APR": 0.56,
+        "MAY": 0.56,
+        "JUN": 0.54,
+        "JUL": 0.49,
+        "AUG": 0.46,
+        "SEP": 0.46,
+        "OCT": 0.47,
+        "NOV": 0.5,
+        "DEC": 0.51
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 27.9,
+          "temp_c": -5.5,
+          "soil": 0.52,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 53.5,
+          "temp_c": -5.5,
+          "soil": 0.527,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 91.9,
+          "temp_c": -3.9,
+          "soil": 0.533,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 160.5,
+          "temp_c": -1.4,
+          "soil": 0.539,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "pampa",
+      "name": "Argentina · Rosario",
+      "lat": -32.95,
+      "lon": -60.65,
+      "crop": "Soja",
+      "soil_normals": {
+        "JAN": 0.65,
+        "FEB": 0.65,
+        "MAR": 0.66,
+        "APR": 0.68,
+        "MAY": 0.7,
+        "JUN": 0.69,
+        "JUL": 0.69,
+        "AUG": 0.68,
+        "SEP": 0.67,
+        "OCT": 0.67,
+        "NOV": 0.66,
+        "DEC": 0.66
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 126.8,
+          "temp_c": 25.1,
+          "soil": 0.655,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 252.3,
+          "temp_c": 25.1,
+          "soil": 0.652,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 385.9,
+          "temp_c": 24.4,
+          "soil": 0.653,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 514.1,
+          "temp_c": 23.3,
+          "soil": 0.658,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "pa-tailandia",
+      "name": "Pará · Tailândia",
+      "lat": -2.95,
+      "lon": -48.95,
+      "crop": "Palma",
+      "soil_normals": {
+        "JAN": 0.66,
+        "FEB": 0.79,
+        "MAR": 0.9,
+        "APR": 0.96,
+        "MAY": 0.95,
+        "JUN": 0.88,
+        "JUL": 0.77,
+        "AUG": 0.64,
+        "SEP": 0.54,
+        "OCT": 0.51,
+        "NOV": 0.51,
+        "DEC": 0.55
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 231.2,
+          "temp_c": 26.6,
+          "soil": 0.605,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 551.1,
+          "temp_c": 26.1,
+          "soil": 0.663,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 917.0,
+          "temp_c": 25.9,
+          "soil": 0.725,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 1278.2,
+          "temp_c": 25.8,
+          "soil": 0.776,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "pa-tome-acu",
+      "name": "Pará · Tomé-Açu",
+      "lat": -2.42,
+      "lon": -48.15,
+      "crop": "Palma",
+      "soil_normals": {
+        "JAN": 0.63,
+        "FEB": 0.74,
+        "MAR": 0.85,
+        "APR": 0.92,
+        "MAY": 0.93,
+        "JUN": 0.87,
+        "JUL": 0.78,
+        "AUG": 0.67,
+        "SEP": 0.58,
+        "OCT": 0.53,
+        "NOV": 0.52,
+        "DEC": 0.55
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 210.6,
+          "temp_c": 26.7,
+          "soil": 0.59,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 505.0,
+          "temp_c": 26.2,
+          "soil": 0.636,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 848.8,
+          "temp_c": 26.0,
+          "soil": 0.69,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 1197.1,
+          "temp_c": 25.9,
+          "soil": 0.739,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "pa-moju",
+      "name": "Pará · Moju",
+      "lat": -1.88,
+      "lon": -48.77,
+      "crop": "Palma",
+      "soil_normals": {
+        "JAN": 0.72,
+        "FEB": 0.88,
+        "MAR": 0.96,
+        "APR": 0.99,
+        "MAY": 0.98,
+        "JUN": 0.93,
+        "JUL": 0.83,
+        "AUG": 0.69,
+        "SEP": 0.57,
+        "OCT": 0.53,
+        "NOV": 0.53,
+        "DEC": 0.58
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 238.5,
+          "temp_c": 26.7,
+          "soil": 0.65,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 563.4,
+          "temp_c": 26.2,
+          "soil": 0.722,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 937.5,
+          "temp_c": 25.9,
+          "soil": 0.789,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 1317.6,
+          "temp_c": 25.9,
+          "soil": 0.836,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "pa-acara",
+      "name": "Pará · Acará",
+      "lat": -1.95,
+      "lon": -48.2,
+      "crop": "Palma",
+      "soil_normals": {
+        "JAN": 0.65,
+        "FEB": 0.79,
+        "MAR": 0.91,
+        "APR": 0.97,
+        "MAY": 0.97,
+        "JUN": 0.91,
+        "JUL": 0.83,
+        "AUG": 0.71,
+        "SEP": 0.6,
+        "OCT": 0.54,
+        "NOV": 0.52,
+        "DEC": 0.55
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 224.8,
+          "temp_c": 26.7,
+          "soil": 0.6,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 540.3,
+          "temp_c": 26.2,
+          "soil": 0.658,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 912.4,
+          "temp_c": 25.9,
+          "soil": 0.723,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 1290.7,
+          "temp_c": 25.8,
+          "soil": 0.777,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "pa-concordia",
+      "name": "Pará · Concórdia do Pará",
+      "lat": -2.32,
+      "lon": -48.0,
+      "crop": "Palma",
+      "soil_normals": {
+        "JAN": 0.63,
+        "FEB": 0.74,
+        "MAR": 0.85,
+        "APR": 0.92,
+        "MAY": 0.93,
+        "JUN": 0.87,
+        "JUL": 0.78,
+        "AUG": 0.67,
+        "SEP": 0.58,
+        "OCT": 0.53,
+        "NOV": 0.52,
+        "DEC": 0.55
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 210.6,
+          "temp_c": 26.7,
+          "soil": 0.59,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 505.0,
+          "temp_c": 26.2,
+          "soil": 0.636,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 848.8,
+          "temp_c": 26.0,
+          "soil": 0.69,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 1197.1,
+          "temp_c": 25.9,
+          "soil": 0.739,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "sabah",
+      "name": "Malásia · Sabah",
+      "lat": 5.84,
+      "lon": 118.12,
+      "crop": "Palma",
+      "soil_normals": {
+        "JAN": 0.93,
+        "FEB": 0.88,
+        "MAR": 0.81,
+        "APR": 0.77,
+        "MAY": 0.75,
+        "JUN": 0.77,
+        "JUL": 0.8,
+        "AUG": 0.83,
+        "SEP": 0.85,
+        "OCT": 0.88,
+        "NOV": 0.91,
+        "DEC": 0.94
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 335.1,
+          "temp_c": 26.6,
+          "soil": 0.935,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 626.3,
+          "temp_c": 26.5,
+          "soil": 0.921,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 838.9,
+          "temp_c": 26.5,
+          "soil": 0.895,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 994.3,
+          "temp_c": 26.7,
+          "soil": 0.869,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "johor",
+      "name": "Malásia · Johor",
+      "lat": 1.85,
+      "lon": 103.09,
+      "crop": "Palma",
+      "soil_normals": {
+        "JAN": 0.9,
+        "FEB": 0.83,
+        "MAR": 0.78,
+        "APR": 0.78,
+        "MAY": 0.8,
+        "JUN": 0.82,
+        "JUL": 0.83,
+        "AUG": 0.84,
+        "SEP": 0.85,
+        "OCT": 0.85,
+        "NOV": 0.9,
+        "DEC": 0.94
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 226.1,
+          "temp_c": 25.6,
+          "soil": 0.92,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 369.9,
+          "temp_c": 25.6,
+          "soil": 0.894,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 500.5,
+          "temp_c": 25.8,
+          "soil": 0.864,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 666.4,
+          "temp_c": 26.1,
+          "soil": 0.843,
+          "end": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "id": "sumatra",
+      "name": "Indonésia · Sumatra",
+      "lat": 2.99,
+      "lon": 99.06,
+      "crop": "Palma",
+      "soil_normals": {
+        "JAN": 0.9,
+        "FEB": 0.85,
+        "MAR": 0.83,
+        "APR": 0.83,
+        "MAY": 0.84,
+        "JUN": 0.83,
+        "JUL": 0.83,
+        "AUG": 0.84,
+        "SEP": 0.88,
+        "OCT": 0.91,
+        "NOV": 0.94,
+        "DEC": 0.94
+      },
+      "horizons": [
+        {
+          "days": 30,
+          "status": "climatology",
+          "rain_mm": 218.9,
+          "temp_c": 21.4,
+          "soil": 0.92,
+          "end": "2027-01-15"
+        },
+        {
+          "days": 60,
+          "status": "climatology",
+          "rain_mm": 374.4,
+          "temp_c": 21.5,
+          "soil": 0.898,
+          "end": "2027-02-14"
+        },
+        {
+          "days": 90,
+          "status": "climatology",
+          "rain_mm": 537.9,
+          "temp_c": 21.7,
+          "soil": 0.879,
+          "end": "2027-03-16"
+        },
+        {
+          "days": 120,
+          "status": "climatology",
+          "rain_mm": 722.4,
+          "temp_c": 21.9,
+          "soil": 0.867,
+          "end": "2027-04-15"
+        }
+      ]
+    }
+  ],
+  "source": "NASA POWER climatologia"
+}
