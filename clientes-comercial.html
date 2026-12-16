@@ -204,6 +204,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:690px){.account-detail-grid{grid-template-columns:1fr}.account-detail-grid .wide{grid-column:auto}.account-detail-tabs{top:49px}.account-radar-item,.account-record-item{grid-template-columns:1fr}.account-radar-actions{justify-content:flex-start}}
 
 .lead-suggest{display:block;margin-top:5px;padding:4px 7px;font-size:11px;color:var(--gold)}.lead-row-status{display:block;max-width:170px;font-size:11px;color:var(--muted);margin-top:4px}.lead-row-status:empty{display:none}#accountTable:has([data-lead-field]) td{vertical-align:top}#accountTable [data-lead-field="municipality"]{width:140px}#accountTable [data-lead-field="state"]{width:67px}#accountTable [data-lead-field="cnae"]{width:180px}#accountTable [data-lead-field="segment"]{width:205px}
+.lead-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end;margin:14px 0}.lead-filters label{display:grid;gap:5px;color:var(--muted);font-size:12px}.lead-filters input,.lead-filters select{width:100%;min-width:0;padding:8px 10px}.lead-filters button{justify-self:start;color:var(--gold)}
 </style>
 <body>
 <div class="shell">
@@ -252,7 +253,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <article class="box"><h2>Temperatura comercial</h2><div id="accountTemperatureDonut"></div></article>
     </section>
     
-<article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><nav id="accountClassificationTabs" class="account-subnav" aria-label="Classificações comerciais"><button type="button" data-classification-tab="temperature" aria-pressed="true">Temperatura</button><button type="button" data-classification-tab="segment" aria-pressed="false">Segmento / CNAE</button></nav><div id="leadTemperatureControls"><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Edite os dados de cada empresa e selecione Salvar na linha. Ao informar o CNAE, o segmento sugerido pode ser ajustado antes de salvar.</p><label>Mostrar temperatura <select id="leadTemperatureFilter"><option value="">Todas</option><option value="unknown">Sem classificação</option><option value="hot">Quente</option><option value="warm">Morno</option><option value="cold">Frio</option></select></label><p id="leadTemperatureStatus" class="legend" role="status"></p></div><div id="segmentClassificationControls" hidden><p class="legend">Classifique os clientes sem segmento. Use o CNAE principal confirmado em fonte pública; se o nome ou cadastro não permitir identificação segura, deixe pendente.</p><label><input type="checkbox" id="showAllSegments"> Mostrar também os já classificados</label><p id="segmentClassificationStatus" class="legend" role="status"></p></div><div id="accountTable"></div></article>
+<article class="box"><h2 id="accountResultsTitle" tabindex="-1">Cadastro completo de clientes</h2><p id="accountTableStatus" class="legend" role="status"></p><nav id="accountClassificationTabs" class="account-subnav" aria-label="Classificações comerciais"><button type="button" data-classification-tab="temperature" aria-pressed="true">Temperatura</button><button type="button" data-classification-tab="segment" aria-pressed="false">Segmento / CNAE</button></nav><div id="leadTemperatureControls"><p id="leadTemperatureSummary" class="legend"></p><p class="legend">Edite os dados de cada empresa e selecione Salvar na linha. Ao informar o CNAE, o segmento sugerido pode ser ajustado antes de salvar.</p><div class="lead-filters" aria-label="Filtros da classificação">
+<label>Cidade <input id="leadFilterCity" type="search" placeholder="Buscar cidade"></label>
+<label>UF <select id="leadFilterState"><option value="">Todas</option></select></label>
+<label>Situação <select id="leadFilterStatus"><option value="">Todas</option></select></label>
+<label>CNAE <input id="leadFilterCnae" type="search" placeholder="Código ou atividade"></label>
+<label>Segmento <select id="leadFilterSegment"><option value="">Todos</option></select></label>
+<label>Temperatura <select id="leadTemperatureFilter"><option value="">Todas</option></select></label>
+<label>Prioridade <select id="leadFilterPriority"><option value="">Todas</option></select></label>
+<label>Dados ausentes <select id="leadFilterMissing"><option value="">Qualquer cadastro</option><option value="city">Sem cidade</option><option value="state">Sem UF</option><option value="cnae">Sem CNAE</option><option value="segment">Sem segmento</option><option value="temperature">Sem temperatura</option></select></label>
+<button type="button" id="clearLeadFilters">Limpar filtros</button></div><p id="leadTemperatureStatus" class="legend" role="status"></p></div><div id="segmentClassificationControls" hidden><p class="legend">Classifique os clientes sem segmento. Use o CNAE principal confirmado em fonte pública; se o nome ou cadastro não permitir identificação segura, deixe pendente.</p><label><input type="checkbox" id="showAllSegments"> Mostrar também os já classificados</label><p id="segmentClassificationStatus" class="legend" role="status"></p></div><div id="accountTable"></div></article>
     <article class="box" id="accountRadarPanel"><div class="bar"><h2>Radar e próximas ações</h2><div class="d-flex"><label>Prioridade comercial <select id="accountRadarPriorityFilter" aria-label="Filtrar Radar pela prioridade comercial"><option value="">Todas as prioridades</option><option value="P1">P1 · Imediata</option><option value="P2">P2 · Alta prioridade</option><option value="P3">P3 · Desenvolvimento</option><option value="P4">P4 · Nutrição e recuperação</option><option value="P5">P5 · Mapeamento</option><option value="outside">Fora da fila</option></select></label><span class="legend" id="accountRadarCount"></span></div></div><div id="accountRadar" class="account-radar-list"></div></article>
     <article class="box" id="accountSettingsPanel" hidden><div class="bar"><div><h2>Configurações de classificação</h2><p class="legend">Regras versionadas; ajuste, simule e aplique com acesso gerencial.</p></div><button id="previewAccountRules" type="button">Simular regras</button></div><div id="accountRuleEditor"></div><p id="accountRulePreview" class="legend" role="status"></p><button id="saveAccountRules" class="primary" type="button" hidden>Aplicar nova versão</button></article>
   </section>
@@ -610,6 +620,7 @@ function updateLeadTemperatureCount(visibleCount){
  const classified=eligible.filter(a=>manualTemp(a)!=='unknown').length;
  $('#accountTableStatus').textContent=visibleCount+' de '+eligible.length+' leads e clientes com contrato · '+classified+' temperaturas classificadas';
 }
+const leadDrafts=new Map();
 const brazilStates=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 const leadStatuses=['A prospectar','A confirmar','Ativo','Inativo','Sem classificação'];
 function suggestedLeadSegment(value){
@@ -625,7 +636,44 @@ function leadOptions(options,selected,placeholder){
  const list=[...options];if(selected&&!list.includes(selected))list.push(selected);
  return (placeholder===undefined?'':'<option value="">'+text(placeholder)+'</option>')+list.map(v=>'<option value="'+text(v)+'"'+(v===selected?' selected':'')+'>'+text(v)+'</option>').join('');
 }
+function fillLeadFilter(id,entries,emptyLabel){
+ const select=$(id),selected=select.value;
+ const html='<option value="">'+text(emptyLabel)+'</option>'+entries.map(([value,label])=>'<option value="'+text(value)+'">'+text(label)+'</option>').join('');
+ if(select.innerHTML!==html){select.innerHTML=html;if([...select.options].some(o=>o.value===selected))select.value=selected;}
+}
+function syncLeadFilters(){
+ fillLeadFilter('#leadFilterState',brazilStates.map(v=>[v,v]),'Todas');
+ fillLeadFilter('#leadFilterStatus',leadStatuses.map(v=>[v,v]),'Todas');
+ const segments=[...new Set([...segmentChoices,...accounts.map(a=>a.segment).filter(v=>v&&!/^a identificar$/i.test(v))])].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ fillLeadFilter('#leadFilterSegment',[...segments.map(v=>[v,v]),['__missing__','Sem segmento']],'Todos');
+ fillLeadFilter('#leadTemperatureFilter',Object.entries(manualTempLabels),'Todas');
+ fillLeadFilter('#leadFilterPriority',[...Object.entries(priorityBands).map(([id,v])=>[id,id+' · '+v.label]),['outside','Fora da fila']],'Todas');
+}
+function leadFilterValues(){
+ return {city:key($('#leadFilterCity').value),state:$('#leadFilterState').value,status:$('#leadFilterStatus').value,cnae:key($('#leadFilterCnae').value),segment:$('#leadFilterSegment').value,temperature:$('#leadTemperatureFilter').value,priority:$('#leadFilterPriority').value,missing:$('#leadFilterMissing').value};
+}
+function matchesLeadFilters(a,f){
+ const missing={city:!String(a.municipality||'').trim(),state:!String(a.state||'').trim(),cnae:!String(a.cnae||a.intelligence?.field_overrides?.cnae||'').trim(),segment:!String(a.segment||'').trim()||/^a identificar$/i.test(String(a.segment).trim()),temperature:manualTemp(a)==='unknown'};
+ if(f.missing&&!missing[f.missing])return false;
+ if(f.city&&!key(a.municipality).includes(f.city))return false;
+ if(f.state&&key(a.state)!==key(f.state))return false;
+ if(f.status&&a.account_status!==f.status)return false;
+ if(f.cnae){const code=String(a.cnae||a.intelligence?.field_overrides?.cnae||'');const digits=f.cnae.replace(/\D/g,'');if(!key(code).includes(f.cnae)&&!(digits&&code.replace(/\D/g,'').includes(digits)))return false;}
+ if(f.segment==='__missing__'){if(String(a.segment||'').trim()&&!/^a identificar$/i.test(String(a.segment).trim()))return false;}
+ else if(f.segment&&a.segment!==f.segment)return false;
+ if(f.temperature&&manualTemp(a)!==f.temperature)return false;
+ if(f.priority&&readPriority(a)!==f.priority)return false;
+ return true;
+}
+function rememberLeadDraft(field){
+ const row=field.closest('tr'),id=row?.dataset.leadRow;if(!id)return;
+ const draft=leadDrafts.get(id)||{};
+ row.querySelectorAll('[data-lead-field]').forEach(el=>{draft[el.dataset.leadField]=el.value;});
+ leadDrafts.set(id,draft);
+}
 function renderLeadTemperatures(visible){
+ syncLeadFilters();
+ visible=visible.filter(a=>matchesLeadFilters(a,leadFilterValues()));
  const classified=accounts.filter(a=>manualTemp(a)!=='unknown').length;
  $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas · '+classified+' temperaturas classificadas';
  $('#leadTemperatureSummary').textContent=canWrite?'Base compartilhada de edição. Os campos existentes são mantidos.':'Acesso somente para consulta.';
@@ -639,6 +687,10 @@ function renderLeadTemperatures(visible){
   const prio='<select data-lead-field="priority" aria-label="Prioridade de '+text(name)+'"><option value="">Automática</option>'+Object.entries(priorityBands).map(([k,v])=>'<option value="'+k+'"'+(priority===k?' selected':'')+'>'+text(k+' · '+v.label)+'</option>').join('')+'</select>';
   return [accountButton(a),input('municipality',a.municipality,'Cidade',100),select('state',brazilStates,a.state||'','UF'),select('account_status',leadStatuses,a.account_status||'','Selecionar'),input('cnae',a.cnae||a.intelligence?.field_overrides?.cnae,'Ex.: 10.41-4/00',180)+'<button type="button" class="lead-suggest" data-suggest-lead> Sugerir segmento </button>',select('segment',segmentChoices,a.segment||'','Selecionar segmento'),temp,prio,'<button type="button" class="primary" data-save-lead="'+text(a.company_id)+'">Salvar</button><span class="lead-row-status" role="status"></span>'];
  }));
+ $('#accountTable').querySelectorAll('tbody tr').forEach((row,i)=>{
+  const id=String(visible[i].company_id);row.dataset.leadRow=id;
+  const draft=leadDrafts.get(id);if(draft)row.querySelectorAll('[data-lead-field]').forEach(el=>{if(Object.hasOwn(draft,el.dataset.leadField))el.value=draft[el.dataset.leadField];});
+ });
 }
 function suggestLeadRow(row,force=false){
  const code=row.querySelector('[data-lead-field="cnae"]'),segment=row.querySelector('[data-lead-field="segment"]');
@@ -671,8 +723,9 @@ async function saveLeadRow(button){
  button.disabled=true;notice.textContent='Salvando…';
  try{
   const result=await request('account-profile-save',{company_id:a.company_id,version:a.intelligence?.version||0,profile:patch});
-  a.intelligence=result.profile;Object.assign(a,changes);
+  a.intelligence=result.profile;Object.assign(a,changes);leadDrafts.delete(id);
   notice.textContent='Salvo.';
+  if(Object.hasOwn(patch,'manual_priority')){try{await refreshAccountIntelligence({renderPage:false});}catch{notice.textContent='Salvo. Recarregue para atualizar a prioridade automática.';}}
  }catch(error){notice.textContent=error.message||'Não foi possível salvar.';}
  finally{button.disabled=false;}
 }
@@ -998,12 +1051,12 @@ function renderAccounts(){
   const fields=[a.company_name,a.source_company_name,a.cnpj,a.address,a.municipality,a.state,a.phones,a.emails,a.segment,a.cnae,a.account_status,a.registered_trade_name,...baseRecords(a,'contact').map(r=>Object.values(r.payload||{}).join(' '))];
   return key(fields.join(' ')).includes(query);
  });
- const visible=editingSegments?matched:matched.filter(account=>accountMatchesFilters(account,filters,indexed));
+ const visible=editingTemperatures?matched.filter(a=>!filters.has('status')||a.account_status===filters.get('status').value):editingSegments?matched:matched.filter(account=>accountMatchesFilters(account,filters,indexed));
  renderAccountFilterBar(filters,visible);
  if(overview)renderAccountMetrics(visible,matched,filters,indexed);
  if(radar)renderAccountRadar(visible,filters);
  if(editingTemperatures){
-  $('#leadTemperatureFilter').value=filters.get('manualTemperature')?.value||'';
+  // Os filtros da classificação são independentes dos gráficos da visão geral.
   renderLeadTemperatures(visible);
   return;
  }
@@ -1361,17 +1414,22 @@ $('#base').addEventListener('click',event=>{
  const replacement=group&&[...$('#base').querySelectorAll('[data-account-filter]')].find(el=>el.dataset.accountFilter===group&&el.dataset.filterValue===value&&el.textContent.trim().startsWith(label));
  (replacement||$('#accountFilterBar').querySelector('[data-clear-account-filters]')||search).focus({preventScroll:true});
 });
-$('#leadTemperatureFilter').addEventListener('change',event=>{
- const value=event.target.value;
- if(value)accountSelections.set('manualTemperature',{value,label:manualTempLabels[value]});
- else accountSelections.delete('manualTemperature');
- renderAccounts();
+const leadFilterIds=['leadFilterCity','leadFilterState','leadFilterStatus','leadFilterCnae','leadFilterSegment','leadTemperatureFilter','leadFilterPriority','leadFilterMissing'];
+for(const id of leadFilterIds){
+ const el=$('#'+id);
+ el.addEventListener(el.tagName==='INPUT'?'input':'change',()=>renderAccounts());
+}
+$('#clearLeadFilters').addEventListener('click',()=>{
+ for(const id of leadFilterIds)$('#'+id).value='';
+ $('#accountSearch').value='';$('#accountStatusFilter').value='';renderAccounts();
 });
 $('#accountTable').addEventListener('input',event=>{
  if(event.target.matches('[data-lead-field="cnae"]'))suggestLeadRow(event.target.closest('tr'));
  if(event.target.matches('[data-lead-field="segment"]'))delete event.target.dataset.suggested;
+ if(event.target.matches('[data-lead-field]'))rememberLeadDraft(event.target);
 });
 $('#accountTable').addEventListener('change',event=>{
+ if(event.target.matches('[data-lead-field]'))rememberLeadDraft(event.target);
  if(event.target.matches('[data-set-lead-temperature]'))void saveLeadTemperature(event.target);
  if(event.target.matches('[data-set-lead-priority]'))void saveLeadPriority(event.target);
 });
@@ -1382,7 +1440,7 @@ $('#accountClassificationTabs').addEventListener('click',event=>{
 $('#showAllSegments').addEventListener('change',()=>renderAccounts());
 $('#accountTable').addEventListener('click',event=>{
  const lead=event.target.closest('[data-save-lead]');if(lead){void saveLeadRow(lead);return;}
- const suggest=event.target.closest('[data-suggest-lead]');if(suggest){suggestLeadRow(suggest.closest('tr'),true);return;}
+ const suggest=event.target.closest('[data-suggest-lead]');if(suggest){const row=suggest.closest('tr');suggestLeadRow(row,true);rememberLeadDraft(row.querySelector('[data-lead-field="segment"]'));return;}
  const button=event.target.closest('[data-save-account-segment]');if(button)void saveAccountSegment(button);
 });
 $('#accountTemperatureDonut').addEventListener('change',event=>{
