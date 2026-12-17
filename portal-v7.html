@@ -1650,7 +1650,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
    if(!selectedModules.includes(name==='commercial'?'contracts':name==='pipeline'?'portfolio':name))card.remove();
   }
  }
-  const webCard=buildIntelligenceCard('mn-mundo-novo-web-card','mundo-novo-web',null,'Mundo Novo Web','Site institucional da Mundo Novo Trading','ABRIR MUNDO NOVO WEB →','<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="13" y="22" width="74" height="56" rx="6"/><path d="M13 38h74M39 50L29 58l10 8m22-16 10 8-10 8"/></svg>');
+  const webCard=buildIntelligenceCard('mn-mundo-novo-web-card','mundo-novo-web',null,'MUNDO NOVO WEB','Site institucional da Mundo Novo Trading','ABRIR MUNDO NOVO WEB →','<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="13" y="22" width="74" height="56" rx="6"/><path d="M13 38h74M39 50L29 58l10 8m22-16 10 8-10 8"/></svg>');
   webCard.style.setProperty('--banner','url("'+earthPoster+'")');
   cs.textContent+='body[data-portal-page="home"] #mn-mundo-novo-web-card::after{background-image:linear-gradient(90deg,#080808eb,#08080855),var(--banner);background-position:center;background-size:cover}';
   if(credits?.parentElement===cardGrid)credits.before(webCard);
