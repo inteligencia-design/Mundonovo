@@ -345,17 +345,35 @@
   $('crop').onchange=renderRegions;
   document.addEventListener('climate-outlook-select',e=>{const r=state.regions.find(x=>x.id===e.detail);if(r){$('crop').value=r.crop;state.region=r;renderRegions();}});
   const load = path => fetch(new URL(path,document.baseURI),{cache:'no-cache',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error();return r.json();});
-  load('data/mercado-futuro.json').then(d=>{
+  let busy=false, generated=0;
+  async function refreshMarkets(){
+    if(busy)return;
+    busy=true;
+    try{
+    const d=await load('data/mercado-futuro.json?v='+Math.floor(Date.now()/300000));
+    const stamp=Date.parse(d.generated_at);
+    if(!Number.isFinite(stamp)||!d.assets?.length)throw Error();
+    if(stamp<generated)return;
+    $('stamp').textContent='Análise calculada em '+new Date(stamp).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+' · Brasília';
+    if(stamp===generated)return;
+    const selected=state.asset?.id;
+    $('assets').replaceChildren();
     state.assets=(d.assets||[]).filter(a=>!["usd-myr","soja-usda"].includes(a.id));
-    $('stamp').textContent='Gerado em '+new Date(d.generated_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
     for(const a of state.assets){
       const b=el('button',undefined,'market');b.type='button';b.dataset.id=a.id;
       const v=change(a.history||[],30,a.frequency);
-      b.append(el('small',a.name),el('strong',fmt(a.last_value)),el('small',pct(v)+' · 30d',tone(v)),spark(a.history||[]));
+      b.append(el('small',a.name+' · '+(a.last_date?(a.frequency==='monthly'?dateLabel(a.last_date).slice(3):(a.frequency==='weekly'?'semana até ':'')+dateLabel(a.last_date)):'sem data')),el('strong',a.id==='usd-brl'&&a.last_value!=null?Number(a.last_value).toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4}):fmt(a.last_value)),el('small',pct(v)+' · 30d',tone(v)),spark(a.history||[]));
       b.onclick=()=>showAsset(a);$('assets').append(b);
     }
-    if(state.assets.length)showAsset(state.assets[0]);
-  }).catch(()=>{$('stamp').textContent='Análise de mercado indisponível.';});
+    if(state.assets.length)showAsset(state.assets.find(a=>a.id===selected)||state.assets[0]);
+    generated=stamp;
+    }catch{
+      $('stamp').textContent=generated?'Falha na consulta · análise mantida de '+new Date(generated).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'Análise de mercado indisponível.';
+    }finally{busy=false;}
+  }
+  refreshMarkets();
+  setInterval(()=>{if(!document.hidden)refreshMarkets();},300000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMarkets();});
   load('data/mercado-clima.json').then(d=>{
     state.regions=d.regions||[];
     const cached=state.regions.filter(r=>r.status!=='ok').length;
