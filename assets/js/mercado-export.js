@@ -14,8 +14,9 @@
   const productionStyles={"story":{"title":"Boletim Diário","layoutSettings":{"backgroundBrightness":150,"logoWidth":278,"titleFont":78,"labelFont":24,"valueFont":36,"priceFont":37,"sourceFont":19,"axisFont":15,"summaryTitleFont":28,"summaryFont":25,"chartWidth":485,"newsWidth":485,"chartHeight":304,"summaryWidth":984,"summaryHeight":205},"accent":"#e8c98e","textColor":"#ffffff","mutedColor":"#d3c9cc","cardColor":"#17171b","opacity":89,"summaryOpacity":62,"shade":0,"radius":28},"square":{"title":"Boletim Semanal","layoutSettings":{"backgroundBrightness":100,"logoWidth":196,"titleFont":51,"labelFont":19,"valueFont":23,"priceFont":23,"sourceFont":14,"axisFont":12,"summaryTitleFont":19,"summaryFont":19,"chartWidth":486,"newsWidth":486,"chartHeight":204,"summaryWidth":994,"summaryHeight":176},"accent":"#e8c98e","textColor":"#ffffff","mutedColor":"#d3c9cc","cardColor":"#17171b","opacity":89,"summaryOpacity":62,"shade":0,"radius":28}};
   async function load(format='story') {
     const end=day(),start=shift(end,format==='square'?-6:0);
-    const [market,cpo,news,style]=await Promise.allSettled([
-      json('data/mercado-futuro.json'),json('data/cpo-history.json'),json('data/market-news.json'),json('assets/boletins/'+format+'.json')
+    const [market,cpo,news,style,ptax,brentFeed]=await Promise.allSettled([
+      json('data/mercado-futuro.json'),json('data/cpo-history.json'),json('data/market-news.json'),json('assets/boletins/'+format+'.json'),
+      json('data/usd-brl-history.json'),json('data/brent-history.json')
     ]);
     const get = x => x.status==='fulfilled' ? x.value : {};
     const assets=get(market).assets||[],palm=get(cpo).latest,styles=get(style);
@@ -33,10 +34,18 @@
     }
     const palmHistory=(get(cpo).observations||[]).map(x=>({date:x.date,value:x.selected?.settlement_myr_per_tonne}));
     if(palm?.date&&!palmHistory.some(x=>x.date===palm.date))palmHistory.push({date:palm.date,value:palm.selected?.settlement_myr_per_tonne});
-    const usd=assets.find(x=>x.id==='usd-brl'),brent=assets.find(x=>x.id==='brent');
+    const usd=assets.find(x=>x.id==='usd-brl'),brent=get(brentFeed);
+    const usdHistory=(get(ptax).points||[]).map(x=>({date:x.time?.slice(0,10),value:x.value}));
+    const palmMonth=palm?.selected?.contract_month;
+    const months=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+    const contract=/^\d{6}$/.test(palmMonth||'')?months[Number(palmMonth.slice(4))-1]+'/'+palmMonth.slice(2,4):'';
+    const dollarCard=price('DÓLAR · USD/BRL',usdHistory.length?usdHistory:usd?.history,'BRL',
+      get(ptax).source_url||usd?.source_url,'BCB · PTAX venda',4);
+    const dollarLast=(usdHistory.length?usdHistory:usd?.history||[]).at(-1)?.value;
+    if(Number.isFinite(dollarLast))dollarCard.value='R$ '+num(dollarLast,4);
     const cards=[
-      price('PALMA · FCPO',palmHistory,'MYR/t',palm?.source_url,'Bursa Malaysia',0),
-      price('DÓLAR · USD/BRL',usd?.history,'BRL',usd?.source_url,'BCB · PTAX',4)
+      price('PALMA · FCPO'+(contract?' '+contract:''),palmHistory,'MYR/t',palm?.source_url,'Bursa Malaysia',0),
+      dollarCard
     ];
     const recent=(get(news).news||[]).filter(n=>{
       const t=Date.parse(n.published_at);
@@ -59,7 +68,7 @@
         source:n.url,image:img?.kind==='publisher'?img.url:null,credit:img?.kind==='publisher'?img.author:null};
     }
     cards.push(story(selected[0],/gr[aã]os|soja|conab/i.test(selected[0]?.category||'')?'GRÃOS':(selected[0]?.category||'GRÃOS').toUpperCase()),story(selected[1],/petr[oó]leo|brent/i.test(selected[1]?.category||'')?'PETRÓLEO':(selected[1]?.category||'PETRÓLEO').toUpperCase()),
-      price('PETRÓLEO · BRENT',brent?.history,'USD/barril',brent?.source_url,'Brent',2),story(selected[2],selected[2]?(selected[2].category||'POLÍTICA / ECONOMIA').toUpperCase():'POLÍTICA / ECONOMIA'));
+      price('PETRÓLEO · BRENT À VISTA',brent?.last_three||brent?.observations||brent?.history||((brent?.latest)?[brent.latest]:[]),'USD/barril',brent?.source_url,'EIA / FRED · spot',2),story(selected[2],selected[2]?(selected[2].category||'POLÍTICA / ECONOMIA').toUpperCase():'POLÍTICA / ECONOMIA'));
     const summaries=[];
     for(const n of [...selected.filter(Boolean),...items.filter(x=>!used.has(x.id||x.url))]) {
       const title=n.title_pt||n.title_original;if(!title||summaries.some(s=>s.title===title))continue;
@@ -71,7 +80,7 @@
       if(ref){c.image=ref.image;c.credit=ref.credit;c.imageSource=ref.imageSource;c.license=ref.license;}
     });
     return {format,title:styles.title||(format==='square'?'Boletim Semanal':'Boletim Diário'),date:range,cards,summaries,style:styles,
-      warnings:[market,cpo,news,style].some(x=>x.status==='rejected')?'Algumas fontes estão indisponíveis. Confira os campos antes de baixar.':''};
+      warnings:[market,cpo,news,style,ptax,brentFeed].some(x=>x.status==='rejected')?'Algumas fontes estão indisponíveis. Confira os campos antes de baixar.':''};
   }
   const cache=new Map();
   function image(path) {
@@ -176,7 +185,11 @@ async function render(canvas,format,data,layer='all') {
       }else{
         const vf=l.valueFont??23,vy=y+pad+labelFont+vf*1.3,sourceY=y+h-pad,lh=vf*1.15;
         ctx.fillStyle=fg;font(vf,true);const max=Math.max(1,Math.floor((sourceY-sourceFont-10-vy)/lh)+1);
-        wrap(ctx,c.value,x+pad,vy,tw,lh,max);
+        const lines=wrap(ctx,c.value,x+pad,vy,tw,lh,max);
+        if(c.note){
+          const ny=vy+(lines-1)*lh+sourceFont+5,count=Math.floor((sourceY-sourceFont-8-ny)/(sourceFont+3))+1;
+          if(count>0){ctx.fillStyle=muted;font(sourceFont);wrap(ctx,c.note,x+pad,ny,tw,sourceFont+3,count);}
+        }
         if(pic&&c.credit){ctx.fillStyle=fg;font(Math.max(9,sourceFont-8));wrap(ctx,c.credit,px+3,y+h-29,pw-6,12,1);}
       }
       ctx.fillStyle=muted;font(sourceFont);wrap(ctx,c.detail,x+pad,y+h-pad,inner,sourceFont+2,1);ctx.restore();
@@ -185,12 +198,13 @@ async function render(canvas,format,data,layer='all') {
     rounded(sx,sy,sw,sh,s.radius??28,rgba(cardColor,(s.summaryOpacity??62)/100));
     const heading=sy+Math.min(story?96:35,sh*.35),sf=l.summaryFont??(story?25:19);
     ctx.fillStyle=accent;font(l.summaryTitleFont??(story?28:19),true);ctx.fillText('PANORAMA DO MERCADO',sx+26,heading,sw-52);
-    let yy=heading+sf+12;const summaries=data.summaries.filter(t=>t.text).slice(0,4);
+    let yy=heading+sf+12;const summaries=data.summaries.filter(t=>t.text).slice(0,story?3:4);
     summaries.forEach((item,i)=>{
       const rowH=(sy+sh-14-yy)/(summaries.length-i);if(rowH<10)return;
       ctx.fillStyle=accent;font(sf,true);ctx.fillText('•',sx+26,yy);
-      ctx.fillStyle=fg;font(sf);const max=Math.max(1,Math.floor(rowH/(sf*1.13)));
-      if(max===1)ctx.fillText(item.text,sx+48,yy,sw-74);else wrap(ctx,item.text,sx+48,yy,sw-74,sf*1.13,max);
+      const bodySize=Math.min(sf,Math.max(12,Math.floor(rowH*.85)));
+      ctx.fillStyle=fg;font(bodySize);const max=Math.max(1,Math.floor(rowH/(bodySize*1.13)));
+      if(max===1)ctx.fillText(item.text,sx+48,yy,sw-74);else wrap(ctx,item.text,sx+48,yy,sw-74,bodySize*1.13,max);
       yy+=rowH;
     });
     ctx.textAlign='right';ctx.fillStyle=accent;font(story?24:18);ctx.fillText(data.date,W-58,H-(story?24:12));ctx.textAlign='left';
@@ -204,9 +218,21 @@ async function render(canvas,format,data,layer='all') {
     lines.push('#MundoNovo #Mercado #Commodities');return lines.join('\n');
   }
   window.MundoNovoResumo={sizes,load,render,caption};
+  const referenceModels={"story":{"title":"Boletim Diário","date":"16/12/2026","cards":[{"label":"PALMA · FCPO MAR/27","value":"4.459 MYR/t","detail":"Bursa Malaysia · ajustes de 15 a 16/12","series":[4389,4459],"change":1.59,"digits":0},{"label":"DÓLAR · USD/BRL","value":"R$ 5,7691","detail":"BCB · PTAX venda de 15 a 16/12","series":[5.7868,5.7691],"change":-0.31,"digits":4},{"label":"GRÃOS","value":"Commodities agrícolas caem em Chicago","detail":"CNN Brasil · 16/12/2026","photo":"grain"},{"label":"PETRÓLEO","value":"Petróleo recupera parte das perdas","detail":"Valor Econômico · 16/12/2026","photo":"oil"},{"label":"PETRÓLEO · BRENT FUTURO","value":"US$ 86,18/barril","detail":"Reuters · fechamentos de 15 e 16/12","series":[83.17,86.18],"change":3.62,"digits":2},{"label":"POLÍTICA BRASILEIRA","value":"Orçamento de 2027 em pauta","note":"Sessão em 17/12. Votação depende do aval da comissão.","detail":"Agência Câmara · 16/12/2026","photo":"politics","credit":"Jonas Pereira/Agência Senado"}],"summary":["Agro · Palma +1,59%; embarques malaios com alta estimada de 2,6% a 6,1%; grãos em baixa.","Petróleo · Brent +3,62% e WTI +2,97% após queda dos estoques dos EUA.","Brasil · À vista R$ 5,7773; PTAX R$ 5,7691 (−0,31%); Orçamento na pauta de 17/12."]},"square":{"title":"Boletim Semanal","date":"10 a 16/12/2026","cards":[{"label":"PALMA · FCPO MAR/27","value":"4.459 MYR/t","detail":"Bursa Malaysia · 10 a 16/12","series":[4352,4348,4376,4389,4459],"change":2.46,"digits":0},{"label":"DÓLAR · USD/BRL","value":"R$ 5,7691","detail":"BCB · PTAX venda de 10 a 16/12","series":[5.7344,5.7407,5.7686,5.7868,5.7691],"change":0.61,"digits":4},{"label":"GRÃOS","value":"Conab estima 365,3 milhões t de grãos","detail":"Conab · 15/12/2026","photo":"grain"},{"label":"PETRÓLEO","value":"Brent reage após mínima de 4 meses","detail":"Reuters · 15 e 16/12/2026","photo":"oil"},{"label":"PETRÓLEO · BRENT FUTURO","value":"US$ 86,18/barril","detail":"Reuters / AP · 10 a 16/12","series":[90.18,84.77,84.78,83.17,86.18],"change":-4.44,"digits":2},{"label":"POLÍTICA BRASILEIRA","value":"Ajuste fiscal é promulgado","detail":"Agência Câmara · 11/12/2026","photo":"politics","credit":"Jonas Pereira/Agência Senado"}],"summary":["Fiscal · Congresso promulgou o ajuste fiscal. Orçamento de 2027 segue na pauta de 17/12.","Juros · Ata do Copom sinaliza desaceleração da atividade e pressão inflacionária.","Comércio · Brasil e Canadá abriram negociações para um acordo de livre comércio.","Palma · Malásia reduz para 9,5% o imposto de exportação do óleo bruto em janeiro."]}};
+  async function loadReference(format){
+    const style=await json('assets/boletins/'+format+'.json');
+    Object.assign(style,productionStyles[format]||{});
+    const model=structuredClone(referenceModels[format]);
+    const photoIndex={grain:0,oil:1,politics:2};
+    model.cards.forEach(c=>{
+      const ref=style.referenceImages?.[photoIndex[c.photo]];
+      if(ref){c.image=ref.image;c.credit=c.credit||ref.credit;c.imageSource=ref.imageSource;c.license=ref.license;}
+    });
+    return {...model,format,style,summaries:model.summary.map(text=>({text})),warnings:'Modelo salvo de 16/12/2026.'};
+  }
   const button=document.getElementById('export-summary');if(!button)return;
   const dialog=document.createElement('dialog');dialog.className='summary-dialog';
-  dialog.innerHTML='<div class="summary-head"><h2>Boletins de mercado</h2><button type="button" data-close>Fechar</button></div><label>Modelo <select data-format><option value="story">Diário · 1080 × 1920</option><option value="square">Semanal · 1080 × 1080</option></select></label><div class="summary-actions"><button type="button" data-background>Trocar fundo</button><button type="button" data-restore>Restaurar fundo</button><input type="file" data-background-file accept="image/jpeg,image/png,image/webp" hidden></div><small>Somente o fundo será alterado.</small><canvas data-preview style="display:block;max-width:100%;max-height:48vh;width:auto;height:auto;margin:auto"></canvas><details><summary>Editar título, cartões e resumos</summary><div data-fields></div></details><div class="summary-actions"><button type="button" data-download>Baixar PNG</button><button type="button" data-copy>Copiar legenda</button><button type="button" data-text>Baixar legenda</button></div><textarea data-caption rows="7" aria-label="Legenda editável"></textarea><p data-status role="status"></p>';
+  dialog.innerHTML='<div class="summary-head"><h2>Boletins de mercado</h2><button type="button" data-close>Fechar</button></div><label>Formato <select data-format><option value="story">Diário · 1080 × 1920</option><option value="square">Semanal · 1080 × 1080</option></select></label><label>Conteúdo <select data-mode><option value="reference">Modelo ajustado · 16/12/2026</option><option value="live">Dados atualizados</option></select></label><div class="summary-actions"><button type="button" data-background>Trocar fundo</button><button type="button" data-restore>Restaurar fundo</button><input type="file" data-background-file accept="image/jpeg,image/png,image/webp" hidden></div><small>Somente o fundo será alterado.</small><canvas data-preview style="display:block;max-width:100%;max-height:48vh;width:auto;height:auto;margin:auto"></canvas><details><summary>Editar título, cartões e resumos</summary><div data-fields></div></details><div class="summary-actions"><button type="button" data-download>Baixar PNG</button><button type="button" data-copy>Copiar legenda</button><button type="button" data-text>Baixar legenda</button></div><textarea data-caption rows="7" aria-label="Legenda editável"></textarea><p data-status role="status"></p>';
   document.body.append(dialog);
   const q=s=>dialog.querySelector(s),select=q('[data-format]'),canvas=q('canvas'),status=q('[data-status]'),cap=q('textarea'),fields=q('[data-fields]');
   let data=null,seq=0;const models={},backgrounds={};
@@ -235,7 +261,7 @@ async function render(canvas,format,data,layer='all') {
       ctx.drawImage(bitmap,0,0,tmp.width,tmp.height);bitmap.close();
       const url=tmp.toDataURL('image/jpeg',0.85);backgrounds[format]=url;
       try {localStorage.setItem(backgroundKey(format),url);} catch {}
-      if(models[format])applyBackground(models[format],format);
+      for(const key of Object.keys(models))if(key.endsWith(':'+format))applyBackground(models[key],format);
       if(select.value===format&&data){applyBackground(data,format);await preview();}
     } catch {status.textContent='Não foi possível abrir a imagem escolhida.';}
   };
@@ -264,17 +290,18 @@ async function render(canvas,format,data,layer='all') {
     data.summaries.forEach((s,i)=>field('Resumo '+(i+1),s,'text',true));
   }
   async function choose(){
-    const format=select.value,id=++seq;data=null;q('[data-download]').disabled=true;status.textContent='Carregando fontes…';
-    try{const model=models[format]||await load(format);if(!('defaultBackground' in model))model.defaultBackground=model.style.backgroundImage;applyBackground(model,format);models[format]=model;if(id!==seq)return;data=model;cap.value=caption(data);editFields();await preview();}
+    const format=select.value,mode=q('[data-mode]').value,key=mode+':'+format,id=++seq;data=null;q('[data-download]').disabled=true;status.textContent='Carregando fontes…';
+    try{const model=models[key]||await (mode==='reference'?loadReference(format):load(format));if(!('defaultBackground' in model))model.defaultBackground=model.style.backgroundImage;applyBackground(model,format);models[key]=model;if(id!==seq)return;data=model;cap.value=caption(data);editFields();await preview();}
     catch{status.textContent='Não foi possível carregar o boletim.';}
   }
   function download(blob,name){
     if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
   }
   button.onclick=()=>{dialog.showModal();void choose();};
-  select.onchange=()=>void choose();q('[data-close]').onclick=()=>dialog.close();
+  select.onchange=()=>void choose();q('[data-mode]').onchange=()=>void choose();q('[data-close]').onclick=()=>dialog.close();
   q('[data-download]').onclick=()=>canvas.toBlob(b=>download(b,'mundo-novo-'+select.value+'-'+day()+'.png'),'image/png');
   q('[data-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(cap.value);status.textContent='Legenda copiada.';}catch{cap.select();status.textContent='Legenda selecionada para copiar.';}};
   q('[data-text]').onclick=()=>download(new Blob([cap.value],{type:'text/plain;charset=utf-8'}),'legenda-mundo-novo-'+select.value+'.txt');
 })();
+
 
