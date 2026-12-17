@@ -94,14 +94,17 @@
     if(lines.length>max){lines.length=max;let last=lines[max-1];while(last&&ctx.measureText(last+'…').width>w)last=last.slice(0,-1);lines[max-1]=last+'…';}
     lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH,w));return lines.length;
   }
-  async function render(canvas,format,data) {
+  async function render(canvas,format,data,layer='all') {
     const [W,H]=sizes[format]||sizes.story;canvas.width=W;canvas.height=H;
     const ctx=canvas.getContext('2d'),s=data.style||{},story=format==='story';
     const accent=s.accent||'#e4c58d',fg=s.textColor||'#fff',muted=s.mutedColor||'#c9d4d8';
     const bg=await image(s.backgroundImage),logo=await image('assets/mundonovo-trade-logo-oficial.svg');
-    ctx.fillStyle=s.bgColor||'#0a1820';ctx.fillRect(0,0,W,H);
-    if(bg){ctx.save();ctx.filter='brightness('+Math.min(160,s.brightness||100)+'%)';cover(ctx,bg,0,0,W,H);ctx.restore();}
-    ctx.fillStyle='rgba(0,0,0,'+Math.max(.18,(s.shade||0)/100)+')';ctx.fillRect(0,0,W,H);
+    if(layer!=='overlay'){
+      ctx.fillStyle=s.bgColor||'#0a1820';ctx.fillRect(0,0,W,H);
+      if(bg){ctx.save();ctx.filter='brightness('+Math.min(160,s.brightness||100)+'%)';cover(ctx,bg,0,0,W,H);ctx.restore();}
+      ctx.fillStyle='rgba(0,0,0,'+Math.max(.18,(s.shade||0)/100)+')';ctx.fillRect(0,0,W,H);
+    }
+    if(layer==='background')return;
     const margin=story?58:42,top=story?130:24;
     let y=top;
     if(s.showLogo!==false&&logo){
@@ -163,10 +166,44 @@
   window.MundoNovoResumo={sizes,load,render,caption};
   const button=document.getElementById('export-summary');if(!button)return;
   const dialog=document.createElement('dialog');dialog.className='summary-dialog';
-  dialog.innerHTML='<div class="summary-head"><h2>Boletins de mercado</h2><button type="button" data-close>Fechar</button></div><label>Modelo <select data-format><option value="story">Diário · 1080 × 1920</option><option value="square">Semanal · 1080 × 1080</option></select></label><canvas data-preview style="display:block;max-width:100%;max-height:48vh;width:auto;height:auto;margin:auto"></canvas><details><summary>Editar título, cartões e resumos</summary><div data-fields></div></details><div class="summary-actions"><button type="button" data-download>Baixar PNG</button><button type="button" data-copy>Copiar legenda</button><button type="button" data-text>Baixar legenda</button></div><textarea data-caption rows="7" aria-label="Legenda editável"></textarea><p data-status role="status"></p>';
+  dialog.innerHTML='<div class="summary-head"><h2>Boletins de mercado</h2><button type="button" data-close>Fechar</button></div><label>Modelo <select data-format><option value="story">Diário · 1080 × 1920</option><option value="square">Semanal · 1080 × 1080</option></select></label><div class="summary-actions"><button type="button" data-background>Trocar fundo</button><button type="button" data-restore>Restaurar fundo</button><input type="file" data-background-file accept="image/jpeg,image/png,image/webp" hidden></div><small>Somente o fundo será alterado.</small><canvas data-preview style="display:block;max-width:100%;max-height:48vh;width:auto;height:auto;margin:auto"></canvas><details><summary>Editar título, cartões e resumos</summary><div data-fields></div></details><div class="summary-actions"><button type="button" data-download>Baixar PNG</button><button type="button" data-copy>Copiar legenda</button><button type="button" data-text>Baixar legenda</button></div><textarea data-caption rows="7" aria-label="Legenda editável"></textarea><p data-status role="status"></p>';
   document.body.append(dialog);
   const q=s=>dialog.querySelector(s),select=q('[data-format]'),canvas=q('canvas'),status=q('[data-status]'),cap=q('textarea'),fields=q('[data-fields]');
-  let data=null,seq=0;const models={};
+  let data=null,seq=0;const models={},backgrounds={};
+  const backgroundKey=format=>'mn-boletim-fundo-v1-'+format;
+  function savedBackground(format){
+    if(format in backgrounds)return backgrounds[format];
+    try {return backgrounds[format]=localStorage.getItem(backgroundKey(format))||'';}
+    catch {return backgrounds[format]='';}
+  }
+  function applyBackground(model,format){
+    model.style={...model.style,backgroundImage:savedBackground(format)||model.defaultBackground||''};
+  }
+  q('[data-background]').onclick=()=>q('[data-background-file]').click();
+  q('[data-background-file]').onchange=async e=>{
+    const file=e.target.files[0],format=select.value;e.target.value='';
+    if(!file||!data)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12_000_000){
+      status.textContent='Escolha uma imagem JPG, PNG ou WebP de até 12 MB.';return;
+    }
+    try {
+      const bitmap=await createImageBitmap(file);
+      const scale=Math.min(1,1920/Math.max(bitmap.width,bitmap.height));
+      const tmp=document.createElement('canvas');
+      tmp.width=Math.max(1,Math.round(bitmap.width*scale));tmp.height=Math.max(1,Math.round(bitmap.height*scale));
+      const ctx=tmp.getContext('2d');ctx.fillStyle='#101820';ctx.fillRect(0,0,tmp.width,tmp.height);
+      ctx.drawImage(bitmap,0,0,tmp.width,tmp.height);bitmap.close();
+      const url=tmp.toDataURL('image/jpeg',0.85);backgrounds[format]=url;
+      try {localStorage.setItem(backgroundKey(format),url);} catch {}
+      if(models[format])applyBackground(models[format],format);
+      if(select.value===format&&data){applyBackground(data,format);await preview();}
+    } catch {status.textContent='Não foi possível abrir a imagem escolhida.';}
+  };
+  q('[data-restore]').onclick=async()=>{
+    const format=select.value;backgrounds[format]='';
+    try {localStorage.removeItem(backgroundKey(format));} catch {}
+    if(data){applyBackground(data,format);await preview();}
+  };
   async function preview(){
     if(!data)return;const id=++seq;q('[data-download]').disabled=true;
     const tmp=document.createElement('canvas');
@@ -188,7 +225,7 @@
   }
   async function choose(){
     const format=select.value,id=++seq;data=null;q('[data-download]').disabled=true;status.textContent='Carregando fontes…';
-    try{const model=models[format]||await load(format);models[format]=model;if(id!==seq)return;data=model;cap.value=caption(data);editFields();await preview();}
+    try{const model=models[format]||await load(format);if(!('defaultBackground' in model))model.defaultBackground=model.style.backgroundImage;applyBackground(model,format);models[format]=model;if(id!==seq)return;data=model;cap.value=caption(data);editFields();await preview();}
     catch{status.textContent='Não foi possível carregar o boletim.';}
   }
   function download(blob,name){
