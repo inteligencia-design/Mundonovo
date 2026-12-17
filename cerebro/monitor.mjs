@@ -1,0 +1,151 @@
+import {summarizeTrade} from './catalog.mjs';
+
+const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0;
+const list = (value, predicate) => Array.isArray(value) && value.length > 0 && value.every(predicate);
+const record = value => value && typeof value === 'object' && !Array.isArray(value);
+const text = value => typeof value === 'string' && value.trim().length > 0;
+const schemas = {
+  fx: data => data.pair === 'USD/BRL' && positive(data.value),
+  news: data => list(data.news, row => record(row) && text(row.id) && text(row.title_original) && /^https?:\/\//.test(row.url))
+    && new Set(data.news.map(row => row.id)).size === data.news.length,
+  movers: data => ['commodity-down','commodity-up','general-down','general-up']
+    .every(key => list(data[key], record)),
+  lineup: data => list(data.rows, row => record(row) && text(row['ID escala']) && text(row.Navio)),
+  comex: data => data.schemaVersion === 1 && /^\d{4}-\d{2}$/.test(data.latestMonth)
+    && record(data.products) && Object.keys(data.products).length > 0,
+  fcpo: data => data.instrument === 'FCPO' && positive(data.latest?.selected?.settlement_myr_per_tonne),
+  history: data => positive(data.latest?.value),
+  usda: data => list(data.history, row => record(row) && text(row.period_end) && positive(row.price)),
+  ticker: data => list(data.quotes, row => record(row) && text(row.symbol) && positive(row.price ?? row.close)),
+  mpob: data => list(data.months, row => record(row) && /^\d{4}-\d{2}$/.test(row.month) && list(row.records, record)),
+  palm: data => record(data.years) && Object.keys(data.years).length > 0,
+  futures: data => data.schema_version === 1 && list(data.assets, record),
+  weather: data => text(data.source) && list(data.regions, record)
+};
+
+function field(value, path) {
+  for (const key of path?.split('.') ?? []) value = key === 'last' && Array.isArray(value) ? value.at(-1) : value?.[key];
+  return path ? value : null;
+}
+
+function timestamp(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(value)) return null;
+  // Sem fuso explícito, a comparação é feita na granularidade do dia de referência.
+  const normalized = /(?:Z|[+-]\d{2}:\d{2})$/.test(value) ? value : value.slice(0, 10);
+  const day = Date.parse(value.slice(0, 10));
+  if (!Number.isFinite(day) || new Date(day).toISOString().slice(0, 10) !== value.slice(0, 10)) return null;
+  const parsed = Date.parse(normalized);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export function assess(probe, data, now = Date.now()) {
+  const valid = Boolean(record(data) && schemas[probe.schema]?.(data));
+  const reference = field(data, probe.date);
+  const observed = timestamp(reference);
+  const referenceDay = observed !== null && !/(?:Z|[+-]\d{2}:\d{2})$/.test(reference) ? reference.slice(0,10) : null;
+  const age = observed === null ? null : (now - observed) / 86400000;
+  if (!valid) return {status:'failed',quality:'Validação estrutural falhou',freshness:'Indeterminada',observed,referenceDay};
+  if (age !== null && age < -1) return {status:'stale',quality:'Estrutura válida',freshness:'Data futura incompatível com o relógio',observed,referenceDay};
+  if (age === null) return {status:'stale',quality:'Estrutura válida',freshness:'Sem data de referência validável',observed};
+  return {
+    status:age > probe.days ? 'stale' : 'operational', quality:'Estrutura válida',
+    freshness:age > probe.days ? 'Fora da janela de atualidade' : 'Dentro da janela de atualidade', observed,referenceDay
+  };
+}
+
+export function createMonitor({fetchData = fetch, onChange = () => {}, concurrency = 3} = {}) {
+  const reports = new Map();
+  const pending = new Map();
+  const queue = [];
+  const history = [];
+  let active = 0;
+
+  async function run(probe, entry) {
+    const started = Date.now();
+    const previous = reports.get(probe.id);
+    entry.state = 'Em processamento';
+    onChange();
+    let report;
+    let attempts = 0;
+    while (attempts < 2) {
+      attempts += 1;
+      const sent = performance.now();
+      let reachable = false;
+      try {
+        const response = await fetchData(probe, AbortSignal.timeout(9000));
+        if (response.status === 429) {
+          report = { status:'unknown', availability:'Limite de requisições', reason:'Aguarde a janela do fornecedor.' };
+          break;
+        }
+        if (response.status >= 500 && attempts === 1) {
+          await new Promise(resolve => setTimeout(resolve, 600));
+          continue;
+        }
+        if (!response.ok) {
+          report = {status:'failed',availability:'Falha HTTP',reason:'HTTP ' + response.status,latency:Math.round(performance.now() - sent)};
+          break;
+        }
+        reachable = true;
+        const payload = await response.json();
+        report = {...assess(probe,payload),availability:'Artefato acessível',latency:Math.round(performance.now() - sent)};
+        if (probe.schema === 'comex' && report.status !== 'failed') report.trade = summarizeTrade(payload);
+        break;
+      } catch (error) {
+        if (reachable) {
+          report = {status:'failed',availability:'Artefato acessível',quality:'JSON inválido ou resposta interrompida',latency:Math.round(performance.now() - sent)};
+          break;
+        }
+        if (attempts === 1) {
+          await new Promise(resolve => setTimeout(resolve, 600));
+          continue;
+        }
+        report = {status:'unknown',availability:'Sem resposta verificável',reason:error.name === 'TimeoutError' ? 'Tempo limite atingido.' : 'A conexão ou a política do navegador impediu a verificação.'};
+      }
+    }
+    const finished = Date.now();
+    const success = report.status === 'operational';
+    const failed = report.status === 'failed';
+    report = {...report,started,finished,attempts,
+      lastSuccess:success ? finished : previous?.lastSuccess,
+      counts:{
+        success:(previous?.counts.success ?? 0)+Number(success),
+        failed:(previous?.counts.failed ?? 0)+Number(failed),
+        total:(previous?.counts.total ?? 0)+1
+      }
+    };
+    reports.set(probe.id, report);
+    entry.state = failed ? 'Falha na verificação' : report.status === 'unknown' ? 'Verificação inconclusiva' : 'Verificação concluída';
+    Object.assign(entry, { started, finished, attempts, status:report.status, reason:report.reason ?? report.quality });
+    pending.delete(probe.id);
+    active -= 1;
+    onChange();
+    schedule();
+    return report;
+  }
+
+  function schedule() {
+    while (active < concurrency && queue.length) {
+      const {probe,entry,resolve} = queue.shift();
+      active += 1;
+      void run(probe,entry).then(resolve);
+    }
+  }
+
+  function enqueue(probe) {
+    if (pending.has(probe.id)) return pending.get(probe.id).promise;
+    const entry = {id:probe.id,label:probe.label,state:'Aguardando processamento',requested:Date.now()};
+    const promise = new Promise(resolve => queue.push({probe,entry,resolve}));
+    pending.set(probe.id, {entry,promise});
+    history.unshift(entry);
+    // Preserve pendências mesmo quando o limite de histórico concluído for atingido.
+    if (history.length > 200) {
+      const oldest = history.findLastIndex(item => item.finished);
+      if (oldest >= 0) history.splice(oldest,1);
+    }
+    onChange();
+    schedule();
+    return promise;
+  }
+
+  return {enqueue,reports,history,pending,status:id => pending.has(id) ? 'running' : reports.get(id)?.status ?? 'unknown'};
+}

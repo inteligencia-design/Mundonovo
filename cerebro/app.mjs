@@ -1,0 +1,393 @@
+import {agentRoles,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs';
+import {createMonitor} from './monitor.mjs';
+import {mountScene} from './scene.mjs';
+import {nextCron} from './schedule.mjs';
+import workflows from './workflows.mjs';
+import tradeSnapshot from './trade.mjs';
+
+const $ = id => document.getElementById(id);
+const sourceRoot = 'https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/';
+const apiRoot = 'https://api.github.com/repos/inteligencia-design/Mundonovo/actions/workflows/';
+const publishedPortal = 'https://inteligencia-design.github.io/Mundonovo/portal-v7.html';
+const graph = buildGraph(workflows);
+const nodes = new Map(graph.nodes.map(node=>[node.id,node]));
+const probeById = new Map(probes.map(probe=>[probe.id,probe]));
+const runReports = new Map();
+const tabs = [
+  ['cerebro','Cérebro'],['mundo','Mundo'],['conectividade','Conectividade'],['atualizacoes','Atualizações'],
+  ['diagnostico','Diagnóstico'],['automacoes','Automações'],['memoria','Memória'],['agentes','Agentes'],
+  ['historico','Histórico'],['seguranca','Segurança']
+];
+let current = 'cerebro';
+let selected = 'brain';
+let flat = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let query = '';
+let filter = '';
+let rendered = false;
+let trade = tradeSnapshot;
+const monitor = createMonitor({
+  fetchData:(probe,signal)=>fetch(new URL(probe.file,sourceRoot), {signal,cache:'no-store',credentials:'omit',redirect:'error'}),
+  onChange:()=>{scene.refresh();renderDynamic();}
+});
+const scene = mountScene($('scene'),graph,geography,selectNode,id=>monitor.status(id));
+scene.trade(trade.routes);
+
+function el(tag,text,className) {
+  const element=document.createElement(tag);
+  if (text !== undefined) element.textContent=text;
+  if (className) element.className=className;
+  return element;
+}
+
+function button(label,callback,options = {}) {
+  const item=el('button',label,options.className);
+  item.type='button';item.disabled=Boolean(options.disabled);
+  if (options.pressed !== undefined) item.setAttribute('aria-pressed',String(options.pressed));
+  item.addEventListener('click',callback);
+  return item;
+}
+
+function link(label,url) {
+  const item=el('a',label);
+  item.href=url;item.target='_blank';item.rel='noopener noreferrer';
+  return item;
+}
+
+function badge(status) {return el('span',statusLabels[status],'badge '+status);}
+function date(value) {return Number.isFinite(value)?new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(value):'Sem registro';}
+function section(title,body) {
+  const item=el('article',undefined,'entry');
+  item.append(el('h3',title));
+  if (body) item.append(el('p',body,'meta'));
+  return item;
+}
+function fields(values) {
+  const dl=el('dl',undefined,'field');
+  for (const [k,v] of values) dl.append(el('dt',k),el('dd',v ?? 'Não verificado'));
+  return dl;
+}
+function normalize(value) {return value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();}
+function matches(text,term) {return normalize(text).includes(normalize(term));}
+function announce(text) {$('announcement').textContent=text;}
+function rows() {return el('div',undefined,'rows');}
+function empty(container,message) {if(!container.childElementCount)container.append(el('p',message,'meta'));}
+
+function linkedNodes(ids,title) {
+  const heading=el('h3',title);
+  const list=el('ul',undefined,'details-list');
+  for (const id of ids) {
+    const item=el('li');
+    item.append(button(nodes.get(id).name,()=>selectNode(id)));
+    list.append(item);
+  }
+  return [heading,list];
+}
+
+function selectNode(id) {
+  if (!nodes.has(id)) return;
+  if (current==='mundo' && !geography.some(place=>place.id===id)) {
+    location.hash='cerebro';
+    route();
+  }
+  selected=id;
+  scene.select(id);
+  renderDetail();
+  for (const item of $('node-list').querySelectorAll('button')) item.setAttribute('aria-pressed',String(item.dataset.id===id));
+}
+
+function probeDetails(probe,report) {
+  const workflow=workflows.find(item=>item.file===probe.workflow);
+  const reference=report?.referenceDay?.split('-').reverse().join('/') ?? date(report?.observed);
+  return fields([
+    ['Disponibilidade',report?.availability],['Qualidade',report?.quality],['Atualidade',report?.freshness],
+    ['Data de referência',reference],['Janela de atualidade',probe.days?probe.days+' dias':'Sem janela definida'],
+    ['Latência do artefato',report?.latency===undefined?undefined:report.latency+' ms'],
+    ['Última verificação',date(report?.finished)],['Último sucesso da sessão',date(report?.lastSuccess)],
+    ['Falhas confirmadas',report?.counts?.failed],['Sucesso na sessão',report?report.counts.success+' / '+report.counts.total:undefined],
+    ['Rotina de origem',workflow?.name],
+    ['Próxima janela prevista',date(nextCron(workflow?.schedule))],
+    ['Frequência UTC',workflow?.schedule.join(' • ') || undefined]
+  ]);
+}
+
+function renderDetail() {
+  const target=$('detail');
+  const node=nodes.get(selected);
+  const place=current==='mundo' && geography.find(item=>item.id===node.id);
+  const upstream=related(node.id,graph.edges,true);
+  const downstream=related(node.id,graph.edges);
+  const probe=probeById.get(node.probe);
+  target.replaceChildren(el('p',place?'Localização pública':node.level===1?'Núcleo central':'Nível '+node.level,'eyebrow'),
+    el('h2',place?place.name:node.name));
+  if (place) target.append(el('p',place.region+' · '+place.note,'meta'));
+  if (place && node.id==='stat') {
+    const quantities=new Intl.NumberFormat('pt-BR');
+    target.append(el('h3','Importações brasileiras de óleo de palma'),
+      el('p','Comex Stat · '+trade.month+' · origens com localização disponível. Os arcos ligam países, sem traçar a rota dos navios.','meta'),
+      fields(trade.routes.slice(0,6).map(row=>[row.country,quantities.format(row.kg)+' kg'])),
+      button('Consultar dados mais recentes',()=>verify([probeById.get('comex-feed')]),{disabled:monitor.pending.has('comex-feed')}));
+  }
+  if (node.id==='brain') {
+    target.append(el('p','Selecione um componente para ver as fontes que o alimentam e os módulos que dependem dele.','meta'),
+      fields([['Componentes',String(graph.nodes.length)],['Conexões',String(graph.edges.length)],['Artefatos verificáveis',String(probes.length)]]));
+    return;
+  }
+  if (node.note) target.append(el('p',node.note,'meta'));
+  if (node.path) target.append(link('Evidência no repositório',repository+'/blob/'+revision+'/'+node.path));
+  if (probe) {
+    target.append(probeDetails(probe,monitor.reports.get(probe.id)),
+      button('Verificar artefato',()=>verify([probe]),{disabled:monitor.pending.has(probe.id)}));
+  }
+  if (upstream.length) target.append(...linkedNodes(upstream,'Dependências'));
+  if (downstream.length) target.append(...linkedNodes(downstream,'Impacto potencial'));
+  if (!upstream.length && !downstream.length) target.append(el('p','Fluxo técnico a validar.','meta'));
+}
+
+function renderDirectory() {
+  const target=$('node-list');
+  target.replaceChildren();
+  const shown=current==='mundo'?geography.map(place=>({id:place.id,name:place.name+' · '+place.note})):graph.nodes;
+  for (const node of shown.filter(item=>matches(item.name,$('filter-nodes').value))) {
+    const item=button(node.name,()=>selectNode(node.id),{pressed:node.id===selected});
+    item.dataset.id=node.id;
+    target.append(item);
+  }
+  empty(target,'Nenhum componente encontrado.');
+}
+
+async function verify(selection) {
+  announce('Verificação solicitada para '+selection.length+' '+(selection.length===1?'artefato.':'artefatos.'));
+  await Promise.all(selection.map(probe=>monitor.enqueue(probe)));
+  announce('Verificação concluída. Consulte os resultados em Diagnóstico ou Histórico.');
+}
+
+function searchBar(placeholder,options) {
+  const tools=el('div',undefined,'tools');
+  const input=el('input');
+  input.type='search';input.placeholder=placeholder;input.setAttribute('aria-label',placeholder);input.value=query;
+  input.addEventListener('input',()=>{query=input.value;renderRows();});
+  tools.append(input);
+  for (const [value,label] of options??[]) {
+    const item=button(label,()=>{
+      filter=value;
+      for(const child of tools.querySelectorAll('button'))child.setAttribute('aria-pressed',String(child.dataset.filter===value));
+      renderRows();
+    },{pressed:filter===value});
+    item.dataset.filter=value;
+    tools.append(item);
+  }
+  return tools;
+}
+
+function connectivity(output) {
+  const labels=['Núcleo','Área','Módulo','Serviço','Dados','Rotina','Evidência'];
+  for (const node of graph.nodes.filter(item=>(!filter||String(item.level)===filter) && matches(item.name+' '+(item.path??''),query))) {
+    const item=section(node.name,labels[node.level-1]+(node.note?' · '+node.note:''));
+    item.append(button('Ver conexões',()=>{location.hash='cerebro';route();selectNode(node.id);}));
+    if (node.path) item.append(document.createTextNode(' '),link('Código ou evidência',repository+'/blob/'+revision+'/'+node.path));
+    output.append(item);
+  }
+}
+
+function checks(output) {
+  for (const probe of matchingProbes()) {
+    const report=monitor.reports.get(probe.id);
+    const affected=related(probe.id,graph.edges).filter(id=>nodes.get(id).level===3).map(id=>nodes.get(id).name);
+    const item=section(probe.label,probe.file);
+    item.append(badge(monitor.status(probe.id)));
+    if (current==='diagnostico') {
+      item.append(probeDetails(probe,report),el('p','Impacto potencial · '+(affected.join(', ') || 'A avaliar'),'meta'));
+      if (report?.reason) item.append(el('p',report.reason,'error'));
+      if (report && report.status!=='operational') item.append(el('p','Ação sugerida · conferir a coleta e o artefato publicado.','meta'));
+    }
+    item.append(el('div',undefined,'check-actions'));
+    item.lastChild.append(button('Verificar artefato',()=>verify([probe]),{disabled:monitor.pending.has(probe.id)}));
+    if (probe.workflow) item.append(link('Rotina no GitHub',repository+'/actions/workflows/'+probe.workflow));
+    output.append(item);
+  }
+}
+
+function matchingProbes() {
+  return probes.filter(item=>matches(item.label+' '+item.file,query) && (!filter || nodes.get(item.module)?.area===filter));
+}
+
+async function fetchRuns(workflow) {
+  if (runReports.get(workflow.file)?.busy) return;
+  runReports.set(workflow.file,{busy:true});
+  renderRows();
+  try {
+    const response=await fetch(apiRoot+encodeURIComponent(workflow.file)+'/runs?branch=main&per_page=10',{
+      signal:AbortSignal.timeout(9000),credentials:'omit',cache:'no-store',redirect:'error'
+    });
+    if (!response.ok) {
+      const message=[403,429].includes(response.status)?'A API limitou ou restringiu a consulta. Consulte o GitHub.':'GitHub respondeu HTTP '+response.status+'.';
+      runReports.set(workflow.file,{message});
+    } else {
+      const data=await response.json();
+      if (!Array.isArray(data.workflow_runs)) throw Error();
+      runReports.set(workflow.file,{runs:data.workflow_runs});
+    }
+  } catch {
+    runReports.set(workflow.file,{message:'Não foi possível consultar o histórico do GitHub.'});
+  }
+  if (current==='automacoes') renderRows();
+}
+
+const conclusions={success:'Sucesso',failure:'Falha',cancelled:'Cancelada',timed_out:'Tempo limite',skipped:'Ignorada',in_progress:'Em execução',queued:'Na fila'};
+function automations(output) {
+  for (const workflow of workflows.filter(item=>matches(item.name+' '+item.file,query))) {
+    const item=section(workflow.name,workflow.schedule.length?'Cron UTC · '+workflow.schedule.join(' • '):'Sem agenda declarada no arquivo');
+    if (workflow.schedule.length) item.append(el('p','Próxima janela prevista · '+date(nextCron(workflow.schedule)),'meta'));
+    const report=runReports.get(workflow.file);
+    const runs=report?.runs;
+    if (report?.message) item.append(el('p',report.message,'error'));
+    if (runs?.length) {
+      const latest=runs[0];
+      const good=runs.find(item=>item.conclusion==='success');
+      item.append(fields([
+        ['Última execução',date(Date.parse(latest.run_started_at ?? latest.created_at))],
+        ['Resultado',conclusions[latest.conclusion ?? latest.status] ?? 'Indeterminado'],
+        ['Último sucesso na amostra',date(Date.parse(good?.run_started_at ?? good?.created_at))],
+        ['Sucesso na amostra',runs.filter(item=>item.conclusion==='success').length+' / '+runs.length],
+        ['Falhas na amostra',String(runs.filter(item=>item.conclusion==='failure').length)]
+      ]));
+      if (Number.isSafeInteger(latest.id)) item.append(link('Execução e logs',repository+'/actions/runs/'+latest.id));
+    }
+    if (runs?.length===0) item.append(el('p','Nenhuma execução retornada para main.','meta'));
+    item.append(button(report?.busy?'Consultando…':'Consultar execuções',()=>fetchRuns(workflow),{disabled:report?.busy}),
+      link(workflow.dispatch?'Abrir rotina manual no GitHub':'Abrir rotina no GitHub',repository+'/actions/workflows/'+workflow.file));
+    output.append(item);
+  }
+}
+
+function memoryRows(output) {
+  for (const resource of memory.filter(item=>(!filter||item.category===filter) && matches(item.title+' '+item.summary,query))) {
+    const item=section(resource.title,resource.category+' · '+resource.summary);
+    item.append(el('p','Registro v'+resource.version,'meta'),link('Consultar fonte',resource.url));
+    output.append(item);
+  }
+}
+
+function agents(output) {
+  for (const agent of agentRoles.filter(item=>matches(item.role,query))) output.append(section(agent.role,agent.mode+' · '+agent.boundary));
+}
+
+function historyRows(output) {
+  for (const record of monitor.history.filter(item=>matches(item.label+' '+item.state,query))) {
+    const item=section(record.label,record.state);
+    item.append(fields([['Solicitação',date(record.requested)],['Início',date(record.started)],['Término',date(record.finished)],
+      ['Tentativas',record.attempts],['Evidência',record.reason]]));
+    if (record.status) item.append(badge(record.status));
+    output.append(item);
+  }
+}
+
+function security(output) {
+  output.append(section('Escopo de dados','Esta central consulta arquivos já públicos do repositório. O inventário exclui credenciais, acessos individuais e registros corporativos privados.'),
+    section('Ações administrativas','A central abre a rotina oficial do GitHub. O GitHub valida a conta, as permissões e os requisitos de autenticação antes de permitir alterações.'),
+    section('Histórico e auditoria','A sessão mantém as verificações locais. Execuções de coleta e logs oficiais permanecem no GitHub Actions.'),
+    section('Permissões do portal','O card é exibido dentro da home autenticada. O conteúdo estático usa apenas informações públicas.'),
+    section('Notificações','Mundo Connect está mapeado no grafo. Alertas automáticos aguardam um canal autenticado de homologação.'));
+}
+
+const renderers={conectividade:connectivity,atualizacoes:checks,diagnostico:checks,automacoes:automations,memoria:memoryRows,agentes:agents,historico:historyRows,seguranca:security};
+const descriptions={
+  conectividade:'Inventário rastreável à base versionada. A relação de dependência aparece no Cérebro.',
+  atualizacoes:'A verificação lê o artefato atual e reprocessa sua validação. A coleta e a publicação de dados usam as rotinas oficiais do GitHub.',
+  diagnostico:'Cada resultado descreve o artefato publicado. As verificações de integração privada e de qualidade comercial exigem evidências adicionais.',
+  automacoes:'Agenda declarada e consulta sob demanda às dez execuções mais recentes da branch main.',
+  memoria:'Catálogo pesquisável de referências e registros técnicos.',
+  agentes:'Funções propostas para uma futura central de agentes.',
+  historico:'Fila e histórico de verificações desta sessão.',
+  seguranca:'Acesso, dados e rastreabilidade nesta homologação.'
+};
+function renderRows() {
+  const target=$('workspace-rows');
+  if (!target) return;
+  const focused=document.activeElement;
+  const action=focused?.tagName==='BUTTON' && target.contains(focused)
+    ? {index:[...target.children].indexOf(focused.closest('.entry')),text:focused.textContent}:null;
+  target.replaceChildren();
+  renderers[current]?.(target);
+  empty(target,current==='historico'?'Nenhuma verificação registrada nesta sessão.':'Nenhum resultado encontrado.');
+  if (action && action.index>=0) {
+    [...(target.children[action.index]?.querySelectorAll('button')??[])].find(item=>item.textContent===action.text && !item.disabled)?.focus({preventScroll:true});
+  }
+}
+
+function renderDynamic() {
+  if (!rendered) return;
+  const latestTrade=monitor.reports.get('comex-feed')?.trade;
+  if (latestTrade && latestTrade!==trade) {trade=latestTrade;scene.trade(trade.routes);}
+  if (current==='cerebro'||current==='mundo') renderDetail();
+  if (['atualizacoes','diagnostico','historico'].includes(current)) renderRows();
+  $('probe-all').disabled=probes.every(probe=>monitor.pending.has(probe.id));
+}
+
+function route() {
+  const id=location.hash.slice(1);
+  const next=tabs.find(([key])=>key===id)?.[0]??'cerebro';
+  if (rendered && next===current) return;
+  current=next;query='';filter='';
+  const visual=current==='cerebro'||current==='mundo';
+  $('network').hidden=!visual;
+  $('workspace').hidden=visual;
+  for (const item of $('navigation').children) {
+    if (item.hash==='#'+current) item.setAttribute('aria-current','page');
+    else item.removeAttribute('aria-current');
+  }
+  if (visual) {
+    const world=current==='mundo';
+    $('scene-title').textContent=world?'Geografia das fontes':'Ecossistema conectado';
+    $('scene-kicker').textContent=world?'Mundo':'Rede neural';
+    $('scene').setAttribute('aria-label',world?'Globo das fontes de dados. Use a lista de locais para navegar por teclado.':'Rede interativa. Use a lista de componentes para navegar por teclado.');
+    $('legend').replaceChildren(...(world?[el('span','Pontos de referência e fluxos agregados do Comex Stat · mapa Natural Earth')]:Object.keys(statusLabels).map(badge)));
+    $('filter-nodes').value='';
+    scene.mode(world?'world':'brain');
+    selectNode(world?'stat':'brain');
+    renderDirectory();
+  } else {
+    const target=$('workspace');
+    target.replaceChildren(el('h2',tabs.find(([key])=>key===current)[1]),el('p',descriptions[current],'meta'));
+    if (current!=='seguranca') {
+      const options=current==='memoria'?['','Projetos','Áreas','Recursos','Arquivos'].map(value=>[value,value||'Todas']):
+        current==='conectividade'?['','3','4','5','6','7'].map((value,index)=>[value,['Todos','Módulos','Serviços','Dados','Rotinas','Evidências'][index]]):
+        ['atualizacoes','diagnostico'].includes(current)?[['','Todos'],['mercado','Mercado'],['comercio','Comércio']]:null;
+      target.append(searchBar('Buscar em '+tabs.find(([key])=>key===current)[1].toLowerCase(),options));
+    }
+    if (current==='atualizacoes') {
+      const controls=el('div',undefined,'tools');
+      controls.append(button('Verificar seleção',()=>{
+        const items=matchingProbes();
+        if (items.length) verify(items);
+        else announce('Nenhum artefato corresponde à seleção.');
+      }));
+      target.append(controls);
+    }
+    const area=rows();
+    area.id='workspace-rows';
+    target.append(area);
+    renderRows();
+  }
+  rendered=true;
+}
+
+for (const [id,label] of tabs) {
+  const anchor=el('a',label);
+  anchor.href='#'+id;
+  $('navigation').append(anchor);
+}
+if (!location.hostname.endsWith('github.io')) $('portal').href=publishedPortal;
+$('probe-all').addEventListener('click',()=>verify(probes));
+$('filter-nodes').addEventListener('input',renderDirectory);
+$('flat').setAttribute('aria-pressed',String(flat));
+$('flat').addEventListener('click',()=>{
+  flat=!flat;
+  $('flat').setAttribute('aria-pressed',String(flat));
+  scene.flat(flat);
+});
+for (const [id,update] of Object.entries({
+  left:()=>scene.turn(-.3),right:()=>scene.turn(.3),'zoom-in':()=>scene.scale(.12),'zoom-out':()=>scene.scale(-.12),reset:()=>scene.reset()
+})) $(id).addEventListener('click',update);
+window.addEventListener('hashchange',route);
+route();

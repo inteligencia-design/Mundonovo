@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="color-scheme" content="dark">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+ <title>Cérebro Mundo Novo | Central de Inteligência</title>
+ <link rel="stylesheet" href="ui.css">
+ <script type="module" src="app.mjs"></script>
+</head>
+<body>
+ <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+ <header class="brand">
+  <img src="../assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trading" width="133" height="66">
+  <span>Central de Inteligência e Conectividade</span>
+  <a id="portal" href="../portal-v7.html" target="_top">Portal Mundo Novo</a>
+ </header>
+ <main id="conteudo">
+  <div class="intro">
+   <div><p class="eyebrow">Inteligência operacional</p><h1>Cérebro <em>Mundo Novo</em></h1></div>
+   <button id="probe-all" class="primary">Verificar fontes públicas</button>
+  </div>
+  <nav id="navigation" aria-label="Ambientes"></nav>
+  <p id="announcement" role="status" class="announcement"></p>
+  <section id="network" class="network">
+   <div class="stage">
+    <div class="stage-head"><div><p id="scene-kicker" class="eyebrow">Rede neural</p><h2 id="scene-title">Ecossistema conectado</h2></div><button id="flat" aria-pressed="false">Modo 2D</button></div>
+    <canvas id="scene" aria-label="Rede interativa. Selecione componentes na lista abaixo para navegar por teclado."></canvas>
+    <div class="scene-controls"><button id="left" aria-label="Girar à esquerda">↶</button><button id="right" aria-label="Girar à direita">↷</button><button id="zoom-out" aria-label="Afastar">−</button><button id="zoom-in" aria-label="Aproximar">+</button><button id="reset">Redefinir</button></div>
+    <div id="legend" class="legend"></div>
+   </div>
+   <aside id="detail" class="panel" aria-label="Detalhes do componente"></aside>
+   <div class="directory panel"><label for="filter-nodes">Localizar componente</label><input id="filter-nodes" type="search" placeholder="Buscar na rede"><div id="node-list"></div></div>
+  </section>
+  <section id="workspace" class="panel" hidden></section>
+ </main>
+ <footer><span>Mundo Novo Trading</span><span>Central de Inteligência e Conectividade</span></footer>
+</body>
+</html>
