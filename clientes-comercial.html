@@ -1297,10 +1297,10 @@ function renderAccounts(){
  }
  if(editingSegments){renderAccountSegments(visible);return;}
  $('#accountTableStatus').textContent=visible.length+' de '+accounts.length+' empresas';
- $('#accountTable').innerHTML=table(['Ações','Empresa','Situação','Contrato','Ciclo','Prioridade','Lead','Cidade / UF','Segmento','Qualidade'],visible.map(a=>[
+ $('#accountTable').innerHTML=table(['Ações','Empresa','Situação','Nome do cliente','Contato','Ciclo','Prioridade','Lead','Cidade / UF','Segmento','Qualidade'],visible.map(a=>[
   '<div class="account-row-actions"><button type="button" data-open-account="'+text(a.company_id)+'" data-account-tab="summary" aria-label="Visualizar informações de '+text(a.company_name)+'" title="Visualizar informações">Visualizar</button><button type="button" data-open-account="'+text(a.company_id)+'" data-account-tab="identity" aria-label="Editar cadastro de '+text(a.company_name)+'" title="'+(canWrite?'Editar cadastro':'Acesso somente para consulta')+'"'+(!canWrite?' disabled':'')+'>Editar cadastro</button></div>',
   accountButton(a),accountValue(a.account_status),
-  a.has_contract?'<span class="account-contract">'+text(a.contract_document_count||1)+' documento(s)'+(a.latest_contract_year?' · '+text(a.latest_contract_year):'')+'</span>':'—',
+  ...accountContactCells(a),
   accountValue(a.lifecycle_stage? a.lifecycle_stage+' · '+lifeLabels[a.lifecycle_stage]:null),
   accountValue(a.priority?.value),accountValue(a.lead_score==null?null:accountLabel(tempLabels,a.lead_temperature)+' · '+a.lead_score),
   accountValue([a.municipality,a.state].filter(Boolean).join(' / ')),accountValue(a.segment),
@@ -1339,6 +1339,16 @@ function renderAccountRadar(visible,filters){
  ).join('')||'<p class="empty">Sem empresas para os filtros selecionados.</p>';
 }
 
+function accountContactCells(a){
+ const pairs=baseRecords(a,'contact').map(({payload:p})=>[String(p?.name??'').trim(),String(p?.phone??'').trim()]).filter(([name,phone])=>name||phone);
+ const general=String(a.phones??'').trim();
+ const digits=v=>v.replace(/\D/g,'');
+ const known=new Set(pairs.map(([,phone])=>digits(phone)).filter(Boolean));
+ const extra=general.split(/\s*[;\/\n,]+\s*/).filter(v=>v && !known.has(digits(v)));
+ if(extra.length)pairs.push(['','Geral · '+extra.join(' / ')]);
+ if(!pairs.length)return ['—','—'];
+ return [0,1].map(i=>pairs.map(pair=>'<div style="white-space:nowrap;line-height:1.6">'+accountValue(pair[i])+'</div>').join(''));
+}
 const identityFields={cnpj:'CNPJ',legal_name:'Razão social',trade_name:'Nome fantasia',state_registration:'Inscrição estadual',registry_status:'Situação cadastral',address:'Endereço',postal_code:'CEP',municipality:'Município',state:'UF',phones:'Telefones',emails:'E-mails',website:'Site',segment:'Segmento',additional_segments:'Segmentos adicionais',likely_application:'Aplicação provável',activity_description:'Atividade',country:'País',cnae:'CNAE',company_size:'Porte'};
 const recordForms={
  contact:['Contatos',{name:'Nome',title:'Cargo',department:'Área',buying_role:'Papel na compra',phone:'Telefone',email:'E-mail',preferred_channel:'Canal preferido',contact_restrictions:'Restrições de contato'},['name']],
