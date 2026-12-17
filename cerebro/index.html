@@ -1,28 +1,41 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="mn-earth-page">
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <meta name="color-scheme" content="dark">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
  <title>Cérebro Mundo Novo | Central de Inteligência</title>
- <link rel="stylesheet" href="ui.css">
- <script type="module" src="app.mjs"></script>
+ <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
+ <link rel="stylesheet" href="../assets/css/portal-banner.css">
+ <link rel="stylesheet" href="ui.css?v=20261217-layout">
+ <script type="module" src="app.mjs?v=20261217-layout"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
- <header class="brand">
-  <img src="../assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trading" width="133" height="66">
-  <span>Central de Inteligência e Conectividade</span>
-  <a id="portal" href="../portal-v7.html" target="_top">Portal Mundo Novo</a>
+ <header class="mn-portal-banner brain-banner">
+  <div class="mn-portal-brand">
+   <a id="portal-logo" class="mn-portal-logo" href="../portal-v7.html" target="_top" aria-label="Mundo Novo Trading — Central de Inteligência">
+    <img src="../assets/mundonovo-trade-logo-oficial.svg" alt="Mundo Novo Trading" width="160" height="82">
+   </a>
+   <span class="mn-portal-divider" aria-hidden="true"></span>
+   <div class="mn-portal-copy">
+    <h1>CÉREBRO MUNDO NOVO</h1>
+    <p>Conectividade, diagnóstico e memória operacional</p>
+    <a id="portal" class="mn-portal-return" href="../portal-v7.html" target="_top">← CENTRAL DE INTELIGÊNCIA</a>
+   </div>
+  </div>
+  <div class="banner-actions">
+   <button id="probe-all" class="primary">Atualizar verificações</button>
+   <p id="update-time"></p>
+  </div>
  </header>
  <main id="conteudo">
-  <div class="intro">
-   <div><p class="eyebrow">Inteligência operacional</p><h1>Cérebro <em>Mundo Novo</em></h1></div>
-   <button id="probe-all" class="primary">Verificar fontes públicas</button>
-  </div>
   <nav id="navigation" aria-label="Ambientes"></nav>
-  <p id="announcement" role="status" class="announcement"></p>
+  <div class="updates-bar">
+   <p id="announcement" role="status" class="announcement"></p>
+   <progress id="update-progress" aria-label="Progresso das verificações" hidden></progress>
+  </div>
   <section id="network" class="network">
    <div class="stage">
     <div class="stage-head"><div><p id="scene-kicker" class="eyebrow">Rede neural</p><h2 id="scene-title">Ecossistema conectado</h2></div><button id="flat" aria-pressed="false">Modo 2D</button></div>
