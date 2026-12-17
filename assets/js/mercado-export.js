@@ -298,8 +298,6 @@ async function render(canvas,format,data,layer='all') {
         if(r.key.startsWith('card'))lines.push('');
       }
     }
-    const credits=data.cards.filter(c=>c.credit||c.imageSource).map(c=>[c.credit,c.imageSource,c.license].filter(Boolean).join(' · '));
-    if(credits.length)lines.push('Créditos de imagem',...credits,'');
     lines.push('#MundoNovo #Mercado #Commodities');return lines.join('\n');
   }
   window.MundoNovoResumo={sizes,load,render,caption};
