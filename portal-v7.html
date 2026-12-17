@@ -23,7 +23,7 @@ const publishedAssets=base;
 const mundoNovoWebVersion='20261215-alinhamento-titulos';
 const newsBannerPhoto='https://cdn.pixabay.com/photo/2020/03/20/05/31/coffee-4949530_1280.jpg';
 const paths={'calculadora.html':'calculator','teste-bolsas.html':'stocks','logistica.html':'shipping','refinarias.html':'refineries','contratos.html':'contracts','outros-produtos.html':'products','curva-mensal.html':'curve'};
-const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users','expenses','pipeline','connect','mundo-novo-web'];
+const sections=['home','quotes','supply','news','intelligence','comex','commercial','portfolio','users','expenses','pipeline','connect','mundo-novo-web','cerebro'];
 const all=[...sections,...Object.values(paths)];
 const q=new URLSearchParams(location.search), requestedScreen=q.get('page')||'home', commercialMode=requestedScreen==='commercial', screen=commercialMode?'contracts':requestedScreen;
 const embeddedNewsTest=screen==='news'&&q.get('transition')==='news-preload'&&window.parent!==window;
@@ -1112,7 +1112,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  if(!q.has('page')&&returning&&returning!=='home'&&all.includes(returning)){location.replace(route(returning));return}
  if(screen==='pipeline'){location.replace('./clientes-comercial.html?v=pipeline-base-clientes-20261215');return;}
  if(screen==='expenses'){location.replace('./despesas-adm.html');return}
-  if(screen==='mundo-novo-web'){
+  if(screen==='mundo-novo-web'||screen==='cerebro'){
    const verification=await api('validate','home').catch(()=>null);
    if(verification?.status===401){localStorage.removeItem(key);clearLinked();login();return}
    if(verification?.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
@@ -1122,11 +1122,11 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    back.href=route('home');
    back.textContent='← Voltar à Central';
    const title=document.createElement('strong');
-   title.textContent='Mundo Novo Web';
+   title.textContent=screen==='cerebro'?'Cérebro Mundo Novo':'Mundo Novo Web';
    header.append(back,title);
    const site=document.createElement('iframe');
    site.title=title.textContent;
-   site.src=new URL('./mundo-novo-web.html?v='+mundoNovoWebVersion,base).href;
+   site.src=new URL(screen==='cerebro'?'./cerebro/index.html':'./mundo-novo-web.html?v='+mundoNovoWebVersion,base).href;
    site.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
    site.allowFullscreen=true;
    site.style.minHeight='0';
@@ -1655,6 +1655,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   cs.textContent+='body[data-portal-page="home"] #mn-mundo-novo-web-card::after{background-image:linear-gradient(90deg,#080808eb,#08080855),var(--banner);background-position:center;background-size:cover}';
   if(credits?.parentElement===cardGrid)credits.before(webCard);
   else (cardGrid||doc.body).append(webCard);
+  const brainCard=buildIntelligenceCard('mn-cerebro-card','cerebro',null,'CÉREBRO MUNDO NOVO','Conectividade, diagnóstico e memória operacional','ACESSAR CÉREBRO MUNDO NOVO','<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16v68m0-48L27 26l-10 20 9 28 24 10 24-10 9-28-10-20-23 10m-33 10 33 12 33-12m-57 28 24-16 24 16"/><circle cx="50" cy="58" r="7"/></svg>');
+  brainCard.style.setProperty('--banner','url("'+earthPoster+'")');
+  cs.textContent+='body[data-portal-page="home"] #mn-cerebro-card::after{background-image:linear-gradient(90deg,#09070bf2,#39072158),var(--banner);background-size:cover;background-position:center}';
+  webCard.after(brainCard);
  
  }
  const frame=document.createElement('iframe');frame.title='Portal Mundo Novo';
