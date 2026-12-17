@@ -287,7 +287,7 @@ function security(output) {
     section('Ações administrativas','A central abre a rotina oficial do GitHub. O GitHub valida a conta, as permissões e os requisitos de autenticação antes de permitir alterações.'),
     section('Histórico e auditoria','A sessão mantém as verificações locais. Execuções de coleta e logs oficiais permanecem no GitHub Actions.'),
     section('Permissões do portal','O card é exibido dentro da home autenticada. O conteúdo estático usa apenas informações públicas.'),
-    section('Notificações','Mundo Connect está mapeado no grafo. Alertas automáticos aguardam um canal autenticado de homologação.'));
+    section('Notificações','Mundo Connect está mapeado no grafo. Alertas automáticos dependem da integração com um canal autenticado.'));
 }
 
 const renderers={conectividade:connectivity,atualizacoes:checks,diagnostico:checks,automacoes:automations,memoria:memoryRows,agentes:agents,historico:historyRows,seguranca:security};
@@ -299,7 +299,7 @@ const descriptions={
   memoria:'Catálogo pesquisável de referências e registros técnicos.',
   agentes:'Funções propostas para uma futura central de agentes.',
   historico:'Fila e histórico de verificações desta sessão.',
-  seguranca:'Acesso, dados e rastreabilidade nesta homologação.'
+  seguranca:'Acesso, dados e rastreabilidade no Cérebro Mundo Novo.'
 };
 function renderRows() {
   const target=$('workspace-rows');
