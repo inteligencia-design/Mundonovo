@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-16T20:51:57.793690+00:00",
+  "updated_at_utc": "2026-12-17T01:03:04.898320+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
   "errors": [],
@@ -7,34 +7,580 @@
     "category": {
       "Aviação": 0,
       "Biodiesel": 1,
-      "Comércio exterior": 24,
+      "Comércio exterior": 28,
       "Conflitos Internacionais": 0,
       "Câmbio": 10,
-      "Economia Brasileira": 47,
+      "Economia Brasileira": 49,
       "Logística": 13,
-      "Mercado Financeiro Global": 79,
-      "Petróleo": 10,
-      "Soja": 12,
-      "Óleo de palma": 11
+      "Mercado Financeiro Global": 81,
+      "Petróleo": 12,
+      "Soja": 16,
+      "Óleo de palma": 10
     },
     "region": {
-      "Global": 154,
+      "Global": 165,
       "Malásia": 4,
       "Indonésia": 1,
       "China": 0,
       "Índia": 0,
-      "Brasil": 49,
+      "Brasil": 51,
       "Estados Unidos": 1,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 15,
-      "Baixo": 192
+      "Médio": 14,
+      "Baixo": 206
     }
   },
   "news": [
+    {
+      "id": "e9bf8035fafd87b760",
+      "title_original": "Governo prorroga por dois meses imposto sobre exportação de petróleo",
+      "title_pt": "Governo prorroga por dois meses imposto sobre exportação de petróleo",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/infra/governo-prorroga-por-dois-meses-imposto-sobre-exportacao-de-petroleo/",
+      "link_kind": "article",
+      "published_at": "2026-12-17T00:29:02+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/cbede2aaec580b28e3fe1201.jpg",
+        "page": "https://www.cnnbrasil.com.br/infra/governo-prorroga-por-dois-meses-imposto-sobre-exportacao-de-petroleo/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "93ce67f65a7f4ec40c",
+      "title_original": "Imposto de 12% sobre exportação de petróleo é estendido por 60 dias",
+      "title_pt": "Imposto de 12% sobre exportação de petróleo é estendido por 60 dias",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias",
+      "link_kind": "article",
+      "published_at": "2026-12-16T23:47:00+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/66596105b80ce190f12acd6e.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "ddedea8fa5ba1b862a",
+      "title_original": "Tarifas de preservativos femininos e simuladores médicos são zeradas",
+      "title_pt": "Tarifas de preservativos femininos e simuladores médicos são zeradas",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tarifas-de-preservativos-femininos-e-simuladores-medicos-sao-zeradas",
+      "link_kind": "article",
+      "published_at": "2026-12-16T23:45:00+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/d36b4c70932ee7a5f2374f21.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tarifas-de-preservativos-femininos-e-simuladores-medicos-sao-zeradas",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "14e7a18876a472c650",
+      "title_original": "Anvisa proíbe importação de insumos para canetas emagrecedoras",
+      "title_pt": "Anvisa proíbe importação de insumos para canetas emagrecedoras",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/anvisa-proibe-importacao-de-insumos-para-canetas-emagrecedoras",
+      "link_kind": "article",
+      "published_at": "2026-12-16T23:04:00+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/21d80c7b2474c894581d29a8.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/anvisa-proibe-importacao-de-insumos-para-canetas-emagrecedoras",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "ebf170862cd64c3525",
+      "title_original": "Porto e IFC concluem transação que avalia seguradora de saúde em R$ 12,6 bilhões",
+      "title_pt": "Porto e IFC concluem transação que avalia seguradora de saúde em R$ 12,6 bilhões",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/empresas/noticia/2026/12/16/porto-e-ifc-concluem-transao-que-avalia-seguradora-de-sade-em-r-126-bilhes.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-16T22:29:37+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo"
+    },
+    {
+      "id": "653a3bd8e54aa28ecb",
+      "title_original": "Na mira do ajuste fiscal, gastos tributários devem ganhar nova governança",
+      "title_pt": "Na mira do ajuste fiscal, gastos tributários devem ganhar nova governança",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/16/na-mira-do-ajuste-fiscal-gastos-tributarios-devem-ganhar-nova-governanca.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-16T22:25:38+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/88869b908eaa0028f02e3e9e.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/16/na-mira-do-ajuste-fiscal-gastos-tributarios-devem-ganhar-nova-governanca.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "87cc491c33baf32774",
+      "title_original": "Tarifa de Itaipu cai 27,7%, mas fica acima do valor pedido por consumidores",
+      "title_pt": "Tarifa de Itaipu cai 27,7%, mas fica acima do valor pedido por consumidores",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/infra/tarifa-de-itaipu-cai-277-mas-fica-acima-do-valor-pedido-por-consumidores/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T22:19:35+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/e74d52b23de717726069b2a6.jpg",
+        "page": "https://www.cnnbrasil.com.br/infra/tarifa-de-itaipu-cai-277-mas-fica-acima-do-valor-pedido-por-consumidores/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "3594f4e51881d96e90",
+      "title_original": "Boca Rosa e Giovana Cordeiro trocam declarações após romance",
+      "title_pt": "Boca Rosa e Giovana Cordeiro trocam declarações após romance",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/pop/celebridades/boca-rosa-e-giovana-cordeiro-trocam-declaracoes-apos-romance/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T22:17:56+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/a4843c481ce6c1e784241fe4.jpg",
+        "page": "https://www.cnnbrasil.com.br/pop/celebridades/boca-rosa-e-giovana-cordeiro-trocam-declaracoes-apos-romance/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "758068be1c76c99f88",
+      "title_original": "Estoque de CPRs cresce 8%, mas número de operações cai 15% em um ano",
+      "title_pt": "Estoque de CPRs cresce 8%, mas número de operações cai 15% em um ano",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/agro/estoque-de-cprs-cresce-8-mas-numero-de-operacoes-cai-15-em-um-ano/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T22:15:03+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/32f98cec023f3a0e0a521450.jpg",
+        "page": "https://www.cnnbrasil.com.br/agro/estoque-de-cprs-cresce-8-mas-numero-de-operacoes-cai-15-em-um-ano/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "599f2d8e984a53817a",
+      "title_original": "EUDR: Aprosoja Brasil e Abiove realizam live sobre impactos da regra europeia na cadeia da soja",
+      "title_pt": "EUDR: Aprosoja Brasil e Abiove realizam live sobre impactos da regra europeia na cadeia da soja",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/eudr-aprosoja-brasil-e-abiove-realizam-live-sobre-impactos-da-regra-europeia-na-cadeia-da-soja/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T22:12:18+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/eed9b3706bb7e901affb3968.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/eudr-aprosoja-brasil-e-abiove-realizam-live-sobre-impactos-da-regra-europeia-na-cadeia-da-soja/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "a108eae2c249f3410c",
+      "title_original": "Chuvas acima da média atrasam plantio da soja e acendem alerta no Paraná",
+      "title_pt": "Chuvas acima da média atrasam plantio da soja e acendem alerta no Paraná",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/chuvas-acima-da-media-atrasam-plantio-da-soja-e-acendem-alerta-no-parana/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T22:07:21+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/58b516be306940933fd17e17.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/chuvas-acima-da-media-atrasam-plantio-da-soja-e-acendem-alerta-no-parana/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "139fcae21ac91ffad2",
+      "title_original": "Vereador do Rio é escolhido para programa de intercâmbio nos EUA que reúne lideranças de diferentes países",
+      "title_pt": "Vereador do Rio é escolhido para programa de intercâmbio nos EUA que reúne lideranças de diferentes países",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/politica/noticia/2026/12/16/vereador-do-rio-escolhido-para-programa-de-intercmbio-nos-eua-que-rene-lideranas-de-diferentes-pases.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-16T22:02:07+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/69df7e5a792999f17a8b8978.jpg",
+        "page": "https://valor.globo.com/politica/noticia/2026/12/16/vereador-do-rio-escolhido-para-programa-de-intercmbio-nos-eua-que-rene-lideranas-de-diferentes-pases.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "afecfa478fbc221322",
+      "title_original": "Lei da UE cria “duas sojas” e ameaça preços na exportação, alerta setor",
+      "title_pt": "Lei da UE cria “duas sojas” e ameaça preços na exportação, alerta setor",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/agro/lei-da-ue-cria-duas-sojas-e-ameaca-premio-no-porto-alerta-setor/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T21:57:10+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/79f95bf381379dfa1803dd83.jpg",
+        "page": "https://www.cnnbrasil.com.br/agro/lei-da-ue-cria-duas-sojas-e-ameaca-premio-no-porto-alerta-setor/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "4e668b13f7cffd4356",
+      "title_original": "Soja tem negócios limitados e preços mistos no Brasil; veja as cotações por região",
+      "title_pt": "Soja tem negócios limitados e preços mistos no Brasil; veja as cotações por região",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-tem-negocios-limitados-e-precos-mistos-no-brasil-veja-as-cotacoes-por-regiao/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T21:44:19+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/317cbbaeed1ee0ce14767723.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-tem-negocios-limitados-e-precos-mistos-no-brasil-veja-as-cotacoes-por-regiao/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "42378a1ea10510cf38",
+      "title_original": "Aneel aprova redução de 27,7% na tarifa de Itaipu para 2027",
+      "title_pt": "Aneel aprova redução de 27,7% na tarifa de Itaipu para 2027",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/16/aneel-aprova-reduo-de-277-pontos-percentuais-na-tarifa-de-itaipu-para-2027.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-16T21:41:34+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/c2e39dd1ed49c6cb0d0d9fca.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/16/aneel-aprova-reduo-de-277-pontos-percentuais-na-tarifa-de-itaipu-para-2027.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "57d84a3aa4223544b0",
+      "title_original": "Prefeitura do RJ amplia Força Municipal na fiscalização dos ônibus",
+      "title_pt": "Prefeitura do RJ amplia Força Municipal na fiscalização dos ônibus",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/prefeitura-do-rj-amplia-forca-municipal-na-fiscalizacao-dos-onibus/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T21:37:10+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/424a8318ced13ac5ad89ba9b.jpg",
+        "page": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/prefeitura-do-rj-amplia-forca-municipal-na-fiscalizacao-dos-onibus/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "417d8803b86690a390",
+      "title_original": "‘Debaixo d’água’: lavouras de soja em MS registram perdas de até 80%; excesso de chuvas encharca áreas e compromete rodovias",
+      "title_pt": "‘Debaixo d’água’: lavouras de soja em MS registram perdas de até 80%; excesso de chuvas encharca áreas e compromete rodovias",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/debaixo-dagua-lavouras-de-soja-em-ms-registram-perdas-de-ate-80-excesso-de-chuvas-encharca-areas-e-compromete-rodovias/",
+      "link_kind": "article",
+      "published_at": "2026-12-16T21:28:56+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/8209c7a36c011e83e69b97a7.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/debaixo-dagua-lavouras-de-soja-em-ms-registram-perdas-de-ate-80-excesso-de-chuvas-encharca-areas-e-compromete-rodovias/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "bed9b7d7c0f101af62",
+      "title_original": "Nasdaq volta a operar no positivo no ano com recuperação do setor de tecnologia",
+      "title_pt": "Nasdaq volta a operar no positivo no ano com recuperação do setor de tecnologia",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/16/nasdaq-volta-a-operar-no-positivo-no-ano-com-recuperacao-do-setor-de-tecnologia.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-16T21:09:57+00:00",
+      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/bd252beb7720f8d1f1984597.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/16/nasdaq-volta-a-operar-no-positivo-no-ano-com-recuperacao-do-setor-de-tecnologia.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "77debc16a57ce9b136",
       "title_original": "Juros futuros ficam perto dos ajustes em dia de agenda local fraca e pressão externa",
@@ -5050,30 +5596,6 @@
       }
     },
     {
-      "id": "029acf06282de175d1",
-      "title_original": "Confrontos em Tel Aviv marcam ato de apoio a Netanyahu contra novo governo e mobilizam policiais para conter manifestações acaloradas entre opositores e apoiadores.",
-      "title_pt": "Confrontos em Tel Aviv marcam ato de apoio a Netanyahu contra novo governo e mobilizam policiais para conter manifestações acaloradas entre opositores e apoiadores.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/confrontos-em-tel-aviv-marcam-ato-de-apoio-a-netanyahu-contra-novo-governo-e-mobilizam-policiais-para-conter-manifestacoes-acaloradas-entre-opositores-e-apoiadores/",
-      "link_kind": "article",
-      "published_at": "2026-12-13T00:05:02+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
       "id": "c2791cdd1008eb00d3",
       "title_original": "Palm firms to $952/MT as B50 timeline offsets record stocks",
       "title_pt": "Palm firmas para $952/MT como B50 linha do tempo compensa estoques de registros",
@@ -5106,414 +5628,6 @@
       }
     },
     {
-      "id": "71892aa0b0e77ac1ed",
-      "title_original": "Recesso escolar em Maceió gera incertezas sobre provas de recuperação e ano letivo, e famílias buscam orientações da Secretaria de Educação.",
-      "title_pt": "Recesso escolar em Maceió gera incertezas sobre provas de recuperação e ano letivo, e famílias buscam orientações da Secretaria de Educação.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/recesso-escolar-em-maceio-gera-incertezas-sobre-provas-de-recuperacao-e-ano-letivo-e-familias-buscam-orientacoes-da-secretaria-de-educacao/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T22:58:14+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "be8231917b88743bd8",
-      "title_original": "Manifestações contra extrema-direita reúnem milhares na Alemanha",
-      "title_pt": "Manifestações contra extrema-direita reúnem milhares na Alemanha",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/mundo/noticia/2026/12/12/manifestaes-contra-extrema-direita-renem-milhares-na-alemanha.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-12T21:33:26+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/1c3b27f5f41d4a3ec7e014bc.jpg",
-        "page": "https://valor.globo.com/mundo/noticia/2026/12/12/manifestaes-contra-extrema-direita-renem-milhares-na-alemanha.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "2d81d94b59aaef283e",
-      "title_original": "Trump sugere a Zelensky viagem a Moscou para negociações diretas com Putin, revela conversa telefônica de 50 minutos entre os líderes.",
-      "title_pt": "Trump sugere a Zelensky viagem a Moscou para negociações diretas com Putin, revela conversa telefônica de 50 minutos entre os líderes.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/trump-sugere-a-zelensky-viagem-a-moscou-para-negociacoes-diretas-com-putin-revela-conversa-telefonica-de-50-minutos-entre-os-lideres/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T21:04:18+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "90bd9c3a8a8334833d",
-      "title_original": "Isnaldo Bulhões é o favorito para Secretaria de Relações Institucionais, mas disputas internas no MDB complicam composição ministerial do governo Lula",
-      "title_pt": "Isnaldo Bulhões é o favorito para Secretaria de Relações Institucionais, mas disputas internas no MDB complicam composição ministerial do governo Lula",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/isnaldo-bulhoes-e-o-favorito-para-secretaria-de-relacoes-institucionais-mas-disputas-internas-no-mdb-complicam-composicao-ministerial-do-governo-lula/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T21:00:52+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "aabc0f9eedaccaab0e",
-      "title_original": "Lula Adia Anúncio de Novos Ministros para Após Viagem aos EUA e Foco em Votações no Congresso",
-      "title_pt": "Lula Adia Anúncio de Novos Ministros para Após Viagem aos EUA e Foco em Votações no Congresso",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/lula-adia-anuncio-de-novos-ministros-para-apos-viagem-aos-eua-e-foco-em-votacoes-no-congresso/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T20:40:17+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "2ce52e98d7f66b6483",
-      "title_original": "Ex-premiê neozelandês propõe dissolução da OTAN para garantir segurança global e evitar riscos de conflitos armados entre nações.",
-      "title_pt": "Ex-premiê neozelandês propõe dissolução da OTAN para garantir segurança global e evitar riscos de conflitos armados entre nações.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/ex-premie-neozelandes-propoe-dissolucao-da-otan-para-garantir-seguranca-global-e-evitar-riscos-de-conflitos-armados-entre-nacoes/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T20:36:41+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "8d0a8bc84bd5c82957",
-      "title_original": "Fiscalização Identifica Alimentos com Validade Adulterada e Impróprios para Consumo em Maceió; Ação Resulta em Apreensão Durante Operação da Semsc.",
-      "title_pt": "Fiscalização Identifica Alimentos com Validade Adulterada e Impróprios para Consumo em Maceió; Ação Resulta em Apreensão Durante Operação da Semsc.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/fiscalizacao-identifica-alimentos-com-validade-adulterada-e-improprios-para-consumo-em-maceio-acao-resulta-em-apreensao-durante-operacao-da-semsc/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T20:12:55+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/41bcdef0482bd0cd09476d77.jpg",
-        "page": "https://reportermaceio.com.br/fiscalizacao-identifica-alimentos-com-validade-adulterada-e-improprios-para-consumo-em-maceio-acao-resulta-em-apreensao-durante-operacao-da-semsc/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "140856810247b6db89",
-      "title_original": "“O ponto central é o gatilho”: Especialista avalia impacto do ajuste fiscal",
-      "title_pt": "“O ponto central é o gatilho”: Especialista avalia impacto do ajuste fiscal",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/o-ponto-central-e-o-gatilho-especialista-avalia-impacto-do-ajuste-fiscal/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T20:01:17+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/d1069417a3c681b6ae961882.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/o-ponto-central-e-o-gatilho-especialista-avalia-impacto-do-ajuste-fiscal/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "8b48da50f09415c19b",
-      "title_original": "Lula Anuncia Ajustes no Orçamento da União e Destaca Importância de Investimentos para Economia Nacional",
-      "title_pt": "Lula Anuncia Ajustes no Orçamento da União e Destaca Importância de Investimentos para Economia Nacional",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/lula-anuncia-ajustes-no-orcamento-da-uniao-e-destaca-importancia-de-investimentos-para-economia-nacional/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T18:30:24+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "678a2ff26e8b5238ed",
-      "title_original": "Lula diz que fará divulgações diárias do governo pelo celular e critica imprensa",
-      "title_pt": "Lula diz que fará divulgações diárias do governo pelo celular e critica imprensa",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/politica/noticia/2026/12/12/lula-diz-que-far-divulgaes-dirias-do-governo-pelo-celular-e-critica-imprensa.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-12T18:05:38+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/bf064040525e65b258b77cbd.jpg",
-        "page": "https://valor.globo.com/politica/noticia/2026/12/12/lula-diz-que-far-divulgaes-dirias-do-governo-pelo-celular-e-critica-imprensa.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "87c15eaa5b708640a8",
-      "title_original": "Fed pode precisar ser mais agressivo se inflação piorar, diz Goolsbee",
-      "title_pt": "Fed pode precisar ser mais agressivo se inflação piorar, diz Goolsbee",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/fed-pode-precisar-ser-mais-agressivo-se-inflacao-piorar-diz-goolsbee/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T18:02:03+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/8f237a8b81cd3eeebf446264.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/fed-pode-precisar-ser-mais-agressivo-se-inflacao-piorar-diz-goolsbee/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "5272f0fbb8daf6c5aa",
-      "title_original": "Brasil recupera mais de 8 milhões de hectares de vegetação nativa, avanço importante para a biodiversidade e combate às mudanças climáticas.",
-      "title_pt": "Brasil recupera mais de 8 milhões de hectares de vegetação nativa, avanço importante para a biodiversidade e combate às mudanças climáticas.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/brasil-recupera-mais-de-8-milhoes-de-hectares-de-vegetacao-nativa-avanco-importante-para-a-biodiversidade-e-combate-as-mudancas-climaticas/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T17:22:46+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "d8e3129511e6607558",
-      "title_original": "Tarifa de ônibus em São Paulo pode sofrer alterações com reforma tributária e mudanças na jornada de trabalho, alerta prefeito Ricardo Nunes.",
-      "title_pt": "Tarifa de ônibus em São Paulo pode sofrer alterações com reforma tributária e mudanças na jornada de trabalho, alerta prefeito Ricardo Nunes.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/tarifa-de-onibus-em-sao-paulo-pode-sofrer-alteracoes-com-reforma-tributaria-e-mudancas-na-jornada-de-trabalho-alerta-prefeito-ricardo-nunes/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T16:45:17+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/6c55a4936947a81de83d66d1.jpg",
-        "page": "https://reportermaceio.com.br/tarifa-de-onibus-em-sao-paulo-pode-sofrer-alteracoes-com-reforma-tributaria-e-mudancas-na-jornada-de-trabalho-alerta-prefeito-ricardo-nunes/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "fea5efc1ffd246fa76",
-      "title_original": "Polícia Militar captura dupla com 17 anotações criminais e arma em Botafogo, durante operação de combate ao crime na Zona Sul do Rio.",
-      "title_pt": "Polícia Militar captura dupla com 17 anotações criminais e arma em Botafogo, durante operação de combate ao crime na Zona Sul do Rio.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/policia-militar-captura-dupla-com-17-anotacoes-criminais-e-arma-em-botafogo-durante-operacao-de-combate-ao-crime-na-zona-sul-do-rio/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T15:42:15+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/e296fa85e81ca925919115e9.jpg",
-        "page": "https://reportermaceio.com.br/policia-militar-captura-dupla-com-17-anotacoes-criminais-e-arma-em-botafogo-durante-operacao-de-combate-ao-crime-na-zona-sul-do-rio/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "20c47d613de7e6127f",
-      "title_original": "Confederação Israelita do Brasil Solicita Retirada de Roger Waters do Evento de Posse de Lula por Supostas Manifestações Antissemitas do Músico",
-      "title_pt": "Confederação Israelita do Brasil Solicita Retirada de Roger Waters do Evento de Posse de Lula por Supostas Manifestações Antissemitas do Músico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/confederacao-israelita-do-brasil-solicita-retirada-de-roger-waters-do-evento-de-posse-de-lula-por-supostas-manifestacoes-antissemitas-do-musico/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T15:31:19+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/e060a2ac44645c1d4e391a88.jpg",
-        "page": "https://reportermaceio.com.br/confederacao-israelita-do-brasil-solicita-retirada-de-roger-waters-do-evento-de-posse-de-lula-por-supostas-manifestacoes-antissemitas-do-musico/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "290dffb2ae619e7875",
       "title_original": "Empresas calculam perdas superiores a R$ 100 milhões com ataque cibernético no porto de Santos",
       "title_pt": "Empresas calculam perdas superiores a R$ 100 milhões com ataque cibernético no porto de Santos",
@@ -5540,66 +5654,6 @@
         "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
         "page": "https://valor.globo.com/empresas/noticia/2026/12/12/empresas-calculam-perdas-superiores-a-r-100-milhes-com-ataque-ciberntico-no-porto-de-santos.ghtml",
         "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "14b70582dad75c25f8",
-      "title_original": "Calor de 34°C no Rio aponta para chuvas isoladas neste sábado; domingo deve ser ainda mais nublado com possibilidade de precipitações.",
-      "title_pt": "Calor de 34°C no Rio aponta para chuvas isoladas neste sábado; domingo deve ser ainda mais nublado com possibilidade de precipitações.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/calor-de-34c-no-rio-aponta-para-chuvas-isoladas-neste-sabado-domingo-deve-ser-ainda-mais-nublado-com-possibilidade-de-precipitacoes/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T14:45:46+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/644678ee8a243fe639698461.jpg",
-        "page": "https://reportermaceio.com.br/calor-de-34c-no-rio-aponta-para-chuvas-isoladas-neste-sabado-domingo-deve-ser-ainda-mais-nublado-com-possibilidade-de-precipitacoes/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "0ebdb61bb077d95109",
-      "title_original": "Moradores e Ativistas Protestam em Tatuamunha por Proteção Ambiental e Acesso à Praia em Meio ao Avançar do Turismo em Porto de Pedras",
-      "title_pt": "Moradores e Ativistas Protestam em Tatuamunha por Proteção Ambiental e Acesso à Praia em Meio ao Avançar do Turismo em Porto de Pedras",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/moradores-e-ativistas-protestam-em-tatuamunha-por-protecao-ambiental-e-acesso-a-praia-em-meio-ao-avancar-do-turismo-em-porto-de-pedras/",
-      "link_kind": "article",
-      "published_at": "2026-12-12T14:34:14+00:00",
-      "collected_at": "2026-12-13T01:51:25.842408+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Logística",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/03adf14bc36ed41f2185a6ac.jpg",
-        "page": "https://reportermaceio.com.br/moradores-e-ativistas-protestam-em-tatuamunha-por-protecao-ambiental-e-acesso-a-praia-em-meio-ao-avancar-do-turismo-em-porto-de-pedras/",
-        "author": "Repórter Maceió",
         "kind": "publisher"
       }
     },
