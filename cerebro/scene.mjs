@@ -11,6 +11,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const lowPower = (navigator.hardwareConcurrency || 4) <= 4;
   const positions = new Map();
+  const nodeById = new Map(catalog.nodes.map(node => [node.id,node]));
   const components = catalog.nodes.filter(node => node.level <= 5);
   const nodesByLevel = new Map();
   for (const node of components) {
@@ -40,6 +41,12 @@ export function mountScene(canvas, catalog, places, choose, status) {
       return [side*(.09+cross*(.18+.69*Math.abs(Math.cos(angle)))*bulge),cross*Math.sin(angle)*.65*bulge,z*.62];
     }));
   }).flat();
+  const rings = [1.02,1.17].map(size => Array.from({length:85},(_,i) => [
+    Math.cos(i/84*TAU)*size*1.28,Math.sin(i/84*TAU)*size*.57,0
+  ]));
+  const cranium = new Path2D('M0-76 C-37-76-57-55-59-24 C-61-6-56 6-46 15 L-38 20 L-35 32 Q-28 37-24 38 L-22 49 Q-21 61-13 66 Q0 72 13 66 Q21 61 22 49 L24 38 Q28 37 35 32 L38 20 L46 15 C56 6 61-6 59-24 C57-55 37-76 0-76 Z');
+  const orbits = new Path2D('M-11-13 C-21-23-43-24-46-12 C-49 0-40 13-28 11 C-18 10-12 1-11-13 Z M11-13 C21-23 43-24 46-12 C49 0 40 13 28 11 C18 10 12 1 11-13 Z M0 5 Q-7 11-10 23 Q-8 29-3 25 L0 22 L3 25 Q8 29 10 23 Q7 11 0 5 Z');
+  const structure = new Path2D('M-53-24 Q-41-36-23-31 Q-13-29-5-23 M53-24 Q41-36 23-31 Q13-29 5-23 M-52 6 Q-36 13-29 23 L-22 31 M52 6 Q36 13 29 23 L22 31 M-24 37 Q0 43 24 37 M-22 49 Q0 55 22 49 M-17 40 L-16 51 M-10 41 L-9 53 M-3 42 L-3 53 M3 42 L3 53 M10 41 L9 53 M17 40 L16 51 M-39-53 Q0-69 39-53 M-44-43 Q-23-52-4-48 M44-43 Q23-52 4-48');
   const grid = [];
   for (let lat=-60;lat<=60;lat+=30) grid.push(Array.from({length:73},(_,i)=>surface(rad(lat),rad(i*5-180))));
   for (let lon=-180;lon<180;lon+=30) grid.push(Array.from({length:37},(_,i)=>surface(rad(i*5-90),rad(lon))));
@@ -100,17 +107,43 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.fillText(text,x+9,y-8);
   }
 
+  function drawSkull(center,scale) {
+    const [x,y]=project([0,0,.1],center,scale);
+    const size=scale*.0123;
+    ctx.save();
+    ctx.translate(x,y+scale*.015);
+    ctx.scale(size,size);
+    const glass=ctx.createRadialGradient(0,-14,9,0,-5,73);
+    glass.addColorStop(0,'#bca7bb09');
+    glass.addColorStop(.64,'#b5a6c320');
+    glass.addColorStop(1,'#f6d6a138');
+    ctx.fillStyle=glass;
+    ctx.fill(cranium);
+    ctx.strokeStyle='#f7dcb078';
+    ctx.lineWidth=1.25;
+    ctx.stroke(cranium);
+    ctx.fillStyle='#110c1963';
+    ctx.fill(orbits);
+    ctx.strokeStyle='#d0b9ba7a';
+    ctx.stroke(orbits);
+    ctx.lineWidth=.8;
+    ctx.strokeStyle='#d8c5b16f';
+    ctx.stroke(structure);
+    ctx.restore();
+  }
+
   function drawBrain(time,center,scale) {
     const pulse = reduced() ? 1 : 1+.1*Math.sin(time/650);
-    const rings = [1.02,1.17];
-    for (const size of rings) {
-      const ring = Array.from({length:85},(_,i)=>[Math.cos(i/84*TAU)*size*1.28,Math.sin(i/84*TAU)*size*.57,0]);
-      line(ring.map(point=>project(point,center,scale)),'#b06a6929');
+    for (const [index,ring] of rings.entries()) {
+      line(ring.map(point=>project(point,center,scale)),index?'#d4af3766':'#f0bc7599',index?.9:1.3);
     }
     for (const [index,fold] of folds.entries()) {
-      const shade = index < folds.length/2 ? '#b6377893' : '#e5ac668f';
-      line(fold.map(point=>project(point,center,scale)),shade,1.15);
+      const shade = index < folds.length/2 ? '#de619fc5' : '#f3bf71d0';
+      const projectedFold=fold.map(point=>project(point,center,scale));
+      if (!lowPower) line(projectedFold,index < folds.length/2 ? '#8b346c38':'#dc973542',3.9);
+      line(projectedFold,shade,1.32);
     }
+    drawSkull(center,scale);
     const projected = new Map([...positions].map(([id,point])=>[id,project(point,center,scale)]));
     const related = new Set();
     for (const edge of catalog.edges) {
@@ -120,7 +153,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
       const highlight = edge.from===selected || edge.to===selected;
       if (highlight) {related.add(edge.from);related.add(edge.to);}
       line([a,b],highlight?'#f6ce84aa':edge.type==='agrupamento'?'#be729850':'#a77bab30',highlight?1.35:.74);
-      const info = catalog.nodes.find(node=>node.id===edge.from);
+      const info = nodeById.get(edge.from);
       if (edge.type==='agrupamento' || (!highlight && (reduced() || status(info?.probe)!=='running'))) continue;
       const angle = Math.atan2(b[1]-a[1],b[0]-a[0]);
       const fraction = reduced()? .65 : ((time/2100+Math.abs(a[0])*.007)%1);
@@ -133,10 +166,10 @@ export function mountScene(canvas, catalog, places, choose, status) {
       const [x,y] = node.point;
       const isSelected = node.id===selected;
       const color = node.probe?colors[status(node.probe)]:'#f7c782';
-      const radius = node.level === 1 ? 10*pulse : node.level === 2 ? 5.6 : 3.5;
+      const radius = node.level === 1 ? 5.5*pulse : node.level === 2 ? 5.6 : 3.5;
       if (isSelected || node.level<=2 || status(node.probe)==='running') {
         const glow=ctx.createRadialGradient(x,y,0,x,y,radius*4.6);
-        glow.addColorStop(0,color+'b0');
+        glow.addColorStop(0,color+(node.level===1?'72':'b0'));
         glow.addColorStop(1,color+'00');
         dot(x,y,radius*4.6,glow);
       }

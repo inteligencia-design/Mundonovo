@@ -1116,17 +1116,27 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    const verification=await api('validate','home').catch(()=>null);
    if(verification?.status===401){localStorage.removeItem(key);clearLinked();login();return}
    if(verification?.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
+   if(screen==='cerebro'){
+    const module=document.createElement('iframe');
+    module.title='Cérebro Mundo Novo';
+    module.src=new URL('./cerebro/index.html?v=20261217-layout',base).href;
+    module.allowFullscreen=true;
+    module.style.minHeight='0';
+    document.body.append(module);
+    notice.remove();
+    return;
+   }
    const header=document.createElement('header');
    header.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-bottom:1px solid #806a32';
    const back=document.createElement('a');
    back.href=route('home');
    back.textContent='← Voltar à Central';
    const title=document.createElement('strong');
-   title.textContent=screen==='cerebro'?'Cérebro Mundo Novo':'Mundo Novo Web';
+   title.textContent='Mundo Novo Web';
    header.append(back,title);
    const site=document.createElement('iframe');
    site.title=title.textContent;
-   site.src=new URL(screen==='cerebro'?'./cerebro/index.html':'./mundo-novo-web.html?v='+mundoNovoWebVersion,base).href;
+   site.src=new URL('./mundo-novo-web.html?v='+mundoNovoWebVersion,base).href;
    site.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
    site.allowFullscreen=true;
    site.style.minHeight='0';
@@ -1657,8 +1667,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   else (cardGrid||doc.body).append(webCard);
   const brainCard=buildIntelligenceCard('mn-cerebro-card','cerebro',null,'CÉREBRO MUNDO NOVO','Conectividade, diagnóstico e memória operacional','ACESSAR CÉREBRO MUNDO NOVO','<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16v68m0-48L27 26l-10 20 9 28 24 10 24-10 9-28-10-20-23 10m-33 10 33 12 33-12m-57 28 24-16 24 16"/><circle cx="50" cy="58" r="7"/></svg>');
   brainCard.style.setProperty('--banner','url("'+earthPoster+'")');
-  cs.textContent+='body[data-portal-page="home"] #mn-cerebro-card::after{background-image:linear-gradient(90deg,#09070bf2,#39072158),var(--banner);background-size:cover;background-position:center}';
-  webCard.after(brainCard);
+  cs.textContent+='body[data-portal-page="home"] #mn-cerebro-card::after{background-image:linear-gradient(90deg,#080808e8,#0808084d 74%),var(--banner);background-size:cover;background-position:center 53%}';
+  if(cardGrid)cardGrid.prepend(brainCard);
+  else webCard.after(brainCard);
  
  }
  const frame=document.createElement('iframe');frame.title='Portal Mundo Novo';

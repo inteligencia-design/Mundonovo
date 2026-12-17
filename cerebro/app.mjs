@@ -1,6 +1,6 @@
 import {agentRoles,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs';
 import {createMonitor} from './monitor.mjs';
-import {mountScene} from './scene.mjs';
+import {mountScene} from './scene.mjs?v=20261217-layout';
 import {nextCron} from './schedule.mjs';
 import workflows from './workflows.mjs';
 import tradeSnapshot from './trade.mjs';
@@ -25,6 +25,8 @@ let query = '';
 let filter = '';
 let rendered = false;
 let trade = tradeSnapshot;
+let updateBatch = null;
+let lastChecked = 0;
 const monitor = createMonitor({
   fetchData:(probe,signal)=>fetch(new URL(probe.file,sourceRoot), {signal,cache:'no-store',credentials:'omit',redirect:'error'}),
   onChange:()=>{scene.refresh();renderDynamic();}
@@ -155,10 +157,60 @@ function renderDirectory() {
   empty(target,'Nenhum componente encontrado.');
 }
 
-async function verify(selection) {
-  announce('Verificação solicitada para '+selection.length+' '+(selection.length===1?'artefato.':'artefatos.'));
-  await Promise.all(selection.map(probe=>monitor.enqueue(probe)));
-  announce('Verificação concluída. Consulte os resultados em Diagnóstico ou Histórico.');
+function pendingChecks() {
+  return probes.filter(probe => {
+    const report=monitor.reports.get(probe.id);
+    return report && report.status!=='operational' && !monitor.pending.has(probe.id);
+  });
+}
+
+function resultSummary(reports) {
+  const counts={operational:0,stale:0,failed:0,unknown:0};
+  for (const report of reports) counts[report.status]+=1;
+  return [
+    [counts.operational,'em dia'],[counts.stale,'com atenção'],
+    [counts.failed,'com falha'],[counts.unknown,'sem confirmação']
+  ].filter(([count])=>count).map(([count,label])=>count+' '+label).join(' · ');
+}
+
+function renderUpdateControls() {
+  const progress=$('update-progress');
+  progress.hidden=!updateBatch;
+  if (updateBatch) {
+    progress.max=updateBatch.total;
+    progress.value=updateBatch.finished;
+    announce('Verificando fontes públicas · '+updateBatch.finished+' de '+updateBatch.total+' concluídas');
+  }
+  $('update-time').textContent=lastChecked?'Última verificação · '+date(lastChecked):probes.length+' fontes públicas disponíveis';
+  $('probe-all').disabled=Boolean(updateBatch) || probes.every(probe=>monitor.pending.has(probe.id));
+  if ($('probe-selection')) $('probe-selection').disabled=Boolean(updateBatch);
+  if ($('probe-pending')) {
+    const count=pendingChecks().length;
+    $('probe-pending').disabled=Boolean(updateBatch)||!count;
+    $('probe-pending').textContent=count?'Reverificar pendências ('+count+')':'Reverificar pendências';
+  }
+}
+
+async function verify(selection, grouped = selection.length>1) {
+  if (!selection.length) return;
+  if (grouped && updateBatch) return;
+  const batch=grouped?{total:selection.length,finished:0}:null;
+  if (batch) updateBatch=batch;
+  else if (!updateBatch) announce('Verificando '+selection[0].label+'…');
+  renderUpdateControls();
+  const reports=await Promise.all(selection.map(async probe=>{
+    const report=await monitor.enqueue(probe);
+    lastChecked=Math.max(lastChecked,report.finished);
+    if (batch) batch.finished+=1;
+    renderUpdateControls();
+    return report;
+  }));
+  if (batch) updateBatch=null;
+  renderUpdateControls();
+  if (!updateBatch) {
+    const title=batch?'Verificação concluída':selection[0].label;
+    announce(title+' · '+resultSummary(reports));
+  }
 }
 
 function searchBar(placeholder,options) {
@@ -321,7 +373,7 @@ function renderDynamic() {
   if (latestTrade && latestTrade!==trade) {trade=latestTrade;scene.trade(trade.routes);}
   if (current==='cerebro'||current==='mundo') renderDetail();
   if (['atualizacoes','diagnostico','historico'].includes(current)) renderRows();
-  $('probe-all').disabled=probes.every(probe=>monitor.pending.has(probe.id));
+  renderUpdateControls();
 }
 
 function route() {
@@ -357,11 +409,15 @@ function route() {
     }
     if (current==='atualizacoes') {
       const controls=el('div',undefined,'tools');
-      controls.append(button('Verificar seleção',()=>{
+      const verifySelection=button('Verificar seleção',()=>{
         const items=matchingProbes();
-        if (items.length) verify(items);
+        if (items.length) verify(items,true);
         else announce('Nenhum artefato corresponde à seleção.');
-      }));
+      });
+      verifySelection.id='probe-selection';
+      const verifyPending=button('Reverificar pendências',()=>verify(pendingChecks(),true));
+      verifyPending.id='probe-pending';
+      controls.append(verifySelection,verifyPending);
       target.append(controls);
     }
     const area=rows();
@@ -370,6 +426,7 @@ function route() {
     renderRows();
   }
   rendered=true;
+  renderUpdateControls();
 }
 
 for (const [id,label] of tabs) {
@@ -377,8 +434,11 @@ for (const [id,label] of tabs) {
   anchor.href='#'+id;
   $('navigation').append(anchor);
 }
-if (!location.hostname.endsWith('github.io')) $('portal').href=publishedPortal;
-$('probe-all').addEventListener('click',()=>verify(probes));
+if (!location.hostname.endsWith('github.io')) {
+  $('portal').href=publishedPortal;
+  $('portal-logo').href=publishedPortal;
+}
+$('probe-all').addEventListener('click',()=>verify(probes,true));
 $('filter-nodes').addEventListener('input',renderDirectory);
 $('flat').setAttribute('aria-pressed',String(flat));
 $('flat').addEventListener('click',()=>{
@@ -391,3 +451,4 @@ for (const [id,update] of Object.entries({
 })) $(id).addEventListener('click',update);
 window.addEventListener('hashchange',route);
 route();
+announce('Selecione Atualizar verificações para consultar os dados públicos.');
