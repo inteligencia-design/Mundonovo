@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Previsões auditáveis de referência. Somente dados disponíveis no corte."""
+import re
 import bisect
 import csv
 import datetime as dt
@@ -36,6 +37,26 @@ def write_json(path, payload):
     temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf8")
     os.replace(temp, path)
 
+def eia_spot(key, cutoff):
+    code = {"brent": "rbrte", "wti": "rwtc"}[key]
+    url = f"https://www.eia.gov/dnav/pet/hist/{code}d.htm"
+    points = []
+    for row in fetch_text(url).split("</tr>"):
+        week = re.search(r"(\d{4} [A-Z][a-z]{2}-\s*\d{1,2}) to ", row)
+        cells = re.findall(r"<td class='B3'>([^<]*)</td>", row)
+        if not week or len(cells) != 5:
+            continue
+        monday = dt.datetime.strptime(week[1].replace("- ", "-"), "%Y %b-%d").date()
+        if monday.weekday() != 0:
+            continue
+        for offset, price in enumerate(cells):
+            day = monday + dt.timedelta(days=offset)
+            if day <= cutoff and re.fullmatch(r"\d+(?:\.\d+)?", price) and float(price) > 0:
+                points.append({"date": day.isoformat(), "value": float(price)})
+    if len(points) < 60:
+        raise ValueError("EIA incompleta")
+    return {"history": points, "source": "EIA", "source_url": url}
+
 def refresh_official(cutoff):
     """Cotações spot em arquivos próprios, sem sobrescrever coletores existentes."""
     result, errors = {}, {}
@@ -56,7 +77,10 @@ def refresh_official(cutoff):
                 raise ValueError("Série incompleta")
             result[key] = {"history": points, "source": "EIA via FRED", "source_url": "https://fred.stlouisfed.org/series/" + series}
         except Exception as exc:
-            errors[key] = type(exc).__name__
+            try:
+                result[key] = eia_spot(key, cutoff)
+            except Exception:
+                errors[key] = type(exc).__name__
     try:
         start = cutoff - dt.timedelta(days=365)
         params = {"@moeda": "'USD'", "@dataInicial": "'" + start.strftime("%m-%d-%Y") + "'", "@dataFinalCotacao": "'" + cutoff.strftime("%m-%d-%Y") + "'", "$format": "json", "$top": "10000"}
