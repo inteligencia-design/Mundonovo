@@ -252,10 +252,52 @@ async function render(canvas,format,data,layer='all') {
 
   }
 
-  function caption(data) {
-    const lines=['🌐 Mundo Novo | '+data.title+' · '+data.date,''];
-    data.cards.forEach(c=>{if(c.value&&c.value!=='Indisponível')lines.push(c.label+' · '+c.value+' ('+c.detail+')');});
-    lines.push('','Notícias e acontecimentos · Resumo '+(data.format==='square'?'semanal':'diário'),...data.summaries.filter(s=>s.text).map(s=>'• '+s.text),'');
+  const iconCatalog=[{"id":"marca","label":"Mundo Novo","emoji":"🌐","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"320 -5 490 570\" role=\"img\" aria-label=\"Mundo Novo\"><path fill=\"#72023D\" fill-rule=\"evenodd\" d=\"M359,307 359,375 362,381 466,442 478,447 483,446 505,434 520,424 524,423 631,360 631,327 628,326 483,410 476,411 393,363 390,357 390,323 361,306Z  M420,105 373,133 369,134 362,139 359,145 359,275 362,280 367,284 512,367 540,351 541,348 411,273 391,260 390,163 395,156 423,140 424,107 423,105Z\"/><path fill=\"#616A6F\" fill-rule=\"evenodd\" d=\"M773,146 771,141 759,132 660,75 653,73 646,75 501,159 500,194 505,194 649,110 654,109 737,156 741,161 741,197 771,214 773,212Z  M569,23 563,23 454,85 450,88 446,95 446,266 474,283 478,282 478,110 483,105 563,59 568,59 598,76 606,73 628,60 627,56Z\"/><path fill=\"#9EA7AE\" fill-rule=\"evenodd\" d=\"M657,236 653,238 653,410 641,419 567,461 558,458 533,443 503,460 503,463 510,468 561,497 573,496 677,436 684,430 686,426 686,253Z  M618,153 590,170 590,173 733,255 740,261 741,357 737,363 707,381 707,414 711,416 765,385 772,378 772,243 767,237 748,227 627,156Z\"/></svg>"},{"id":"palma","label":"Palma","emoji":"🌴","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21c0-5 1-9 3-13M15 8c-4-4-8-3-11 0 4-1 7-1 11 0Zm0 0c2-4 5-5 8-4-3 1-5 3-8 4Zm0 0c-1-4-4-6-7-6 3 2 5 4 7 6Zm0 0c4-1 7 1 8 4-3-2-5-3-8-4Z\"/></svg>"},{"id":"dolar","label":"Dólar","emoji":"💵","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M5 12h1m12 0h1\"/></svg>"},{"id":"graos","label":"Grãos","emoji":"🌾","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22V3m0 6C8 9 6 7 6 4c4 0 6 2 6 5Zm0 5c-4 0-6-2-6-5 4 0 6 2 6 5Zm0 5c-4 0-6-2-6-5 4 0 6 2 6 5Zm0-10c4 0 6-2 6-5-4 0-6 2-6 5Zm0 5c4 0 6-2 6-5-4 0-6 2-6 5Zm0 5c4 0 6-2 6-5-4 0-6 2-6 5Z\"/></svg>"},{"id":"petroleo","label":"Petróleo","emoji":"🛢️","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2c-2 4-7 9-7 14a7 7 0 0 0 14 0c0-5-5-10-7-14Zm-4 14c0 2 1 3 3 4\"/></svg>"},{"id":"politica","label":"Política","emoji":"🏛️","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m2 8 10-6 10 6H2Zm2 13h16M3 18h18M6 10v8m6-8v8m6-8v8\"/></svg>"},{"id":"noticias","label":"Notícias","emoji":"📰","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 8h5v5H7zM15 8h3m-3 4h3M7 16h11\"/></svg>"},{"id":"grafico","label":"Gráfico","emoji":"📈","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18M6 16l5-5 4 3 6-8m-5 0h5v5\"/></svg>"},{"id":"calendario","label":"Calendário","emoji":"📅","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 2v6m10-6v6M3 10h18m-13 4h3m3 0h3\"/></svg>"},{"id":"mundo","label":"Mundo","emoji":"🌍","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9\"/><path d=\"M3 12h18\"/></svg>"},{"id":"energia","label":"Energia","emoji":"⚡","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6B033B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m13 2-9 12h7l-1 8 10-13h-8l1-7Z\"/></svg>"}];
+  const iconMap=new Map(iconCatalog.map(i=>[i.id,i]));
+  let catalogRequest;
+  function fetchIconCatalog(){
+    if(!catalogRequest)catalogRequest=fetch('https://hdsjwbgnlfqgnlidthrc.supabase.co/rest/v1/mn_caption_icons?select=id,label,emoji,svg&order=sort_order',{
+      headers:{apikey:"sb_publishable_hcPWt9wL3SosKjgi2U1OTQ_lqinnbVb"},signal:AbortSignal.timeout(8000)
+    }).then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json();}).then(rows=>{
+      if(!Array.isArray(rows))return;
+      for(const row of rows)if(typeof row.id==='string'&&typeof row.label==='string'&&typeof row.emoji==='string'&&typeof row.svg==='string'&&row.svg.trim().startsWith('<svg'))iconMap.set(row.id,row);
+    }).catch(()=>{});
+    return catalogRequest;
+  }
+  const plain=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  function iconFor(text,fallback='noticias'){
+    const t=plain(text);
+    if(/palma|oleo de palma|cpo/.test(t))return 'palma';
+    if(/dolar|usd|ptax|cambio|real brasileiro/.test(t))return 'dolar';
+    if(/petroleo|brent|wti|oleo bruto/.test(t))return 'petroleo';
+    if(/graos|soja|milho|trigo|agro|conab/.test(t))return 'graos';
+    if(/politica|congresso|camara|fiscal|governo|orcamento|stf/.test(t))return 'politica';
+    if(/energia|biocombust|eletric/.test(t))return 'energia';
+    if(/mercado|juros|bolsa|cotacao/.test(t))return 'grafico';
+    if(/comercio|global|internacional/.test(t))return 'mundo';
+    return fallback;
+  }
+  function captionRows(data){
+    const overrides=data.captionIcons||{};
+    const row=(key,id,text,detail='')=>({key,id:iconMap.has(overrides[key])?overrides[key]:id,text,detail});
+    return [
+      row('header','marca','Mundo Novo | '+data.title),
+      row('date','calendario',data.date),
+      ...data.cards.flatMap((c,i)=>c.value&&c.value!=='Indisponível'?[row('card'+i,iconFor(c.label,'grafico'),c.label+' · '+c.value,c.detail)]:[]),
+      row('news','noticias','Notícias e acontecimentos · Resumo '+(data.format==='square'?'semanal':'diário')),
+      ...data.summaries.flatMap((s,i)=>s.text?[row('summary'+i,iconFor(s.text),s.text)]:[])
+    ];
+  }
+  function caption(data){
+    const rows=captionRows(data),lines=[];
+    for(const r of rows){
+      if(r.key==='date')lines.push((iconMap.get(r.id)?.emoji||'📅')+' '+r.text,'');
+      else if(r.key==='news')lines.push('',(iconMap.get(r.id)?.emoji||'📰')+' '+r.text,'');
+      else{
+        lines.push((iconMap.get(r.id)?.emoji||'•')+' '+r.text+(r.detail?' ('+r.detail+')':''));
+        if(r.key.startsWith('card'))lines.push('');
+      }
+    }
     const credits=data.cards.filter(c=>c.credit||c.imageSource).map(c=>[c.credit,c.imageSource,c.license].filter(Boolean).join(' · '));
     if(credits.length)lines.push('Créditos de imagem',...credits,'');
     lines.push('#MundoNovo #Mercado #Commodities');return lines.join('\n');
@@ -288,6 +330,18 @@ async function render(canvas,format,data,layer='all') {
   const button=document.getElementById('export-summary');if(!button)return;
   const dialog=document.createElement('dialog');dialog.className='summary-dialog';
   dialog.innerHTML='<div class="summary-head"><h2>Boletins de mercado</h2><button type="button" data-close>Fechar</button></div><label>Formato <select data-format><option value="story">Diário · 1080 × 1920</option><option value="square">Semanal · 1080 × 1080</option></select></label><label>Conteúdo <select data-mode><option value="reference">Modelo ajustado · 16/12/2026</option><option value="live">Dados atualizados</option></select></label><div class="summary-actions"><button type="button" data-background>Trocar fundo</button><button type="button" data-restore>Restaurar fundo</button><input type="file" data-background-file accept="image/jpeg,image/png,image/webp" hidden></div><small>Somente o fundo será alterado.</small><canvas data-preview style="display:block;max-width:100%;max-height:48vh;width:auto;height:auto;margin:auto"></canvas><details><summary>Editar título, cartões e resumos</summary><div data-fields></div></details><div class="summary-actions"><button type="button" data-download>Baixar PNG</button><button type="button" data-copy>Copiar legenda</button><button type="button" data-text>Baixar legenda</button></div><textarea data-caption rows="7" aria-label="Legenda editável"></textarea><p data-status role="status"></p>';
+  dialog.insertAdjacentHTML('beforeend',`<details class="mn-caption-tools"><summary>Personalizar ícones da legenda</summary>
+    <p>Escolha um ícone para cada linha. A legenda copiada usa emojis compatíveis com redes sociais.</p>
+    <div data-icon-rows></div><div class="summary-actions"><button type="button" data-brand>Baixar ícone Mundo Novo · PNG</button><button type="button" data-icons-reset>Restaurar ícones</button></div>
+    <small data-icon-status>Catálogo de ícones Mundo Novo.</small></details>
+    <style>
+      .mn-caption-tools{margin-top:12px;border:1px solid #52616a;border-radius:10px;padding:10px}
+      .mn-caption-tools summary{cursor:pointer;font-weight:700;color:#e8c98e}
+      .mn-icon-row{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(90px,130px);gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #52616a}
+      .mn-icon-row img{width:30px;height:30px;background:#f1f1ef;border-radius:7px;padding:3px;box-sizing:border-box}
+      .mn-icon-row span{font-size:12px;overflow-wrap:anywhere}
+      .mn-icon-row select{width:100%;min-width:0;font-size:12px}
+    </style>`);
   document.body.append(dialog);
   const q=s=>dialog.querySelector(s),select=q('[data-format]'),canvas=q('canvas'),status=q('[data-status]'),cap=q('textarea'),fields=q('[data-fields]');
   let data=null,seq=0;const models={},backgrounds={};
@@ -333,12 +387,44 @@ async function render(canvas,format,data,layer='all') {
       status.textContent=tmp.width+' × '+tmp.height+' px. '+(data.warnings||'');
     }catch{if(id===seq)status.textContent='Falha ao preparar a prévia.';}
   }
+  const iconStorageKey=()=> 'mn-caption-icons-v1-'+select.value;
+  function restoreIcons(model){
+    if(model.captionIcons)return;
+    try{const saved=JSON.parse(localStorage.getItem(iconStorageKey())||'{}');model.captionIcons=saved&&typeof saved==='object'?saved:{};}catch{model.captionIcons={};}
+  }
+  function saveIcons(){try{localStorage.setItem(iconStorageKey(),JSON.stringify(data.captionIcons||{}));}catch{}}
+  function svgUrl(id){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(iconMap.get(id)?.svg||'');}
+  function iconRows(){
+    if(!data)return;
+    const list=q('[data-icon-rows]');list.replaceChildren();
+    for(const r of captionRows(data)){
+      const row=document.createElement('div');row.className='mn-icon-row';
+      const img=document.createElement('img');img.src=svgUrl(r.id);img.alt=iconMap.get(r.id)?.label||'Ícone';
+      const label=document.createElement('span');label.textContent=r.text;
+      const pick=document.createElement('select');pick.setAttribute('aria-label','Ícone de '+r.text);
+      for(const icon of iconMap.values()){const option=document.createElement('option');option.value=icon.id;option.textContent=icon.emoji+' '+icon.label;pick.append(option);}
+      pick.value=r.id;
+      pick.onchange=()=>{data.captionIcons||={};data.captionIcons[r.key]=pick.value;saveIcons();img.src=svgUrl(pick.value);cap.value=caption(data);};
+      row.append(img,label,pick);list.append(row);
+    }
+  }
+  q('[data-icons-reset]').onclick=()=>{if(!data)return;data.captionIcons={};saveIcons();cap.value=caption(data);iconRows();};
+  q('[data-brand]').onclick=async()=>{
+    try{
+      const im=await image(svgUrl('marca'));
+      if(!im)throw Error('Ícone indisponível');
+      const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+      const scale=420/Math.max(im.width,im.height),w=im.width*scale,h=im.height*scale;
+      x.drawImage(im,(512-w)/2,(512-h)/2,w,h);
+      c.toBlob(b=>download(b,'mundo-novo-icone-512.png'),'image/png');
+    }catch{q('[data-icon-status]').textContent='Não foi possível gerar o ícone.';}
+  };
   function editFields(){
     fields.replaceChildren();
     function field(label,obj,key,multi=false){
       const l=document.createElement('label');l.textContent=label;
       const el=document.createElement(multi?'textarea':'input');el.value=obj[key]||'';
-      el.oninput=()=>{obj[key]=el.value;cap.value=caption(data);void preview();};l.append(el);fields.append(l);
+      el.oninput=()=>{obj[key]=el.value;cap.value=caption(data);iconRows();void preview();};l.append(el);fields.append(l);
     }
     field('Título',data,'title');field('Período',data,'date');
     data.cards.forEach((c,i)=>{field('Cartão '+(i+1)+' · categoria',c,'label');field('Texto',c,'value',true);field('Fonte e data',c,'detail');});
@@ -346,13 +432,13 @@ async function render(canvas,format,data,layer='all') {
   }
   async function choose(){
     const format=select.value,mode=q('[data-mode]').value,key=mode+':'+format,id=++seq;data=null;q('[data-download]').disabled=true;status.textContent='Carregando fontes…';
-    try{const model=models[key]||await (mode==='reference'?loadReference(format):load(format));if(!('defaultBackground' in model))model.defaultBackground=model.style.backgroundImage;applyBackground(model,format);models[key]=model;if(id!==seq)return;data=model;cap.value=caption(data);editFields();await preview();}
+    try{const model=models[key]||await (mode==='reference'?loadReference(format):load(format));if(!('defaultBackground' in model))model.defaultBackground=model.style.backgroundImage;applyBackground(model,format);models[key]=model;if(id!==seq)return;data=model;restoreIcons(data);cap.value=caption(data);editFields();iconRows();await preview();}
     catch{status.textContent='Não foi possível carregar o boletim.';}
   }
   function download(blob,name){
     if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
   }
-  button.onclick=()=>{dialog.showModal();void choose();};
+  button.onclick=()=>{dialog.showModal();void fetchIconCatalog().then(()=>{if(data)iconRows();});void choose();};
   select.onchange=()=>void choose();q('[data-mode]').onchange=()=>void choose();q('[data-close]').onclick=()=>dialog.close();
   q('[data-download]').onclick=()=>canvas.toBlob(b=>download(b,'mundo-novo-'+select.value+'-'+day()+'.png'),'image/png');
   q('[data-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(cap.value);status.textContent='Legenda copiada.';}catch{cap.select();status.textContent='Legenda selecionada para copiar.';}};
