@@ -350,7 +350,12 @@
     if(busy)return;
     busy=true;
     try{
-    const d=await load('data/mercado-futuro.json?v='+Math.floor(Date.now()/300000));
+    // Os commits do coletor podem anteceder a publicação do GitHub Pages.
+    const file='data/mercado-futuro.json?v='+Math.floor(Date.now()/300000);
+    const results=await Promise.allSettled([load(file),load('https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/'+file)]);
+    const d=results.map(r=>r.value).filter(x=>x?.assets?.length && Number.isFinite(Date.parse(x.generated_at)))
+      .sort((a,b)=>Date.parse(b.generated_at)-Date.parse(a.generated_at))[0];
+    if(!d)throw Error();
     const stamp=Date.parse(d.generated_at);
     if(!Number.isFinite(stamp)||!d.assets?.length)throw Error();
     if(stamp<generated)return;
