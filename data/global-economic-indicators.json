@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T19:59:58.987135+00:00",
+  "checked_at": "2026-12-17T02:41:35.745446+00:00",
   "series": {
     "rate_BR": {
       "label": "Taxa básica · Brasil",
@@ -5009,16 +5009,16 @@
       "series": 26
     },
     "WB PIB": {
-      "state": "ok",
-      "series": 8
+      "state": "error",
+      "detail": "The read operation timed out"
     },
     "WB comércio": {
-      "state": "ok",
-      "series": 7
+      "state": "error",
+      "detail": "The read operation timed out"
     },
     "WB indústria": {
-      "state": "ok",
-      "series": 5
+      "state": "error",
+      "detail": "The read operation timed out"
     },
     "Focus câmbio": {
       "state": "ok",
