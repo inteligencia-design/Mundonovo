@@ -12,6 +12,46 @@
     if(!r.ok)throw Error(path);return r.json();
   }
   const productionStyles={"story":{"title":"Boletim Diário","layoutSettings":{"backgroundBrightness":150,"logoWidth":278,"titleFont":78,"labelFont":24,"valueFont":36,"priceFont":37,"sourceFont":19,"axisFont":15,"summaryTitleFont":28,"summaryFont":25,"chartWidth":485,"newsWidth":485,"chartHeight":304,"summaryWidth":984,"summaryHeight":205},"accent":"#e8c98e","textColor":"#ffffff","mutedColor":"#d3c9cc","cardColor":"#17171b","opacity":89,"summaryOpacity":62,"shade":0,"radius":28},"square":{"title":"Boletim Semanal","layoutSettings":{"backgroundBrightness":100,"logoWidth":196,"titleFont":51,"labelFont":19,"valueFont":23,"priceFont":23,"sourceFont":14,"axisFont":12,"summaryTitleFont":19,"summaryFont":19,"chartWidth":486,"newsWidth":486,"chartHeight":204,"summaryWidth":994,"summaryHeight":176},"accent":"#e8c98e","textColor":"#ffffff","mutedColor":"#d3c9cc","cardColor":"#17171b","opacity":89,"summaryOpacity":62,"shade":0,"radius":28}};
+  // Seleção editorial de notícias que ainda não aparecem nos cartões.
+  const normalize = t => String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const stop = new Set('a o as os de da do das dos e em no na nos nas para por com que um uma ao aos sobre mais diz apos'.split(' '));
+  function tokens(t){return new Set(normalize(t).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w)));}
+  function similar(a,b){
+    const x=tokens(a),y=tokens(b),common=[...x].filter(w=>y.has(w)).length;
+    return common>=3 && common/Math.min(x.size,y.size)>=0.65;
+  }
+  function selectSummaries(items,cards,selected,start,end){
+    const blocked=selected.filter(Boolean);
+    const upper=cards.filter(c=>c.value).map(c=>c.value);
+    const ranked=items.filter(n=>{
+      const title=n.title_pt||n.title_original||'';
+      if(!title||!n.url||n.source==='Palm Oil Economics'||blocked.some(b=>b.url===n.url||similar(title,b.title_pt||b.title_original)))return false;
+      if(upper.some(t=>similar(title,t)))return false;
+      // Evita repetir a variação de cotação exibida nos gráficos.
+      const t=normalize(title);
+      if(/^(futuros de oleo de palma|oleo de palma registra|cpo detem|dolar (a vista )?(fecha|termina)|brent (fecha|sobe|cai|reage)|petroleo recupera parte das perdas)/.test(t))return false;
+      return true;
+    }).map(n=>{
+      const t=normalize(n.title_pt||n.title_original);
+      const impact=({Alto:12,'Médio':7,Baixo:0})[n.impact]||0;
+      const significance=/aprova|redu[cç]|exporta|estoque|juros|tarifa|reforma|imposto|acordo|safra|certifica|veto|suspende|recorde|regra|lei |taxa /.test(t)?4:0;
+      const source=/Reuters|Agencia Brasil|Agencia Camara|Conab|Valor Economico|CNN Brasil|BCB|Aneel|ANP/i.test(normalize(n.source))?2:0;
+      const inPeriod=day(new Date(n.published_at))>=start?2:0;
+      return {n,score:impact+significance+source+inPeriod+(day(new Date(n.published_at))===end?4:0)};
+    }).sort((a,b)=>b.score-a.score||Date.parse(b.n.published_at)-Date.parse(a.n.published_at));
+    const out=[],chosen=[];
+    for(const {n} of ranked){
+      const title=n.title_pt||n.title_original;
+      if(chosen.some(b=>b.url===n.url||similar(title,b.title_pt||b.title_original)))continue;
+      const body=n.summary_pt||n.context_confirmed;
+      const clean=title.replace(/\s+-\s+(Valor Econômico|Reuters|CNN Brasil)$/i,'');
+      const text=body&&body.length<=145&&!similar(body,clean)?clean.replace(/[.!]$/,'')+' · '+body:clean;
+      out.push({title,text,source:n.url,author:n.source});chosen.push(n);
+      if(out.length===3)break;
+    }
+    while(out.length<3)out.push({text:'',source:''});
+    return out;
+  }
   async function load(format='story') {
     const end=day(),start=shift(end,format==='square'?-6:0);
     const [market,cpo,news,style,ptax,brentFeed]=await Promise.allSettled([
@@ -69,12 +109,8 @@
     }
     cards.push(story(selected[0],/gr[aã]os|soja|conab/i.test(selected[0]?.category||'')?'GRÃOS':(selected[0]?.category||'GRÃOS').toUpperCase()),story(selected[1],/petr[oó]leo|brent/i.test(selected[1]?.category||'')?'PETRÓLEO':(selected[1]?.category||'PETRÓLEO').toUpperCase()),
       price('PETRÓLEO · BRENT À VISTA',brent?.last_three||brent?.observations||brent?.history||((brent?.latest)?[brent.latest]:[]),'USD/barril',brent?.source_url,'EIA / FRED · spot',2),story(selected[2],selected[2]?(selected[2].category||'POLÍTICA / ECONOMIA').toUpperCase():'POLÍTICA / ECONOMIA'));
-    const summaries=[];
-    for(const n of [...selected.filter(Boolean),...items.filter(x=>!used.has(x.id||x.url))]) {
-      const title=n.title_pt||n.title_original;if(!title||summaries.some(s=>s.title===title))continue;
-      summaries.push({title,text:(n.category||'Mercado')+' · '+title,source:n.url,author:n.source});if(summaries.length===4)break;
-    }
-    while(summaries.length<4)summaries.push({text:'',source:''});
+    const summaries=selectSummaries(items,cards,selected,start,end);
+
     cards.forEach(c=>{
       const ref=(styles.referenceImages||[]).find(r=>r.source&&r.source===c.source);
       if(ref){c.image=ref.image;c.credit=ref.credit;c.imageSource=ref.imageSource;c.license=ref.license;}
@@ -197,8 +233,8 @@ async function render(canvas,format,data,layer='all') {
     const sw=l.summaryWidth??984,sh=summaryH*factor,sx=(W-sw)/2,sy=top+(rows.reduce((a,b)=>a+b,0)+gap*3)*factor;
     rounded(sx,sy,sw,sh,s.radius??28,rgba(cardColor,(s.summaryOpacity??62)/100));
     const heading=sy+Math.min(story?96:35,sh*.35),sf=l.summaryFont??(story?25:19);
-    ctx.fillStyle=accent;font(l.summaryTitleFont??(story?28:19),true);ctx.fillText('PANORAMA DO MERCADO',sx+26,heading,sw-52);
-    let yy=heading+sf+12;const summaries=data.summaries.filter(t=>t.text).slice(0,story?3:4);
+    ctx.fillStyle=accent;font(l.summaryTitleFont??(story?28:19),true);ctx.fillText('NOTÍCIAS E ACONTECIMENTOS',sx+26,heading,sw-52);
+    let yy=heading+sf+12;const summaries=data.summaries.filter(t=>t.text).slice(0,3);
     summaries.forEach((item,i)=>{
       const rowH=(sy+sh-14-yy)/(summaries.length-i);if(rowH<10)return;
       ctx.fillStyle=accent;font(sf,true);ctx.fillText('•',sx+26,yy);
@@ -212,13 +248,25 @@ async function render(canvas,format,data,layer='all') {
   function caption(data) {
     const lines=['🌐 Mundo Novo | '+data.title+' · '+data.date,''];
     data.cards.forEach(c=>{if(c.value&&c.value!=='Indisponível')lines.push(c.label+' · '+c.value+' ('+c.detail+')');});
-    lines.push('',...data.summaries.filter(s=>s.text).map(s=>'• '+s.text),'');
+    lines.push('','Notícias e acontecimentos · Resumo '+(data.format==='square'?'semanal':'diário'),...data.summaries.filter(s=>s.text).map(s=>'• '+s.text),'');
     const credits=data.cards.filter(c=>c.credit||c.imageSource).map(c=>[c.credit,c.imageSource,c.license].filter(Boolean).join(' · '));
     if(credits.length)lines.push('Créditos de imagem',...credits,'');
     lines.push('#MundoNovo #Mercado #Commodities');return lines.join('\n');
   }
   window.MundoNovoResumo={sizes,load,render,caption};
   const referenceModels={"story":{"title":"Boletim Diário","date":"16/12/2026","cards":[{"label":"PALMA · FCPO MAR/27","value":"4.459 MYR/t","detail":"Bursa Malaysia · ajustes de 15 a 16/12","series":[4389,4459],"change":1.59,"digits":0},{"label":"DÓLAR · USD/BRL","value":"R$ 5,7691","detail":"BCB · PTAX venda de 15 a 16/12","series":[5.7868,5.7691],"change":-0.31,"digits":4},{"label":"GRÃOS","value":"Commodities agrícolas caem em Chicago","detail":"CNN Brasil · 16/12/2026","photo":"grain"},{"label":"PETRÓLEO","value":"Petróleo recupera parte das perdas","detail":"Valor Econômico · 16/12/2026","photo":"oil"},{"label":"PETRÓLEO · BRENT FUTURO","value":"US$ 86,18/barril","detail":"Reuters · fechamentos de 15 e 16/12","series":[83.17,86.18],"change":3.62,"digits":2},{"label":"POLÍTICA BRASILEIRA","value":"Orçamento de 2027 em pauta","note":"Sessão em 17/12. Votação depende do aval da comissão.","detail":"Agência Câmara · 16/12/2026","photo":"politics","credit":"Jonas Pereira/Agência Senado"}],"summary":["Agro · Palma +1,59%; embarques malaios com alta estimada de 2,6% a 6,1%; grãos em baixa.","Petróleo · Brent +3,62% e WTI +2,97% após queda dos estoques dos EUA.","Brasil · À vista R$ 5,7773; PTAX R$ 5,7691 (−0,31%); Orçamento na pauta de 17/12."]},"square":{"title":"Boletim Semanal","date":"10 a 16/12/2026","cards":[{"label":"PALMA · FCPO MAR/27","value":"4.459 MYR/t","detail":"Bursa Malaysia · 10 a 16/12","series":[4352,4348,4376,4389,4459],"change":2.46,"digits":0},{"label":"DÓLAR · USD/BRL","value":"R$ 5,7691","detail":"BCB · PTAX venda de 10 a 16/12","series":[5.7344,5.7407,5.7686,5.7868,5.7691],"change":0.61,"digits":4},{"label":"GRÃOS","value":"Conab estima 365,3 milhões t de grãos","detail":"Conab · 15/12/2026","photo":"grain"},{"label":"PETRÓLEO","value":"Brent reage após mínima de 4 meses","detail":"Reuters · 15 e 16/12/2026","photo":"oil"},{"label":"PETRÓLEO · BRENT FUTURO","value":"US$ 86,18/barril","detail":"Reuters / AP · 10 a 16/12","series":[90.18,84.77,84.78,83.17,86.18],"change":-4.44,"digits":2},{"label":"POLÍTICA BRASILEIRA","value":"Ajuste fiscal é promulgado","detail":"Agência Câmara · 11/12/2026","photo":"politics","credit":"Jonas Pereira/Agência Senado"}],"summary":["Fiscal · Congresso promulgou o ajuste fiscal. Orçamento de 2027 segue na pauta de 17/12.","Juros · Ata do Copom sinaliza desaceleração da atividade e pressão inflacionária.","Comércio · Brasil e Canadá abriram negociações para um acordo de livre comércio.","Palma · Malásia reduz para 9,5% o imposto de exportação do óleo bruto em janeiro."]}};
+  const referenceSummaries={
+    story:[
+      {text:'Energia · Aneel aprova redução de 27,7% na tarifa de Itaipu para 2027.',source:'https://valor.globo.com/brasil/noticia/2026/12/16/aneel-aprova-reduo-de-277-pontos-percentuais-na-tarifa-de-itaipu-para-2027.ghtml',author:'Valor Econômico'},
+      {text:'Comércio · Setor alerta que lei da UE pode afetar preços da soja exportada.',source:'https://www.cnnbrasil.com.br/agro/lei-da-ue-cria-duas-sojas-e-ameaca-premio-no-porto-alerta-setor/',author:'CNN Brasil'},
+      {text:'Biocombustíveis · ANP aprova regras para certificação de combustível de aviação.',source:'https://valor.globo.com/brasil/noticia/2026/12/16/anp-aprova-regras-para-certificao-de-biocombustvel-para-aviao.ghtml',author:'Valor Econômico'}
+    ],
+    square:[
+      {text:'Palma · Estoques da Malásia atingem recorde de 3,7 milhões de toneladas.',source:'https://ukragroconsult.com/en/news/malaysias-palm-oil-stocks-reach-a-record-3-7-mln-tons/',author:'UkrAgroConsult'},
+      {text:'Energia · Aneel aprova redução de 27,7% na tarifa de Itaipu para 2027.',source:'https://valor.globo.com/brasil/noticia/2026/12/16/aneel-aprova-reduo-de-277-pontos-percentuais-na-tarifa-de-itaipu-para-2027.ghtml',author:'Valor Econômico'},
+      {text:'Comércio · Setor alerta que lei da UE pode afetar preços da soja exportada.',source:'https://www.cnnbrasil.com.br/agro/lei-da-ue-cria-duas-sojas-e-ameaca-premio-no-porto-alerta-setor/',author:'CNN Brasil'}
+    ]
+  };
   async function loadReference(format){
     const style=await json('assets/boletins/'+format+'.json');
     Object.assign(style,productionStyles[format]||{});
@@ -228,7 +276,7 @@ async function render(canvas,format,data,layer='all') {
       const ref=style.referenceImages?.[photoIndex[c.photo]];
       if(ref){c.image=ref.image;c.credit=c.credit||ref.credit;c.imageSource=ref.imageSource;c.license=ref.license;}
     });
-    return {...model,format,style,summaries:model.summary.map(text=>({text})),warnings:'Modelo salvo de 16/12/2026.'};
+    return {...model,format,style,summaries:structuredClone(referenceSummaries[format]),warnings:'Modelo salvo de 16/12/2026.'};
   }
   const button=document.getElementById('export-summary');if(!button)return;
   const dialog=document.createElement('dialog');dialog.className='summary-dialog';
