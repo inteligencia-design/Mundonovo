@@ -242,9 +242,19 @@ def main():
         points = normalize(source.get("history" if key in fresh else kind, []), "history" if key in fresh else kind, cutoff, frequency)
         cached = previous.get(key, {})
         cached_points = normalize(cached.get("history", []), "history", cutoff, frequency)
-        if key not in fresh and cached_points and (not points or cached_points[-1][0] > points[-1][0]):
+        if cached_points and (not points or cached_points[-1][0] > points[-1][0]):
             points = cached_points
             source = cached
+        if key == "usd-brl" and points:
+            # O coletor PTAX do portal também recebe boletins parciais.
+            try:
+                local = json.loads((DATA / "usd-brl-history.json").read_text(encoding="utf8"))
+                closes = normalize([{"date": r["time"], "value": r["value"]}
+                                    for r in local["points"] if r.get("type") == "Fechamento"],
+                                   "history", cutoff, frequency)
+                points.extend(p for p in closes if p[0] > points[-1][0])
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                pass
         result = evaluate(points, frequency, cutoff)
         if key in ("fcpo", "brent", "wti", "oleo-soja"):
             for horizon in result.get("horizons", []):
