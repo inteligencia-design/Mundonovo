@@ -4,6 +4,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 import json
+from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlparse
 
 spec=importlib.util.spec_from_file_location("forecast",Path(__file__).resolve().parents[1]/"scripts"/"mercado_futuro.py")
@@ -82,6 +83,33 @@ class ForecastTests(unittest.TestCase):
             data,errors=f.refresh_official(dt.date(2026,12,1))
         self.assertEqual(len(data["usd-brl"]["history"]),80)
         self.assertEqual(set(errors),{"brent","wti"})
+
+    def test_ptax_uses_portal_closing_when_direct_request_fails(self):
+        now = dt.datetime(2026, 12, 17, 0, 5, tzinfo=dt.timezone.utc)
+        cutoff = dt.date(2026, 12, 16)
+        history = [{"date": (cutoff - dt.timedelta(days=i)).isoformat(), "value": 5.74}
+                   for i in range(40, 4, -1)]
+        with TemporaryDirectory() as directory:
+            data = Path(directory)
+            f.write_json(data / "usd-brl-open-history.json", {"history": history})
+            f.write_json(data / "usd-brl-history.json", {"points": [
+                {"time": "2026-12-14 13:02:24", "value": 5.7686, "type": "Fechamento"},
+                {"time": "2026-12-16 13:10:05", "value": 5.7691, "type": "Fechamento"},
+                {"time": "2026-12-16 14:00:00", "value": 9.0, "type": "Intermediário"},
+                {"time": "2026-12-17 13:00:00", "value": 9.0, "type": "Fechamento"},
+            ]})
+            with (patch.object(f, "DATA", data), patch.object(f.dt, "datetime") as clock,
+                  patch.dict(f.os.environ, {"REFRESH_OFFICIAL": "1"}),
+                  patch.object(f, "refresh_official", return_value=({}, {"usd-brl": "HTTPError"}))):
+                clock.now.return_value = now
+                f.main()
+            snapshot = json.loads((data / "mercado-futuro.json").read_text(encoding="utf8"))
+        dollar = snapshot["assets"][0]
+        self.assertEqual(snapshot["cutoff"], "2026-12-16")
+        self.assertEqual(dollar["last_date"], "2026-12-16")
+        self.assertEqual(dollar["last_value"], 5.7691)
+        self.assertIsNone(dollar["refresh_error"])
+        self.assertEqual(dollar["horizons"][0]["target"], "2027-01-15")
 
 if __name__=="__main__":
     unittest.main()

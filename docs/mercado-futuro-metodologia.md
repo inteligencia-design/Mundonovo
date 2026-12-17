@@ -4,7 +4,7 @@
 
 Previsões de preços são estimativas condicionais ao histórico disponível. Choques de oferta, câmbio e política podem alterar o regime. A primeira versão usa modelos univariados simples e compara seus erros com a repetição da última observação. Não constitui recomendação comercial.
 
-O corte é a data UTC da geração. O motor estima valores nos horizontes de 30, 60 e 90 dias corridos. Para o teste histórico, procura a primeira observação posterior ao horizonte, dentro de uma tolerância de 7 dias para séries diárias, 10 para semanais e 35 para mensais. Os horizontes não têm necessariamente o mesmo número de observações.
+O corte é a data da geração no horário de Brasília. O motor estima valores nos horizontes de 30, 60, 90 e 120 dias corridos a partir desse corte. Para o teste histórico, procura a primeira observação posterior ao horizonte, dentro de uma tolerância de 7 dias para séries diárias, 10 para semanais e 35 para mensais. Os horizontes não têm necessariamente o mesmo número de observações.
 
 Modelos disponíveis
 

@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -224,15 +225,25 @@ def historical_scenario_band(points, days, central, frequency="daily"):
             "band_method": "historical_scenario",
             "band_samples": len(returns)}
 
+def ptax_closings(cutoff):
+    try:
+        history = json.loads((DATA / "usd-brl-history.json").read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        return []
+    rows = [{"date": row.get("time"), "value": row.get("value")}
+            for row in history.get("points", []) if row.get("type") == "Fechamento"]
+    return normalize(rows, "history", cutoff, "daily")
+
 def main():
     now = dt.datetime.now(UTC)
-    cutoff = now.date()
+    cutoff = now.astimezone(ZoneInfo("America/Sao_Paulo")).date()
     fresh, errors = refresh_official(cutoff) if os.environ.get("REFRESH_OFFICIAL") == "1" else ({}, {})
     try:
         previous = {a["id"]: a for a in json.loads((DATA / "mercado-futuro.json").read_text(encoding="utf8"))["assets"]}
     except (OSError, ValueError, KeyError):
         previous = {}
     assets = []
+    recent_ptax = ptax_closings(cutoff)
     for key, name, filename, unit, frequency, kind in SPECS:
         try:
             raw = json.loads((DATA / filename).read_text(encoding="utf8"))
@@ -242,7 +253,14 @@ def main():
         points = normalize(source.get("history" if key in fresh else kind, []), "history" if key in fresh else kind, cutoff, frequency)
         cached = previous.get(key, {})
         cached_points = normalize(cached.get("history", []), "history", cutoff, frequency)
-        if key not in fresh and cached_points and (not points or cached_points[-1][0] > points[-1][0]):
+        refresh_error = errors.get(key)
+        if key == "usd-brl":
+            published = normalize(raw.get("history", []), kind, cutoff, frequency)
+            points = sorted((dict(cached_points) | dict(published) | dict(points) | dict(recent_ptax)).items())[-2600:]
+            if recent_ptax and recent_ptax[-1][0] == cutoff:
+                refresh_error = None
+            source = raw or source or cached
+        elif cached_points and (not points or cached_points[-1][0] > points[-1][0]):
             points = cached_points
             source = cached
         result = evaluate(points, frequency, cutoff)
@@ -255,7 +273,7 @@ def main():
         url = source.get("source_url") or (raw.get("observations") or [{}])[-1].get("source_url")
         assets.append({"id": key, "name": name, "unit": unit, "frequency": frequency,
                        "source": source.get("source") or source.get("market") or "Fonte não identificada",
-                       "source_url": url, "refresh_error": errors.get(key) or (cached.get("refresh_error") if not fresh and not errors else None), **result})
+                       "source_url": url, "refresh_error": refresh_error, **result})
     payload = {"schema_version": 1, "model_version": 4, "generated_at": now.isoformat(), "cutoff": cutoff.isoformat(),
                "method_note": "Combinação de tendências amortecidas, reversão à média e referência ingênua. Pesos calibrados por erro histórico; intervalos empíricos sujeitos a mudança de regime.",
                "assets": assets}

@@ -2,7 +2,8 @@ name: Mercado Futuro · análise diária
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 9 * * *'
+    # 19h45 em Brasília, após o fechamento da PTAX e a coleta do portal.
+    - cron: '45 22 * * *'
 permissions:
   contents: write
 concurrency:

@@ -351,7 +351,8 @@
     for(const a of state.assets){
       const b=el('button',undefined,'market');b.type='button';b.dataset.id=a.id;
       const v=change(a.history||[],30,a.frequency);
-      b.append(el('small',a.name),el('strong',fmt(a.last_value)),el('small',pct(v)+' · 30d',tone(v)),spark(a.history||[]));
+      b.append(el('small',a.name),el('strong',fmt(a.last_value)),el('small',pct(v)+' · 30d',tone(v)),
+        el('small',a.last_date?dateLabel(a.last_date):'Sem cotação'),spark(a.history||[]));
       b.onclick=()=>showAsset(a);$('assets').append(b);
     }
     if(state.assets.length)showAsset(state.assets[0]);
