@@ -1,8 +1,13 @@
-name: Mercado Futuro · análise diária
+name: Mercado Futuro · atualização periódica
 on:
   workflow_dispatch:
   schedule:
     - cron: '15 9 * * *'
+    - cron: '37 0,6,12,15,16,17,18,19,20,21,22,23 * * 1-6'
+  push:
+    paths:
+      - 'scripts/mercado_futuro.py'
+      - '.github/workflows/mercado-futuro.yml'
 permissions:
   contents: write
 concurrency:
@@ -24,8 +29,12 @@ jobs:
           REFRESH_OFFICIAL: '1'
         run: python scripts/mercado_futuro.py
       - name: Atualizar radar climático NASA
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 9 * * *'
+        continue-on-error: true
         run: python scripts/mercado_clima.py
       - name: Calcular cenários climatológicos
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 9 * * *'
+        continue-on-error: true
         run: python scripts/mercado_clima_outlook.py
       - name: Salvar somente a análise
         run: |
