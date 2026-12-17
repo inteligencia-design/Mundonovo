@@ -11,6 +11,7 @@
     const r=await fetch(new URL(path,root),{cache:'no-cache',signal:AbortSignal.timeout(20000)});
     if(!r.ok)throw Error(path);return r.json();
   }
+  const productionStyles={"story":{"title":"Boletim Diário","layoutSettings":{"backgroundBrightness":150,"logoWidth":278,"titleFont":78,"labelFont":24,"valueFont":36,"priceFont":37,"sourceFont":19,"axisFont":15,"summaryTitleFont":28,"summaryFont":25,"chartWidth":485,"newsWidth":485,"chartHeight":304,"summaryWidth":984,"summaryHeight":205},"accent":"#e8c98e","textColor":"#ffffff","mutedColor":"#d3c9cc","cardColor":"#17171b","opacity":89,"summaryOpacity":62,"shade":0,"radius":28},"square":{"title":"Boletim Semanal","layoutSettings":{"backgroundBrightness":100,"logoWidth":196,"titleFont":51,"labelFont":19,"valueFont":23,"priceFont":23,"sourceFont":14,"axisFont":12,"summaryTitleFont":19,"summaryFont":19,"chartWidth":486,"newsWidth":486,"chartHeight":204,"summaryWidth":994,"summaryHeight":176},"accent":"#e8c98e","textColor":"#ffffff","mutedColor":"#d3c9cc","cardColor":"#17171b","opacity":89,"summaryOpacity":62,"shade":0,"radius":28}};
   async function load(format='story') {
     const end=day(),start=shift(end,format==='square'?-6:0);
     const [market,cpo,news,style]=await Promise.allSettled([
@@ -18,15 +19,17 @@
     ]);
     const get = x => x.status==='fulfilled' ? x.value : {};
     const assets=get(market).assets||[],palm=get(cpo).latest,styles=get(style);
+    Object.assign(styles,productionStyles[format]||{});
     const range=format==='square'?br(start)+' a '+br(end):br(end);
     function price(label,history,unit,source,detail,digits=2) {
       const valid=(history||[]).filter(x=>Number.isFinite(x.value)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&x.date<=end).sort((a,b)=>a.date.localeCompare(b.date));
       const period=valid.filter(x=>x.date>=start),last=valid.at(-1);
       if(!last)return {label,value:'Indisponível',detail,source};
-      const first=format==='square'?period[0]:valid.at(-2);
+      const plotted=format==='square'?(period.length>1?period:valid.slice(-7)):valid.slice(-2);
+      const first=plotted[0];
       const change=first && first.date!==last.date && first.value>0 ? (last.value/first.value-1)*100 : null;
-      return {label,value:num(last.value,digits)+' '+unit,detail:detail+' · '+br(last.date),source,
-        series:(format==='square'?period:valid.slice(-2)).map(x=>x.value),change,quoteDate:last.date};
+      return {label,value:num(last.value,digits)+' '+unit,detail:detail+' · '+br(last.date)+(format==='square'&&period.length<2?' · últimos registros':''),source,
+        series:plotted.map(x=>x.value),change,quoteDate:last.date};
     }
     const palmHistory=(get(cpo).observations||[]).map(x=>({date:x.date,value:x.selected?.settlement_myr_per_tonne}));
     if(palm?.date&&!palmHistory.some(x=>x.date===palm.date))palmHistory.push({date:palm.date,value:palm.selected?.settlement_myr_per_tonne});
@@ -35,11 +38,13 @@
       price('PALMA · FCPO',palmHistory,'MYR/t',palm?.source_url,'Bursa Malaysia',0),
       price('DÓLAR · USD/BRL',usd?.history,'BRL',usd?.source_url,'BCB · PTAX',4)
     ];
-    const items=(get(news).news||[]).filter(n=>{
+    const recent=(get(news).news||[]).filter(n=>{
       const t=Date.parse(n.published_at);
       if(!Number.isFinite(t)||t>Date.now()||!n.url)return false;
-      const local=day(new Date(t));return local>=start&&local<=end;
+      const local=day(new Date(t));return local>=shift(end,-6)&&local<=end;
     }).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
+    const items=[...recent.filter(n=>day(new Date(n.published_at))>=start),
+      ...recent.filter(n=>day(new Date(n.published_at))<start)];
     const used=new Set();
     function pick(pattern) {
       const n=items.find(x=>!used.has(x.id||x.url)&&pattern.test((x.category||'')+' '+(x.title_pt||x.title_original||'')));
@@ -94,66 +99,101 @@
     if(lines.length>max){lines.length=max;let last=lines[max-1];while(last&&ctx.measureText(last+'…').width>w)last=last.slice(0,-1);lines[max-1]=last+'…';}
     lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH,w));return lines.length;
   }
-  async function render(canvas,format,data,layer='all') {
-    const [W,H]=sizes[format]||sizes.story;canvas.width=W;canvas.height=H;
-    const ctx=canvas.getContext('2d'),s=data.style||{},story=format==='story';
-    const accent=s.accent||'#e4c58d',fg=s.textColor||'#fff',muted=s.mutedColor||'#c9d4d8';
-    const bg=await image(s.backgroundImage),logo=await image('assets/mundonovo-trade-logo-oficial.svg');
+async function render(canvas,format,data,layer='all') {
+    const [W,H]=sizes[format]||sizes.story,story=format==='story',s=data.style||{};
+    const l=s.layoutSettings||{},ctx=canvas.getContext('2d');
+    canvas.width=W;canvas.height=H;
+    const accent=s.accent||'#e8c98e',fg=s.textColor||'#fff',muted=s.mutedColor||'#d3c9cc';
+    const cardColor=s.cardColor||'#17171b',opacity=(s.opacity??89)/100;
+    const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';};
+    const font=(size,bold=false)=>{ctx.font=(bold?'bold ':'')+size+'px Arial, sans-serif';};
+    const fit=(text,w,size)=>{font(size,true);while(size>10&&ctx.measureText(text).width>w)font(--size,true);return size;};
+    const rounded=(x,y,w,h,r,fill,stroke=true)=>{
+      ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(r,w/2,h/2));ctx.fillStyle=fill;ctx.fill();
+      if(stroke){ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.stroke();}
+    };
+    const clipped=(im,x,y,w,h,r=10)=>{
+      if(!im||w<=0||h<=0)return;
+      const k=Math.max(w/im.width,h/im.height),a=im.width*k,b=im.height*k;
+      ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.clip();ctx.drawImage(im,x+(w-a)/2,y+(h-b)/2,a,b);ctx.restore();
+    };
     if(layer!=='overlay'){
       ctx.fillStyle=s.bgColor||'#0a1820';ctx.fillRect(0,0,W,H);
-      if(bg){ctx.save();ctx.filter='brightness('+Math.min(160,s.brightness||100)+'%)';cover(ctx,bg,0,0,W,H);ctx.restore();}
-      ctx.fillStyle='rgba(0,0,0,'+Math.max(.18,(s.shade||0)/100)+')';ctx.fillRect(0,0,W,H);
+      const bg=await image(s.backgroundImage);
+      if(bg){ctx.save();ctx.filter='brightness('+(l.backgroundBrightness??100)+'%)';cover(ctx,bg,0,0,W,H);ctx.restore();}
+      if(s.shade){ctx.fillStyle='rgba(0,0,0,'+s.shade/100+')';ctx.fillRect(0,0,W,H);}
     }
     if(layer==='background')return;
-    const margin=story?58:42,top=story?130:24;
-    let y=top;
+    const logo=await image('assets/mundonovo-trade-logo-oficial.svg');
+    const logoW=l.logoWidth??(story?278:196),logoH=logoW*800/1130,logoY=story?118:12;
     if(s.showLogo!==false&&logo){
-      const lw=story?215:130,lh=lw/1.41;
-      if(s.plaque!==false)box(ctx,(W-lw)/2-8,y-5,lw+16,lh+10,10,'#f5f5f2');
-      ctx.drawImage(logo,(W-lw)/2,y,lw,lh);y+=lh+(story?54:22);
+      if(s.plaque!==false)rounded((W-logoW)/2,logoY,logoW,logoH,12,'#f1f1ef',false);
+      const pad=Math.min(10,logoW*.06);
+      ctx.drawImage(logo,(W-logoW)/2+pad,logoY+pad,logoW-2*pad,logoH-2*pad);
     }
-    ctx.textAlign='center';ctx.fillStyle=fg;ctx.font='bold '+(story?58:42)+'px Arial';
-    ctx.fillText(data.title,W/2,y+(story?56:40),W-2*margin);y+=story?98:65;
-    ctx.fillStyle=accent;ctx.font=(story?26:20)+'px Arial';ctx.fillText(data.date,W/2,y,W-2*margin);ctx.textAlign='left';
-    y+=story?45:23;
-    const summaryH=story?340:225,gap=story?20:12,footer=story?90:35;
-    const bottom=H-footer-summaryH-gap, cw=(W-2*margin-gap)/2,ch=(bottom-y-2*gap)/3;
+    const titleFont=l.titleFont??(story?78:51);
+    const titleY=Math.max(story?374:145,(s.showLogo!==false?logoY+logoH:0)+titleFont+8);
+    ctx.textAlign='center';ctx.fillStyle=fg;font(titleFont,true);ctx.fillText(data.title,W/2,titleY,W-70);ctx.textAlign='left';
+    const top=Math.max(story?446:180,titleY+titleFont*.8+(story?12:0)),gap=story?22:14,newsH=story?311:205;
+    const chartH=l.chartHeight??newsH,rows=[Math.max(chartH,newsH),newsH,Math.max(chartH,newsH)];
+    const summaryH=l.summaryHeight??(story?205:176),available=H-(story?70:30)-top;
+    const factor=Math.min(1,available/(rows.reduce((a,b)=>a+b,0)+gap*3+summaryH));
+    const ys=[top,top+(rows[0]+gap)*factor,top+(rows[0]+rows[1]+gap*2)*factor];
     const pics=await Promise.all(data.cards.map(c=>c.image?image(c.image):null));
     data.cards.slice(0,6).forEach((c,i)=>{
-      const x=margin+(i%2)*(cw+gap),cy=y+Math.floor(i/2)*(ch+gap),pad=story?24:14;
-      box(ctx,x,cy,cw,ch,s.radius||12,s.cardColor||'#101e25',accent);
-      const ix=x+pad,iw=cw-2*pad;
-      ctx.fillStyle=accent;ctx.font='bold '+(story?24:17)+'px Arial';wrap(ctx,c.label,ix,cy+pad+(story?24:17),iw,26,1);
-      const vy=cy+pad+(story?77:48),vsize=story?(i===0||i===1||i===4?42:32):(i===0||i===1||i===4?27:21);
-      ctx.fillStyle=fg;ctx.font='bold '+vsize+'px Arial';
-      const thumb=!story&&pics[i]&&i>=2&&i!==4;
-      const textW=thumb?iw-90:iw;
-      const lines=wrap(ctx,c.value,ix,vy,textW,vsize*1.18,story?4:3);
-      if(thumb){cover(ctx,pics[i],ix+iw-78,vy-12,78,58);}
-      const sy=cy+ch-pad;
-      if(s.showChange!==false&&Number.isFinite(c.change)){ctx.fillStyle=c.change>=0?'#79cbb1':'#ef9c86';ctx.font='bold '+(story?22:15)+'px Arial';ctx.fillText((c.change>=0?'+':'')+num(c.change,2)+'% · '+(format==='square'?'período':'sessão'),ix,vy+lines*vsize*1.18+12,iw);}
-      if(s.showCharts!==false&&c.series?.length>1&&ch>(story?280:160)){
-        const vals=c.series.filter(Number.isFinite),gy=vy+Math.max(1,lines)*vsize*1.18+(s.showChange!==false&&Number.isFinite(c.change)?42:12),gb=sy-(story?40:22);
-        if(gb>gy+12&&vals.length>1){
-          const lo=Math.min(...vals),span=Math.max(...vals)-lo||1;
-          ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.beginPath();
-          vals.forEach((v,j)=>{const px=ix+j/(vals.length-1)*iw,py=gb-(v-lo)/span*(gb-gy);j?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();
+      // Coluna esquerda para séries de preços, direita para notícias.
+      const slot=[0,2,1,3,4,5][i],row=Math.floor(slot/2),chart=i===0||i===1||i===4;
+      const w=Math.min(500,chart?(l.chartWidth??485):(l.newsWidth??485)),h=(chart?chartH:newsH)*factor;
+      const slotX=43+(slot%2)*506,x=slotX+(486-w)/2,y=ys[row]+(rows[row]*factor-h)/2;
+      rounded(x,y,w,h,s.radius??28,rgba(cardColor,opacity));
+      ctx.save();ctx.beginPath();ctx.roundRect(x+2,y+2,w-4,h-4,Math.max(0,(s.radius??28)-2));ctx.clip();
+      const pad=20,inner=w-2*pad,labelFont=l.labelFont??20,sourceFont=l.sourceFont??15;
+      const pic=chart?null:pics[i],pw=pic?Math.min(w*.37,184):0,px=x+w-pad-pw;
+      if(pic)clipped(pic,px,y+24,pw,Math.max(20,h-48));
+      const tw=inner-(pic?pw+14:0);
+      ctx.fillStyle=accent;fit(c.label,tw,labelFont);ctx.fillText(c.label,x+pad,y+pad+labelFont,tw);
+      if(chart){
+        const priceFont=l.priceFont??25,vy=y+pad+labelFont+Math.max(22,priceFont*1.25);
+        const change=s.showChange!==false&&Number.isFinite(c.change)?'Var. '+(c.change>=0?'+':'')+num(c.change,2)+'%':'';
+        font(sourceFont,true);const changeW=change?ctx.measureText(change).width+12:0;
+        ctx.fillStyle=fg;fit(c.value,Math.max(60,inner-changeW),priceFont);ctx.fillText(c.value,x+pad,vy);
+        if(change){ctx.textAlign='right';ctx.fillStyle=c.change>=0?'#72cbb0':'#f49a82';font(sourceFont,true);ctx.fillText(change,x+w-pad,vy);ctx.textAlign='left';}
+        const vals=(c.series||[]).filter(Number.isFinite),axis=l.axisFont??12,digits=i===0?0:i===1?4:2;
+        if(s.showCharts!==false&&vals.length>1){
+          const lo=Math.min(...vals),hi=Math.max(...vals),span=hi-lo||1;
+          font(axis);const axisW=Math.max(38,ctx.measureText(num(hi,digits)).width+12);
+          const gx=x+pad+axisW,gy=vy+Math.max(18,axis+5),gw=w-pad-(gx-x),gh=y+h-pad-sourceFont-8-gy;
+          if(gh>12&&gw>20){
+            ctx.strokeStyle=rgba(muted,.32);ctx.fillStyle=muted;ctx.lineWidth=1;ctx.setLineDash([3,5]);
+            for(let j=0;j<3;j++){const yy=gy+j*gh/2;ctx.beginPath();ctx.moveTo(gx,yy);ctx.lineTo(gx+gw,yy);ctx.stroke();ctx.fillText(num(hi-span*j/2,digits),x+pad,yy+axis/3,axisW-5);}
+            ctx.setLineDash([]);const pts=vals.map((v,j)=>[gx+j*gw/(vals.length-1),gy+gh-(v-lo)/span*gh]);
+            const g=ctx.createLinearGradient(0,gy,0,gy+gh);g.addColorStop(0,rgba(accent,.23));g.addColorStop(1,rgba(accent,0));
+            ctx.beginPath();pts.forEach(([a,b],j)=>j?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.lineTo(gx+gw,gy+gh);ctx.lineTo(gx,gy+gh);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+            ctx.beginPath();pts.forEach(([a,b],j)=>j?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.stroke();
+            for(const j of [0,pts.length-1]){const [a,b]=pts[j];ctx.beginPath();ctx.arc(a,b,3.5,0,Math.PI*2);ctx.fillStyle=accent;ctx.fill();ctx.fillStyle=fg;font(axis+2,true);ctx.textAlign=j?'right':'left';ctx.fillText(num(vals[j],digits),a,b-7);ctx.textAlign='left';}
+          }
         }
-      } else if(pics[i]&&story){
-        const py=vy+Math.max(1,lines)*vsize*1.18+10,ph=Math.min(150,sy-35-py);
-        if(ph>35){cover(ctx,pics[i],ix,py,iw,ph);ctx.fillStyle=muted;ctx.font='13px Arial';wrap(ctx,c.credit||'Imagem da fonte',ix,py+ph+15,iw,15,1);}
+      }else{
+        const vf=l.valueFont??23,vy=y+pad+labelFont+vf*1.3,sourceY=y+h-pad,lh=vf*1.15;
+        ctx.fillStyle=fg;font(vf,true);const max=Math.max(1,Math.floor((sourceY-sourceFont-10-vy)/lh)+1);
+        wrap(ctx,c.value,x+pad,vy,tw,lh,max);
+        if(pic&&c.credit){ctx.fillStyle=fg;font(Math.max(9,sourceFont-8));wrap(ctx,c.credit,px+3,y+h-29,pw-6,12,1);}
       }
-      ctx.fillStyle=muted;ctx.font=(story?18:13)+'px Arial';wrap(ctx,c.detail,ix,sy,iw,18,1);
+      ctx.fillStyle=muted;font(sourceFont);wrap(ctx,c.detail,x+pad,y+h-pad,inner,sourceFont+2,1);ctx.restore();
     });
-    const sy=bottom+gap;
-    box(ctx,margin,sy,W-2*margin,summaryH,s.radius||12,s.cardColor||'#101e25',accent);
-    const line=story?72:49;
-    data.summaries.slice(0,4).forEach((item,i)=>{
-      ctx.fillStyle=fg;ctx.font=(story?24:17)+'px Arial';
-      wrap(ctx,item.text,margin+22,sy+(story?37:29)+i*line,W-2*margin-44,story?28:20,2);
+    const sw=l.summaryWidth??984,sh=summaryH*factor,sx=(W-sw)/2,sy=top+(rows.reduce((a,b)=>a+b,0)+gap*3)*factor;
+    rounded(sx,sy,sw,sh,s.radius??28,rgba(cardColor,(s.summaryOpacity??62)/100));
+    const heading=sy+Math.min(story?96:35,sh*.35),sf=l.summaryFont??(story?25:19);
+    ctx.fillStyle=accent;font(l.summaryTitleFont??(story?28:19),true);ctx.fillText('PANORAMA DO MERCADO',sx+26,heading,sw-52);
+    let yy=heading+sf+12;const summaries=data.summaries.filter(t=>t.text).slice(0,4);
+    summaries.forEach((item,i)=>{
+      const rowH=(sy+sh-14-yy)/(summaries.length-i);if(rowH<10)return;
+      ctx.fillStyle=accent;font(sf,true);ctx.fillText('•',sx+26,yy);
+      ctx.fillStyle=fg;font(sf);const max=Math.max(1,Math.floor(rowH/(sf*1.13)));
+      if(max===1)ctx.fillText(item.text,sx+48,yy,sw-74);else wrap(ctx,item.text,sx+48,yy,sw-74,sf*1.13,max);
+      yy+=rowH;
     });
-    ctx.textAlign='center';ctx.fillStyle=accent;ctx.font=(story?20:14)+'px Arial';
-    ctx.fillText('MUNDO NOVO · INTELIGÊNCIA DE MERCADO',W/2,H-(story?34:12));ctx.textAlign='left';
+    ctx.textAlign='right';ctx.fillStyle=accent;font(story?24:18);ctx.fillText(data.date,W-58,H-(story?24:12));ctx.textAlign='left';
   }
   function caption(data) {
     const lines=['🌐 Mundo Novo | '+data.title+' · '+data.date,''];
@@ -237,3 +277,4 @@
   q('[data-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(cap.value);status.textContent='Legenda copiada.';}catch{cap.select();status.textContent='Legenda selecionada para copiar.';}};
   q('[data-text]').onclick=()=>download(new Blob([cap.value],{type:'text/plain;charset=utf-8'}),'legenda-mundo-novo-'+select.value+'.txt');
 })();
+
