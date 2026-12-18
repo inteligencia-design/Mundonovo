@@ -11,7 +11,7 @@ const surface = (lat,lon,radius = 1) => [Math.cos(lat)*Math.sin(lon)*radius,-Mat
 
 export function mountScene(canvas, catalog, places, choose, status) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return {mode(){},select(){},flat(){},turn(){},scale(){},reset(){},refresh(){},trade(){}};
+  if (!ctx) return {mode(){},select(){},flat(){},focus(){},turn(){},scale(){},reset(){},refresh(){},trade(){}};
   // Chip holográfico com fundo transparente; cada cérebro é um componente real.
   const stage = canvas.closest('.stage');
   stage?.classList.add('network-clear');
@@ -80,6 +80,8 @@ export function mountScene(canvas, catalog, places, choose, status) {
   let flat = motion.matches;
   let zoom = 1;
   let zoomTarget = 1;
+  let focusId = '';
+  let pan = [0,0];
   let yaw = -.15;
   let pitch = -.16;
   let visible = true;
@@ -411,9 +413,17 @@ export function mountScene(canvas, catalog, places, choose, status) {
     const center=[width*.5,height*.50];
     zoom=reduced()?zoomTarget:zoom+(zoomTarget-zoom)*.2;
     if(Math.abs(zoomTarget-zoom)<.002)zoom=zoomTarget;
-    const scale=mode==='brain'?Math.min(width/NETWORK_RATIO,height)*.5*zoom:Math.min(width*(flat?.27:.326),height*.34)*zoom;
-    if(mode==='world')drawWorld(time,center,scale);
-    else {drawAtmosphere(time,center,scale,width,height);drawBrain(time,center,scale);}
+    if (mode==='world') {
+      drawWorld(time,center,Math.min(width*(flat?.27:.326),height*.34)*zoom);
+    } else {
+      const scale=Math.min(width/NETWORK_RATIO,height*.95)*.5*zoom;
+      const target=positions.get(focusId)??[0,0];
+      pan=pan.map((value,axis)=>reduced()?target[axis]:value+(target[axis]-value)*.2);
+      const [x,y]=project(pan,center,scale);
+      const origin=[2*center[0]-x,2*center[1]-y];
+      drawAtmosphere(time,origin,scale,width,height);
+      drawBrain(time,origin,scale);
+    }
   }
 
   function refresh() {
@@ -469,7 +479,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
   }).catch(()=>{});
   refresh();
   return {
-    mode(next){mode=next;stage?.classList.toggle('network-clear',next==='brain');hoverPoint=null;setHovered(null);hoverScales.clear();yaw=next==='world'?.75:-.15;pitch=-.16;zoom=zoomTarget=1;refresh();},
+    mode(next){mode=next;stage?.classList.toggle('network-clear',next==='brain');hoverPoint=null;setHovered(null);hoverScales.clear();yaw=next==='world'?.75:-.15;pitch=-.16;focusId='';pan=[0,0];zoom=zoomTarget=1;refresh();},
     select(id){
       selected=id;
       if (mode==='world') {
@@ -478,10 +488,17 @@ export function mountScene(canvas, catalog, places, choose, status) {
       }
       refresh();
     },
+    focus(id){
+      focusId=id;
+      zoomTarget=id==='brain'?1.65:id?1.45:1;
+      hoverPoint=null;
+      setHovered(null);
+      refresh();
+    },
     flat(value){flat=value;refresh();},
     turn(amount){yaw+=amount;refresh();},
     scale(amount){zoomTarget=Math.max(.65,Math.min(1.7,zoomTarget+amount));refresh();},
-    reset(){yaw=mode==='world'?.75:-.15;pitch=-.16;zoom=zoomTarget=1;refresh();},
+    reset(){yaw=mode==='world'?.75:-.15;pitch=-.16;focusId='';pan=[0,0];zoom=zoomTarget=1;refresh();},
     refresh,
     trade(rows){
       const end=surface(rad(brazil[0]),rad(brazil[1]));
