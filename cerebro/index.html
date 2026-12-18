@@ -8,8 +8,8 @@
  <title>SISTEMA CENTRAL | Central de Inteligência</title>
  <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
  <link rel="stylesheet" href="../assets/css/portal-banner.css">
- <link rel="stylesheet" href="ui.css?v=20261218-hierarquia-areas">
- <script type="module" src="app.mjs?v=20261218-hierarquia-areas"></script>
+ <link rel="stylesheet" href="ui.css?v=20261218-operacoes-laterais">
+ <script type="module" src="app.mjs?v=20261218-operacoes-laterais"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -51,19 +51,31 @@
      <div id="business-content"></div>
     </section>
     <div class="stage-layout">
-     <aside id="area-updates" class="update-rail" aria-labelledby="area-updates-title" hidden>
-      <h3 id="area-updates-title">Nível 2 · Áreas</h3>
-      <ul id="area-update-cards" class="update-cards"></ul>
-      <section aria-labelledby="left-source-updates-title">
-       <h3 id="left-source-updates-title">Nível 5 · Fontes</h3>
-       <ul id="left-source-update-cards" class="update-cards"></ul>
+     <div class="stage-side">
+      <section id="corporate-left" class="corporate-side" aria-labelledby="corporate-left-title" hidden>
+       <h4 id="corporate-left-title">Operações corporativas</h4>
+       <div id="corporate-left-modules"></div>
       </section>
-     </aside>
+      <aside id="area-updates" class="update-rail" aria-labelledby="area-updates-title" hidden>
+       <h3 id="area-updates-title">Nível 2 · Áreas</h3>
+       <ul id="area-update-cards" class="update-cards"></ul>
+       <section aria-labelledby="left-source-updates-title">
+        <h3 id="left-source-updates-title">Nível 5 · Fontes</h3>
+        <ul id="left-source-update-cards" class="update-cards"></ul>
+       </section>
+      </aside>
+     </div>
      <canvas id="scene" aria-label="Rede interativa. Selecione componentes na lista abaixo para navegar por teclado."></canvas>
-     <aside id="source-updates" class="update-rail" aria-labelledby="source-updates-title" hidden>
-      <h3 id="source-updates-title">Nível 5 · Demais fontes</h3>
-      <ul id="source-update-cards" class="update-cards"></ul>
-     </aside>
+     <div class="stage-side">
+      <section id="corporate-right" class="corporate-side" aria-labelledby="corporate-right-title" hidden>
+       <h4 id="corporate-right-title">Demais módulos corporativos</h4>
+       <div id="corporate-right-modules"></div>
+      </section>
+      <aside id="source-updates" class="update-rail" aria-labelledby="source-updates-title" hidden>
+       <h3 id="source-updates-title">Nível 5 · Demais fontes</h3>
+       <ul id="source-update-cards" class="update-cards"></ul>
+      </aside>
+     </div>
     </div>
     <div class="scene-controls"><button id="left" aria-label="Girar à esquerda">↶</button><button id="right" aria-label="Girar à direita">↷</button><button id="zoom-out" aria-label="Afastar">−</button><button id="zoom-in" aria-label="Aproximar">+</button><button id="reset">Redefinir</button></div>
     <div id="legend" class="legend"></div>

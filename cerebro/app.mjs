@@ -101,7 +101,7 @@ function selectNode(id) {
   selected=id;
   scene.select(id);
   renderDetail();
-  for (const item of document.querySelectorAll('#node-list button, #business-content button[data-node]')) {
+  for (const item of document.querySelectorAll('#node-list button, button.business-node[data-node]')) {
     item.setAttribute('aria-pressed',String((item.dataset.node ?? item.dataset.id)===id));
   }
 }
@@ -215,29 +215,51 @@ function businessLinks(entries) {
   return list;
 }
 
+function businessModuleCards(modules) {
+  const cards=el('ul',undefined,'business-grid');
+  for (const {node,children} of modules) {
+    const item=el('li');
+    const detail=el('details');
+    detail.name='business-module';
+    detail.append(el('summary',node.name),businessNodeButton(node,'Destacar no microchip'));
+    if (children.length) detail.append(businessLinks(children));
+    item.append(detail);
+    cards.append(item);
+  }
+  return cards;
+}
+
+function renderCorporateSides(modules=[]) {
+  const midpoint=Math.ceil(modules.length/2);
+  const left=modules.slice(0,midpoint);
+  const right=modules.slice(midpoint);
+  for (const [side,list] of [['left',left],['right',right]]) {
+    $('corporate-'+side).hidden=!list.length;
+    const target=$('corporate-'+side+'-modules');
+    if (list.length) target.replaceChildren(businessModuleCards(list));
+    else target.replaceChildren();
+  }
+}
+
 function renderBusinessHierarchy(id) {
   const content=$('business-content');
   const area=business.areas.find(item=>item.id===id);
+  const corporate=id==='corporativo';
+  content.hidden=corporate;
+  content.replaceChildren();
+  renderCorporateSides(corporate?area.modules:[]);
   $('business-heading').textContent=area?area.name:nodes.get('brain').name;
   const moduleCount=area?area.modules.length:business.areas.reduce((count,item)=>count+item.modules.length,0);
   const sourceCount=area?probesByArea.get(area.id).length:probes.length;
   $('business-count').textContent=(area?'':areas.length+' áreas · ')+moduleCount+' módulos · '+sourceCount+' fontes verificáveis';
 
-  const cards=el('ul',undefined,'business-grid');
+  if (corporate) return;
   if (area) {
-    for (const {node,children} of area.modules) {
-      const item=el('li');
-      const detail=el('details');
-      detail.name='business-module';
-      detail.append(el('summary',node.name),businessNodeButton(node,'Destacar no microchip'));
-      if (children.length) detail.append(businessLinks(children));
-      item.append(detail);
-      cards.append(item);
-    }
-    content.replaceChildren(cards);
+    content.append(businessModuleCards(area.modules));
     return;
   }
 
+  const cards=el('ul',undefined,'business-grid');
   for (const branch of business.areas) {
     const item=el('li');
     const open=button(branch.name,()=>{
@@ -602,6 +624,7 @@ function route() {
     const world=current==='mundo';
     $('chip-focus').hidden=world;
     $('business-hierarchy').hidden=world;
+    if (world) renderCorporateSides();
     $('area-updates').hidden=world;
     $('source-updates').hidden=world;
     $('component-details').hidden=world;
