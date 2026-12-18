@@ -12,8 +12,11 @@ const publishedPortal = 'https://inteligencia-design.github.io/Mundonovo/portal-
 const graph = buildGraph(workflows);
 const nodes = new Map(graph.nodes.map(node=>[node.id,node]));
 const probeById = new Map(probes.map(probe=>[probe.id,probe]));
+const probesByArea = new Map(areas.map(([id])=>[id,probes.filter(probe=>nodes.get(probe.module)?.area===id)]));
 const runReports = new Map();
 const dashboardStatuses = new Map();
+const updateCards = [];
+const areaStatusOrder = ['failed','stale','running','maintenance','unknown','operational'];
 const tabs = [
   ['cerebro','SISTEMA CENTRAL'],['mundo','Mundo'],['conectividade','Conectividade'],['atualizacoes','Atualizações'],
   ['diagnostico','Diagnóstico'],['automacoes','Automações'],['memoria','Memória'],['agentes','Agentes'],
@@ -182,10 +185,66 @@ function focusChip(id) {
   }
 }
 
+function updateCard(list,name,context,selection,grouped) {
+  const card=el('li',undefined,'update-card');
+  const heading=el('div',undefined,'update-card-heading');
+  const ns='http://www.w3.org/2000/svg';
+  const icon=document.createElementNS(ns,'svg');
+  const outline=document.createElementNS(ns,'path');
+  icon.setAttribute('viewBox','0 0 24 24');
+  icon.setAttribute('aria-hidden','true');
+  outline.setAttribute('d','M12 5a3 3 0 0 0-5.8-1A3.7 3.7 0 0 0 3.8 9a4 4 0 0 0 .1 6A3.8 3.8 0 0 0 7 20a3 3 0 0 0 5-.7A3 3 0 0 0 17 20a3.8 3.8 0 0 0 3.1-5 4 4 0 0 0 .1-6 3.7 3.7 0 0 0-2.4-5A3 3 0 0 0 12 5v14.3M6.2 4a3.5 3.5 0 0 0 1 3m-3.4 2a3.5 3.5 0 0 1 3.3 1.5M3.9 15a3.5 3.5 0 0 1 3.7-.5M7 20a3.5 3.5 0 0 1 1.2-2.6M17.8 4a3.5 3.5 0 0 1-1 3m3.4 2a3.5 3.5 0 0 0-3.3 1.5m3.2 4.5a3.5 3.5 0 0 0-3.7-.5M17 20a3.5 3.5 0 0 0-1.2-2.6');
+  icon.append(outline);
+  const copy=el('div');
+  copy.append(el('h4',name));
+  const note=el('p',context,'update-card-note');
+  if (context || grouped) copy.append(note);
+  heading.append(icon,copy);
+  const status=el('span',undefined,'update-card-status');
+  const foot=el('div',undefined,'update-card-foot');
+  foot.append(status);
+  const action=selection.length?button(grouped?'Verificar pendentes':'Verificar',()=>{
+    if (action.getAttribute('aria-disabled')==='true') return;
+    verify(selection.filter(probe=>needsVerification(monitor.status(probe.id))),grouped);
+  }):null;
+  if (action) {
+    action.setAttribute('aria-label',(grouped?'Verificar pendências de ':'Verificar ')+name);
+    foot.append(action);
+  }
+  card.append(heading,foot);
+  list.append(card);
+  updateCards.push({card,selection,grouped,note,status,action});
+}
+
+function needsVerification(state) {
+  return state==='unknown' || state==='stale' || state==='failed';
+}
+
+function buildUpdateCards() {
+  for (const [id,name] of areas) updateCard($('area-update-cards'),name,'',probesByArea.get(id),true);
+  for (const probe of probes) updateCard($('source-update-cards'),probe.label,nodes.get(probe.module).name,[probe],false);
+}
+
+function renderUpdateCards() {
+  for (const {card,selection,grouped,note,status,action} of updateCards) {
+    const states=selection.map(probe=>monitor.status(probe.id));
+    const state=areaStatusOrder.find(candidate=>states.includes(candidate))??'unknown';
+    const pending=states.filter(needsVerification).length;
+    card.dataset.state=state;
+    status.textContent=states.length?statusLabels[state]:'Sem fontes públicas';
+    if (grouped && states.length) {
+      const healthy=states.filter(value=>value==='operational').length;
+      const running=states.filter(value=>value==='running').length;
+      note.textContent=healthy+' de '+states.length+' em dia'+(running?' · '+running+' em verificação':'');
+    }
+    if (action) action.setAttribute('aria-disabled',String(!pending || (grouped && Boolean(updateBatch))));
+  }
+}
+
 function buildUpdateTree() {
   for (const [areaId,areaName] of areas) {
     const branch=el('li',undefined,'tree-branch');
-    const areaProbes=probes.filter(probe=>nodes.get(probe.module)?.area===areaId);
+    const areaProbes=probesByArea.get(areaId);
     branch.append(el('h4',areaName));
     if (!areaProbes.length) {
       branch.append(el('p','Sem fontes públicas monitoradas','meta'));
@@ -242,7 +301,10 @@ function renderUpdateDashboard() {
 }
 
 function renderUpdateControls() {
-  if (current==='cerebro') renderUpdateDashboard();
+  if (current==='cerebro') {
+    renderUpdateDashboard();
+    renderUpdateCards();
+  }
   const progress=$('update-progress');
   progress.hidden=!updateBatch;
   if (updateBatch) {
@@ -460,6 +522,8 @@ function route() {
   if (visual) {
     const world=current==='mundo';
     $('chip-focus').hidden=world;
+    $('area-updates').hidden=world;
+    $('source-updates').hidden=world;
     $('component-details').hidden=world;
     $('update-dashboard').hidden=world;
     $('scene-title').textContent=world?'Geografia das fontes':'Sistema Central';
@@ -503,6 +567,7 @@ function route() {
 }
 
 buildUpdateTree();
+buildUpdateCards();
 for (const [id,label] of [['','Visão geral'],['brain','Núcleo'],...areas]) {
   const item=button(label,()=>focusChip(id),{pressed:!id});
   item.dataset.target=id;
