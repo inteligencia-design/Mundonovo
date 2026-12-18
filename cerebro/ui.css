@@ -116,6 +116,7 @@ nav a {
 .stage-head { position: absolute; inset: 1rem 1rem auto; z-index: 1; display: flex; justify-content: space-between; align-items: start; gap: .5rem; }
 .stage-head h2 { pointer-events: none; }
 .stage canvas { display: block; width: 100%; height: clamp(410px, 44vw, 570px); touch-action: pan-y; cursor: grab; }
+.stage canvas.star-hover { cursor: pointer; }
 .stage canvas:active { cursor: grabbing; }
 .scene-controls { position: absolute; right: .7rem; bottom: 3.5rem; z-index: 1; display: flex; gap: .3rem; }
 .scene-controls button { padding: .35rem .62rem; background: #101012df; }

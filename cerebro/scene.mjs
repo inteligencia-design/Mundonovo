@@ -8,12 +8,12 @@ const surface = (lat,lon,radius = 1) => [Math.cos(lat)*Math.sin(lon)*radius,-Mat
 export function mountScene(canvas, catalog, places, choose, status) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return {mode(){},select(){},flat(){},turn(){},scale(){},reset(){},refresh(){},trade(){}};
-  // Ilustração holográfica translúcida, desenhada abaixo da rede interativa.
-  const brainArt = new Image();
-  let brainArtReady = false;
-  brainArt.onload = () => { brainArtReady = true; refresh(); };
-  brainArt.onerror = () => { brainArtReady = false; refresh(); };
-  brainArt.src = new URL('./brain-holographic.webp?v=20261218-hologram',import.meta.url).href;
+  // Céu profundo original: camada de fundo a 50%, sem interferir nos pontos clicáveis.
+  const universeArt = new Image();
+  let universeArtReady = false;
+  universeArt.onload = () => { universeArtReady = true; refresh(); };
+  universeArt.onerror = () => { universeArtReady = false; refresh(); };
+  universeArt.src = new URL('./universe-deep-space.webp?v=20261218-universe',import.meta.url).href;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const lowPower = (navigator.hardwareConcurrency || 4) <= 4;
   const positions = new Map();
@@ -37,22 +37,6 @@ export function mountScene(canvas, catalog, places, choose, status) {
   const dust = Array.from({length:lowPower?78:155},(_,i) => [
     .5+.5*Math.sin(i*43.731+i*i), .5+.5*Math.sin(i*17.523+i*i*.3), 0.4 + ((i*11)%13)*.09
   ]);
-  const folds = Array.from({length:lowPower?10:16},(_,i) => {
-    const base = -.85+i*(1.7/(lowPower?9:15));
-    return [-1,1].map(side => Array.from({length:85},(_,j) => {
-      const angle = j/84*TAU;
-      const z = base + .044*Math.sin(angle*8+i*.66) + .039*Math.sin(angle*13+i*.4);
-      const cross = Math.sqrt(Math.max(0,1-z*z));
-      const bulge = 1+.07*Math.sin(angle*5+i*.51)+.035*Math.cos(angle*11);
-      return [side*(.09+cross*(.18+.69*Math.abs(Math.cos(angle)))*bulge),cross*Math.sin(angle)*.65*bulge,z*.62];
-    }));
-  }).flat();
-  const rings = [1.02,1.17].map(size => Array.from({length:85},(_,i) => [
-    Math.cos(i/84*TAU)*size*1.28,Math.sin(i/84*TAU)*size*.57,0
-  ]));
-  const cranium = new Path2D('M0-76 C-37-76-57-55-59-24 C-61-6-56 6-46 15 L-38 20 L-35 32 Q-28 37-24 38 L-22 49 Q-21 61-13 66 Q0 72 13 66 Q21 61 22 49 L24 38 Q28 37 35 32 L38 20 L46 15 C56 6 61-6 59-24 C57-55 37-76 0-76 Z');
-  const orbits = new Path2D('M-11-13 C-21-23-43-24-46-12 C-49 0-40 13-28 11 C-18 10-12 1-11-13 Z M11-13 C21-23 43-24 46-12 C49 0 40 13 28 11 C18 10 12 1 11-13 Z M0 5 Q-7 11-10 23 Q-8 29-3 25 L0 22 L3 25 Q8 29 10 23 Q7 11 0 5 Z');
-  const structure = new Path2D('M-53-24 Q-41-36-23-31 Q-13-29-5-23 M53-24 Q41-36 23-31 Q13-29 5-23 M-52 6 Q-36 13-29 23 L-22 31 M52 6 Q36 13 29 23 L22 31 M-24 37 Q0 43 24 37 M-22 49 Q0 55 22 49 M-17 40 L-16 51 M-10 41 L-9 53 M-3 42 L-3 53 M3 42 L3 53 M10 41 L9 53 M17 40 L16 51 M-39-53 Q0-69 39-53 M-44-43 Q-23-52-4-48 M44-43 Q23-52 4-48');
   const grid = [];
   for (let lat=-60;lat<=60;lat+=30) grid.push(Array.from({length:73},(_,i)=>surface(rad(lat),rad(i*5-180))));
   for (let lon=-180;lon<180;lon+=30) grid.push(Array.from({length:37},(_,i)=>surface(rad(i*5-90),rad(lon))));
@@ -69,6 +53,9 @@ export function mountScene(canvas, catalog, places, choose, status) {
   let frame = 0;
   let hit = [];
   let pointer;
+  let hoverPoint = null;
+  let hovered = null;
+  const hoverScales = new Map();
   let lastDraw = -Infinity;
   const reduced = () => flat || motion.matches;
 
@@ -113,64 +100,71 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.fillText(text,x+9,y-8);
   }
 
-  function drawSkull(center,scale) {
-    const [x,y]=project([0,0,.1],center,scale);
-    const size=scale*.0123;
+  function drawUniverseBackground(width,height) {
+    if (!universeArtReady) return;
+    const cover = Math.max(width / universeArt.naturalWidth, height / universeArt.naturalHeight);
+    const w = universeArt.naturalWidth * cover;
+    const h = universeArt.naturalHeight * cover;
     ctx.save();
-    ctx.translate(x,y+scale*.015);
-    ctx.scale(size,size);
-    const glass=ctx.createRadialGradient(0,-14,9,0,-5,73);
-    glass.addColorStop(0,'#bca7bb09');
-    glass.addColorStop(.64,'#b5a6c320');
-    glass.addColorStop(1,'#f6d6a138');
-    ctx.fillStyle=glass;
-    ctx.fill(cranium);
-    ctx.strokeStyle='#f7dcb078';
-    ctx.lineWidth=1.25;
-    ctx.stroke(cranium);
-    ctx.fillStyle='#110c1963';
-    ctx.fill(orbits);
-    ctx.strokeStyle='#d0b9ba7a';
-    ctx.stroke(orbits);
-    ctx.lineWidth=.8;
-    ctx.strokeStyle='#d8c5b16f';
-    ctx.stroke(structure);
+    ctx.globalAlpha = .5;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(universeArt,(width-w)/2,(height-h)/2,w,h);
+    ctx.restore();
+  }
+
+  function nearestPoint(x,y,points=hit) {
+    let nearest=null,best=19;
+    for (const item of points) {
+      const distance=Math.hypot(item.point[0]-x,item.point[1]-y);
+      if (distance<=best) { nearest=item;best=distance; }
+    }
+    return nearest;
+  }
+
+  function setHovered(id) {
+    if (hovered===id) return;
+    hovered=id;
+    canvas.classList.toggle('star-hover',Boolean(id));
+  }
+
+  function drawStar(x,y,radius,color,emphasis) {
+    if(emphasis) {
+      const glowRadius=radius*4.8;
+      const glow=ctx.createRadialGradient(x,y,0,x,y,glowRadius);
+      glow.addColorStop(0,color+'d9');
+      glow.addColorStop(.24,color+'85');
+      glow.addColorStop(1,color+'00');
+      dot(x,y,glowRadius,glow);
+    } else dot(x,y,radius*2,color+'35');
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.beginPath();
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4-Math.PI/2;
+      const r=i%2===0 ? radius*(i%4===0?1.8:1.3) : radius*.34;
+      const px=Math.cos(a)*r,py=Math.sin(a)*r;
+      i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+    }
+    ctx.closePath();
+    ctx.fillStyle=color;
+    ctx.fill();
+    dot(0,0,radius*.46,'#fff9e6');
     ctx.restore();
   }
 
   function drawBrain(time,center,scale) {
-    const pulse = reduced() ? 1 : 1+.1*Math.sin(time/650);
-    if (brainArtReady) {
-      const ratio = brainArt.naturalWidth / brainArt.naturalHeight;
-      const width = Math.min(scale * 4.2, canvas.clientWidth * .94 * zoom, canvas.clientHeight * .88 * ratio * zoom);
-      const height = width / ratio;
-      ctx.save();
-      ctx.globalAlpha = reduced() ? .66 : .66 + .045 * Math.sin(time / 1100);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(brainArt,center[0]-width/2,center[1]-height/2,width,height);
-      ctx.restore();
-    }
-    for (const [index,ring] of rings.entries()) {
-      line(ring.map(point=>project(point,center,scale)),index?'#d4af3766':'#f0bc7599',index?.9:1.3);
-    }
-    // O desenho anterior serve somente como fallback se o recurso não carregar.
-    if (!brainArtReady) {
-    for (const [index,fold] of folds.entries()) {
-      const shade = index < folds.length/2 ? '#de619fc5' : '#f3bf71d0';
-      const projectedFold=fold.map(point=>project(point,center,scale));
-      if (!lowPower) line(projectedFold,index < folds.length/2 ? '#8b346c38':'#dc973542',3.9);
-      line(projectedFold,shade,1.32);
-    }
-    drawSkull(center,scale);
-    }
+    const pulse = reduced() ? 1 : 1+.08*Math.sin(time/650);
     const projected = new Map([...positions].map(([id,point])=>[id,project(point,center,scale)]));
+    const points = components.map(node=>({ ...node,point:projected.get(node.id) })).sort((a,b)=>a.point[2]-b.point[2]);
+    if (hoverPoint && !pointer) setHovered(nearestPoint(hoverPoint.x,hoverPoint.y,points)?.id??null);
+    else setHovered(null);
     const related = new Set();
     for (const edge of catalog.edges) {
       const a = projected.get(edge.from);
       const b = projected.get(edge.to);
       if (!a || !b) continue;
-      const highlight = edge.from===selected || edge.to===selected;
+      const highlight = edge.from===selected || edge.to===selected || edge.from===hovered || edge.to===hovered;
       if (highlight) {related.add(edge.from);related.add(edge.to);}
       line([a,b],highlight?'#f6ce84aa':edge.type==='agrupamento'?'#be729850':'#a77bab30',highlight?1.35:.74);
       const info = nodeById.get(edge.from);
@@ -181,21 +175,29 @@ export function mountScene(canvas, catalog, places, choose, status) {
       const y = a[1]+(b[1]-a[1])*fraction;
       line([[x-6*Math.cos(angle-.46),y-6*Math.sin(angle-.46)],[x,y],[x-6*Math.cos(angle+.46),y-6*Math.sin(angle+.46)]],'#ffdf99',1.4);
     }
-    const points = components.map(node=>({ ...node,point:projected.get(node.id) })).sort((a,b)=>a.point[2]-b.point[2]);
-    for (const node of points) {
+    const starred = points.filter(node=>node.id!==hovered);
+    if (hovered) starred.push(points.find(node=>node.id===hovered));
+    for (const node of starred) {
+      if (!node) continue;
       const [x,y] = node.point;
       const isSelected = node.id===selected;
-      const color = node.probe?colors[status(node.probe)]:'#f7c782';
-      const radius = node.level === 1 ? 5.5*pulse : node.level === 2 ? 5.6 : 3.5;
-      if (isSelected || node.level<=2 || status(node.probe)==='running') {
-        const glow=ctx.createRadialGradient(x,y,0,x,y,radius*4.6);
-        glow.addColorStop(0,color+(node.level===1?'72':'b0'));
-        glow.addColorStop(1,color+'00');
-        dot(x,y,radius*4.6,glow);
-      }
-      dot(x,y,radius+(isSelected?2:0),color);
-      if (isSelected || (node.level===2 && selected==='brain')) label(node.name,x,y);
+      const isHovered = node.id===hovered;
+      const state = node.probe ? status(node.probe) : null;
+      // O brilho dourado/branco é decorativo; o halo mantém a cor de status real.
+      const color = node.probe ? (colors[state]??colors.unknown) : '#f6cc83';
+      const target = isHovered ? 1.65 : 1;
+      const previous=hoverScales.get(node.id)??1;
+      const grow = reduced() ? target : previous+(target-previous)*.24;
+      hoverScales.set(node.id,Math.abs(grow-target)<.015?target:grow);
+      const radius = (node.level===1?6*pulse:node.level===2?5.4:3.1)*grow+(isSelected?1.6:0);
+      drawStar(x,y,radius,color,isSelected||isHovered||node.level<=2||state==='running');
     }
+    for(const node of points) {
+      if(node.id===hovered) continue;
+      if(node.id===selected || (node.level===2 && selected==='brain')) label(node.name,node.point[0],node.point[1]);
+    }
+    const active = points.find(node=>node.id===hovered);
+    if(active) label(active.name,active.point[0],active.point[1],'#fff3d1');
     hit=points.map(node=>({id:node.id,point:node.point}));
   }
 
@@ -253,6 +255,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
     if (canvas.width!==pixelWidth || canvas.height!==pixelHeight) {canvas.width=pixelWidth;canvas.height=pixelHeight;}
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,width,height);
+    if (mode==='brain') drawUniverseBackground(width,height);
     for (const [x,y,r] of dust) dot(x*width,y*height,r,'#d4ad9b52');
     const center=[width*.5,height*.50];
     const scale=Math.min(width*(mode==='world' && flat ? .27 : .326),height*.34)*zoom;
@@ -264,25 +267,36 @@ export function mountScene(canvas, catalog, places, choose, status) {
   }
 
   canvas.addEventListener('pointerdown', event => {
+    hoverPoint=null;setHovered(null);
     pointer={id:event.pointerId,x:event.offsetX,y:event.offsetY,moved:0};
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove', event => {
-    if (pointer?.id!==event.pointerId) return;
+    if (!pointer) {
+      if (mode==='brain' && event.pointerType!=='touch') {
+        hoverPoint={x:event.offsetX,y:event.offsetY};
+        setHovered(nearestPoint(hoverPoint.x,hoverPoint.y)?.id??null);
+        refresh();
+      }
+      return;
+    }
+    if (pointer.id!==event.pointerId) return;
     const dx=event.offsetX-pointer.x;
     const dy=event.offsetY-pointer.y;
     pointer={id:event.pointerId,x:event.offsetX,y:event.offsetY,moved:pointer.moved+Math.hypot(dx,dy)};
     yaw+=dx*.008;pitch+=dy*.008;refresh();
   });
-  canvas.addEventListener('pointercancel',()=>{pointer=null;});
+  canvas.addEventListener('pointerleave',()=>{hoverPoint=null;setHovered(null);refresh();});
+  canvas.addEventListener('pointercancel',()=>{pointer=null;hoverPoint=null;setHovered(null);refresh();});
   canvas.addEventListener('pointerup', event => {
     if (pointer?.id!==event.pointerId) return;
     if (pointer.moved<7) {
-      const match=hit.map(item=>({...item,distance:Math.hypot(item.point[0]-event.offsetX,item.point[1]-event.offsetY)}))
-        .filter(item=>item.distance<=19).sort((a,b)=>a.distance-b.distance)[0];
+      const match=nearestPoint(event.offsetX,event.offsetY);
       if (match) choose(match.id);
     }
     pointer=null;
+    if(mode==='brain' && event.pointerType!=='touch') hoverPoint={x:event.offsetX,y:event.offsetY};
+    refresh();
   });
   new ResizeObserver(refresh).observe(canvas);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)refresh();}).observe(canvas);
@@ -294,7 +308,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
   }).catch(()=>{});
   refresh();
   return {
-    mode(next){mode=next;yaw=next==='world'?.75:-.15;pitch=-.16;zoom=1;refresh();},
+    mode(next){mode=next;hoverPoint=null;setHovered(null);hoverScales.clear();yaw=next==='world'?.75:-.15;pitch=-.16;zoom=1;refresh();},
     select(id){
       selected=id;
       if (mode==='world') {
