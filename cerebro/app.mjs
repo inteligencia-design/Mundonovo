@@ -1,5 +1,6 @@
 import {agentRoles,areas,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs';
 import {createMonitor} from './monitor.mjs';
+import {buildBusinessHierarchy} from './business.mjs?v=20261218-hierarquia-areas';
 import {mountScene} from './scene.mjs?v=20261218-sistema-central';
 import {nextCron} from './schedule.mjs';
 import workflows from './workflows.mjs';
@@ -10,6 +11,8 @@ const sourceRoot = 'https://raw.githubusercontent.com/inteligencia-design/Mundon
 const apiRoot = 'https://api.github.com/repos/inteligencia-design/Mundonovo/actions/workflows/';
 const publishedPortal = 'https://inteligencia-design.github.io/Mundonovo/portal-v7.html';
 const graph = buildGraph(workflows);
+const business = buildBusinessHierarchy(graph,areas);
+const levelLabels = ['Núcleo','Área','Módulo','Serviço','Dados','Rotina','Evidência'];
 const nodes = new Map(graph.nodes.map(node=>[node.id,node]));
 const probeById = new Map(probes.map(probe=>[probe.id,probe]));
 const probesByArea = new Map(areas.map(([id])=>[id,probes.filter(probe=>nodes.get(probe.module)?.area===id)]));
@@ -98,7 +101,9 @@ function selectNode(id) {
   selected=id;
   scene.select(id);
   renderDetail();
-  for (const item of $('node-list').querySelectorAll('button')) item.setAttribute('aria-pressed',String(item.dataset.id===id));
+  for (const item of document.querySelectorAll('#node-list button, #business-content button[data-node]')) {
+    item.setAttribute('aria-pressed',String((item.dataset.node ?? item.dataset.id)===id));
+  }
 }
 
 function probeDetails(probe,report) {
@@ -182,6 +187,73 @@ function focusChip(id) {
   scene.focus(id);
   for (const item of $('chip-focus').children) {
     item.setAttribute('aria-pressed',String(item.dataset.target===id));
+  }
+  renderBusinessHierarchy(id);
+}
+
+function businessNodeButton(node,label=node.name) {
+  const item=button(label,()=>{
+    selectNode(node.id);
+    if (node.level<=5) scene.focus(node.id);
+    else $('detail').focus();
+  },{pressed:node.id===selected,className:'business-node'});
+  item.dataset.node=node.id;
+  if (label!==node.name) item.setAttribute('aria-label',label+' · '+node.name);
+  return item;
+}
+
+function businessLinks(entries) {
+  const list=el('ul',undefined,'business-links');
+  for (const {node,children} of entries) {
+    const item=el('li');
+    const row=el('div',undefined,'business-link');
+    row.append(businessNodeButton(node),el('small',levelLabels[node.level-1]));
+    item.append(row);
+    if (children.length) item.append(businessLinks(children));
+    list.append(item);
+  }
+  return list;
+}
+
+function renderBusinessHierarchy(id) {
+  const content=$('business-content');
+  const area=business.areas.find(item=>item.id===id);
+  $('business-heading').textContent=area?area.name:nodes.get('brain').name;
+  const moduleCount=area?area.modules.length:business.areas.reduce((count,item)=>count+item.modules.length,0);
+  const sourceCount=area?probesByArea.get(area.id).length:probes.length;
+  $('business-count').textContent=(area?'':areas.length+' áreas · ')+moduleCount+' módulos · '+sourceCount+' fontes verificáveis';
+
+  const cards=el('ul',undefined,'business-grid');
+  if (area) {
+    for (const {node,children} of area.modules) {
+      const item=el('li');
+      const detail=el('details');
+      detail.name='business-module';
+      detail.append(el('summary',node.name),businessNodeButton(node,'Destacar no microchip'));
+      if (children.length) detail.append(businessLinks(children));
+      item.append(detail);
+      cards.append(item);
+    }
+    content.replaceChildren(cards);
+    return;
+  }
+
+  for (const branch of business.areas) {
+    const item=el('li');
+    const open=button(branch.name,()=>{
+      focusChip(branch.id);
+      $('business-heading').focus({preventScroll:true});
+    },{className:'business-area'});
+    open.append(el('small',branch.modules.length+' módulos'));
+    item.append(open);
+    cards.append(item);
+  }
+  content.replaceChildren(cards);
+  if (business.shared.length) {
+    const more=el('details',undefined,'business-shared');
+    more.append(el('summary','Componentes sem área vinculada ('+business.shared.length+')'),
+      businessLinks(business.shared.map(node=>({node,children:[]}))));
+    content.append(more);
   }
 }
 
@@ -371,9 +443,8 @@ function searchBar(placeholder,options) {
 }
 
 function connectivity(output) {
-  const labels=['Núcleo','Área','Módulo','Serviço','Dados','Rotina','Evidência'];
   for (const node of graph.nodes.filter(item=>(!filter||String(item.level)===filter) && matches(item.name+' '+(item.path??''),query))) {
-    const item=section(node.name,labels[node.level-1]+(node.note?' · '+node.note:''));
+    const item=section(node.name,levelLabels[node.level-1]+(node.note?' · '+node.note:''));
     item.append(button('Ver conexões',()=>{location.hash='cerebro';route();selectNode(node.id);}));
     if (node.path) item.append(document.createTextNode(' '),link('Código ou evidência',repository+'/blob/'+revision+'/'+node.path));
     output.append(item);
@@ -530,6 +601,7 @@ function route() {
   if (visual) {
     const world=current==='mundo';
     $('chip-focus').hidden=world;
+    $('business-hierarchy').hidden=world;
     $('area-updates').hidden=world;
     $('source-updates').hidden=world;
     $('component-details').hidden=world;

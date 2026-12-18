@@ -8,8 +8,8 @@
  <title>SISTEMA CENTRAL | Central de Inteligência</title>
  <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
  <link rel="stylesheet" href="../assets/css/portal-banner.css">
- <link rel="stylesheet" href="ui.css?v=20261218-titulo-ia">
- <script type="module" src="app.mjs?v=20261218-cartoes-distribuidos"></script>
+ <link rel="stylesheet" href="ui.css?v=20261218-hierarquia-areas">
+ <script type="module" src="app.mjs?v=20261218-hierarquia-areas"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -43,6 +43,13 @@
      <div class="stage-actions"><button id="component-details" type="button" hidden>Detalhes ↓</button><button id="flat" aria-pressed="false">Modo 2D</button></div>
     </div>
     <div id="chip-focus" class="chip-focus" role="group" aria-label="Foco do microchip" hidden></div>
+    <section id="business-hierarchy" class="business-hierarchy" aria-labelledby="business-heading" hidden>
+     <header class="business-heading">
+      <h3 id="business-heading" tabindex="-1">Cérebro Mundo Novo</h3>
+      <p id="business-count" class="meta"></p>
+     </header>
+     <div id="business-content"></div>
+    </section>
     <div class="stage-layout">
      <aside id="area-updates" class="update-rail" aria-labelledby="area-updates-title" hidden>
       <h3 id="area-updates-title">Nível 2 · Áreas</h3>
