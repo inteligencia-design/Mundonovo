@@ -3,7 +3,7 @@ const portal = "https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/portal-v7"
 const headers = {
   "Access-Control-Allow-Origin": origin,
   "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "authorization, content-type",
+  "Access-Control-Allow-Headers": "authorization, content-type, x-mn-session",
   "Cache-Control": "no-store",
   "Vary": "Origin",
 };
@@ -27,17 +27,24 @@ Deno.serve(async req => {
   if (req.headers.get("Origin") !== origin) return reply(403);
   if (req.method === "OPTIONS") return reply(204);
   if (req.method !== "POST") return reply(405);
-  const authorization = req.headers.get("Authorization");
-  if (!authorization?.startsWith("Bearer ") || authorization.length > 8192) return reply(401);
+  const portalSession = req.headers.get("x-mn-session") ?? req.headers.get("Authorization")?.replace(/^Bearer /i, "");
+  if (!portalSession || portalSession.length > 8192) {
+    console.info("Mundo Novo voz: sessão ausente");
+    return reply(401);
+  }
   try {
     const validation = await fetch(portal, {
       method: "POST",
-      headers: { Authorization: authorization, "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "validate", screen: "home" }),
+      headers: { Authorization: "Bearer " + portalSession, Origin: origin, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "screen", screen: "home" }),
       signal: AbortSignal.timeout(6000),
     });
-    if (validation.status === 401 || validation.status === 403) return reply(401);
-    if (validation.status !== 204) return reply(503);
+    const status = validation.status;
+    await validation.body?.cancel();
+    if (status !== 200) {
+      console.info("Mundo Novo voz: resposta da Central", status);
+      return reply(status === 401 || status === 403 ? 401 : 503);
+    }
     const key = Deno.env.get("OPENAI_API_KEY");
     if (!key) return reply(503);
     if (!req.body || !req.headers.get("Content-Type")?.startsWith("application/sdp")) return reply(415);
