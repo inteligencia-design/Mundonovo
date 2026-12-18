@@ -63,7 +63,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
   const hud=new Image();
   let hudReady=false;
   hud.onload=()=>{hudReady=true;refresh();};
-  hud.src=new URL('./hud-blue-interface.jpg?v=20261218-hud',import.meta.url).href;
+  hud.src=new URL('./hud-blue-transparent.webp?v=20261218-hud-alpha',import.meta.url).href;
   const dust = Array.from({length:lowPower?78:155},(_,i) => [
     .5+.5*Math.sin(i*43.731+i*i), .5+.5*Math.sin(i*17.523+i*i*.3), 0.4 + ((i*11)%13)*.09
   ]);
@@ -224,13 +224,12 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.restore();
   }
 
-  function drawHud(center,scale,width,height) {
+  function drawHud(center,scale) {
     if(!hudReady)return;
     ctx.save();
-    ctx.fillStyle='#020913';ctx.fillRect(0,0,width,height);
     ctx.translate(...center);ctx.rotate(hudAngle());
     const h=scale*2,w=h*HUD_RATIO;
-    // Luzes e conexões reais permanecem na frente, com contraste suficiente.
+    // O asset tem canal alfa; o fundo Terra do portal permanece visível.
     ctx.globalAlpha=.68;
     ctx.drawImage(hud,-w/2,-h/2,w,h);
     ctx.restore();
@@ -348,7 +347,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
     if(Math.abs(zoomTarget-zoom)<.002)zoom=zoomTarget;
     const scale=mode==='brain'?Math.min(width/HUD_RATIO,height)*.5*zoom:Math.min(width*(flat?.27:.326),height*.34)*zoom;
     if(mode==='world')drawWorld(time,center,scale);
-    else {drawHud(center,scale,width,height);drawBrain(time,center,scale);}
+    else {drawHud(center,scale);drawBrain(time,center,scale);}
   }
 
   function refresh() {
