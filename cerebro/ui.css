@@ -452,3 +452,65 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
 @media (max-width: 480px) {
   .stage:has(.chip-focus:not([hidden])) .stage-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.business-hierarchy {
+  margin: 0 1rem .8rem;
+  padding: .75rem;
+  border: 1px solid #31546f;
+  border-radius: .48rem;
+  background: #0b1724f2;
+}
+.business-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: .8rem;
+  margin-bottom: .55rem;
+}
+.business-heading h3, .business-heading p { margin: 0; }
+.business-heading h3 { color: #d9f0ff; }
+.business-grid, .business-links { list-style: none; margin: 0; padding: 0; }
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: .45rem;
+  align-items: start;
+}
+.business-grid:has(details) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.business-grid li { min-width: 0; }
+.business-area, .business-grid details, .business-shared {
+  border: 1px solid #31546f;
+  border-radius: .4rem;
+  background: #0e2033;
+  color: #eff8ff;
+}
+.business-area { width: 100%; text-align: left; font-size: .88rem; }
+.business-area small { display: block; }
+.business-hierarchy small { color: #9ec3dc; font-size: .75rem; }
+.business-hierarchy summary { cursor: pointer; padding: .55rem .65rem; font-size: .87rem; }
+.business-hierarchy :is(summary, h3):focus-visible { outline: 2px solid #8cd8ff; outline-offset: 2px; }
+.business-grid details[open] { padding-bottom: .45rem; }
+.business-grid details > .business-node { margin-inline: .6rem; }
+.business-node {
+  min-height: 34px;
+  max-width: 100%;
+  padding: .2rem .35rem;
+  border-color: transparent;
+  text-align: left;
+  color: #e4f4ff;
+  background: #182d42;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+.business-node:hover, .business-node[aria-pressed=true] {
+  border-color: #70d4ff;
+  background: #213f58;
+  color: #fff;
+}
+.business-links {
+  margin: .3rem .2rem .15rem .45rem;
+  padding-inline-start: .4rem;
+  border-inline-start: 1px solid #31546f;
+}
+.business-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .3rem; margin-bottom: .23rem; }
+.business-shared { margin-top: .45rem; }
