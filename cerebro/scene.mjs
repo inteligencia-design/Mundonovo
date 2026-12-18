@@ -1,10 +1,10 @@
 import {brazil,tradeCountries} from './catalog.mjs';
 
 const TAU = Math.PI * 2;
-// Proporção da rede aprovada, independente da atmosfera em tela inteira.
-const NETWORK_RATIO = 1218 / 860;
+// Proporção da arte aprovada, com o chip e os cérebros renderizados em camadas independentes.
+const NETWORK_RATIO = 1448 / 1086;
+const brainSizeByLevel = Object.freeze({1:88,2:47,3:23,4:15,5:11});
 // Hierarquia visual baseada na classificação real do catálogo: núcleo, áreas, módulos, serviços e fontes.
-const starRadiusByLevel = Object.freeze({1:13,2:8,3:5.5,4:3.8,5:2.6});
 const colors = {operational:'#71e0a6',stale:'#f0c446',failed:'#ff7490',running:'#72bcff',maintenance:'#c7a1ff',unknown:'#a3a0a9'};
 const rad = degrees => degrees * Math.PI / 180;
 const surface = (lat,lon,radius = 1) => [Math.cos(lat)*Math.sin(lon)*radius,-Math.sin(lat)*radius,Math.cos(lat)*Math.cos(lon)*radius];
@@ -12,7 +12,7 @@ const surface = (lat,lon,radius = 1) => [Math.cos(lat)*Math.sin(lon)*radius,-Mat
 export function mountScene(canvas, catalog, places, choose, status) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return {mode(){},select(){},flat(){},turn(){},scale(){},reset(){},refresh(){},trade(){}};
-  // Atmosfera transparente atrás da rede de pontos, sem anéis decorativos.
+  // Chip holográfico com fundo transparente; cada cérebro é um componente real.
   const stage = canvas.closest('.stage');
   stage?.classList.add('network-clear');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,7 +26,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
     nodesByLevel.get(node.level).push(node);
   }
   const region = ['mercado','comercio','corporativo','plataforma'];
-  const sector = new Map(region.map((id,i)=>[id,[-135,135,45,-45][i]*Math.PI/180]));
+  const sector = new Map(region.map((id,i)=>[id,[-90,90,0,180][i]*Math.PI/180]));
   const downstream = new Map();
   for (const {from,to} of catalog.edges) {
     if (!downstream.has(from)) downstream.set(from,[]);
@@ -60,6 +60,12 @@ export function mountScene(canvas, catalog, places, choose, status) {
       });
     }
   }
+  const board=new Image(),brainImage=new Image();
+  let boardReady=false,brainReady=false;
+  board.onload=()=>{boardReady=true;refresh();};
+  brainImage.onload=()=>{brainReady=true;refresh();};
+  board.src=new URL('./brain-chip-board.webp?v=20261218-neural-chip',import.meta.url).href;
+  brainImage.src=new URL('./brain-chip-approved.webp?v=20261218-neural-chip',import.meta.url).href;
   const dust = Array.from({length:lowPower?78:155},(_,i) => [
     .5+.5*Math.sin(i*43.731+i*i), .5+.5*Math.sin(i*17.523+i*i*.3), 0.4 + ((i*11)%13)*.09
   ]);
@@ -133,7 +139,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
   }
 
   // Rótulos do universo: contraste alto e posicionamento anticolisão.
-  function cosmicLabel(text,x,y,priority,placed,avoid) {
+  function cosmicLabel(text,x,y,priority,placed,avoid,ownRadius=0) {
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const px=9,py=5,font=priority?15:13;
     ctx.save();
@@ -145,7 +151,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
       caption+='…';
     }
     const width=Math.ceil(ctx.measureText(caption).width)+2*px,height=font+2*py+2;
-    const offset=priority?17:12;
+    const offset=Math.max(priority?17:12,ownRadius+8);
     const candidates=[
       [x+offset,y-height-5],[x-width-offset,y-height-5],
       [x+offset,y+6],[x-width-offset,y+6],
@@ -154,8 +160,8 @@ export function mountScene(canvas, catalog, places, choose, status) {
       [x+offset+12,y-height-22],[x-width-offset-12,y+18]
     ].map(([a,b])=>({x:Math.max(4,Math.min(w-width-4,a)),y:Math.max(4,Math.min(h-height-4,b)),width,height}));
     const overlaps=(a,b)=>a.x<b.x+b.width+4&&a.x+a.width+4>b.x&&a.y<b.y+b.height+4&&a.y+a.height+4>b.y;
-    const coversPoint=(b,p)=>Math.abs(p[0]-x)+Math.abs(p[1]-y)>2&&p[0]>b.x-6&&p[0]<b.x+b.width+6&&p[1]>b.y-6&&p[1]<b.y+b.height+6;
-    const score=b=>placed.filter(a=>overlaps(a,b)).length*100+avoid.filter(p=>coversPoint(b,p)).length*8;
+    const coversPoint=(b,p)=>Math.abs(p.point[0]-x)+Math.abs(p.point[1]-y)>2&&p.point[0]>b.x-p.radius&&p.point[0]<b.x+b.width+p.radius&&p.point[1]>b.y-p.radius&&p.point[1]<b.y+b.height+p.radius;
+    const score=b=>placed.filter(a=>overlaps(a,b)).length*100+avoid.reduce((sum,p)=>sum+(coversPoint(b,p)?Math.max(4,p.radius*.7):0),0);
     const box=candidates.reduce((best,b)=>score(b)<score(best)?b:best,candidates[0]);
     placed.push(box);
     ctx.beginPath();
@@ -176,7 +182,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
     let nearest=null,best=Infinity;
     for (const item of points) {
       const distance=Math.hypot(item.point[0]-x,item.point[1]-y);
-      const limit=item.level===1?28:19;
+      const limit=item.hitRadius??(item.level===1?28:19);
       if (distance<=limit && distance<=best) { nearest=item;best=distance; }
     }
     return nearest;
@@ -220,53 +226,85 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.restore();
   }
 
-  // Raios decorativos restritos à órbita externa. Não integram o catálogo nem a área de clique.
-  function drawOuterLightning(time,scale) {
-    const at=(angle,radius)=>[Math.cos(angle)*radius*scale,Math.sin(angle)*radius*scale];
-    for(let i=0;i<6;i++){
-      const theta=rad(13+i*60);
-      const sign=i%2===0?1:-1;
-      const points=[
-        at(theta-.13*sign,.79),
-        at(theta-.06*sign,.86),
-        at(theta-.105*sign,.91),
-        at(theta+.015*sign,.98),
-        at(theta-.025*sign,1.02),
-        at(theta+.11*sign,1.12)
-      ];
-      // Variação lenta e contínua, sem flashes.
-      const intensity=reduced()?.75:.72+.28*Math.sin(time/(1050+i*137)+i*1.8);
-      ctx.globalAlpha=.12*intensity;
-      line(points,'#3a84ec',5);
-      ctx.globalAlpha=.4*intensity;
-      line(points,'#78caff',1.25);
-      const branch=[points[2],at(theta-.19*sign,.98),at(theta-.17*sign,1.045)];
-      ctx.globalAlpha=.24*intensity;
-      line(branch,'#9edbff',.85);
+  function brainDiameter(node) {
+    const fit=Math.max(.62,Math.min(1.08,canvas.clientWidth/620,canvas.clientHeight/440));
+    return (brainSizeByLevel[node.level]??brainSizeByLevel[5])*fit*Math.max(.72,Math.min(1.5,zoom));
+  }
+
+  function drawBrainChip(x,y,diameter,emphasis,statusColor,highlightColor) {
+    // Recorte reutilizado diretamente da arte aprovada: o grande cérebro no chip central.
+    // Não se rasteriza um grafo fictício; cada cópia é ligada ao ID real do catálogo.
+    if(!brainReady||!brainImage.naturalWidth||!brainImage.naturalHeight){
+      drawStar(x,y,Math.max(2,diameter*.17),highlightColor,emphasis,statusColor);
+      return;
+    }
+    if(emphasis){
+      const glow=ctx.createRadialGradient(x,y,0,x,y,diameter*.88);
+      glow.addColorStop(0,'#93deff80');
+      glow.addColorStop(.42,'#39a9ff42');
+      glow.addColorStop(1,'#39a9ff00');
+      dot(x,y,diameter*.88,glow);
+    }
+    const sw=brainImage.naturalWidth/1448,sh=brainImage.naturalHeight/1086;
+    ctx.save();
+    ctx.beginPath();
+    if(typeof ctx.roundRect==='function')ctx.roundRect(x-diameter/2,y-diameter/2,diameter,diameter,diameter*.09);
+    else ctx.rect(x-diameter/2,y-diameter/2,diameter,diameter);
+    ctx.clip();
+    ctx.drawImage(brainImage,530*sw,325*sh,398*sw,398*sh,x-diameter/2,y-diameter/2,diameter,diameter);
+    ctx.restore();
+    if(statusColor||emphasis){
+      ctx.beginPath();
+      if(typeof ctx.roundRect==='function')ctx.roundRect(x-diameter/2-1,y-diameter/2-1,diameter+2,diameter+2,diameter*.11);
+      else ctx.rect(x-diameter/2-1,y-diameter/2-1,diameter+2,diameter+2);
+      ctx.lineWidth=emphasis?1.25:.8;
+      ctx.strokeStyle=statusColor??'#6cd1ffb0';
+      ctx.stroke();
     }
   }
 
   function drawAtmosphere(time,center,scale,width,height) {
     ctx.save();
-    // Luz azul difusa com alfa baixo; nenhum fundo opaco ou textura de nuvem.
-    // A Terra do portal continua visível através desse brilho transparente.
-    const glow=ctx.createRadialGradient(...center,0,...center,Math.max(width,height)*.56);
-    glow.addColorStop(0,'rgba(39,132,255,0.16)');
-    glow.addColorStop(.30,'rgba(28,105,227,0.09)');
-    glow.addColorStop(.65,'rgba(34,81,184,0.035)');
-    glow.addColorStop(1,'rgba(16,60,150,0)');
-    ctx.fillStyle=glow;
-    ctx.fillRect(0,0,width,height);
-    ctx.translate(...center);
-    ctx.rotate(hudAngle());
-    drawOuterLightning(time,scale);
+    // Mantém o entorno transparente e usa a placa vazia da arte aprovada.
+    const glow=ctx.createRadialGradient(...center,0,...center,Math.max(width,height)*.55);
+    glow.addColorStop(0,'rgba(39,132,255,0.14)');
+    glow.addColorStop(1,'rgba(39,132,255,0)');
+    ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+    if(boardReady){
+      ctx.translate(...center);ctx.rotate(hudAngle());
+      const h=scale*2,w=h*NETWORK_RATIO;
+      ctx.drawImage(board,-w/2,-h/2,w,h);
+    }
     ctx.restore();
+  }
+
+  // Trilhas PCB ortogonais: a geometria segue as duas extremidades reais de cada conexão.
+  function chipTrace(a,b) {
+    const dx=b[0]-a[0],dy=b[1]-a[1];
+    if(Math.abs(dx)>Math.abs(dy)){
+      const m=a[0]+dx*.5;return [a,[m,a[1]],[m,b[1]],b];
+    }
+    const m=a[1]+dy*.5;return [a,[a[0],m],[b[0],m],b];
+  }
+
+  function tracePosition(trace,fraction) {
+    const lengths=trace.slice(1).map((b,i)=>Math.hypot(b[0]-trace[i][0],b[1]-trace[i][1]));
+    let remaining=lengths.reduce((a,b)=>a+b,0)*fraction;
+    for(let i=0;i<lengths.length;i++){
+      if(lengths[i]===0)continue;
+      if(remaining<=lengths[i]||i===lengths.length-1){
+        const a=trace[i],b=trace[i+1],t=Math.max(0,Math.min(1,remaining/lengths[i]));
+        return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(b[1]-a[1],b[0]-a[0])];
+      }
+      remaining-=lengths[i];
+    }
+    return [trace[0][0],trace[0][1],0];
   }
 
   function drawBrain(time,center,scale) {
     const pulse = reduced() ? 1 : 1+.08*Math.sin(time/650);
     const projected = new Map([...positions].map(([id,point])=>[id,project(point,center,scale)]));
-    const points = components.map(node=>({ ...node,point:projected.get(node.id) })).sort((a,b)=>a.point[2]-b.point[2]);
+    const points = components.map(node=>({ ...node,point:projected.get(node.id),hitRadius:Math.max(10,brainDiameter(node)/2+4) })).sort((a,b)=>a.point[2]-b.point[2]);
     if (hoverPoint && !pointer) setHovered(nearestPoint(hoverPoint.x,hoverPoint.y,points)?.id??null);
     else setHovered(null);
     const related = new Set();
@@ -276,43 +314,43 @@ export function mountScene(canvas, catalog, places, choose, status) {
       if (!a || !b) continue;
       const highlight = edge.from===selected || edge.to===selected || edge.from===hovered || edge.to===hovered;
       if (highlight) {related.add(edge.from);related.add(edge.to);}
-      line([a,b],highlight?'#81d6ffdf':edge.type==='agrupamento'?'#4ca3e075':'#457da144',highlight?1.6:.74);
+      const trace=chipTrace(a,b);
+      if(highlight)line(trace,'#179fe64f',4.2);
+      line(trace,highlight?'#9de9ffef':edge.type==='agrupamento'?'#4cb9e0a0':'#457da160',highlight?1.7:.8);
       const info = nodeById.get(edge.from);
       if (edge.type==='agrupamento' || (!highlight && (reduced() || status(info?.probe)!=='running'))) continue;
-      const angle = Math.atan2(b[1]-a[1],b[0]-a[0]);
       const fraction = reduced()? .65 : ((time/2100+Math.abs(a[0])*.007)%1);
-      const x = a[0]+(b[0]-a[0])*fraction;
-      const y = a[1]+(b[1]-a[1])*fraction;
+      const [x,y,angle]=tracePosition(trace,fraction);
       line([[x-6*Math.cos(angle-.46),y-6*Math.sin(angle-.46)],[x,y],[x-6*Math.cos(angle+.46),y-6*Math.sin(angle+.46)]],'#b7eaff',1.4);
     }
-    const starred = points.filter(node=>node.id!==hovered);
-    if (hovered) starred.push(points.find(node=>node.id===hovered));
-    for (const node of starred) {
+    const displayedDiameters=new Map();
+    const brains = points.filter(node=>node.id!==hovered).sort((a,b)=>b.level-a.level);
+    if (hovered) brains.push(points.find(node=>node.id===hovered));
+    for (const node of brains) {
       if (!node) continue;
       const [x,y] = node.point;
       const isSelected = node.id===selected;
       const isHovered = node.id===hovered;
       const state = node.probe ? status(node.probe) : null;
-      // As estrelas são azuis; o anel fino conserva a indicação de status real.
+      // A borda fina conserva a indicação do estado operacional real.
       const color = isHovered?'#8cddff':isSelected?'#70d4ff':'#4caaff';
       const statusColor=node.probe?(colors[state]??colors.unknown):null;
-      const target = isHovered ? (node.level===1?1.48:2.15) : 1;
+      const target = isHovered ? (node.level===1?1.24:1.58) : 1;
       const previous=hoverScales.get(node.id)??1;
       const grow = reduced() ? target : previous+(target-previous)*.24;
       hoverScales.set(node.id,Math.abs(grow-target)<.015?target:grow);
-      const baseRadius=starRadiusByLevel[node.level]??starRadiusByLevel[5];
-      const responsiveScale=Math.max(.75,Math.min(1,canvas.clientWidth/620));
-      // Mesmo com hover, um ponto periférico não ultrapassa a dimensão do núcleo central.
-      const radius=(node.level===1 ? baseRadius*pulse*grow : Math.min(baseRadius*grow,starRadiusByLevel[1]*.84))*responsiveScale;
-      drawStar(x,y,radius,color,isSelected||isHovered||node.level<=2||state==='running',statusColor);
+      const base=brainDiameter(node);
+      const diameter=node.level===1?base*pulse*grow:Math.min(base*grow,brainDiameter({level:1})*.85);
+      displayedDiameters.set(node.id,diameter);
+      drawBrainChip(x,y,diameter,isSelected||isHovered||node.level<=2||state==='running',statusColor,color);
     }
     const placed=[];
     const labeled=points.filter(node=>node.id===hovered || node.id===selected || (node.level===2 && selected==='brain'));
     const priority=node=>node.id===hovered?3:node.id===selected?2:1;
     labeled.sort((a,b)=>priority(b)-priority(a));
-    const avoid=labeled.map(node=>node.point);
-    for(const node of labeled)cosmicLabel(node.name,node.point[0],node.point[1],priority(node)>1,placed,avoid);
-    hit=points.map(node=>({id:node.id,point:node.point,level:node.level}));
+    const avoid=points.map(node=>({point:node.point,radius:(displayedDiameters.get(node.id)??10)/2}));
+    for(const node of labeled)cosmicLabel(node.name,node.point[0],node.point[1],priority(node)>1,placed,avoid,(displayedDiameters.get(node.id)??10)/2);
+    hit=points.map(node=>({id:node.id,point:node.point,level:node.level,hitRadius:Math.max(10,(displayedDiameters.get(node.id)??10)/2+4)}));
   }
 
   function drawWorld(time,center,scale) {

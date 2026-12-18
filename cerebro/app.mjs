@@ -1,6 +1,6 @@
 import {agentRoles,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs';
 import {createMonitor} from './monitor.mjs';
-import {mountScene} from './scene.mjs?v=20261218-transparent-glow';
+import {mountScene} from './scene.mjs?v=20261218-neural-chip';
 import {nextCron} from './schedule.mjs';
 import workflows from './workflows.mjs';
 import tradeSnapshot from './trade.mjs';
@@ -390,8 +390,8 @@ function route() {
   }
   if (visual) {
     const world=current==='mundo';
-    $('scene-title').textContent=world?'Geografia das fontes':'Universo conectado';
-    $('scene-kicker').textContent=world?'Mundo':'Rede cósmica';
+    $('scene-title').textContent=world?'Geografia das fontes':'Rede neural conectada';
+    $('scene-kicker').textContent=world?'Mundo':'Rede neural';
     $('scene').setAttribute('aria-label',world?'Globo das fontes de dados. Use a lista de locais para navegar por teclado.':'Rede interativa. Use a lista de componentes para navegar por teclado.');
     $('legend').replaceChildren(...(world?[el('span','Pontos de referência e fluxos agregados do Comex Stat · mapa Natural Earth')]:Object.keys(statusLabels).map(badge)));
     $('filter-nodes').value='';
