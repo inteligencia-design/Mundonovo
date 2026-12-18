@@ -60,10 +60,6 @@ export function mountScene(canvas, catalog, places, choose, status) {
       });
     }
   }
-  const nebula=new Image();
-  let nebulaReady=false;
-  nebula.onload=()=>{nebulaReady=true;refresh();};
-  nebula.src=new URL('./nebula-full-background.webp?v=20261218-cloudfield',import.meta.url).href;
   const dust = Array.from({length:lowPower?78:155},(_,i) => [
     .5+.5*Math.sin(i*43.731+i*i), .5+.5*Math.sin(i*17.523+i*i*.3), 0.4 + ((i*11)%13)*.09
   ]);
@@ -252,16 +248,16 @@ export function mountScene(canvas, catalog, places, choose, status) {
 
   function drawAtmosphere(time,center,scale,width,height) {
     ctx.save();
+    // Luz azul difusa com alfa baixo; nenhum fundo opaco ou textura de nuvem.
+    // A Terra do portal continua visível através desse brilho transparente.
+    const glow=ctx.createRadialGradient(...center,0,...center,Math.max(width,height)*.56);
+    glow.addColorStop(0,'rgba(39,132,255,0.16)');
+    glow.addColorStop(.30,'rgba(28,105,227,0.09)');
+    glow.addColorStop(.65,'rgba(34,81,184,0.035)');
+    glow.addColorStop(1,'rgba(16,60,150,0)');
+    ctx.fillStyle=glow;
+    ctx.fillRect(0,0,width,height);
     ctx.translate(...center);
-    if(nebulaReady&&nebula.naturalWidth&&nebula.naturalHeight){
-      // Fundo integral (cover): sem buraco central, sem distorção, sem dependência do zoom.
-      // As estrelas, conexões e rótulos são desenhados depois, no primeiro plano.
-      const fit=Math.max(width/nebula.naturalWidth,height/nebula.naturalHeight);
-      const w=nebula.naturalWidth*fit,h=nebula.naturalHeight*fit;
-      ctx.globalAlpha=1;
-      ctx.drawImage(nebula,-w/2,-h/2,w,h);
-    }
-    // Só a luz elétrica periférica acompanha a rotação/zoom da rede.
     ctx.rotate(hudAngle());
     drawOuterLightning(time,scale);
     ctx.restore();
