@@ -1,6 +1,8 @@
 import {brazil,tradeCountries} from './catalog.mjs';
 
 const TAU = Math.PI * 2;
+// Dimensões da arte original. A geometria da rede compartilha a mesma transformação.
+const HUD_RATIO = 1218 / 860;
 // Hierarquia visual baseada na classificação real do catálogo: núcleo, áreas, módulos, serviços e fontes.
 const starRadiusByLevel = Object.freeze({1:13,2:8,3:5.5,4:3.8,5:2.6});
 const colors = {operational:'#71e0a6',stale:'#f0c446',failed:'#ff7490',running:'#72bcff',maintenance:'#c7a1ff',unknown:'#a3a0a9'};
@@ -10,7 +12,7 @@ const surface = (lat,lon,radius = 1) => [Math.cos(lat)*Math.sin(lon)*radius,-Mat
 export function mountScene(canvas, catalog, places, choose, status) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return {mode(){},select(){},flat(){},turn(){},scale(){},reset(){},refresh(){},trade(){}};
-  // Rede sem imagem de fundo; a sombra discreta fica no CSS do card.
+  // Arte HUD desenhada no mesmo canvas da rede, não como fundo CSS independente.
   const stage = canvas.closest('.stage');
   stage?.classList.add('network-clear');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,15 +26,44 @@ export function mountScene(canvas, catalog, places, choose, status) {
     nodesByLevel.get(node.level).push(node);
   }
   const region = ['mercado','comercio','corporativo','plataforma'];
-  for (const [level, group] of nodesByLevel) {
-    group.forEach((node,index) => {
-      const theta = index * (TAU / group.length) - Math.PI / 2;
-      const phi = index * 2.399963;
-      const distance = [.04,.47,.76,.94,.69][level-1];
-      const angle = level === 2 ? region.indexOf(node.id)*TAU/4 - .55 : theta;
-      positions.set(node.id,[Math.cos(angle)*distance*1.28,Math.sin(angle)*distance*.74,level === 1 ? 0 : Math.sin(phi)*distance*.65]);
-    });
+  const sector = new Map(region.map((id,i)=>[id,[-135,135,45,-45][i]*Math.PI/180]));
+  const downstream = new Map();
+  for (const {from,to} of catalog.edges) {
+    if (!downstream.has(from)) downstream.set(from,[]);
+    downstream.get(from).push(to);
   }
+  // Segue as dependências verificadas até a área consumidora, inclusive por rotinas de atualização.
+  function areaOf(node) {
+    if (sector.has(node.area)) return node.area;
+    if (sector.has(node.id)) return node.id;
+    const visited=new Set([node.id]),queue=[node.id];
+    for(const id of queue) {
+      const target=nodeById.get(id);
+      if (sector.has(target?.area)) return target.area;
+      for(const next of downstream.get(id)??[]) {
+        if(next==='brain'||visited.has(next)) continue;
+        visited.add(next);queue.push(next);
+      }
+    }
+    return 'plataforma'; // Infraestrutura transversal, sem área consumidora identificada.
+  }
+  for (const [level,group] of nodesByLevel) {
+    if(level===1){for(const node of group)positions.set(node.id,[0,0,0]);continue;}
+    const radius=({2:.34,3:.52,4:.69,5:.88})[level];
+    for(const id of region) {
+      const members=group.filter(node=>areaOf(node)===id);
+      members.forEach((node,i)=>{
+        const theta=sector.get(id)+(members.length===1?0:(i/(members.length-1)-.5)*rad(79));
+        // Pequeno escalonamento mantém pontos vizinhos distintos em setores densos.
+        const r=radius+(members.length>=6?(i%2===0?-.028:.028):0);
+        positions.set(node.id,[Math.cos(theta)*r,Math.sin(theta)*r,level]);
+      });
+    }
+  }
+  const hud=new Image();
+  let hudReady=false;
+  hud.onload=()=>{hudReady=true;refresh();};
+  hud.src=new URL('./hud-blue-interface.jpg?v=20261218-hud',import.meta.url).href;
   const dust = Array.from({length:lowPower?78:155},(_,i) => [
     .5+.5*Math.sin(i*43.731+i*i), .5+.5*Math.sin(i*17.523+i*i*.3), 0.4 + ((i*11)%13)*.09
   ]);
@@ -46,6 +77,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
   let selected = 'brain';
   let flat = motion.matches;
   let zoom = 1;
+  let zoomTarget = 1;
   let yaw = -.15;
   let pitch = -.16;
   let visible = true;
@@ -58,8 +90,13 @@ export function mountScene(canvas, catalog, places, choose, status) {
   let lastDraw = -Infinity;
   const reduced = () => flat || motion.matches;
 
+  const hudAngle=()=>flat?0:yaw+.15;
   function project(point, center, scale) {
     const [x,y,z] = point;
+    if(mode==='brain') {
+      const a=hudAngle(),c=Math.cos(a),s=Math.sin(a);
+      return [center[0]+(x*c-y*s)*scale,center[1]+(x*s+y*c)*scale,z];
+    }
     const a = flat && mode === 'brain' ? 0 : yaw;
     const b = flat && mode === 'brain' ? 0 : pitch;
     const px = x*Math.cos(a)+z*Math.sin(a);
@@ -187,6 +224,18 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.restore();
   }
 
+  function drawHud(center,scale,width,height) {
+    if(!hudReady)return;
+    ctx.save();
+    ctx.fillStyle='#020913';ctx.fillRect(0,0,width,height);
+    ctx.translate(...center);ctx.rotate(hudAngle());
+    const h=scale*2,w=h*HUD_RATIO;
+    // Luzes e conexões reais permanecem na frente, com contraste suficiente.
+    ctx.globalAlpha=.68;
+    ctx.drawImage(hud,-w/2,-h/2,w,h);
+    ctx.restore();
+  }
+
   function drawBrain(time,center,scale) {
     const pulse = reduced() ? 1 : 1+.08*Math.sin(time/650);
     const projected = new Map([...positions].map(([id,point])=>[id,project(point,center,scale)]));
@@ -295,8 +344,11 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.clearRect(0,0,width,height);
     if (mode==='world') for (const [x,y,r] of dust) dot(x*width,y*height,r,'#d4ad9b52');
     const center=[width*.5,height*.50];
-    const scale=Math.min(width*(mode==='world' && flat ? .27 : .326),height*.34)*zoom;
-    mode==='world' ? drawWorld(time,center,scale) : drawBrain(time,center,scale);
+    zoom=reduced()?zoomTarget:zoom+(zoomTarget-zoom)*.2;
+    if(Math.abs(zoomTarget-zoom)<.002)zoom=zoomTarget;
+    const scale=mode==='brain'?Math.min(width/HUD_RATIO,height)*.5*zoom:Math.min(width*(flat?.27:.326),height*.34)*zoom;
+    if(mode==='world')drawWorld(time,center,scale);
+    else {drawHud(center,scale,width,height);drawBrain(time,center,scale);}
   }
 
   function refresh() {
@@ -321,8 +373,15 @@ export function mountScene(canvas, catalog, places, choose, status) {
     const dx=event.offsetX-pointer.x;
     const dy=event.offsetY-pointer.y;
     pointer={id:event.pointerId,x:event.offsetX,y:event.offsetY,moved:pointer.moved+Math.hypot(dx,dy)};
-    yaw+=dx*.008;pitch+=dy*.008;refresh();
+    if(mode==='brain') {if(!flat)yaw+=dx*.008;}
+    else {yaw+=dx*.008;pitch+=dy*.008;}
+    refresh();
   });
+  canvas.addEventListener('wheel',event=>{
+    if(mode!=='brain'||(!event.ctrlKey&&!event.metaKey))return;
+    event.preventDefault();
+    zoomTarget=Math.max(.65,Math.min(1.7,zoomTarget-event.deltaY*.0015));refresh();
+  },{passive:false});
   canvas.addEventListener('pointerleave',()=>{hoverPoint=null;setHovered(null);refresh();});
   canvas.addEventListener('pointercancel',()=>{pointer=null;hoverPoint=null;setHovered(null);refresh();});
   canvas.addEventListener('pointerup', event => {
@@ -345,7 +404,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
   }).catch(()=>{});
   refresh();
   return {
-    mode(next){mode=next;stage?.classList.toggle('network-clear',next==='brain');hoverPoint=null;setHovered(null);hoverScales.clear();yaw=next==='world'?.75:-.15;pitch=-.16;zoom=1;refresh();},
+    mode(next){mode=next;stage?.classList.toggle('network-clear',next==='brain');hoverPoint=null;setHovered(null);hoverScales.clear();yaw=next==='world'?.75:-.15;pitch=-.16;zoom=zoomTarget=1;refresh();},
     select(id){
       selected=id;
       if (mode==='world') {
@@ -356,8 +415,8 @@ export function mountScene(canvas, catalog, places, choose, status) {
     },
     flat(value){flat=value;refresh();},
     turn(amount){yaw+=amount;refresh();},
-    scale(amount){zoom=Math.max(.65,Math.min(1.7,zoom+amount));refresh();},
-    reset(){yaw=mode==='world'?.75:-.15;pitch=-.16;zoom=1;refresh();},
+    scale(amount){zoomTarget=Math.max(.65,Math.min(1.7,zoomTarget+amount));refresh();},
+    reset(){yaw=mode==='world'?.75:-.15;pitch=-.16;zoom=zoomTarget=1;refresh();},
     refresh,
     trade(rows){
       const end=surface(rad(brazil[0]),rad(brazil[1]));
