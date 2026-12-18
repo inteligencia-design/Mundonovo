@@ -222,7 +222,15 @@ function needsVerification(state) {
 
 function buildUpdateCards() {
   for (const [id,name] of areas) updateCard($('area-update-cards'),name,'',probesByArea.get(id),true);
-  for (const probe of probes) updateCard($('source-update-cards'),probe.label,nodes.get(probe.module).name,[probe],false);
+  const leftList=$('left-source-update-cards');
+  const rightList=$('source-update-cards');
+  // As áreas já ocupam a coluna esquerda. Divida as fontes para equilibrar o total de cartões.
+  const leftCount=Math.max(0,Math.floor((probes.length-areas.length)/2));
+  for (const [index,probe] of probes.entries()) {
+    const list=index<leftCount?leftList:rightList;
+    updateCard(list,probe.label,nodes.get(probe.module).name,[probe],false);
+  }
+  leftList.closest('section').hidden=leftCount===0;
 }
 
 function renderUpdateCards() {

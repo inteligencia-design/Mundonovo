@@ -8,8 +8,8 @@
  <title>SISTEMA CENTRAL | Central de Inteligência</title>
  <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
  <link rel="stylesheet" href="../assets/css/portal-banner.css">
- <link rel="stylesheet" href="ui.css?v=20261218-indicadores-laterais">
- <script type="module" src="app.mjs?v=20261218-indicadores-laterais"></script>
+ <link rel="stylesheet" href="ui.css?v=20261218-cartoes-distribuidos">
+ <script type="module" src="app.mjs?v=20261218-cartoes-distribuidos"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -47,10 +47,14 @@
      <aside id="area-updates" class="update-rail" aria-labelledby="area-updates-title" hidden>
       <h3 id="area-updates-title">Nível 2 · Áreas</h3>
       <ul id="area-update-cards" class="update-cards"></ul>
+      <section aria-labelledby="left-source-updates-title">
+       <h3 id="left-source-updates-title">Nível 5 · Fontes</h3>
+       <ul id="left-source-update-cards" class="update-cards"></ul>
+      </section>
      </aside>
      <canvas id="scene" aria-label="Rede interativa. Selecione componentes na lista abaixo para navegar por teclado."></canvas>
      <aside id="source-updates" class="update-rail" aria-labelledby="source-updates-title" hidden>
-      <h3 id="source-updates-title">Nível 5 · Fontes</h3>
+      <h3 id="source-updates-title">Nível 5 · Demais fontes</h3>
       <ul id="source-update-cards" class="update-cards"></ul>
      </aside>
     </div>

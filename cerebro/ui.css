@@ -332,17 +332,17 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
 
 .stage:has(.chip-focus:not([hidden])) .stage-layout {
   display: grid;
-  grid-template-columns: minmax(175px, 16%) minmax(0, 1fr) minmax(205px, 18%);
+  --rail-width: clamp(185px, 19%, 235px);
+  grid-template-columns: var(--rail-width) minmax(0, 1fr) var(--rail-width);
   align-items: start;
   padding: 0 .8rem;
 }
+.stage-layout canvas { align-self: center; }
 .update-rail {
   min-width: 0;
-  max-height: var(--chip-height);
-  display: flex;
-  flex-direction: column;
   padding: .55rem 0;
 }
+#area-updates > section { margin-top: .8rem; }
 .update-rail h3 {
   margin: 0 0 .5rem;
   color: #b8e6ff;
@@ -355,8 +355,6 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
   list-style: none;
   margin: 0;
   padding: .15rem .3rem .2rem .15rem;
-  overflow: auto;
-  scrollbar-color: #365c79 #0b1420;
 }
 .update-card {
   min-width: 0;
@@ -431,7 +429,6 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
     grid-column: 1 / -1;
     grid-row: 1;
   }
-  .update-rail { max-height: 28rem; }
 }
 @media (max-width: 480px) {
   .stage:has(.chip-focus:not([hidden])) .stage-layout { grid-template-columns: minmax(0, 1fr); }
