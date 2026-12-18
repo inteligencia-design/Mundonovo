@@ -64,6 +64,10 @@ export function mountScene(canvas, catalog, places, choose, status) {
   let hudReady=false;
   hud.onload=()=>{hudReady=true;refresh();};
   hud.src=new URL('./hud-blue-transparent.webp?v=20261218-hud-alpha',import.meta.url).href;
+  const nebula=new Image();
+  let nebulaReady=false;
+  nebula.onload=()=>{nebulaReady=true;refresh();};
+  nebula.src=new URL('./hud-nebula.webp?v=20261218-nebula',import.meta.url).href;
   const dust = Array.from({length:lowPower?78:155},(_,i) => [
     .5+.5*Math.sin(i*43.731+i*i), .5+.5*Math.sin(i*17.523+i*i*.3), 0.4 + ((i*11)%13)*.09
   ]);
@@ -224,12 +228,49 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.restore();
   }
 
-  function drawHud(center,scale) {
+  // Raios decorativos restritos à órbita externa. Não integram o catálogo nem a área de clique.
+  function drawOuterLightning(time,scale) {
+    const at=(angle,radius)=>[Math.cos(angle)*radius*scale,Math.sin(angle)*radius*scale];
+    for(let i=0;i<6;i++){
+      const theta=rad(13+i*60);
+      const sign=i%2===0?1:-1;
+      const points=[
+        at(theta-.13*sign,.79),
+        at(theta-.06*sign,.86),
+        at(theta-.105*sign,.91),
+        at(theta+.015*sign,.98),
+        at(theta-.025*sign,1.02),
+        at(theta+.11*sign,1.12)
+      ];
+      // Variação lenta e contínua, sem flashes.
+      const intensity=reduced()?.75:.72+.28*Math.sin(time/(1050+i*137)+i*1.8);
+      ctx.globalAlpha=.12*intensity;
+      line(points,'#3a84ec',5);
+      ctx.globalAlpha=.4*intensity;
+      line(points,'#78caff',1.25);
+      const branch=[points[2],at(theta-.19*sign,.98),at(theta-.17*sign,1.045)];
+      ctx.globalAlpha=.24*intensity;
+      line(branch,'#9edbff',.85);
+    }
+  }
+
+  function drawHud(time,center,scale) {
     if(!hudReady)return;
     ctx.save();
     ctx.translate(...center);ctx.rotate(hudAngle());
     const h=scale*2,w=h*HUD_RATIO;
-    // O asset tem canal alfa; o fundo Terra do portal permanece visível.
+    if(nebulaReady){
+      // Duas camadas cruzadas de névoa alfa envolvem todos os lados, sem preencher o centro.
+      ctx.globalAlpha=.27;
+      ctx.drawImage(nebula,-w*.55,-h*.55,w*1.10,h*1.10);
+      ctx.save();
+      ctx.rotate(Math.PI/2);
+      ctx.globalAlpha=.24;
+      ctx.drawImage(nebula,-w*.47,-h*.47,w*.94,h*.94);
+      ctx.restore();
+    }
+    drawOuterLightning(time,scale);
+    // A arte HUD aprovada e o contraste do grafo não foram alterados.
     ctx.globalAlpha=.68;
     ctx.drawImage(hud,-w/2,-h/2,w,h);
     ctx.restore();
@@ -347,7 +388,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
     if(Math.abs(zoomTarget-zoom)<.002)zoom=zoomTarget;
     const scale=mode==='brain'?Math.min(width/HUD_RATIO,height)*.5*zoom:Math.min(width*(flat?.27:.326),height*.34)*zoom;
     if(mode==='world')drawWorld(time,center,scale);
-    else {drawHud(center,scale);drawBrain(time,center,scale);}
+    else {drawHud(time,center,scale);drawBrain(time,center,scale);}
   }
 
   function refresh() {
