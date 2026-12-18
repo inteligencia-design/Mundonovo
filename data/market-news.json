@@ -1,29 +1,34 @@
 {
-  "updated_at_utc": "2026-12-17T23:03:46.255693+00:00",
+  "updated_at_utc": "2026-12-18T02:27:06.892825+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [],
+  "errors": [
+    "Soja: HTTP Error 503: Service Unavailable",
+    "Biodiesel: HTTP Error 503: Service Unavailable",
+    "Logística: HTTP Error 503: Service Unavailable",
+    "Comércio exterior: HTTP Error 503: Service Unavailable"
+  ],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 1,
-      "Comércio exterior": 22,
-      "Conflitos Internacionais": 0,
-      "Câmbio": 14,
-      "Economia Brasileira": 68,
-      "Logística": 12,
-      "Mercado Financeiro Global": 72,
-      "Petróleo": 13,
-      "Soja": 12,
-      "Óleo de palma": 11
+      "Comércio exterior": 21,
+      "Conflitos Internacionais": 1,
+      "Câmbio": 13,
+      "Economia Brasileira": 61,
+      "Logística": 10,
+      "Mercado Financeiro Global": 71,
+      "Petróleo": 12,
+      "Soja": 10,
+      "Óleo de palma": 10
     },
     "region": {
-      "Global": 152,
+      "Global": 144,
       "Malásia": 4,
       "Indonésia": 1,
       "China": 0,
       "Índia": 0,
-      "Brasil": 69,
+      "Brasil": 62,
       "Estados Unidos": 1,
       "Argentina": 0,
       "União Europeia": 0
@@ -31,10 +36,252 @@
     "impact": {
       "Alto": 0,
       "Médio": 20,
-      "Baixo": 205
+      "Baixo": 190
     }
   },
   "news": [
+    {
+      "id": "0dbeee1415a2346140",
+      "title_original": "Rumo à Fazenda, Trabuco exalta educação nos 70 anos da Fundação Bradesco",
+      "title_pt": "Rumo à Fazenda, Trabuco exalta educação nos 70 anos da Fundação Bradesco",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/educacao/rumo-a-fazenda-trabuco-exalta-educacao-nos-70-anos-da-fundacao-bradesco/",
+      "link_kind": "article",
+      "published_at": "2026-12-18T00:41:36+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/41e69bb4357ec096606273fe.jpg",
+        "page": "https://www.cnnbrasil.com.br/educacao/rumo-a-fazenda-trabuco-exalta-educacao-nos-70-anos-da-fundacao-bradesco/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "80f5cbd9c47c507c65",
+      "title_original": "Investimentos e ações preventivas reforçam o sistema elétrico de Alagoas para a alta temporada",
+      "title_pt": "Investimentos e ações preventivas reforçam o sistema elétrico de Alagoas para a alta temporada",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/investimentos-e-acoes-preventivas-reforcam-o-sistema-eletrico-de-alagoas-para-a-alta-temporada/",
+      "link_kind": "article",
+      "published_at": "2026-12-18T00:33:51+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/f8cdec75f87615df77d5c362.jpg",
+        "page": "https://reportermaceio.com.br/investimentos-e-acoes-preventivas-reforcam-o-sistema-eletrico-de-alagoas-para-a-alta-temporada/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "45645db6f7202f82b2",
+      "title_original": "Concorrência com importados reduz em 15% área de alho no Brasil, diz setor",
+      "title_pt": "Concorrência com importados reduz em 15% área de alho no Brasil, diz setor",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/agro/concorrencia-com-importados-reduz-em-15-area-de-alho-no-brasil-diz-setor/",
+      "link_kind": "article",
+      "published_at": "2026-12-18T00:08:27+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/7d1dc6139cd6e51a0e838c81.jpg",
+        "page": "https://www.cnnbrasil.com.br/agro/concorrencia-com-importados-reduz-em-15-area-de-alho-no-brasil-diz-setor/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "d3b5b210f95ebc24c5",
+      "title_original": "Congresso derruba veto e mantém Bolsa Família para safristas",
+      "title_pt": "Congresso derruba veto e mantém Bolsa Família para safristas",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/agro/congresso-derruba-veto-e-mantem-bolsa-familia-para-safristas/",
+      "link_kind": "article",
+      "published_at": "2026-12-17T23:56:22+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/c0939ba8c5709a71aef3344b.jpg",
+        "page": "https://www.cnnbrasil.com.br/agro/congresso-derruba-veto-e-mantem-bolsa-familia-para-safristas/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "1952940e1743297b07",
+      "title_original": "Lula se prepara para reunião com Republicanos para definir ministérios, enquanto resistência de Marcos Pereira complica articulações no governo e na câmara.",
+      "title_pt": "Lula se prepara para reunião com Republicanos para definir ministérios, enquanto resistência de Marcos Pereira complica articulações no governo e na câmara.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/lula-se-prepara-para-reuniao-com-republicanos-para-definir-ministerios-enquanto-resistencia-de-marcos-pereira-complica-articulacoes-no-governo-e-na-camara/",
+      "link_kind": "article",
+      "published_at": "2026-12-17T23:55:19+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/72823eed44fdcce08d632b92.jpg",
+        "page": "https://reportermaceio.com.br/lula-se-prepara-para-reuniao-com-republicanos-para-definir-ministerios-enquanto-resistencia-de-marcos-pereira-complica-articulacoes-no-governo-e-na-camara/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "e476c54ff0b9cd371f",
+      "title_original": "Maioria no STF vota para manter cronograma da reforma tributária - Valor Econômico",
+      "title_pt": "Maioria no STF vota para manter cronograma da reforma tributária - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/legislacao/noticia/2026/12/17/maioria-no-stf-vota-para-manter-cronograma-da-reforma-tributria.ghtml",
+      "published_at": "2026-12-17T23:37:32+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNC1xMzhkd0pELUVYb2xsbl9qNWFBOWJweUlEZFBBMkhnQWJiRGVjNzZPVkdIRV9nQ0RESVFIUWZhNzRYUlN2YjJUb1h5RHdTUV9KQ0gya0tnMmRndGtrVVFxc1hUdjFnaWRFTUdzM2liaVlNUUs0TnA4Ql9QTVh6UVg0OW9rcGJNVmdNTXhJMFUtT1pRUHpJeVVBd3hVUUpZSUhrMUxoNU5SVU5IWUVXZnZvWUNLSHdaSDY2cWM0Sy3SAc8BQVVfeXFMTVpsOVBSYUhFZ0hVOUR5OG5VWldvRlI5X3dpUHd4Wk1VUGFKXzRXaW5kRFNRVGpuLTBxdFFBZFJiQktOeVFWa0oxd2F1UkVLTGgtWDU2RDVtRmtjTTM4V2ExQjh0N1lTZ0ZrMjU5cnQ5TExBMU9hWHFFUm00dTFTQ2k3eTdycnp3YUZpcm0tY01ITWtfNFdxbDFsQklCcWtxNXF3YjY1Yld4aXAwc3dUR3BvSWdzaC1Mdm4tRGtXMTJWb3lrb2xzWEd6TWs0Q3B3?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/c30b91e3e864faf20ef23e69.jpg",
+        "page": "https://valor.globo.com/legislacao/noticia/2026/12/17/maioria-no-stf-vota-para-manter-cronograma-da-reforma-tributria.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "6c9973e7ebc9aaf1d6",
+      "title_original": "Congresso mantém regra de concessão do Bolsa Família a trabalhadores safristas",
+      "title_pt": "Congresso mantém regra de concessão do Bolsa Família a trabalhadores safristas",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/politica/noticia/2026/12/17/congresso-mantem-regra-de-concessao-do-bolsa-familia-a-trabalhadores-safristas.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-17T23:26:01+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/5c66d55b5e94aef154cd9d83.jpg",
+        "page": "https://valor.globo.com/politica/noticia/2026/12/17/congresso-mantem-regra-de-concessao-do-bolsa-familia-a-trabalhadores-safristas.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "c70c8d411ad944bf3e",
+      "title_original": "Dino pede explicações ao TRE do Paraná sobre diplomação de Dallagnol",
+      "title_pt": "Dino pede explicações ao TRE do Paraná sobre diplomação de Dallagnol",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/dino-pede-explicacoes-ao-tre-do-parana-sobre-diplomacao-de-dallagnol",
+      "link_kind": "article",
+      "published_at": "2026-12-17T22:59:00+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/30385d880dd02695967b1684.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/dino-pede-explicacoes-ao-tre-do-parana-sobre-diplomacao-de-dallagnol",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "f09aab7d09f730add7",
       "title_original": "Alta de Chicago não reflete nos preços da soja brasileira, que cai junto com o dólar",
@@ -436,28 +683,30 @@
       }
     },
     {
-      "id": "23d14587fd63730ff5",
-      "title_original": "Juros futuros têm queda forte com melhor sentimento por risco no Brasil e no exterior",
-      "title_pt": "Juros futuros têm queda forte com melhor sentimento por risco no Brasil e no exterior",
+      "id": "09e6631aae4bfcc321",
+      "title_original": "Juros futuros têm queda forte com melhor sentimento por risco no Brasil e no exterior - Valor Econômico",
+      "title_pt": "Juros futuros têm queda forte com melhor sentimento por risco no Brasil e no exterior - Valor Econômico",
       "summary_pt": null,
       "summary_original": null,
       "source": "Valor Econômico",
       "url": "https://valor.globo.com/financas/noticia/2026/12/17/juros-futuros-tem-queda-forte-com-melhor-sentimento-por-risco-no-brasil-e-no-exterior.ghtml",
-      "link_kind": "article",
       "published_at": "2026-12-17T20:36:58+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
       "regions": [
         "Brasil"
       ],
       "category": "Economia Brasileira",
       "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: juros",
       "context_confirmed": null,
       "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
       "language": "pt",
-      "source_type": "RSS do veículo",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPUC13eWtUX3VVOFByYjNiYm0tdzcteUxMeTk5ejlaLTFIdkR3ekxZRDBLN2FLNm1HdXp5a0RqQ3NxVVVQb2VPazN4bmpTaENGcEhBLWlZQkNsM2hFZWhfY2o2MzlhejF2QnJEY2h4QS0wQ21keGxyUUlsUmI3ZXRlMUFFOTFudmhJNHBTZzZ0aWNqU0ZmendzeTFsQ0NudlJYbU1ocEZ5Zy1DVWRTZmFMc1VuX1RSR1J1bDBCa2ZOMTc5cnZtRF9uYjdvdUhLWDJZX1dpNmhvY2RfdEk?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
       "image": {
         "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/17/juros-futuros-tem-queda-forte-com-melhor-sentimento-por-risco-no-brasil-e-no-exterior.ghtml",
@@ -466,30 +715,30 @@
       }
     },
     {
-      "id": "69680bd2d2fb69789d",
-      "title_original": "Petróleo sobe 4% com tensões no Oriente Médio",
-      "title_pt": "Petróleo sobe 4% com tensões no Oriente Médio",
+      "id": "4a8bba65dad0e55fa5",
+      "title_original": "Petróleo sobe 4% com tensões no Oriente Médio - Valor Econômico",
+      "title_pt": "Petróleo sobe 4% com tensões no Oriente Médio - Valor Econômico",
       "summary_pt": null,
       "summary_original": null,
       "source": "Valor Econômico",
       "url": "https://valor.globo.com/financas/noticia/2026/12/17/petroleo-sobe-4percent-com-tensoes-no-oriente-medio.ghtml",
-      "link_kind": "article",
       "published_at": "2026-12-17T20:29:40+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
       "regions": [
         "Global"
       ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
+      "category": "Conflitos Internacionais",
+      "commodities": [],
       "impact": "Baixo",
       "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
       "context_confirmed": null,
       "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
       "language": "pt",
-      "source_type": "RSS do veículo",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZUpyNVpybURzZUNsT3hwV2Y0bVVhTHdwekNXaTRIQ0tJSktva00zaktjc0xkUjhWMXM0b1BtbEs5SVpKLVFWNXpvc3pMQlNCU0x1eFVMYTVjcWdmMUlPanhTU1hkUWJYSlJmVXJTdzJ1a1gtWVRCdVVaaHZHSTlad2hUb0xON0FXd2NuQmotdzlHVTVLYThvel9zaXh3ZFpfV3pOdFpzQ3VoUjVNRVHSAbwBQVVfeXFMTnU4LUFpZW5jY2FqVzVJbjh5anBHYmFQRTVKZDg2bUVVQXVvcGk0dkstbnc2d2h1eVZRYlJoT052YXJfb2ZuUndaQmhhbW1hY3N3THgweTJnRUZKbEdPd09OaVZCRXNBZjJXSnA0UnV2dGF1RXRFaDRBd2k3RVNrZTRJX2hRTjVzb2VJQ1M1bG1tQkc4YU1iQlZSNDNkSEJIT1lxM25QQ3Zya3dpUmVkb3dvUFhrMzNhY2JBTE8?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
       "image": {
         "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/17/petroleo-sobe-4percent-com-tensoes-no-oriente-medio.ghtml",
@@ -3812,7 +4061,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/debaixo-dagua-lavouras-de-soja-em-ms-registram-perdas-de-ate-80-excesso-de-chuvas-encharca-areas-e-compromete-rodovias/",
       "published_at": "2026-12-16T21:28:56+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
+      "collected_at": "2026-12-18T02:27:06.892825+00:00",
       "regions": [
         "Global"
       ],
@@ -5626,248 +5875,6 @@
         "url": "./data/news-images/0f841f649259e9aa41f6a4db.jpg",
         "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/perdas-de-soja-na-armazenagem-e-no-pos-colheita-custam-bilhoes-ao-agro/",
         "author": "Canal Rural",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "9a05eae6a19a50713f",
-      "title_original": "Mercado de crédito digital enfrenta desafios com Selic a 13,75% e altas taxas de inadimplência, exigindo adaptação às novas regras regulatórias em 2027.",
-      "title_pt": "Mercado de crédito digital enfrenta desafios com Selic a 13,75% e altas taxas de inadimplência, exigindo adaptação às novas regras regulatórias em 2027.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/mercado-de-credito-digital-enfrenta-desafios-com-selic-a-1375-e-altas-taxas-de-inadimplencia-exigindo-adaptacao-as-novas-regras-regulatorias-em-2027/",
-      "link_kind": "article",
-      "published_at": "2026-12-15T22:10:19+00:00",
-      "collected_at": "2026-12-16T19:31:06.340455+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/f1b5ae49916c0c70f24dc1db.jpg",
-        "page": "https://reportermaceio.com.br/mercado-de-credito-digital-enfrenta-desafios-com-selic-a-1375-e-altas-taxas-de-inadimplencia-exigindo-adaptacao-as-novas-regras-regulatorias-em-2027/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "2c31ee60de12a0feb8",
-      "title_original": "Programa de exportação de calçados movimentou R$ 936,7 milhões em 2026",
-      "title_pt": "Programa de exportação de calçados movimentou R$ 936,7 milhões em 2026",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/15/programa-de-exportao-de-calados-movimentou-r-9367-milhes-em-2026.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-15T22:08:59+00:00",
-      "collected_at": "2026-12-16T09:05:27.291573+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/53623896906ba64840f306ad.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/15/programa-de-exportao-de-calados-movimentou-r-9367-milhes-em-2026.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "3c667a26f2c72ef621",
-      "title_original": "Comercialização de soja segue fraca? Confira os preços e saiba como ficou o mercado da commodity hoje",
-      "title_pt": "Comercialização de soja segue fraca? Confira os preços e saiba como ficou o mercado da commodity hoje",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/comercializacao-de-soja-segue-fraca-confira-so-precos-e-saiba-como-ficou-o-mercado-da-commodity-hoje/",
-      "link_kind": "article",
-      "published_at": "2026-12-15T21:35:30+00:00",
-      "collected_at": "2026-12-16T09:05:27.291573+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/02290348fef3b57742ad4fba.jpg",
-        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/comercializacao-de-soja-segue-fraca-confira-so-precos-e-saiba-como-ficou-o-mercado-da-commodity-hoje/",
-        "author": "Canal Rural",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "6554626fd4d5b7fd24",
-      "title_original": "Reforma Tributária: Setores Pedem Adiamento, Mas Governo Mantém Cronograma para Janeiro de 2027 com Ajustes Pontuais nas Obrigações Fiscais.",
-      "title_pt": "Reforma Tributária: Setores Pedem Adiamento, Mas Governo Mantém Cronograma para Janeiro de 2027 com Ajustes Pontuais nas Obrigações Fiscais.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/reforma-tributaria-setores-pedem-adiamento-mas-governo-mantem-cronograma-para-janeiro-de-2027-com-ajustes-pontuais-nas-obrigacoes-fiscais/",
-      "link_kind": "article",
-      "published_at": "2026-12-15T20:15:19+00:00",
-      "collected_at": "2026-12-16T19:31:06.340455+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo"
-    },
-    {
-      "id": "4c75ea37d91a82e5ae",
-      "title_original": "Ouro sobe com recuo do dólar no exterior e dos rendimentos dos Treasuries - Valor Econômico",
-      "title_pt": "Ouro sobe com recuo do dólar no exterior e dos rendimentos dos Treasuries - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/15/ouro-sobe-com-recuo-do-dolar-no-exterior-e-dos-rendimentos-dos-treasuries.ghtml",
-      "published_at": "2026-12-15T19:36:48+00:00",
-      "collected_at": "2026-12-15T19:51:13.226740+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQV0w0LVZDQkJkbjJfenE1bFE1aVBUclROSXJ2Q2JHUkNLUktzX2Z4blB1TnZsTTBVcjl0ZVFzN1U1bzJmaHJ2UXExbWFPTzA4Qm5zSTg2NUxPTWtLcmdZeHBhcE5sRGt0cHVkYUttWVktN2xZc3ZVUGhjVTFSUlJWSlNUYUM2a2hmbnpkMHp6Ynh4UXpkWDY4TXE5b1E2ZEs5T1ZlUzNubFRrWGYyNWNCWl9LUkpCc21sTHd1MTY5N3pva2N4eWphSmluRdIB2gFBVV95cUxQUWk1Q18yYVN0Y2RpZG1pM3R0cDZXcEZ0UE5nV0VHS1VxMjRDczdhZkI1YUhLdmFlcTBnSm5VRkx5RHE4TUtvT0tUekN6X0lOTDM3U0JVZ2RFS2lWXy1XRklOTlcxNjRwZWNlZXJRSlNIeW5kMm0xSGFpUzdEMy10eWRIcEJfalhIR1RNN3RIZzlmRjhmNjQyc2Y2MVUwT0RDV3VRZUJHNUNxejZLY1NTRW9yMUFoclVoaDhCTG1xTUhxSmVmcGdIbUFCYmRkdno5dzBpNXFjT3VaQQ?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/56d9a5033f9971480c5e2fc2.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/15/ouro-sobe-com-recuo-do-dolar-no-exterior-e-dos-rendimentos-dos-treasuries.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "52441a92de457c2c88",
-      "title_original": "Deral aponta conclusão do plantio de soja no Paraná; mais de 80% das lavouras estão em boas condições",
-      "title_pt": "Deral aponta conclusão do plantio de soja no Paraná; mais de 80% das lavouras estão em boas condições",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/deral-aponta-conclusao-do-plantio-de-soja-no-parana-mais-de-80-das-lavouras-estao-em-boas-condicoes/",
-      "link_kind": "article",
-      "published_at": "2026-12-15T19:10:45+00:00",
-      "collected_at": "2026-12-15T19:51:13.226740+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/60efed50736051784b7d4196.jpg",
-        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/deral-aponta-conclusao-do-plantio-de-soja-no-parana-mais-de-80-das-lavouras-estao-em-boas-condicoes/",
-        "author": "Canal Rural",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "4bd86a7f99d1fd2b33",
-      "title_original": "Houthis afirmam que atacaram refinaria de petróleo saudita",
-      "title_pt": "Houthis afirmam que atacaram refinaria de petróleo saudita",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/internacional/houthis-afirmam-que-atacaram-refinaria-de-petroleo-saudita/",
-      "link_kind": "article",
-      "published_at": "2026-12-15T19:03:02+00:00",
-      "collected_at": "2026-12-15T19:51:13.226740+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/54db4ec839529a3fc94ead4f.jpg",
-        "page": "https://www.cnnbrasil.com.br/internacional/houthis-afirmam-que-atacaram-refinaria-de-petroleo-saudita/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "e7081245ea16c6de64",
-      "title_original": "Drone atinge navio-tanque perto de porto petrolífero de Basra, no Iraque",
-      "title_pt": "Drone atinge navio-tanque perto de porto petrolífero de Basra, no Iraque",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/mundo/noticia/2026/12/15/drone-atinge-navio-tanque-perto-de-porto-petrolfero-de-basra-no-iraque.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-15T18:41:02+00:00",
-      "collected_at": "2026-12-15T19:51:13.226740+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Logística",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/75bbdb93b15585dfd09674e5.jpg",
-        "page": "https://valor.globo.com/mundo/noticia/2026/12/15/drone-atinge-navio-tanque-perto-de-porto-petrolfero-de-basra-no-iraque.ghtml",
-        "author": "Valor Econômico",
         "kind": "publisher"
       }
     },
