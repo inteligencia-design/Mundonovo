@@ -1,6 +1,6 @@
 import {agentRoles,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs';
 import {createMonitor} from './monitor.mjs';
-import {mountScene} from './scene.mjs?v=20261218-blue';
+import {mountScene} from './scene.mjs?v=20261218-hierarchy';
 import {nextCron} from './schedule.mjs';
 import workflows from './workflows.mjs';
 import tradeSnapshot from './trade.mjs';

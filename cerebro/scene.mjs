@@ -1,6 +1,8 @@
 import {brazil,tradeCountries} from './catalog.mjs';
 
 const TAU = Math.PI * 2;
+// Hierarquia visual baseada na classificação real do catálogo: núcleo, áreas, módulos, serviços e fontes.
+const starRadiusByLevel = Object.freeze({1:13,2:8,3:5.5,4:3.8,5:2.6});
 const colors = {operational:'#71e0a6',stale:'#f0c446',failed:'#ff7490',running:'#72bcff',maintenance:'#c7a1ff',unknown:'#a3a0a9'};
 const rad = degrees => degrees * Math.PI / 180;
 const surface = (lat,lon,radius = 1) => [Math.cos(lat)*Math.sin(lon)*radius,-Math.sin(lat)*radius,Math.cos(lat)*Math.cos(lon)*radius];
@@ -138,10 +140,11 @@ export function mountScene(canvas, catalog, places, choose, status) {
   }
 
   function nearestPoint(x,y,points=hit) {
-    let nearest=null,best=19;
+    let nearest=null,best=Infinity;
     for (const item of points) {
       const distance=Math.hypot(item.point[0]-x,item.point[1]-y);
-      if (distance<=best) { nearest=item;best=distance; }
+      const limit=item.level===1?28:19;
+      if (distance<=limit && distance<=best) { nearest=item;best=distance; }
     }
     return nearest;
   }
@@ -217,11 +220,14 @@ export function mountScene(canvas, catalog, places, choose, status) {
       // As estrelas são azuis; o anel fino conserva a indicação de status real.
       const color = isHovered?'#8cddff':isSelected?'#70d4ff':'#4caaff';
       const statusColor=node.probe?(colors[state]??colors.unknown):null;
-      const target = isHovered ? 2.15 : 1;
+      const target = isHovered ? (node.level===1?1.48:2.15) : 1;
       const previous=hoverScales.get(node.id)??1;
       const grow = reduced() ? target : previous+(target-previous)*.24;
       hoverScales.set(node.id,Math.abs(grow-target)<.015?target:grow);
-      const radius = ((node.level===1?6.5*pulse:node.level===2?5.7:3.4)+(isSelected?1.4:0))*grow;
+      const baseRadius=starRadiusByLevel[node.level]??starRadiusByLevel[5];
+      const responsiveScale=Math.max(.75,Math.min(1,canvas.clientWidth/620));
+      // Mesmo com hover, um ponto periférico não ultrapassa a dimensão do núcleo central.
+      const radius=(node.level===1 ? baseRadius*pulse*grow : Math.min(baseRadius*grow,starRadiusByLevel[1]*.84))*responsiveScale;
       drawStar(x,y,radius,color,isSelected||isHovered||node.level<=2||state==='running',statusColor);
     }
     const placed=[];
@@ -230,7 +236,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
     labeled.sort((a,b)=>priority(b)-priority(a));
     const avoid=labeled.map(node=>node.point);
     for(const node of labeled)cosmicLabel(node.name,node.point[0],node.point[1],priority(node)>1,placed,avoid);
-    hit=points.map(node=>({id:node.id,point:node.point}));
+    hit=points.map(node=>({id:node.id,point:node.point,level:node.level}));
   }
 
   function drawWorld(time,center,scale) {
