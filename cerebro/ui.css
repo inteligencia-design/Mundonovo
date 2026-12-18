@@ -114,6 +114,7 @@ nav a {
     url("../assets/card11-earth.webp") center 56%/cover;
 }
 .stage.network-clear { background: transparent; box-shadow: inset 0 0 38px #00000020; }
+.stage.network-clear #scene-kicker { color: #70d4ff; }
 .stage-head { position: absolute; inset: 1rem 1rem auto; z-index: 1; display: flex; justify-content: space-between; align-items: start; gap: .5rem; }
 .stage-head h2 { pointer-events: none; }
 .stage canvas { display: block; width: 100%; height: clamp(410px, 44vw, 570px); touch-action: pan-y; cursor: grab; }
