@@ -29,6 +29,9 @@ test('Radar usa manchetes, filtra por tópico e traz links dos respectivos veíc
   assert.match(result.text, /Manchetes selecionadas/);
   assert.equal(result.sources[0].href, 'data/market-news.json');
   assert.ok(result.sources.slice(1).every(source => source.href.startsWith('https://')));
+  const visible = await answerQuestion('O que aconteceu aqui?', null, read, now, 'news');
+  assert.equal(visible.topic, 'news');
+  assert.equal(visible.sources[0].href, 'data/market-news.json');
 });
 
 test('ambiguidade, períodos fora do escopo e temas privados não disparam consultas', async () => {

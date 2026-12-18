@@ -17,7 +17,18 @@
   border-radius: 14px;
   overflow: auto;
 }
-.mn-voice::backdrop { background: #050503bd; }
+.mn-voice-docked {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(390px, calc(100vw - 24px));
+  max-height: min(56dvh, 540px);
+  z-index: 1001;
+  box-shadow: 0 10px 30px #0008;
+}
+.mn-voice-docked .mn-voice-turns:empty { display: none; }
+.mn-voice-docked .mn-voice-turns { min-height: 0; max-height: 25dvh; margin: 10px 0; }
+.mn-voice-text summary { margin: 8px 0; cursor: pointer; }
 .mn-voice-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .mn-voice-heading h2 { margin: 0; color: #e7c37e; font: 500 26px/1.18 Georgia, serif; }
 .mn-voice-heading p { margin: 5px 0 0; color: #d1c5af; }
@@ -46,4 +57,5 @@
 .mn-voice :disabled { opacity: .57; cursor: default; }
 .mn-voice small, .mn-voice-status { color: #d1c5af; }
 .mn-voice [data-live] { margin-top: 12px; }
+.mn-voice [data-live]:not([hidden]) { background: #dec08a; color: #221b10; font-weight: 650; }
 .mn-voice-status { min-height: 1.5em; margin: 6px 0 0; }

@@ -3,10 +3,15 @@ import { startRealtime } from './portal-voice-realtime.mjs';
 
 const markup = `
   <header class="mn-voice-heading">
-    <div><h2 id="mn-voice-title">Assistente de voz</h2><p>Piloto de mercado · PTAX, FCPO e Radar de Notícias</p></div>
+    <div><h2 id="mn-voice-title">Assistente de voz</h2><p data-page-context>PTAX, FCPO e Radar de Notícias</p></div>
     <button type="button" data-close>Fechar</button>
   </header>
+  <button type="button" data-live hidden>Iniciar conversa</button>
+  <p class="mn-voice-status" role="status"></p>
+  <audio data-live-audio hidden autoplay></audio>
   <div class="mn-voice-turns" role="log" aria-label="Conversa" tabindex="0"></div>
+  <details class="mn-voice-text" open>
+  <summary>Enviar por texto</summary>
   <div class="mn-voice-examples" aria-label="Perguntas sugeridas">
     <button type="button">Qual foi a última PTAX?</button>
     <button type="button">Qual foi o ajuste do FCPO?</button>
@@ -20,13 +25,13 @@ const markup = `
     <label class="mn-voice-audio"><input type="checkbox" data-speak> Ler respostas em voz alta</label>
     <small data-privacy>O reconhecimento de voz pode usar o serviço do navegador. Revise a transcrição antes de enviar.</small>
   </form>
-  <button type="button" data-live hidden>Iniciar voz em tempo real</button>
-  <audio data-live-audio hidden autoplay></audio>
-  <p class="mn-voice-status" role="status"></p>`;
+  </details>`;
 
-export function mountVoice(trigger, { mount = document.body, inline = false, negotiate } = {}) {
-  const panel = document.createElement(inline ? 'section' : 'dialog');
+export function mountVoice(trigger, { mount = document.body, inline = false, negotiate, page } = {}) {
+  const panel = document.createElement('section');
   panel.className = 'mn-voice';
+  panel.hidden = !inline;
+  panel.classList.toggle('mn-voice-docked', !inline);
   panel.setAttribute('aria-labelledby', 'mn-voice-title');
   panel.innerHTML = markup;
   mount.append(panel);
@@ -40,6 +45,7 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
   const log = panel.querySelector('[role=log]');
   const live = panel.querySelector('[data-live]');
   const audio = panel.querySelector('[data-live-audio]');
+  const textOptions = panel.querySelector('details');
   const examples = [...panel.querySelectorAll('.mn-voice-examples button')];
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recognition;
@@ -49,12 +55,18 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
   let realtime;
   let realtimeTimer;
   const canDictate = !!Recognition && window.isSecureContext;
+  const pageNames = { home: 'Central', quotes: 'Cotações', news: 'Radar de Notícias' };
+  if (pageNames[page]) panel.querySelector('[data-page-context]').textContent = pageNames[page] + ' · PTAX, FCPO e notícias';
 
   if (!canDictate) {
     mic.disabled = true;
     panel.querySelector('[data-privacy]').textContent = 'Entrada por voz indisponível neste navegador ou endereço. Você pode digitar.';
   }
   live.hidden = !(negotiate && window.RTCPeerConnection && navigator.mediaDevices?.getUserMedia);
+  if (!live.hidden) {
+    textOptions.open = false;
+    status.textContent = 'Use o microfone para conversar. O áudio é processado pela OpenAI.';
+  }
   speak.disabled = !('speechSynthesis' in window);
   close.hidden = inline;
 
@@ -95,7 +107,7 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
       });
       if (!response.ok) throw Error('Feed indisponível');
       return response.json();
-    });
+    }, Date.now(), page);
   }
 
   function stopLive(message = '') {
@@ -103,7 +115,7 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
     realtime.abort();
     realtime = undefined;
     clearTimeout(realtimeTimer);
-    live.textContent = 'Iniciar voz em tempo real';
+    live.textContent = 'Iniciar conversa';
     mic.disabled = !canDictate;
     status.textContent = message;
   }
@@ -115,7 +127,7 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
     const session = new AbortController();
     realtime = session;
     mic.disabled = true;
-    live.textContent = 'Encerrar voz em tempo real';
+    live.textContent = 'Encerrar conversa';
     status.textContent = 'Conectando o microfone à OpenAI…';
     realtimeTimer = setTimeout(() => stopLive('A sessão de voz terminou após cinco minutos.'), 300000);
     try {
@@ -129,7 +141,9 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
     } catch (error) {
       if (!session.signal.aborted) stopLive(error.name === 'NotAllowedError'
         ? 'Autorize o microfone no navegador para conversar por voz.'
-        : 'Não foi possível iniciar a voz em tempo real. Use o texto ou tente novamente.');
+        : error.status === 401 ? 'A sessão de voz foi recusada. Entre novamente na Central e tente de novo.'
+        : error.status === 429 ? 'O serviço de voz está ocupado. Tente novamente em instantes.'
+        : 'O serviço de voz não conectou. Tente novamente ou use a entrada por texto.');
     }
   };
 
@@ -180,7 +194,7 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
     stopSpeech();
     topic = undefined;
     input.value = '';
-    status.textContent = '';
+    status.textContent = live.hidden ? '' : 'Use o microfone para conversar. O áudio é processado pela OpenAI.';
     log.replaceChildren();
   }
 
@@ -219,9 +233,21 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
   };
 
   if (!inline) {
-    trigger.onclick = () => { panel.showModal(); input.focus(); };
-    close.onclick = () => panel.close();
-    panel.addEventListener('close', () => { reset(); trigger.focus(); });
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.onclick = () => {
+      panel.hidden = false;
+      trigger.hidden = true;
+      trigger.setAttribute('aria-expanded', 'true');
+      (live.hidden ? close : live).focus();
+    };
+    close.onclick = () => {
+      reset();
+      panel.hidden = true;
+      trigger.hidden = false;
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus();
+    };
+    panel.addEventListener('keydown', event => { if (event.key === 'Escape') close.click(); });
   }
   window.addEventListener('pagehide', reset);
   return reset;

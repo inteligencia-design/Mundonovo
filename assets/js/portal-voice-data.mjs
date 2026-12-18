@@ -9,7 +9,7 @@ const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,
 const day = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : '';
 const readable = value => day(value).split('-').reverse().join('/');
 
-export async function answerQuestion(question, previous, read, now = Date.now()) {
+export async function answerQuestion(question, previous, read, now = Date.now(), page) {
   const query = normalize(question);
   const result = (text, topic = null, sources = []) => ({ text, topic, sources });
   if (/\b(contratos?|clientes?|faturas?|invoices?|despesas?|usuarios?|senhas?|portfolio|pipeline)\b/.test(query)) {
@@ -18,7 +18,9 @@ export async function answerQuestion(question, previous, read, now = Date.now())
   const matches = topics.filter(item => item.match.test(query));
   const news = matches.find(item => item.id === 'news');
   const followUp = /^(e\s+)?(de quando|qual (e |foi )?a (data|fonte|referencia)|quando|qual (e |foi )?o vencimento)\b/.test(query);
-  const topic = news ?? matches[0] ?? (followUp ? topics.find(item => item.id === previous) : null);
+  const visibleNews = page === 'news' && /\b(desta (pagina|tela)|aqui|que aconteceu)\b/.test(query);
+  const topic = news ?? matches[0] ?? (followUp ? topics.find(item => item.id === previous) : null)
+    ?? (visibleNews ? topics.find(item => item.id === 'news') : null);
   if (!news && matches.length > 1) return result('Você quer consultar primeiro a PTAX ou o ajuste do FCPO?');
   if (!topic) return result('Posso consultar a PTAX, o ajuste do FCPO na Bursa ou as manchetes do Radar. Qual desses você quer ver?');
   if (/\b(anteontem|historico|previsao|amanha|quanto vai|em tempo real|semana passada|ano passado)\b|\b\d{1,2}\/\d{1,2}\b|\b20\d{2}\b/.test(query)) {
