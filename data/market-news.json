@@ -1,45 +1,312 @@
 {
-  "updated_at_utc": "2026-12-18T02:27:06.892825+00:00",
+  "updated_at_utc": "2026-12-18T08:45:32.771886+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Soja: HTTP Error 503: Service Unavailable",
-    "Biodiesel: HTTP Error 503: Service Unavailable",
-    "Logística: HTTP Error 503: Service Unavailable",
-    "Comércio exterior: HTTP Error 503: Service Unavailable"
-  ],
+  "errors": [],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 1,
-      "Comércio exterior": 21,
-      "Conflitos Internacionais": 1,
-      "Câmbio": 13,
-      "Economia Brasileira": 61,
-      "Logística": 10,
-      "Mercado Financeiro Global": 71,
-      "Petróleo": 12,
-      "Soja": 10,
-      "Óleo de palma": 10
+      "Comércio exterior": 20,
+      "Conflitos Internacionais": 0,
+      "Câmbio": 14,
+      "Economia Brasileira": 64,
+      "Logística": 9,
+      "Mercado Financeiro Global": 73,
+      "Petróleo": 11,
+      "Soja": 8,
+      "Óleo de palma": 7
     },
     "region": {
-      "Global": 144,
-      "Malásia": 4,
-      "Indonésia": 1,
+      "Global": 141,
+      "Malásia": 0,
+      "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 62,
-      "Estados Unidos": 1,
+      "Brasil": 66,
+      "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 20,
+      "Médio": 17,
       "Baixo": 190
     }
   },
   "news": [
+    {
+      "id": "8823cd373901963d27",
+      "title_original": "Banco Central piora projeções e espera cumprir meta apenas em 2028",
+      "title_pt": "Banco Central piora projeções e espera cumprir meta apenas em 2028",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/18/banco-central-piora-projecoes-e-espera-cumprir-meta-apenas-em-2028.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-18T08:00:01+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/01a395737dd7995fd149ac84.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/18/banco-central-piora-projecoes-e-espera-cumprir-meta-apenas-em-2028.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "8a527bb54f3ea4c011",
+      "title_original": "Dólar cai a R$ 5,67 com apoio de exterior favorável - Valor Econômico",
+      "title_pt": "Dólar cai a R$ 5,67 com apoio de exterior favorável - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/18/dolar-cai-a-r-567-com-apoio-de-exterior-favoravel.ghtml",
+      "published_at": "2026-12-18T08:00:00+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbHZZV1pFLXNpdVBfWVpnMmFpVzMydG9FUmtYR2JsZVBZaGFvT1FoOUxzazh0VGhKT2tvX2pCR2VaOGFvdnlnMmpxdFFiNlZDZFlsZjA3S1hiQ1p3VlJXV2tqYjhFSi1iYjdqbzFyZy10V1RjNTUyczBFdXIyLVo4cFdjN0U2bHhhTjFaQjhmR09oSDFfTDRhTFVZZnBSVDZ1MHl1SzY3bERzdU3SAboBQVVfeXFMTll3cUJYMF9nMzhJUndfYVRqWWNmZ18tVkZfZ3VicXVZODRhTlpuZHJLZC0yS2hiZDJwUWRWRW9uNUFENm1ibE9vb0dFenJMTzl3bVZvQVZQam1lWHNlMFROeWRsRDdrTEtSZG9FYVdoSEhkdUotdWRyeTEza3lYT19QeGp6NGJWbVl6S2pKbFBLd25lckgyaS0tMmtjd3FFUmNZb3hvRTlFOUttTW5pdWhMcDUxUU56b0Nn?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/6ce7b6d7d61e7d47fb75adfe.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/18/dolar-cai-a-r-567-com-apoio-de-exterior-favoravel.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "34832c95691cb8490f",
+      "title_original": "‘Nada está fora da mesa’ no ajuste fiscal, afirma Durigan",
+      "title_pt": "‘Nada está fora da mesa’ no ajuste fiscal, afirma Durigan",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/18/nada-esta-fora-da-mesa-no-ajuste-fiscal-afirma-durigan.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-18T08:00:00+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/18/nada-esta-fora-da-mesa-no-ajuste-fiscal-afirma-durigan.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "6da890ef0098381df1",
+      "title_original": "BC traça cenário indigesto para 2027, com mais inflação e menos PIB",
+      "title_pt": "BC traça cenário indigesto para 2027, com mais inflação e menos PIB",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/opiniao/coluna/bc-traca-cenario-indigesto-para-2027-com-mais-inflacao-e-menos-pib.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-18T08:00:00+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/154fa4b9cbe9d6f613219268.jpg",
+        "page": "https://valor.globo.com/opiniao/coluna/bc-traca-cenario-indigesto-para-2027-com-mais-inflacao-e-menos-pib.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "30916ba94e266c1b7a",
+      "title_original": "Recuperação de ‘techs’ ganha força e Nasdaq sobe mais de 4%",
+      "title_pt": "Recuperação de ‘techs’ ganha força e Nasdaq sobe mais de 4%",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/18/recuperacao-de-techs-ganha-forca-e-nasdaq-sobe-mais-de-4.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-18T08:00:00+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/5e05db20d93c1d6fb1861906.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/18/recuperacao-de-techs-ganha-forca-e-nasdaq-sobe-mais-de-4.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "727ad9cc8cb53bf9d7",
+      "title_original": "Novo app do Valor ganha áudio, cotações e mais recursos",
+      "title_pt": "Novo app do Valor ganha áudio, cotações e mais recursos",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/empresas/noticia/2026/12/18/novo-app-do-valor-ganha-audio-cotacoes-e-mais-recursos.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-18T08:00:00+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/ce07bea0f48bf1de060bfc25.jpg",
+        "page": "https://valor.globo.com/empresas/noticia/2026/12/18/novo-app-do-valor-ganha-audio-cotacoes-e-mais-recursos.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "5577df7aca756d977e",
+      "title_original": "“A Fazenda 18”: Serginho Hondjakoff vence com 73,72% dos votos",
+      "title_pt": "“A Fazenda 18”: Serginho Hondjakoff vence com 73,72% dos votos",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/pop/realities/a-fazenda-18-serginho-hondjakoff-vence-com-7372-dos-votos/",
+      "link_kind": "article",
+      "published_at": "2026-12-18T04:23:57+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/a8c8d5c4bdbb3686c0839ea7.jpg",
+        "page": "https://www.cnnbrasil.com.br/pop/realities/a-fazenda-18-serginho-hondjakoff-vence-com-7372-dos-votos/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "df5294e6bde5de60b0",
+      "title_original": "Japão eleva juros para 1,50%, patamar mais alto desde 1995",
+      "title_pt": "Japão eleva juros para 1,50%, patamar mais alto desde 1995",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/18/japao-eleva-juros-para-150percent-patamar-mais-alto-desde-1995.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-18T03:43:43+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/0273ebc79b52c20cd409903d.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/18/japao-eleva-juros-para-150percent-patamar-mais-alto-desde-1995.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "a051695b93c7ca559e",
+      "title_original": "Orçamento de 2027 prevê R$ 826 bi em juros e recorde em emendas",
+      "title_pt": "Orçamento de 2027 prevê R$ 826 bi em juros e recorde em emendas",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/orcamento-de-2027-preve-r-826-bi-em-juros-e-recorde-em-emendas/",
+      "link_kind": "article",
+      "published_at": "2026-12-18T02:52:30+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/051df7c9026bc685da60b7bc.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/orcamento-de-2027-preve-r-826-bi-em-juros-e-recorde-em-emendas/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "0dbeee1415a2346140",
       "title_original": "Rumo à Fazenda, Trabuco exalta educação nos 70 anos da Fundação Bradesco",
@@ -127,6 +394,38 @@
         "url": "./data/news-images/7d1dc6139cd6e51a0e838c81.jpg",
         "page": "https://www.cnnbrasil.com.br/agro/concorrencia-com-importados-reduz-em-15-area-de-alho-no-brasil-diz-setor/",
         "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "564f93e65469e162e4",
+      "title_original": "CPO clears RM4,130 band on demand switching; heavy stocks cap the rally",
+      "title_pt": null,
+      "summary_pt": null,
+      "source": "Palm Oil Economics",
+      "url": "https://palmoileconomics.com/news/2026-12-18-market-brief",
+      "link_kind": "article",
+      "published_at": "2026-12-18T00:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Boletim de mercado do óleo de palma.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Título, data e endereço conferidos no editor.",
+      "language": "en",
+      "source_type": "Boletim direto do editor",
+      "image": {
+        "url": "./data/news-images/eb1df0dac097b46908de6257.jpg",
+        "page": "https://palmoileconomics.com/news/2026-12-18-market-brief",
+        "author": "Palm Oil Economics",
         "kind": "publisher"
       }
     },
@@ -710,38 +1009,6 @@
       "image": {
         "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/17/juros-futuros-tem-queda-forte-com-melhor-sentimento-por-risco-no-brasil-e-no-exterior.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "4a8bba65dad0e55fa5",
-      "title_original": "Petróleo sobe 4% com tensões no Oriente Médio - Valor Econômico",
-      "title_pt": "Petróleo sobe 4% com tensões no Oriente Médio - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/petroleo-sobe-4percent-com-tensoes-no-oriente-medio.ghtml",
-      "published_at": "2026-12-17T20:29:40+00:00",
-      "collected_at": "2026-12-18T02:27:06.892825+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Conflitos Internacionais",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZUpyNVpybURzZUNsT3hwV2Y0bVVhTHdwekNXaTRIQ0tJSktva00zaktjc0xkUjhWMXM0b1BtbEs5SVpKLVFWNXpvc3pMQlNCU0x1eFVMYTVjcWdmMUlPanhTU1hkUWJYSlJmVXJTdzJ1a1gtWVRCdVVaaHZHSTlad2hUb0xON0FXd2NuQmotdzlHVTVLYThvel9zaXh3ZFpfV3pOdFpzQ3VoUjVNRVHSAbwBQVVfeXFMTnU4LUFpZW5jY2FqVzVJbjh5anBHYmFQRTVKZDg2bUVVQXVvcGk0dkstbnc2d2h1eVZRYlJoT052YXJfb2ZuUndaQmhhbW1hY3N3THgweTJnRUZKbEdPd09OaVZCRXNBZjJXSnA0UnV2dGF1RXRFaDRBd2k3RVNrZTRJX2hRTjVzb2VJQ1M1bG1tQkc4YU1iQlZSNDNkSEJIT1lxM25QQ3Zya3dpUmVkb3dvUFhrMzNhY2JBTE8?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/petroleo-sobe-4percent-com-tensoes-no-oriente-medio.ghtml",
         "author": "Valor Econômico",
         "kind": "publisher"
       }
@@ -3411,6 +3678,40 @@
       }
     },
     {
+      "id": "9b40e1d9022bebd824",
+      "title_original": "Soja tem negócios limitados e preços mistos no Brasil; veja as cotações por região - Canal Rural",
+      "title_pt": "Soja tem negócios limitados e preços mistos no Brasil; veja as cotações por região - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-tem-negocios-limitados-e-precos-mistos-no-brasil-veja-as-cotacoes-por-regiao/",
+      "published_at": "2026-12-17T00:57:49+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: preço",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNTDNXSEJTYlJSQ3pZQVNQREo0ZllSOTBQWERpR05IN0gzbzgwNmJ6QlI1TW1pSXV5SFl3cVlKaFNmaXFKQlRGeGUtN0ZFb3dRTjJhcjFqVW5Pd3VLYkw0bFZ6THJMakM3WXltWUlGckVqVUlfSktKUXpTcWUzNGtSeTR4eGVtUk94TkVsNm40UGstUmZWTFhSRjRCdWlueUszcWhJdlN4WFRmbXl1SzNrUWY0Vmp6d09IN1hxZkJSbVdib0VKMnlhWXNtVEVjVVFEYzdhRjVVeEY0Z25R?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/317cbbaeed1ee0ce14767723.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-tem-negocios-limitados-e-precos-mistos-no-brasil-veja-as-cotacoes-por-regiao/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
       "id": "e9bf8035fafd87b760",
       "title_original": "Governo prorroga por dois meses imposto sobre exportação de petróleo",
       "title_pt": "Governo prorroga por dois meses imposto sobre exportação de petróleo",
@@ -3869,16 +4170,15 @@
       }
     },
     {
-      "id": "a108eae2c249f3410c",
-      "title_original": "Chuvas acima da média atrasam plantio da soja e acendem alerta no Paraná",
-      "title_pt": "Chuvas acima da média atrasam plantio da soja e acendem alerta no Paraná",
+      "id": "11d59b81af098c90fc",
+      "title_original": "Chuvas acima da média atrasam plantio da soja e acendem alerta no Paraná - Canal Rural",
+      "title_pt": "Chuvas acima da média atrasam plantio da soja e acendem alerta no Paraná - Canal Rural",
       "summary_pt": null,
       "summary_original": null,
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/chuvas-acima-da-media-atrasam-plantio-da-soja-e-acendem-alerta-no-parana/",
-      "link_kind": "article",
       "published_at": "2026-12-16T22:07:21+00:00",
-      "collected_at": "2026-12-17T01:03:04.898320+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
       "regions": [
         "Global"
       ],
@@ -3890,9 +4190,12 @@
       "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
       "context_confirmed": null,
       "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
       "language": "pt",
-      "source_type": "RSS do veículo",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa2JqWFdweGJUM3hEeE50aXJCVEFjN1RTZ2QySjNyaHFScnNuSGFEMXRUS0h1aHloRE1WLUhJd2ZwOGNVNzJLRXBRdlZkTU9KTFpYLUU0d0xrMXh5OExDZjViRWtsUk9ZLWtVcWNVS29rcGZjUnpRU21BVng3bUhobkhacU9Xemx0RnhFTnE3NDk1Rk1jUUZ2NHZ5MVJTYnV5WFV2V0JPWlhia3pxZ1AwMDhpbVk0TDF5aFRwUTlreWN1WTlna2pmT194WkdtcTkw?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
       "image": {
         "url": "./data/news-images/58b516be306940933fd17e17.jpg",
         "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/chuvas-acima-da-media-atrasam-plantio-da-soja-e-acendem-alerta-no-parana/",
@@ -3957,38 +4260,6 @@
         "url": "./data/news-images/79f95bf381379dfa1803dd83.jpg",
         "page": "https://www.cnnbrasil.com.br/agro/lei-da-ue-cria-duas-sojas-e-ameaca-premio-no-porto-alerta-setor/",
         "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "4e668b13f7cffd4356",
-      "title_original": "Soja tem negócios limitados e preços mistos no Brasil; veja as cotações por região",
-      "title_pt": "Soja tem negócios limitados e preços mistos no Brasil; veja as cotações por região",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-tem-negocios-limitados-e-precos-mistos-no-brasil-veja-as-cotacoes-por-regiao/",
-      "link_kind": "article",
-      "published_at": "2026-12-16T21:44:19+00:00",
-      "collected_at": "2026-12-17T01:03:04.898320+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/317cbbaeed1ee0ce14767723.jpg",
-        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-tem-negocios-limitados-e-precos-mistos-no-brasil-veja-as-cotacoes-por-regiao/",
-        "author": "Canal Rural",
         "kind": "publisher"
       }
     },
@@ -4061,7 +4332,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/debaixo-dagua-lavouras-de-soja-em-ms-registram-perdas-de-ate-80-excesso-de-chuvas-encharca-areas-e-compromete-rodovias/",
       "published_at": "2026-12-16T21:28:56+00:00",
-      "collected_at": "2026-12-18T02:27:06.892825+00:00",
+      "collected_at": "2026-12-18T08:45:32.771886+00:00",
       "regions": [
         "Global"
       ],
@@ -5753,36 +6024,6 @@
       }
     },
     {
-      "id": "bf725c2ee02a2f00cf",
-      "title_original": "Senado aprova PL que define papel de BC, CVM e CMN na fiscalização do mercado de capitais",
-      "title_pt": "Senado aprova PL que define papel de BC, CVM e CMN na fiscalização do mercado de capitais",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/15/senado-aprova-pl-que-define-papel-de-bc-cvm-e-cmn-na-fiscalizao-do-mercado-de-capitais.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-16T01:37:44+00:00",
-      "collected_at": "2026-12-16T09:05:27.291573+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/56ac1df7c50ced7e783298db.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/15/senado-aprova-pl-que-define-papel-de-bc-cvm-e-cmn-na-fiscalizao-do-mercado-de-capitais.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "bdd4255efa1d8461af",
       "title_original": "CPO holds near RM 4,049 as stock overhang caps rally; duty cut, India buying support",
       "title_pt": "CPO detém perto de RM 4.049 como estoque overhang caps rali; corte de dever, Índia compra apoio",
@@ -5811,70 +6052,6 @@
         "url": "./data/news-images/cb30334f7846fc2a5538df07.jpg",
         "page": "https://palmoileconomics.com/news/2026-12-16-market-brief",
         "author": "Palm Oil Economics",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "1702a86fd2c135569f",
-      "title_original": "Bolsa volta a cair e fecha no menor nível desde janeiro",
-      "title_pt": "Bolsa volta a cair e fecha no menor nível desde janeiro",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Agência Brasil",
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bolsa-volta-cair-e-fecha-no-menor-nivel-desde-janeiro",
-      "link_kind": "article",
-      "published_at": "2026-12-15T22:28:00+00:00",
-      "collected_at": "2026-12-16T09:05:27.291573+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/ba25b709ea03f8abcff3221d.jpg",
-        "page": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bolsa-volta-cair-e-fecha-no-menor-nivel-desde-janeiro",
-        "author": "Agência Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "532b9fa897c3367a3b",
-      "title_original": "Perdas de soja na armazenagem e no pós-colheita custam bilhões ao agro - Canal Rural",
-      "title_pt": "Perdas de soja na armazenagem e no pós-colheita custam bilhões ao agro - Canal Rural",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/perdas-de-soja-na-armazenagem-e-no-pos-colheita-custam-bilhoes-ao-agro/",
-      "published_at": "2026-12-15T22:11:40+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPNUZyWVNzLXM1b1ZvRDkzb2FmU3dXcXJLbER1UVRRZmFpMU1mUHVxdDc3WU1Bck50YmtQVXZNTkNTY1lLblBjMGpEbHRoRmtXYUhFMDVNWVNZTF9HaFV2OFNYdy1TWW44Q2plcjJEdnhsZnhSckptUWFlOE5NcWpHX1ZFZnVSSVFaaUVvTnUxZE1zYnFJbm02dDRjNTVxYXJfa2ZSRGpoOVQ3ZjYyclRkTHJtMzA5akdHeTFjOXNSRG5kYW1TdXJ0Mms3LThFQQ?oc=5",
-      "publisher_url": "https://www.canalrural.com.br",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/0f841f649259e9aa41f6a4db.jpg",
-        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/perdas-de-soja-na-armazenagem-e-no-pos-colheita-custam-bilhoes-ao-agro/",
-        "author": "Canal Rural",
         "kind": "publisher"
       }
     },
@@ -5911,38 +6088,6 @@
       }
     },
     {
-      "id": "87655bf4028d74306b",
-      "title_original": "Palm edges up 0.8% as heavy stocks meet biodiesel support",
-      "title_pt": "As bordas das palmas subir 0,8% como estoques pesados atender apoio ao biodiesel",
-      "summary_pt": null,
-      "source": "Palm Oil Economics",
-      "url": "https://palmoileconomics.com/news/2026-12-14-market-brief",
-      "link_kind": "article",
-      "published_at": "2026-12-14T00:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-14T05:54:37.706586+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Óleo de palma",
-      "commodities": [
-        "Óleo de palma"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Boletim de mercado do óleo de palma.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Título, data e endereço conferidos no editor.",
-      "language": "en",
-      "source_type": "Boletim direto do editor",
-      "image": {
-        "url": "./data/news-images/f19b515666ba85f1ce7a3395.jpg",
-        "page": "https://palmoileconomics.com/news/2026-12-14-market-brief",
-        "author": "Palm Oil Economics",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "290dffb2ae619e7875",
       "title_original": "Empresas calculam perdas superiores a R$ 100 milhões com ataque cibernético no porto de Santos",
       "title_pt": "Empresas calculam perdas superiores a R$ 100 milhões com ataque cibernético no porto de Santos",
@@ -5971,160 +6116,6 @@
         "author": "Valor Econômico",
         "kind": "publisher"
       }
-    },
-    {
-      "id": "editorial-20261211-1",
-      "title_original": "CPO Futures Close Mostly Lower On Higher Stocks",
-      "title_pt": "Futuros de óleo de palma fecham predominantemente em baixa com estoques elevados",
-      "summary_pt": "Contratos de dezembro e fevereiro subiram RM 1, enquanto a maioria dos vencimentos recuou.",
-      "summary_original": null,
-      "source": "Bernama",
-      "url": "https://web26.bernama.com/en/market/news.php?id=2647001",
-      "link_kind": "article",
-      "published_at": "2026-12-11T03:00:00Z",
-      "collected_at": "2026-12-11T17:55:00Z",
-      "regions": [
-        "Malásia"
-      ],
-      "category": "Óleo de palma",
-      "commodities": [
-        "Óleo de palma"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial de relevância comercial",
-      "context_confirmed": "Contratos de dezembro e fevereiro subiram RM 1, enquanto a maioria dos vencimentos recuou.",
-      "commercial_analysis": null,
-      "verification": "Artigo consultado; data de publicação confirmada, horário não informado neste registro.",
-      "language": "en",
-      "source_type": "Curadoria editorial",
-      "image": {
-        "url": "./data/news-images/a582c01b4de91b78784dd67b.jpg",
-        "page": "https://web26.bernama.com/en/market/news.php?id=2647001",
-        "author": "Bernama",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "editorial-20261211-2",
-      "title_original": "Malaysia’s palm oil stocks reach a record 3.7 mln tons",
-      "title_pt": "Estoques de óleo de palma da Malásia atingem recorde de 3,7 milhões de toneladas",
-      "summary_pt": "O volume elevado mantém a disponibilidade de produto no radar dos importadores.",
-      "summary_original": null,
-      "source": "UkrAgroConsult",
-      "url": "https://ukragroconsult.com/en/news/malaysias-palm-oil-stocks-reach-a-record-3-7-mln-tons/",
-      "link_kind": "article",
-      "published_at": "2026-12-11T03:00:00Z",
-      "collected_at": "2026-12-11T17:55:00Z",
-      "regions": [
-        "Malásia"
-      ],
-      "category": "Óleo de palma",
-      "commodities": [
-        "Óleo de palma"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial de relevância comercial",
-      "context_confirmed": "O volume elevado mantém a disponibilidade de produto no radar dos importadores.",
-      "commercial_analysis": null,
-      "verification": "Artigo consultado; data de publicação confirmada, horário não informado neste registro.",
-      "language": "en",
-      "source_type": "Curadoria editorial",
-      "image": {
-        "url": "./data/news-images/ab30a67ab919c28fb8147e30.jpg",
-        "page": "https://ukragroconsult.com/en/news/malaysias-palm-oil-stocks-reach-a-record-3-7-mln-tons/",
-        "author": "UkrAgroConsult",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "editorial-20261211-3",
-      "title_original": "Worst likely over for palm oil as stockpile seen easing in 1Q2027, analysts say",
-      "title_pt": "Analistas esperam redução dos estoques de palma no primeiro trimestre de 2027",
-      "summary_pt": "Maybank prevê recuperação gradual do CPO caso os estoques diminuam.",
-      "summary_original": null,
-      "source": "The Edge Malaysia",
-      "url": "https://theedgemalaysia.com/node/829319",
-      "link_kind": "article",
-      "published_at": "2026-12-11T03:00:00Z",
-      "collected_at": "2026-12-11T17:55:00Z",
-      "regions": [
-        "Malásia",
-        "Indonésia"
-      ],
-      "category": "Óleo de palma",
-      "commodities": [
-        "Óleo de palma"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial de relevância comercial",
-      "context_confirmed": "Maybank prevê recuperação gradual do CPO caso os estoques diminuam.",
-      "commercial_analysis": null,
-      "verification": "Artigo consultado; data de publicação confirmada, horário não informado neste registro.",
-      "language": "en",
-      "source_type": "Curadoria editorial",
-      "image": {
-        "url": "./data/news-images/fb95ea4061066bf11fede04b.jpg",
-        "page": "https://theedgemalaysia.com/node/829319",
-        "author": "The Edge Malaysia",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "editorial-20261211-5",
-      "title_original": "Palm posts second weekly loss as stockpile fears weigh",
-      "title_pt": "Óleo de palma registra segunda perda semanal consecutiva",
-      "summary_pt": "Estoques elevados e exportações mais fracas pesaram sobre os futuros.",
-      "summary_original": null,
-      "source": "Business Recorder",
-      "url": "https://www.brecorder.com/news/40453177/palm-posts-second-weekly-loss-as-stockpile-fears-weigh",
-      "link_kind": "article",
-      "published_at": "2026-12-11T03:00:00Z",
-      "collected_at": "2026-12-11T17:55:00Z",
-      "regions": [
-        "Malásia"
-      ],
-      "category": "Óleo de palma",
-      "commodities": [
-        "Óleo de palma"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial de relevância comercial",
-      "context_confirmed": "Estoques elevados e exportações mais fracas pesaram sobre os futuros.",
-      "commercial_analysis": null,
-      "verification": "Artigo consultado; data de publicação confirmada, horário não informado neste registro.",
-      "language": "en",
-      "source_type": "Curadoria editorial",
-      "image": {
-        "url": "./data/news-images/182b0ab997ba9a5264bd84f3.jpg",
-        "page": "https://www.brecorder.com/news/40453177/palm-posts-second-weekly-loss-as-stockpile-fears-weigh",
-        "author": "Business Recorder",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "editorial-20261211-6",
-      "title_original": "Soja em Chicago oscila com petróleo em queda",
-      "title_pt": "Soja em Chicago oscila com petróleo em queda",
-      "summary_pt": "O farelo avançou enquanto o óleo recuou.",
-      "summary_original": null,
-      "source": "SpaceMoney",
-      "url": "https://www.spacemoney.com.br/commodities/soja-chicago-oscila-petroleo-em-queda/",
-      "link_kind": "article",
-      "published_at": "2026-12-11T03:00:00Z",
-      "collected_at": "2026-12-11T17:55:00Z",
-      "regions": [
-        "Estados Unidos",
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [],
-      "impact": "Médio",
-      "impact_reason": "Classificação editorial de relevância comercial",
-      "context_confirmed": "O farelo avançou enquanto o óleo recuou.",
-      "commercial_analysis": null,
-      "verification": "Artigo consultado; data de publicação confirmada, horário não informado neste registro.",
-      "language": "pt",
-      "source_type": "Curadoria editorial"
     }
   ]
 }
