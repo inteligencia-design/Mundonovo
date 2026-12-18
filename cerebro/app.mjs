@@ -390,8 +390,8 @@ function route() {
   }
   if (visual) {
     const world=current==='mundo';
-    $('scene-title').textContent=world?'Geografia das fontes':'Rede neural conectada';
-    $('scene-kicker').textContent=world?'Mundo':'Rede neural';
+    $('scene-title').textContent=world?'Geografia das fontes':'Sistema Central';
+    $('scene-kicker').textContent=world?'Mundo':'I.A';
     $('scene').setAttribute('aria-label',world?'Globo das fontes de dados. Use a lista de locais para navegar por teclado.':'Rede interativa. Use a lista de componentes para navegar por teclado.');
     $('legend').replaceChildren(...(world?[el('span','Pontos de referência e fluxos agregados do Comex Stat · mapa Natural Earth')]:Object.keys(statusLabels).map(badge)));
     $('filter-nodes').value='';
