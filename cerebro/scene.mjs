@@ -97,6 +97,46 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.fillText(text,x+9,y-8);
   }
 
+  // Rótulos do universo: contraste alto e posicionamento anticolisão.
+  function cosmicLabel(text,x,y,priority,placed,avoid) {
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const px=9,py=5,font=priority?15:13;
+    ctx.save();
+    ctx.font=`700 ${font}px system-ui`;
+    let caption=text;
+    const maxTextWidth=Math.max(36,Math.min(240,w-2*px-12));
+    if(ctx.measureText(caption).width>maxTextWidth){
+      while(caption.length>1&&ctx.measureText(caption+'…').width>maxTextWidth) caption=caption.slice(0,-1);
+      caption+='…';
+    }
+    const width=Math.ceil(ctx.measureText(caption).width)+2*px,height=font+2*py+2;
+    const offset=priority?17:12;
+    const candidates=[
+      [x+offset,y-height-5],[x-width-offset,y-height-5],
+      [x+offset,y+6],[x-width-offset,y+6],
+      [x-width/2,y-height-offset],[x-width/2,y+offset],
+      [x+offset,y-height/2],[x-width-offset,y-height/2],
+      [x+offset+12,y-height-22],[x-width-offset-12,y+18]
+    ].map(([a,b])=>({x:Math.max(4,Math.min(w-width-4,a)),y:Math.max(4,Math.min(h-height-4,b)),width,height}));
+    const overlaps=(a,b)=>a.x<b.x+b.width+4&&a.x+a.width+4>b.x&&a.y<b.y+b.height+4&&a.y+a.height+4>b.y;
+    const coversPoint=(b,p)=>Math.abs(p[0]-x)+Math.abs(p[1]-y)>2&&p[0]>b.x-6&&p[0]<b.x+b.width+6&&p[1]>b.y-6&&p[1]<b.y+b.height+6;
+    const score=b=>placed.filter(a=>overlaps(a,b)).length*100+avoid.filter(p=>coversPoint(b,p)).length*8;
+    const box=candidates.reduce((best,b)=>score(b)<score(best)?b:best,candidates[0]);
+    placed.push(box);
+    ctx.beginPath();
+    if(typeof ctx.roundRect==='function')ctx.roundRect(box.x,box.y,width,height,6);
+    else ctx.rect(box.x,box.y,width,height);
+    ctx.fillStyle=priority?'#07192aef':'#07131ded';
+    ctx.fill();
+    ctx.lineWidth=priority?1.5:1;
+    ctx.strokeStyle=priority?'#60caffcb':'#579bce80';
+    ctx.stroke();
+    ctx.textBaseline='middle';
+    ctx.fillStyle='#f3faff';
+    ctx.fillText(caption,box.x+px,box.y+height/2+.5);
+    ctx.restore();
+  }
+
   function nearestPoint(x,y,points=hit) {
     let nearest=null,best=19;
     for (const item of points) {
@@ -112,15 +152,15 @@ export function mountScene(canvas, catalog, places, choose, status) {
     canvas.classList.toggle('star-hover',Boolean(id));
   }
 
-  function drawStar(x,y,radius,color,emphasis) {
+  function drawStar(x,y,radius,color,emphasis,statusColor) {
     if(emphasis) {
-      const glowRadius=radius*4.8;
+      const glowRadius=radius*3.7;
       const glow=ctx.createRadialGradient(x,y,0,x,y,glowRadius);
-      glow.addColorStop(0,color+'d9');
-      glow.addColorStop(.24,color+'85');
+      glow.addColorStop(0,'#b7effff0');
+      glow.addColorStop(.24,color+'aa');
       glow.addColorStop(1,color+'00');
       dot(x,y,glowRadius,glow);
-    } else dot(x,y,radius*2,color+'35');
+    } else dot(x,y,radius*2.45,color+'58');
     ctx.save();
     ctx.translate(x,y);
     ctx.beginPath();
@@ -133,7 +173,14 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.closePath();
     ctx.fillStyle=color;
     ctx.fill();
-    dot(0,0,radius*.46,'#fff9e6');
+    dot(0,0,radius*.5,'#edfaff');
+    if(statusColor) {
+      ctx.beginPath();
+      ctx.arc(0,0,radius*1.72,0,TAU);
+      ctx.lineWidth=.9;
+      ctx.strokeStyle=statusColor+'b0';
+      ctx.stroke();
+    }
     ctx.restore();
   }
 
@@ -150,14 +197,14 @@ export function mountScene(canvas, catalog, places, choose, status) {
       if (!a || !b) continue;
       const highlight = edge.from===selected || edge.to===selected || edge.from===hovered || edge.to===hovered;
       if (highlight) {related.add(edge.from);related.add(edge.to);}
-      line([a,b],highlight?'#f6ce84aa':edge.type==='agrupamento'?'#be729850':'#a77bab30',highlight?1.35:.74);
+      line([a,b],highlight?'#81d6ffdf':edge.type==='agrupamento'?'#4ca3e075':'#457da144',highlight?1.6:.74);
       const info = nodeById.get(edge.from);
       if (edge.type==='agrupamento' || (!highlight && (reduced() || status(info?.probe)!=='running'))) continue;
       const angle = Math.atan2(b[1]-a[1],b[0]-a[0]);
       const fraction = reduced()? .65 : ((time/2100+Math.abs(a[0])*.007)%1);
       const x = a[0]+(b[0]-a[0])*fraction;
       const y = a[1]+(b[1]-a[1])*fraction;
-      line([[x-6*Math.cos(angle-.46),y-6*Math.sin(angle-.46)],[x,y],[x-6*Math.cos(angle+.46),y-6*Math.sin(angle+.46)]],'#ffdf99',1.4);
+      line([[x-6*Math.cos(angle-.46),y-6*Math.sin(angle-.46)],[x,y],[x-6*Math.cos(angle+.46),y-6*Math.sin(angle+.46)]],'#b7eaff',1.4);
     }
     const starred = points.filter(node=>node.id!==hovered);
     if (hovered) starred.push(points.find(node=>node.id===hovered));
@@ -167,21 +214,22 @@ export function mountScene(canvas, catalog, places, choose, status) {
       const isSelected = node.id===selected;
       const isHovered = node.id===hovered;
       const state = node.probe ? status(node.probe) : null;
-      // O brilho dourado/branco é decorativo; o halo mantém a cor de status real.
-      const color = node.probe ? (colors[state]??colors.unknown) : '#f6cc83';
-      const target = isHovered ? 1.65 : 1;
+      // As estrelas são azuis; o anel fino conserva a indicação de status real.
+      const color = isHovered?'#8cddff':isSelected?'#70d4ff':'#4caaff';
+      const statusColor=node.probe?(colors[state]??colors.unknown):null;
+      const target = isHovered ? 2.15 : 1;
       const previous=hoverScales.get(node.id)??1;
       const grow = reduced() ? target : previous+(target-previous)*.24;
       hoverScales.set(node.id,Math.abs(grow-target)<.015?target:grow);
-      const radius = (node.level===1?6*pulse:node.level===2?5.4:3.1)*grow+(isSelected?1.6:0);
-      drawStar(x,y,radius,color,isSelected||isHovered||node.level<=2||state==='running');
+      const radius = ((node.level===1?6.5*pulse:node.level===2?5.7:3.4)+(isSelected?1.4:0))*grow;
+      drawStar(x,y,radius,color,isSelected||isHovered||node.level<=2||state==='running',statusColor);
     }
-    for(const node of points) {
-      if(node.id===hovered) continue;
-      if(node.id===selected || (node.level===2 && selected==='brain')) label(node.name,node.point[0],node.point[1]);
-    }
-    const active = points.find(node=>node.id===hovered);
-    if(active) label(active.name,active.point[0],active.point[1],'#fff3d1');
+    const placed=[];
+    const labeled=points.filter(node=>node.id===hovered || node.id===selected || (node.level===2 && selected==='brain'));
+    const priority=node=>node.id===hovered?3:node.id===selected?2:1;
+    labeled.sort((a,b)=>priority(b)-priority(a));
+    const avoid=labeled.map(node=>node.point);
+    for(const node of labeled)cosmicLabel(node.name,node.point[0],node.point[1],priority(node)>1,placed,avoid);
     hit=points.map(node=>({id:node.id,point:node.point}));
   }
 
