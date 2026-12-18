@@ -1,6 +1,6 @@
-import {agentRoles,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs';
+import {agentRoles,areas,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs';
 import {createMonitor} from './monitor.mjs';
-import {mountScene} from './scene.mjs?v=20261218-neural-chip';
+import {mountScene} from './scene.mjs?v=20261218-sistema-central';
 import {nextCron} from './schedule.mjs';
 import workflows from './workflows.mjs';
 import tradeSnapshot from './trade.mjs';
@@ -13,8 +13,9 @@ const graph = buildGraph(workflows);
 const nodes = new Map(graph.nodes.map(node=>[node.id,node]));
 const probeById = new Map(probes.map(probe=>[probe.id,probe]));
 const runReports = new Map();
+const dashboardStatuses = new Map();
 const tabs = [
-  ['cerebro','Cérebro'],['mundo','Mundo'],['conectividade','Conectividade'],['atualizacoes','Atualizações'],
+  ['cerebro','SISTEMA CENTRAL'],['mundo','Mundo'],['conectividade','Conectividade'],['atualizacoes','Atualizações'],
   ['diagnostico','Diagnóstico'],['automacoes','Automações'],['memoria','Memória'],['agentes','Agentes'],
   ['historico','Histórico'],['seguranca','Segurança']
 ];
@@ -173,7 +174,75 @@ function resultSummary(reports) {
   ].filter(([count])=>count).map(([count,label])=>count+' '+label).join(' · ');
 }
 
+function focusChip(id) {
+  selectNode(id || 'brain');
+  scene.focus(id);
+  for (const item of $('chip-focus').children) {
+    item.setAttribute('aria-pressed',String(item.dataset.target===id));
+  }
+}
+
+function buildUpdateTree() {
+  for (const [areaId,areaName] of areas) {
+    const branch=el('li',undefined,'tree-branch');
+    const areaProbes=probes.filter(probe=>nodes.get(probe.module)?.area===areaId);
+    branch.append(el('h4',areaName));
+    if (!areaProbes.length) {
+      branch.append(el('p','Sem fontes públicas monitoradas','meta'));
+    } else {
+      const modules=new Map();
+      for (const probe of areaProbes) {
+        if (!modules.has(probe.module)) modules.set(probe.module,[]);
+        modules.get(probe.module).push(probe);
+      }
+      const groups=el('ul',undefined,'tree-modules');
+      for (const [moduleId,sources] of modules) {
+        const group=el('li');
+        const details=el('details');
+        const list=el('ul',undefined,'tree-sources');
+        for (const probe of sources) {
+          const item=el('li');
+          const status=el('span');
+          const checked=el('small',undefined,'meta');
+          dashboardStatuses.set(probe.id,{status,checked});
+          item.append(el('span',probe.label),status,checked);
+          list.append(item);
+        }
+        details.append(el('summary',nodes.get(moduleId).name+' ('+sources.length+')'),list);
+        group.append(details);
+        groups.append(group);
+      }
+      branch.append(groups);
+    }
+    $('update-tree').append(branch);
+  }
+}
+
+function renderUpdateDashboard() {
+  const counts={operational:0,stale:0,failed:0,running:0,maintenance:0,unknown:0};
+  for (const [id,{status,checked}] of dashboardStatuses) {
+    const state=monitor.status(id);
+    counts[state]+=1;
+    status.className='badge '+state;
+    status.textContent=statusLabels[state];
+    const report=monitor.reports.get(id);
+    checked.textContent=report?'Verificado em '+date(report.finished):'';
+  }
+  const metrics=[
+    ['Fontes monitoradas',probes.length],['Em dia',counts.operational],
+    ['Com atenção ou falha',counts.stale+counts.failed],['Em verificação',counts.running],
+    ['Sem confirmação',counts.unknown]
+  ];
+  $('dashboard-counts').replaceChildren(...metrics.map(([label,count])=>{
+    const metric=el('div');
+    metric.append(el('dt',label),el('dd',String(count)));
+    return metric;
+  }));
+  $('dashboard-time').textContent=lastChecked?'Última verificação · '+date(lastChecked):'Aguardando a primeira verificação';
+}
+
 function renderUpdateControls() {
+  if (current==='cerebro') renderUpdateDashboard();
   const progress=$('update-progress');
   progress.hidden=!updateBatch;
   if (updateBatch) {
@@ -390,13 +459,17 @@ function route() {
   }
   if (visual) {
     const world=current==='mundo';
+    $('chip-focus').hidden=world;
+    $('component-details').hidden=world;
+    $('update-dashboard').hidden=world;
     $('scene-title').textContent=world?'Geografia das fontes':'Sistema Central';
     $('scene-kicker').textContent=world?'Mundo':'I.A';
     $('scene').setAttribute('aria-label',world?'Globo das fontes de dados. Use a lista de locais para navegar por teclado.':'Rede interativa. Use a lista de componentes para navegar por teclado.');
     $('legend').replaceChildren(...(world?[el('span','Pontos de referência e fluxos agregados do Comex Stat · mapa Natural Earth')]:Object.keys(statusLabels).map(badge)));
     $('filter-nodes').value='';
     scene.mode(world?'world':'brain');
-    selectNode(world?'stat':'brain');
+    if (world) selectNode('stat');
+    else focusChip('');
     renderDirectory();
   } else {
     const target=$('workspace');
@@ -429,6 +502,14 @@ function route() {
   renderUpdateControls();
 }
 
+buildUpdateTree();
+for (const [id,label] of [['','Visão geral'],['brain','Núcleo'],...areas]) {
+  const item=button(label,()=>focusChip(id),{pressed:!id});
+  item.dataset.target=id;
+  $('chip-focus').append(item);
+}
+$('component-details').addEventListener('click',()=>$('detail').focus());
+
 for (const [id,label] of tabs) {
   const anchor=el('a',label);
   anchor.href='#'+id;
@@ -447,7 +528,7 @@ $('flat').addEventListener('click',()=>{
   scene.flat(flat);
 });
 for (const [id,update] of Object.entries({
-  left:()=>scene.turn(-.3),right:()=>scene.turn(.3),'zoom-in':()=>scene.scale(.12),'zoom-out':()=>scene.scale(-.12),reset:()=>scene.reset()
+  left:()=>scene.turn(-.3),right:()=>scene.turn(.3),'zoom-in':()=>scene.scale(.12),'zoom-out':()=>scene.scale(-.12),reset:()=>{scene.reset();if(current==='cerebro')focusChip('');}
 })) $(id).addEventListener('click',update);
 window.addEventListener('hashchange',route);
 route();
