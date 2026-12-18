@@ -8,12 +8,9 @@ const surface = (lat,lon,radius = 1) => [Math.cos(lat)*Math.sin(lon)*radius,-Mat
 export function mountScene(canvas, catalog, places, choose, status) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return {mode(){},select(){},flat(){},turn(){},scale(){},reset(){},refresh(){},trade(){}};
-  // Céu profundo original: camada de fundo a 50%, sem interferir nos pontos clicáveis.
-  const universeArt = new Image();
-  let universeArtReady = false;
-  universeArt.onload = () => { universeArtReady = true; refresh(); };
-  universeArt.onerror = () => { universeArtReady = false; refresh(); };
-  universeArt.src = new URL('./universe-deep-space.webp?v=20261218-universe',import.meta.url).href;
+  // Rede sem imagem de fundo; a sombra discreta fica no CSS do card.
+  const stage = canvas.closest('.stage');
+  stage?.classList.add('network-clear');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const lowPower = (navigator.hardwareConcurrency || 4) <= 4;
   const positions = new Map();
@@ -98,19 +95,6 @@ export function mountScene(canvas, catalog, places, choose, status) {
     ctx.strokeText(text,x+9,y-8);
     ctx.fillStyle=color;
     ctx.fillText(text,x+9,y-8);
-  }
-
-  function drawUniverseBackground(width,height) {
-    if (!universeArtReady) return;
-    const cover = Math.max(width / universeArt.naturalWidth, height / universeArt.naturalHeight);
-    const w = universeArt.naturalWidth * cover;
-    const h = universeArt.naturalHeight * cover;
-    ctx.save();
-    ctx.globalAlpha = .5;
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(universeArt,(width-w)/2,(height-h)/2,w,h);
-    ctx.restore();
   }
 
   function nearestPoint(x,y,points=hit) {
@@ -255,8 +239,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
     if (canvas.width!==pixelWidth || canvas.height!==pixelHeight) {canvas.width=pixelWidth;canvas.height=pixelHeight;}
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,width,height);
-    if (mode==='brain') drawUniverseBackground(width,height);
-    for (const [x,y,r] of dust) dot(x*width,y*height,r,'#d4ad9b52');
+    if (mode==='world') for (const [x,y,r] of dust) dot(x*width,y*height,r,'#d4ad9b52');
     const center=[width*.5,height*.50];
     const scale=Math.min(width*(mode==='world' && flat ? .27 : .326),height*.34)*zoom;
     mode==='world' ? drawWorld(time,center,scale) : drawBrain(time,center,scale);
@@ -308,7 +291,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
   }).catch(()=>{});
   refresh();
   return {
-    mode(next){mode=next;hoverPoint=null;setHovered(null);hoverScales.clear();yaw=next==='world'?.75:-.15;pitch=-.16;zoom=1;refresh();},
+    mode(next){mode=next;stage?.classList.toggle('network-clear',next==='brain');hoverPoint=null;setHovered(null);hoverScales.clear();yaw=next==='world'?.75:-.15;pitch=-.16;zoom=1;refresh();},
     select(id){
       selected=id;
       if (mode==='world') {
