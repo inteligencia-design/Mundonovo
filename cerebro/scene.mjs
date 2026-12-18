@@ -8,6 +8,12 @@ const surface = (lat,lon,radius = 1) => [Math.cos(lat)*Math.sin(lon)*radius,-Mat
 export function mountScene(canvas, catalog, places, choose, status) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return {mode(){},select(){},flat(){},turn(){},scale(){},reset(){},refresh(){},trade(){}};
+  // Ilustração holográfica translúcida, desenhada abaixo da rede interativa.
+  const brainArt = new Image();
+  let brainArtReady = false;
+  brainArt.onload = () => { brainArtReady = true; refresh(); };
+  brainArt.onerror = () => { brainArtReady = false; refresh(); };
+  brainArt.src = new URL('./brain-holographic.webp?v=20261218-hologram',import.meta.url).href;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const lowPower = (navigator.hardwareConcurrency || 4) <= 4;
   const positions = new Map();
@@ -134,9 +140,22 @@ export function mountScene(canvas, catalog, places, choose, status) {
 
   function drawBrain(time,center,scale) {
     const pulse = reduced() ? 1 : 1+.1*Math.sin(time/650);
+    if (brainArtReady) {
+      const ratio = brainArt.naturalWidth / brainArt.naturalHeight;
+      const width = Math.min(scale * 4.2, canvas.clientWidth * .94 * zoom, canvas.clientHeight * .88 * ratio * zoom);
+      const height = width / ratio;
+      ctx.save();
+      ctx.globalAlpha = reduced() ? .66 : .66 + .045 * Math.sin(time / 1100);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(brainArt,center[0]-width/2,center[1]-height/2,width,height);
+      ctx.restore();
+    }
     for (const [index,ring] of rings.entries()) {
       line(ring.map(point=>project(point,center,scale)),index?'#d4af3766':'#f0bc7599',index?.9:1.3);
     }
+    // O desenho anterior serve somente como fallback se o recurso não carregar.
+    if (!brainArtReady) {
     for (const [index,fold] of folds.entries()) {
       const shade = index < folds.length/2 ? '#de619fc5' : '#f3bf71d0';
       const projectedFold=fold.map(point=>project(point,center,scale));
@@ -144,6 +163,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
       line(projectedFold,shade,1.32);
     }
     drawSkull(center,scale);
+    }
     const projected = new Map([...positions].map(([id,point])=>[id,project(point,center,scale)]));
     const related = new Set();
     for (const edge of catalog.edges) {
