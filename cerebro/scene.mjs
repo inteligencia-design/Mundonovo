@@ -63,7 +63,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
   const nebula=new Image();
   let nebulaReady=false;
   nebula.onload=()=>{nebulaReady=true;refresh();};
-  nebula.src=new URL('./hud-nebula.webp?v=20261218-cosmic-full',import.meta.url).href;
+  nebula.src=new URL('./nebula-full-background.webp?v=20261218-cloudfield',import.meta.url).href;
   const dust = Array.from({length:lowPower?78:155},(_,i) => [
     .5+.5*Math.sin(i*43.731+i*i), .5+.5*Math.sin(i*17.523+i*i*.3), 0.4 + ((i*11)%13)*.09
   ]);
@@ -253,17 +253,13 @@ export function mountScene(canvas, catalog, places, choose, status) {
   function drawAtmosphere(time,center,scale,width,height) {
     ctx.save();
     ctx.translate(...center);
-    if(nebulaReady){
-      // A névoa cobre toda a área disponível, independente do zoom e proporção da rede.
-      // O centro transparente do asset mantém as estrelas e os títulos legíveis.
-      ctx.globalAlpha=.64;
-      ctx.drawImage(nebula,-width*.52,-height*.52,width*1.04,height*1.04);
-      // Camada perpendicular: preenche também as bordas superior e inferior.
-      ctx.save();
-      ctx.rotate(Math.PI/2);
-      ctx.globalAlpha=.55;
-      ctx.drawImage(nebula,-height*.52,-width*.52,height*1.04,width*1.04);
-      ctx.restore();
+    if(nebulaReady&&nebula.naturalWidth&&nebula.naturalHeight){
+      // Fundo integral (cover): sem buraco central, sem distorção, sem dependência do zoom.
+      // As estrelas, conexões e rótulos são desenhados depois, no primeiro plano.
+      const fit=Math.max(width/nebula.naturalWidth,height/nebula.naturalHeight);
+      const w=nebula.naturalWidth*fit,h=nebula.naturalHeight*fit;
+      ctx.globalAlpha=1;
+      ctx.drawImage(nebula,-w/2,-h/2,w,h);
     }
     // Só a luz elétrica periférica acompanha a rotação/zoom da rede.
     ctx.rotate(hudAngle());
