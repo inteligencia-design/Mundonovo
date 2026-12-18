@@ -1,8 +1,8 @@
 import {brazil,tradeCountries} from './catalog.mjs';
 
 const TAU = Math.PI * 2;
-// Dimensões da arte original. A geometria da rede compartilha a mesma transformação.
-const HUD_RATIO = 1218 / 860;
+// Proporção da rede aprovada, independente da atmosfera em tela inteira.
+const NETWORK_RATIO = 1218 / 860;
 // Hierarquia visual baseada na classificação real do catálogo: núcleo, áreas, módulos, serviços e fontes.
 const starRadiusByLevel = Object.freeze({1:13,2:8,3:5.5,4:3.8,5:2.6});
 const colors = {operational:'#71e0a6',stale:'#f0c446',failed:'#ff7490',running:'#72bcff',maintenance:'#c7a1ff',unknown:'#a3a0a9'};
@@ -12,7 +12,7 @@ const surface = (lat,lon,radius = 1) => [Math.cos(lat)*Math.sin(lon)*radius,-Mat
 export function mountScene(canvas, catalog, places, choose, status) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return {mode(){},select(){},flat(){},turn(){},scale(){},reset(){},refresh(){},trade(){}};
-  // Arte HUD desenhada no mesmo canvas da rede, não como fundo CSS independente.
+  // Atmosfera transparente atrás da rede de pontos, sem anéis decorativos.
   const stage = canvas.closest('.stage');
   stage?.classList.add('network-clear');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,14 +60,10 @@ export function mountScene(canvas, catalog, places, choose, status) {
       });
     }
   }
-  const hud=new Image();
-  let hudReady=false;
-  hud.onload=()=>{hudReady=true;refresh();};
-  hud.src=new URL('./hud-blue-transparent.webp?v=20261218-hud-alpha',import.meta.url).href;
   const nebula=new Image();
   let nebulaReady=false;
   nebula.onload=()=>{nebulaReady=true;refresh();};
-  nebula.src=new URL('./hud-nebula.webp?v=20261218-nebula',import.meta.url).href;
+  nebula.src=new URL('./hud-nebula.webp?v=20261218-cosmic-full',import.meta.url).href;
   const dust = Array.from({length:lowPower?78:155},(_,i) => [
     .5+.5*Math.sin(i*43.731+i*i), .5+.5*Math.sin(i*17.523+i*i*.3), 0.4 + ((i*11)%13)*.09
   ]);
@@ -254,25 +250,24 @@ export function mountScene(canvas, catalog, places, choose, status) {
     }
   }
 
-  function drawHud(time,center,scale) {
-    if(!hudReady)return;
+  function drawAtmosphere(time,center,scale,width,height) {
     ctx.save();
-    ctx.translate(...center);ctx.rotate(hudAngle());
-    const h=scale*2,w=h*HUD_RATIO;
+    ctx.translate(...center);
     if(nebulaReady){
-      // Duas camadas cruzadas de névoa alfa envolvem todos os lados, sem preencher o centro.
-      ctx.globalAlpha=.27;
-      ctx.drawImage(nebula,-w*.55,-h*.55,w*1.10,h*1.10);
+      // A névoa cobre toda a área disponível, independente do zoom e proporção da rede.
+      // O centro transparente do asset mantém as estrelas e os títulos legíveis.
+      ctx.globalAlpha=.64;
+      ctx.drawImage(nebula,-width*.52,-height*.52,width*1.04,height*1.04);
+      // Camada perpendicular: preenche também as bordas superior e inferior.
       ctx.save();
       ctx.rotate(Math.PI/2);
-      ctx.globalAlpha=.24;
-      ctx.drawImage(nebula,-w*.47,-h*.47,w*.94,h*.94);
+      ctx.globalAlpha=.55;
+      ctx.drawImage(nebula,-height*.52,-width*.52,height*1.04,width*1.04);
       ctx.restore();
     }
+    // Só a luz elétrica periférica acompanha a rotação/zoom da rede.
+    ctx.rotate(hudAngle());
     drawOuterLightning(time,scale);
-    // A arte HUD aprovada e o contraste do grafo não foram alterados.
-    ctx.globalAlpha=.68;
-    ctx.drawImage(hud,-w/2,-h/2,w,h);
     ctx.restore();
   }
 
@@ -386,9 +381,9 @@ export function mountScene(canvas, catalog, places, choose, status) {
     const center=[width*.5,height*.50];
     zoom=reduced()?zoomTarget:zoom+(zoomTarget-zoom)*.2;
     if(Math.abs(zoomTarget-zoom)<.002)zoom=zoomTarget;
-    const scale=mode==='brain'?Math.min(width/HUD_RATIO,height)*.5*zoom:Math.min(width*(flat?.27:.326),height*.34)*zoom;
+    const scale=mode==='brain'?Math.min(width/NETWORK_RATIO,height)*.5*zoom:Math.min(width*(flat?.27:.326),height*.34)*zoom;
     if(mode==='world')drawWorld(time,center,scale);
-    else {drawHud(time,center,scale);drawBrain(time,center,scale);}
+    else {drawAtmosphere(time,center,scale,width,height);drawBrain(time,center,scale);}
   }
 
   function refresh() {
