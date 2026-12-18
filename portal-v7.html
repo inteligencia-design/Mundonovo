@@ -1118,8 +1118,8 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
    if(verification?.status!==204){notice.textContent='Não foi possível validar a sessão.';return}
    if(screen==='cerebro'){
     const module=document.createElement('iframe');
-    module.title='Cérebro Mundo Novo';
-    module.src=new URL('./cerebro/index.html?v=20261218-ia-blue',base).href;
+    module.title='SISTEMA CENTRAL';
+    module.src=new URL('./cerebro/index.html?v=20261218-sistema-central',base).href;
     module.allowFullscreen=true;
     module.style.minHeight='0';
     document.body.append(module);
@@ -1681,7 +1681,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   cs.textContent+='body[data-portal-page="home"] #mn-mundo-novo-web-card::after{background-image:linear-gradient(90deg,#080808eb,#08080855),var(--banner);background-position:center;background-size:cover}';
   if(credits?.parentElement===cardGrid)credits.before(webCard);
   else (cardGrid||doc.body).append(webCard);
-  const brainCard=buildIntelligenceCard('mn-cerebro-card','cerebro',null,'CÉREBRO MUNDO NOVO','Conectividade, diagnóstico e memória operacional','ACESSAR CÉREBRO MUNDO NOVO','<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16v68m0-48L27 26l-10 20 9 28 24 10 24-10 9-28-10-20-23 10m-33 10 33 12 33-12m-57 28 24-16 24 16"/><circle cx="50" cy="58" r="7"/></svg>');
+  const brainCard=buildIntelligenceCard('mn-cerebro-card','cerebro',null,'SISTEMA CENTRAL','Conectividade, diagnóstico e memória operacional','ACESSAR SISTEMA CENTRAL','<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16v68m0-48L27 26l-10 20 9 28 24 10 24-10 9-28-10-20-23 10m-33 10 33 12 33-12m-57 28 24-16 24 16"/><circle cx="50" cy="58" r="7"/></svg>');
   brainCard.style.setProperty('--banner','url("'+earthPoster+'")');
   cs.textContent+='body[data-portal-page="home"] #mn-cerebro-card::after{background-image:linear-gradient(90deg,#080808e8,#0808084d 74%),var(--banner);background-size:cover;background-position:center 53%}';
   if(cardGrid)cardGrid.prepend(brainCard);
