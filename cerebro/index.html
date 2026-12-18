@@ -5,11 +5,11 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <meta name="color-scheme" content="dark">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
- <title>Cérebro Mundo Novo | Central de Inteligência</title>
+ <title>SISTEMA CENTRAL | Central de Inteligência</title>
  <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
  <link rel="stylesheet" href="../assets/css/portal-banner.css">
- <link rel="stylesheet" href="ui.css?v=20261218-ia-blue">
- <script type="module" src="app.mjs?v=20261218-ia-central"></script>
+ <link rel="stylesheet" href="ui.css?v=20261218-sistema-central">
+ <script type="module" src="app.mjs?v=20261218-sistema-central"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -20,7 +20,7 @@
    </a>
    <span class="mn-portal-divider" aria-hidden="true"></span>
    <div class="mn-portal-copy">
-    <h1>CÉREBRO MUNDO NOVO</h1>
+    <h1>SISTEMA CENTRAL</h1>
     <p>Conectividade, diagnóstico e memória operacional</p>
     <a id="portal" class="mn-portal-return" href="../portal-v7.html" target="_top">← CENTRAL DE INTELIGÊNCIA</a>
    </div>
@@ -38,13 +38,26 @@
   </div>
   <section id="network" class="network">
    <div class="stage">
-    <div class="stage-head"><div><p id="scene-kicker" class="eyebrow">I.A</p><h2 id="scene-title">Sistema Central</h2></div><button id="flat" aria-pressed="false">Modo 2D</button></div>
+    <div class="stage-head">
+     <div><p id="scene-kicker" class="eyebrow">I.A</p><h2 id="scene-title">Sistema Central</h2></div>
+     <div class="stage-actions"><button id="component-details" type="button" hidden>Detalhes ↓</button><button id="flat" aria-pressed="false">Modo 2D</button></div>
+    </div>
+    <div id="chip-focus" class="chip-focus" role="group" aria-label="Foco do microchip" hidden></div>
     <canvas id="scene" aria-label="Rede interativa. Selecione componentes na lista abaixo para navegar por teclado."></canvas>
     <div class="scene-controls"><button id="left" aria-label="Girar à esquerda">↶</button><button id="right" aria-label="Girar à direita">↷</button><button id="zoom-out" aria-label="Afastar">−</button><button id="zoom-in" aria-label="Aproximar">+</button><button id="reset">Redefinir</button></div>
     <div id="legend" class="legend"></div>
    </div>
-   <aside id="detail" class="panel" aria-label="Detalhes do componente"></aside>
+   <aside id="detail" class="panel" aria-label="Detalhes do componente" tabindex="-1"></aside>
    <div class="directory panel"><label for="filter-nodes">Localizar componente</label><input id="filter-nodes" type="search" placeholder="Buscar na rede"><div id="node-list"></div></div>
+   <section id="update-dashboard" class="panel update-dashboard" aria-labelledby="update-dashboard-title" hidden>
+    <header class="dashboard-head">
+     <h2 id="update-dashboard-title">Análise de atualizações</h2>
+     <p id="dashboard-time" class="meta"></p>
+    </header>
+    <dl id="dashboard-counts" class="dashboard-counts"></dl>
+    <div class="tree-root"><h3>Cérebro Mundo Novo</h3></div>
+    <ul id="update-tree" class="update-tree"></ul>
+   </section>
   </section>
   <section id="workspace" class="panel" hidden></section>
  </main>
