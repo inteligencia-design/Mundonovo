@@ -211,6 +211,20 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
 }
 .stage-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 .stage:has(.chip-focus:not([hidden])) { --chip-height: clamp(600px, 80svh, 900px); }
+.stage:has(.chip-focus:not([hidden])) .stage-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: .4em;
+  font-size: clamp(1.22rem, 2.3vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.16;
+  white-space: nowrap;
+}
+.stage:has(.chip-focus:not([hidden])) .stage-title-line :is(#scene-kicker, #scene-title) {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
 .stage:has(.chip-focus:not([hidden])) canvas { height: var(--chip-height); }
 .stage:has(.chip-focus:not([hidden])) .scene-controls {
   position: relative;
