@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistente de voz · Mundo Novo</title>
+  <link rel="stylesheet" href="./assets/css/portal-voice.css">
+</head>
+<body class="mn-voice-page">
+  <main class="mn-voice-preview">
+    <h1>Mundo Novo</h1>
+    <noscript>Ative o JavaScript para consultar os dados de mercado.</noscript>
+  </main>
+  <script type="module">
+    import { mountVoice } from './assets/js/portal-voice.mjs';
+    mountVoice(null, { mount: document.querySelector('main'), inline: true });
+  </script>
+</body>
+</html>
