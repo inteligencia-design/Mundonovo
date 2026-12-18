@@ -8,8 +8,8 @@
  <title>SISTEMA CENTRAL | Central de Inteligência</title>
  <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
  <link rel="stylesheet" href="../assets/css/portal-banner.css">
- <link rel="stylesheet" href="ui.css?v=20261218-sistema-central">
- <script type="module" src="app.mjs?v=20261218-sistema-central"></script>
+ <link rel="stylesheet" href="ui.css?v=20261218-indicadores-laterais">
+ <script type="module" src="app.mjs?v=20261218-indicadores-laterais"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -43,7 +43,17 @@
      <div class="stage-actions"><button id="component-details" type="button" hidden>Detalhes ↓</button><button id="flat" aria-pressed="false">Modo 2D</button></div>
     </div>
     <div id="chip-focus" class="chip-focus" role="group" aria-label="Foco do microchip" hidden></div>
-    <canvas id="scene" aria-label="Rede interativa. Selecione componentes na lista abaixo para navegar por teclado."></canvas>
+    <div class="stage-layout">
+     <aside id="area-updates" class="update-rail" aria-labelledby="area-updates-title" hidden>
+      <h3 id="area-updates-title">Nível 2 · Áreas</h3>
+      <ul id="area-update-cards" class="update-cards"></ul>
+     </aside>
+     <canvas id="scene" aria-label="Rede interativa. Selecione componentes na lista abaixo para navegar por teclado."></canvas>
+     <aside id="source-updates" class="update-rail" aria-labelledby="source-updates-title" hidden>
+      <h3 id="source-updates-title">Nível 5 · Fontes</h3>
+      <ul id="source-update-cards" class="update-cards"></ul>
+     </aside>
+    </div>
     <div class="scene-controls"><button id="left" aria-label="Girar à esquerda">↶</button><button id="right" aria-label="Girar à direita">↷</button><button id="zoom-out" aria-label="Afastar">−</button><button id="zoom-in" aria-label="Aproximar">+</button><button id="reset">Redefinir</button></div>
     <div id="legend" class="legend"></div>
    </div>
