@@ -1,42 +1,556 @@
 {
-  "updated_at_utc": "2026-12-19T09:38:25.003909+00:00",
+  "updated_at_utc": "2026-12-19T15:12:49.198066+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 1,
-      "Comércio exterior": 13,
+      "Comércio exterior": 12,
       "Conflitos Internacionais": 0,
-      "Câmbio": 15,
-      "Economia Brasileira": 87,
-      "Logística": 9,
-      "Mercado Financeiro Global": 89,
-      "Petróleo": 7,
-      "Soja": 9,
+      "Câmbio": 14,
+      "Economia Brasileira": 82,
+      "Logística": 7,
+      "Mercado Financeiro Global": 85,
+      "Petróleo": 5,
+      "Soja": 10,
       "Óleo de palma": 7
     },
     "region": {
-      "Global": 146,
+      "Global": 138,
       "Malásia": 0,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 91,
+      "Brasil": 85,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 20,
-      "Baixo": 217
+      "Médio": 19,
+      "Baixo": 204
     }
   },
   "news": [
+    {
+      "id": "6b8c8b59c17c4e6ffe",
+      "title_original": "Produtores de Rondônia têm até este sábado para solicitar plantio excepcional de soja",
+      "title_pt": "Produtores de Rondônia têm até este sábado para solicitar plantio excepcional de soja",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/termina-neste-sabado-prazo-para-solicitar-autorizacao-de-plantio-excepcional-de-soja-em-rondonia/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T14:59:00+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/68eb90e611380e0a9d45d8bf.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/termina-neste-sabado-prazo-para-solicitar-autorizacao-de-plantio-excepcional-de-soja-em-rondonia/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "69d627e6d47e653a4d",
+      "title_original": "Impasse no Congresso dos EUA ameaçará megaprojeto de defesa de US$ 1,15 trilhão devido à pressão para limitar operações militares contra o Irã.",
+      "title_pt": "Impasse no Congresso dos EUA ameaçará megaprojeto de defesa de US$ 1,15 trilhão devido à pressão para limitar operações militares contra o Irã.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/impasse-no-congresso-dos-eua-ameacara-megaprojeto-de-defesa-de-us-115-trilhao-devido-a-pressao-para-limitar-operacoes-militares-contra-o-ira/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T14:54:53+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9f2701b8b74618aed148f22b.jpg",
+        "page": "https://reportermaceio.com.br/impasse-no-congresso-dos-eua-ameacara-megaprojeto-de-defesa-de-us-115-trilhao-devido-a-pressao-para-limitar-operacoes-militares-contra-o-ira/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "0871e149042cc64d99",
+      "title_original": "Preocupado com IA, segundo engenheiro do Google deixa cargo em menos de um mês",
+      "title_pt": "Preocupado com IA, segundo engenheiro do Google deixa cargo em menos de um mês",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/preocupado-com-a-ia-2o-engenheiro-do-google-deixa-cargo-em-menos-de-um-mes/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T14:48:10+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/68694ed613cba0c24dc7ffc8.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/preocupado-com-a-ia-2o-engenheiro-do-google-deixa-cargo-em-menos-de-um-mes/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "a08f505fbbedbddb3b",
+      "title_original": "Juíza proíbe uso da base de Guantánamo para detenção de imigrantes, alegando ilegalidade na política do governo Trump sobre deportações.",
+      "title_pt": "Juíza proíbe uso da base de Guantánamo para detenção de imigrantes, alegando ilegalidade na política do governo Trump sobre deportações.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/juiza-proibe-uso-da-base-de-guantanamo-para-detencao-de-imigrantes-alegando-ilegalidade-na-politica-do-governo-trump-sobre-deportacoes/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T14:32:17+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/7a18159dcfdcda4b27f10fce.jpg",
+        "page": "https://reportermaceio.com.br/juiza-proibe-uso-da-base-de-guantanamo-para-detencao-de-imigrantes-alegando-ilegalidade-na-politica-do-governo-trump-sobre-deportacoes/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "62923819c53e833294",
+      "title_original": "Maceió regulamenta uso de bicicletas elétricas e patinetes; fiscalização começa após cinco dias da republicação da portaria, mas data ainda não foi confirmada.",
+      "title_pt": "Maceió regulamenta uso de bicicletas elétricas e patinetes; fiscalização começa após cinco dias da republicação da portaria, mas data ainda não foi confirmada.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/maceio-regulamenta-uso-de-bicicletas-eletricas-e-patinetes-fiscalizacao-comeca-apos-cinco-dias-da-republicacao-da-portaria-mas-data-ainda-nao-foi-confirmada/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T14:21:19+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/0335afb7e981f083da4fe14a.jpg",
+        "page": "https://reportermaceio.com.br/maceio-regulamenta-uso-de-bicicletas-eletricas-e-patinetes-fiscalizacao-comeca-apos-cinco-dias-da-republicacao-da-portaria-mas-data-ainda-nao-foi-confirmada/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "7bd329644ef6dc93b1",
+      "title_original": "Especialista sugere remoção de Zelensky para avançar em negociações pela paz duradoura na Ucrânia, destacando a importância das demandas russas.",
+      "title_pt": "Especialista sugere remoção de Zelensky para avançar em negociações pela paz duradoura na Ucrânia, destacando a importância das demandas russas.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/especialista-sugere-remocao-de-zelensky-para-avancar-em-negociacoes-pela-paz-duradoura-na-ucrania-destacando-a-importancia-das-demandas-russas/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T14:09:41+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/2f32e086e93cb2d7c7ee4542.jpg",
+        "page": "https://reportermaceio.com.br/especialista-sugere-remocao-de-zelensky-para-avancar-em-negociacoes-pela-paz-duradoura-na-ucrania-destacando-a-importancia-das-demandas-russas/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "160a63f4c5363a1194",
+      "title_original": "Especialista sugere exclusão de Zelensky para negociações de paz na Ucrânia, alegando que continuar sem a Europa é crucial para soluções duradouras.",
+      "title_pt": "Especialista sugere exclusão de Zelensky para negociações de paz na Ucrânia, alegando que continuar sem a Europa é crucial para soluções duradouras.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/especialista-sugere-exclusao-de-zelensky-para-negociacoes-de-paz-na-ucrania-alegando-que-continuar-sem-a-europa-e-crucial-para-solucoes-duradouras/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T14:09:41+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/402b18aa0f4b8114f20bf4f8.jpg",
+        "page": "https://reportermaceio.com.br/especialista-sugere-exclusao-de-zelensky-para-negociacoes-de-paz-na-ucrania-alegando-que-continuar-sem-a-europa-e-crucial-para-solucoes-duradouras/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "2debd2606bcc05ebdb",
+      "title_original": "Ataque Israelense em Gaza: Mulheres Mortas e Aumento da Tensão na Região com Operações Militares na Cisjordânia",
+      "title_pt": "Ataque Israelense em Gaza: Mulheres Mortas e Aumento da Tensão na Região com Operações Militares na Cisjordânia",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/ataque-israelense-em-gaza-mulheres-mortas-e-aumento-da-tensao-na-regiao-com-operacoes-militares-na-cisjordania/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T13:58:49+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/eec71996dbe850b25c6a8e7d.jpg",
+        "page": "https://reportermaceio.com.br/ataque-israelense-em-gaza-mulheres-mortas-e-aumento-da-tensao-na-regiao-com-operacoes-militares-na-cisjordania/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "2fe6334fef9244c00b",
+      "title_original": "Declarações de Merz e Pistorius lembram retórica nazista e geram polêmica sobre ressurgimento do neonazismo na Europa e preparação para conflitos armados.",
+      "title_pt": "Declarações de Merz e Pistorius lembram retórica nazista e geram polêmica sobre ressurgimento do neonazismo na Europa e preparação para conflitos armados.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/declaracoes-de-merz-e-pistorius-lembram-retorica-nazista-e-geram-polemica-sobre-ressurgimento-do-neonazismo-na-europa-e-preparacao-para-conflitos-armados/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T13:46:36+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/4df9c681e666cd6d1b80b83d.jpg",
+        "page": "https://reportermaceio.com.br/declaracoes-de-merz-e-pistorius-lembram-retorica-nazista-e-geram-polemica-sobre-ressurgimento-do-neonazismo-na-europa-e-preparacao-para-conflitos-armados/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "50175312a534d65476",
+      "title_original": "A persistente apreensão na Faria Lima com as indicações ao BC",
+      "title_pt": "A persistente apreensão na Faria Lima com as indicações ao BC",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/intraday/post/2026/12/a-persistente-apreensao-na-faria-lima-com-as-indicacoes-ao-bc.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-19T13:02:00+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/0a93805a1e1b3119bdca8a18.jpg",
+        "page": "https://valor.globo.com/financas/intraday/post/2026/12/a-persistente-apreensao-na-faria-lima-com-as-indicacoes-ao-bc.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "8f5acc885e9077e2af",
+      "title_original": "Dívida pública na América Latina supera 53% do PIB, alerta CEPAL; El Salvador, Brasil e Argentina lideram em endividamento.",
+      "title_pt": "Dívida pública na América Latina supera 53% do PIB, alerta CEPAL; El Salvador, Brasil e Argentina lideram em endividamento.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/divida-publica-na-america-latina-supera-53-do-pib-alerta-cepal-el-salvador-brasil-e-argentina-lideram-em-endividamento/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T13:01:15+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/4d38ebf988c4a8d4079719ce.jpg",
+        "page": "https://reportermaceio.com.br/divida-publica-na-america-latina-supera-53-do-pib-alerta-cepal-el-salvador-brasil-e-argentina-lideram-em-endividamento/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "551b00eb998a7b83d2",
+      "title_original": "Com juros apertados, BC mostra confiança em levar inflação à meta em 2028, diz economista",
+      "title_pt": "Com juros apertados, BC mostra confiança em levar inflação à meta em 2028, diz economista",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/com-juros-apertados-bc-mostra-confianca-em-levar-inflacao-a-meta-em-2028-diz-economista/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T12:40:00+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/4568029047845c826702a75d.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/com-juros-apertados-bc-mostra-confianca-em-levar-inflacao-a-meta-em-2028-diz-economista/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "32cb63db7f39b1745f",
+      "title_original": "Receita recupera R$ 30 bilhões em negociações tributárias",
+      "title_pt": "Receita recupera R$ 30 bilhões em negociações tributárias",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/receita-recupera-r-30-bilhoes-em-negociacoes-tributarias",
+      "link_kind": "article",
+      "published_at": "2026-12-19T12:24:00+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/c3406f7a0ad747539e1c6139.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/receita-recupera-r-30-bilhoes-em-negociacoes-tributarias",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "b916dc45e21c3a445d",
+      "title_original": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba",
+      "title_pt": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T12:03:00+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/c7bdccff70ff2d3cbf10f13e.jpg",
+        "page": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "45120fbfeb01a870d2",
+      "title_original": "Palmeiras foca em contratações de jovens do futebol brasileiro",
+      "title_pt": "Palmeiras foca em contratações de jovens do futebol brasileiro",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/esportes/futebol/palmeiras/palmeiras-foca-em-contratacoes-de-jovens-do-futebol-brasileiro/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T11:15:50+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/1e52274b424bf13375b91219.jpg",
+        "page": "https://www.cnnbrasil.com.br/esportes/futebol/palmeiras/palmeiras-foca-em-contratacoes-de-jovens-do-futebol-brasileiro/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "c9e6fa45520ab92c39",
+      "title_original": "Tesouro mira reduzir o peso da Selic na dívida em 2027 - Valor Econômico",
+      "title_pt": "Tesouro mira reduzir o peso da Selic na dívida em 2027 - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/intraday/post/2026/12/tesouro-mira-reduzir-o-peso-da-selic-na-divida-em-2027.ghtml",
+      "published_at": "2026-12-19T11:01:00+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaDNwVWVlS1ZtdHQ3b1ZLeXF0QWZvYU85SWxFNGM2SUNIcVNoSE5Pb19LOGhHN1ZicDFjOGxiQVJJMDRVZHlMN0I0V2t6dHVoQ2JncGNzMWkyQUFwTXhNRmhqOUh3Smh3eTV4OVpRdS12OVA5VG5TMGo0djRoU2hTdlluVEJDdFVBd09RVkhDMDBCc1NyOUdtQ3V0YVhuSFdLczQ3dTRnbVRUOFN1a1RtOVdOVHZRZ9IBxAFBVV95cUxQTmV3OHJTY0tueDhYMV9VN0Rfckp2US1JV3JpUUN0V3R6Nm4xdGNGcnlrQ2ZtSkxKNU9vN1FSYVg4UE9SMEhkUVRYdjJYMlp2Y3R2TERjWFAxNG52cGhEdF9mOGpGNlY4cW5wU0pCQUxzVTV3ZG1PRzVPaTN3bmpYQW9uWEEydzBzSzg3Q0ZQVDF4dkdrSW9CLVA4OEFmWHlOalFUa0QxUGVSXzRkbDMtVjJ0N0FvRWdYb2c2aXROb2duVVZv?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/981ba545d450cfb505b56203.jpg",
+        "page": "https://valor.globo.com/financas/intraday/post/2026/12/tesouro-mira-reduzir-o-peso-da-selic-na-divida-em-2027.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "4ee9589a03e52864d6",
+      "title_original": "Celebrando a Vida: A Importância das Relaçõesafetuosas e o Amor Familiar no 27º Aniversário de Hugo Veiga",
+      "title_pt": "Celebrando a Vida: A Importância das Relaçõesafetuosas e o Amor Familiar no 27º Aniversário de Hugo Veiga",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/celebrando-a-vida-a-importancia-das-relacoesafetuosas-e-o-amor-familiar-no-27o-aniversario-de-hugo-veiga/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T11:00:23+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/7dc7e6b0a6f75e356e3852da.jpg",
+        "page": "https://reportermaceio.com.br/celebrando-a-vida-a-importancia-das-relacoesafetuosas-e-o-amor-familiar-no-27o-aniversario-de-hugo-veiga/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "de65841f0b4198477e",
       "title_original": "Correção nos EUA e pacote fiscal puxam Bolsa para baixo em dezembro",
@@ -299,7 +813,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/e2933d81c4041426defb8509.jpg",
+        "page": "https://reportermaceio.com.br/russia-e-liberia-prometem-fortalecer-dialogo-bilateral-e-coordenacao-na-onu-em-busca-de-relacoes-multifacetadas-mais-robustas/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "c930adae307c50f608",
@@ -353,7 +873,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/224eda5726ff0d74a1dc4bfd.jpg",
+        "page": "https://reportermaceio.com.br/astrologia-do-sabado-oportunidade-para-transformar-desafios-em-aprendizados-e-melhorar-relacoes-pessoais-e-profissionais/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "09aa6bcaaaac571a4b",
@@ -377,7 +903,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/3722877a19beed10f47d98c9.jpg",
+        "page": "https://reportermaceio.com.br/china-institui-identidade-digital-unica-para-robos-reforcando-rastreamento-e-fiscalizacao-a-partir-de-2027-norma-inedita-para-humanos-digitais-tambem-esta-em-pauta/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "cbcb5c5b6357b97c3f",
@@ -461,7 +993,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/716bfa0c7a2092359386abed.jpg",
+        "page": "https://reportermaceio.com.br/lula-nomeia-diplomata-audo-faleiro-como-novo-chanceler-substituindo-mauro-vieira-e-focando-em-relacoes-com-eua-e-america-latina/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "3d9c9b43b08af241fb",
@@ -485,7 +1023,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/a7dc653d0918181a31528f99.jpg",
+        "page": "https://reportermaceio.com.br/operacao-lei-seca-lanca-acoes-de-fiscalizacao-e-conscientizacao-para-garantir-seguranca-nas-estradas-durante-o-verao/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "0c11cc718b96ab370f",
@@ -509,7 +1053,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/2a4f571f828e6379439f4b4c.jpg",
+        "page": "https://reportermaceio.com.br/banco-central-estabelece-limites-para-movimentacao-de-dinheiro-em-fins-de-semana-e-feriados-para-combater-fraudes-financieras/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "88f8eb67fe220aa2dc",
@@ -595,7 +1145,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/af0e6f0696fbff8e728c9ec6.jpg",
+        "page": "https://reportermaceio.com.br/show-de-shakira-em-cariacica-corre-risco-de-cancelamento-apos-saida-de-produtoras-ingressos-para-apresentacoes-no-brasil-ja-estao-suspensos/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "f22af0cbbb717f1323",
@@ -798,38 +1354,6 @@
       }
     },
     {
-      "id": "a70c4d9160b78d5f51",
-      "title_original": "Dólar cai 0,31% e fecha a semana cotado a R$ 5,65 - Agência Brasil",
-      "title_pt": "Dólar cai 0,31% e fecha a semana cotado a R$ 5,65 - Agência Brasil",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Agência Brasil",
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-cai-031-e-fecha-semana-cotado-r-565",
-      "published_at": "2026-12-18T22:20:00+00:00",
-      "collected_at": "2026-12-19T09:38:25.003909+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVnJkbGktU3UyX2E5MWtKczNPY015Q3pMNnNFaWpmTV9Oam03bXoza3h3OXJnSE9ZemNNWGx6eHA3WGo4SkNnUTBhbHBSMEx5YlBucEh4V3ZqNGFFdG1WaFpRM2dfb1RDSDhjRVNwNXNOT3MyZnJlcERndTR1RHlZNmdnSHJUVUtWNVVVaERSRTBfa0lwM1dxd2IxU3VFN1dk?oc=5",
-      "publisher_url": "https://agenciabrasil.ebc.com.br",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/0e66953afef90223f9b91e9c.jpg",
-        "page": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-cai-031-e-fecha-semana-cotado-r-565",
-        "author": "Agência Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "cd1eb3ebad51f3c7e8",
       "title_original": "Fazenda diz que acordo para o BRB não faz União assumir obrigações financeiras",
       "title_pt": "Fazenda diz que acordo para o BRB não faz União assumir obrigações financeiras",
@@ -973,7 +1497,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/f0d1ef4ef43412ed92d40623.jpg",
+        "page": "https://reportermaceio.com.br/lula-define-primeiros-ministros-e-busca-conciliar-interesses-politicos-no-inicio-de-seu-quarto-mandato-em-meio-a-novas-pastas-e-reestruturacoes/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "94c84681c7d1d8c716",
@@ -1099,7 +1629,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/c41d14adc55fe7bc633f01f2.jpg",
+        "page": "https://reportermaceio.com.br/cinco-toneladas-de-oleo-recolhidas-no-litoral-do-nordeste-e-30-embarcacoes-sob-investigacao/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "612cd12d1f24b1df67",
@@ -1258,11 +1794,11 @@
       "source": "Valor Econômico",
       "url": "https://valor.globo.com/financas/noticia/2026/12/18/dolar-a-vista-cai-16percent-na-semana-com-ajustes-de-fim-de-ano-e-ajuda-do-petroleo.ghtml",
       "published_at": "2026-12-18T20:24:19+00:00",
-      "collected_at": "2026-12-18T23:46:14.833587+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
       "regions": [
-        "Brasil"
+        "Global"
       ],
-      "category": "Economia Brasileira",
+      "category": "Câmbio",
       "commodities": [],
       "impact": "Baixo",
       "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
@@ -1303,7 +1839,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/5f037e435727d42c2b27b48b.jpg",
+        "page": "https://reportermaceio.com.br/lula-defende-ajuste-fiscal-e-elogia-futuro-ministro-da-fazenda-durante-natal-dos-catadores-prometendo-transformar-o-brasil-em-um-pais-de-classe-media/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "d7e6f642097e597987",
@@ -1357,7 +1899,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/b354acd69dae78a4387f06f4.jpg",
+        "page": "https://reportermaceio.com.br/lula-defende-trabuco-como-ministro-da-fazenda-e-afirma-que-e-hora-de-dedicacao-ao-pais-para-enfrentar-desafios-economicos/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "f58eaee77dbd235d83",
@@ -1533,7 +2081,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/a82425135960dbe05aa8ffce.jpg",
+        "page": "https://reportermaceio.com.br/ricardo-mota-lanca-dramedia-novo-album-com-14-musicas-e-participacoes-especiais-revela-diversidade-de-ritmos-na-mpb/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "adb53fa0e3ceb254cc",
@@ -1587,7 +2141,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/a06066c3f740347d4798c8f2.jpg",
+        "page": "https://reportermaceio.com.br/novo-projeto-de-lei-de-criptoativos-no-brasil-promete-aumentar-protecao-ao-investidor-e-separar-patrimonios-de-corretoras-e-clientes/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "d7727a10489e9005c1",
@@ -3570,7 +4130,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/alta-de-chicago-nao-reflete-nos-precos-da-soja-brasileira-que-cai-junto-com-o-dolar/",
       "published_at": "2026-12-17T21:59:42+00:00",
-      "collected_at": "2026-12-19T09:38:25.003909+00:00",
+      "collected_at": "2026-12-19T15:12:49.198066+00:00",
       "regions": [
         "Global"
       ],
@@ -5390,488 +5950,6 @@
         "url": "./data/news-images/79ed318339f54bd502928fcd.jpg",
         "page": "https://reportermaceio.com.br/assembleia-de-alagoas-aprova-projeto-que-restringe-concessao-de-gratificacoes-e-aumenta-controle-legislativo-sobre-administracao-estadual/",
         "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "77fece58fc8ae514cd",
-      "title_original": "Dólar à vista tem queda firme e real é destaque em meio a ajuste global",
-      "title_pt": "Dólar à vista tem queda firme e real é destaque em meio a ajuste global",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/dolar-a-vista-tem-queda-firme-e-real-e-destaque-em-meio-a-ajuste-global.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T12:33:46+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/589ff2092504ebfdfaf17c48.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/dolar-a-vista-tem-queda-firme-e-real-e-destaque-em-meio-a-ajuste-global.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "90e8e3b99f939b5868",
-      "title_original": "SpaceX diz que Musk pode doar ações a crianças após dispensar restrição à negociação de papéis",
-      "title_pt": "SpaceX diz que Musk pode doar ações a crianças após dispensar restrição à negociação de papéis",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/17/spacex-diz-que-musk-pode-doar-acoes-a-criancas-apos-dispensar-restricao-a-negociacao-de-papeis.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T12:27:16+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/ba0006799dbfa40aa74abe4f.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/17/spacex-diz-que-musk-pode-doar-acoes-a-criancas-apos-dispensar-restricao-a-negociacao-de-papeis.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "1e5b5afa9488eb7a54",
-      "title_original": "Cantor Fitzgerald defende operações com ações da Nvidia antes de depoimento de Lutnick ao Senado",
-      "title_pt": "Cantor Fitzgerald defende operações com ações da Nvidia antes de depoimento de Lutnick ao Senado",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/cantor-fitzgerald-defende-operaes-com-aes-da-nvidia-antes-de-depoimento-de-lutnick-ao-senado.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T12:24:05+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/dbda5ca52379203c42490e63.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/cantor-fitzgerald-defende-operaes-com-aes-da-nvidia-antes-de-depoimento-de-lutnick-ao-senado.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "57d91ed25466939cd3",
-      "title_original": "Banco da Inglaterra mantém taxa de juros inalterada em 4% ao ano",
-      "title_pt": "Banco da Inglaterra mantém taxa de juros inalterada em 4% ao ano",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/banco-da-inglaterra-mantem-taxa-de-juros-inalterada-em-4percent-ao-ano.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T12:18:12+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/0da9bdd73d23910ee469ea2a.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/banco-da-inglaterra-mantem-taxa-de-juros-inalterada-em-4percent-ao-ano.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "3f4273561c3eab3e9b",
-      "title_original": "Banco da Inglaterra surpreende mercado e mantém taxa de juros",
-      "title_pt": "Banco da Inglaterra surpreende mercado e mantém taxa de juros",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/banco-da-inglaterra-surpreende-mercado-e-mantem-taxa-de-juros/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T12:10:45+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/fdd6d8a9a5b99de7f9051bf2.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/banco-da-inglaterra-surpreende-mercado-e-mantem-taxa-de-juros/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "67691c9fec04bad909",
-      "title_original": "Trabuco avança na formação da Fazenda com permanências e novas sondagens",
-      "title_pt": "Trabuco avança na formação da Fazenda com permanências e novas sondagens",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/politica/trabuco-avanca-na-formacao-da-fazenda-com-permanencias-e-novas-sondagens/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T12:08:16+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/e8056db60d2673000a236c03.jpg",
-        "page": "https://www.cnnbrasil.com.br/politica/trabuco-avanca-na-formacao-da-fazenda-com-permanencias-e-novas-sondagens/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "4c32f836afff01d239",
-      "title_original": "Fraude em licitações do Farmácia Popular é alvo de nova operação em SP",
-      "title_pt": "Fraude em licitações do Farmácia Popular é alvo de nova operação em SP",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/fraude-em-licitacoes-do-farmacia-popular-e-alvo-de-nova-operacao-em-sp/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T12:06:21+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/b808ad624904bc9e29a8cb82.jpg",
-        "page": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/fraude-em-licitacoes-do-farmacia-popular-e-alvo-de-nova-operacao-em-sp/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "3a97090004bf19a51f",
-      "title_original": "Nidec não será excluída da bolsa por falta de parecer de auditoria sem ressalvas, diz Bolsa de Tóquio",
-      "title_pt": "Nidec não será excluída da bolsa por falta de parecer de auditoria sem ressalvas, diz Bolsa de Tóquio",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/17/nidec-no-ser-excluda-da-bolsa-por-falta-de-parecer-de-auditoria-sem-ressalvas-diz-bolsa-de-tquio.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T12:01:14+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/48abc0392bec7b69f079ff3d.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/17/nidec-no-ser-excluda-da-bolsa-por-falta-de-parecer-de-auditoria-sem-ressalvas-diz-bolsa-de-tquio.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "4d212061ac3fe1c1b3",
-      "title_original": "Ministro dos Transportes é cotado para equipe de Trabuco na Fazenda",
-      "title_pt": "Ministro dos Transportes é cotado para equipe de Trabuco na Fazenda",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/politica/ministro-dos-transportes-e-cotado-para-equipe-de-trabuco-na-fazenda/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T11:59:59+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/3035eee91cce491f5345fc80.jpg",
-        "page": "https://www.cnnbrasil.com.br/politica/ministro-dos-transportes-e-cotado-para-equipe-de-trabuco-na-fazenda/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "00b443b2ce98808f2b",
-      "title_original": "Banco Central decreta Liquidação Extrajudicial da BK Instituição de Pagamento",
-      "title_pt": "Banco Central decreta Liquidação Extrajudicial da BK Instituição de Pagamento",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/banco-central-decreta-liquidao-extrajudicial-da-bk-instituio-de-pagamento.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T11:57:01+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/0f8163a0aa17c1357c92f206.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/banco-central-decreta-liquidao-extrajudicial-da-bk-instituio-de-pagamento.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "13a94d9f615338c391",
-      "title_original": "Projeções do déficit em transações correntes ficam em 2,5% do PIB em 2026 e 2% em 2027, diz BC",
-      "title_pt": "Projeções do déficit em transações correntes ficam em 2,5% do PIB em 2026 e 2% em 2027, diz BC",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/17/projecoes-do-deficit-em-transacoes-correntes-ficam-em-25percent-do-pib-em-2026-e-2percent-em-2027-diz-bc.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T11:56:25+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/b7423afd118abb4fa013eae5.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/17/projecoes-do-deficit-em-transacoes-correntes-ficam-em-25percent-do-pib-em-2026-e-2percent-em-2027-diz-bc.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "6fe2ae0548b604f365",
-      "title_original": "Petróleo amplia ritmo de alta com tensões no Irã no foco",
-      "title_pt": "Petróleo amplia ritmo de alta com tensões no Irã no foco",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/petrleo-amplia-ritmo-de-alta-com-tenses-no-ir-no-foco.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T11:53:12+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/05402f15027c8b1416c7ef54.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/petrleo-amplia-ritmo-de-alta-com-tenses-no-ir-no-foco.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "d71062b3e68c98d910",
-      "title_original": "Inflação acumulada em 12 meses deve superar 6% em fevereiro, diz BC",
-      "title_pt": "Inflação acumulada em 12 meses deve superar 6% em fevereiro, diz BC",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/inflacao-acumulada-em-12-meses-deve-superar-6percent-em-fevereiro-diz-bc.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T11:49:12+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/f3f1943fc5f8d2c643a4344d.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/inflacao-acumulada-em-12-meses-deve-superar-6percent-em-fevereiro-diz-bc.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "846ffe903814c99bd2",
-      "title_original": "OMC concorda com painel para analisar tarifas dos EUA contra o Brasil",
-      "title_pt": "OMC concorda com painel para analisar tarifas dos EUA contra o Brasil",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/omc-concorda-com-painel-para-analisar-tarifas-dos-eua-contra-o-brasil/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T11:45:42+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/d01030a389524270df27a198.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/omc-concorda-com-painel-para-analisar-tarifas-dos-eua-contra-o-brasil/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "e493afc6db140b57bb",
-      "title_original": "IPCA tem chance de 67% de estourar meta de inflação também em 2027, diz BC",
-      "title_pt": "IPCA tem chance de 67% de estourar meta de inflação também em 2027, diz BC",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/ipca-tem-chance-de-67percent-de-estourar-meta-de-inflacao-tambem-em-2027-diz-bc.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T11:23:02+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/938694f752e9973a1b8f92bd.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/ipca-tem-chance-de-67percent-de-estourar-meta-de-inflacao-tambem-em-2027-diz-bc.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "2f8477e8a49a78c217",
-      "title_original": "Banco Central prevê que inflação deve se distanciar “ainda mais” da meta",
-      "title_pt": "Banco Central prevê que inflação deve se distanciar “ainda mais” da meta",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/banco-central-preve-que-inflacao-deve-se-distanciar-ainda-mais-da-meta/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T11:15:32+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/dbc5564c8ff34f1d0357c71d.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/banco-central-preve-que-inflacao-deve-se-distanciar-ainda-mais-da-meta/",
-        "author": "CNN Brasil",
         "kind": "publisher"
       }
     },
