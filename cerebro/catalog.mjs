@@ -23,7 +23,7 @@ export const probes = [
   { id: 'fcpo-feed', label: 'Bursa · FCPO oficial', source: 'bursa', file: 'cpo-history.json', module: 'definitive', workflow: 'update-cpo-history.yml', days: 5, date: 'latest.date', schema: 'fcpo' },
   { id: 'brent-feed', label: 'Brent · histórico', source: 'brent-source', file: 'brent-history.json', module: 'curve', workflow: 'update-brent-history.yml', days: 5, date: 'latest.date', schema: 'history' },
   { id: 'usda-feed', label: 'USDA AMS · óleo de soja', source: 'usda-ams', file: 'usda-soybean-oil.json', module: 'quotes', workflow: 'collect-usda-soybean-oil.yml', days: 16, date: 'history.last.period_end', schema: 'usda' },
-  { id: 'ticker-feed', label: 'Bolsa · fechamento global', source: 'twelve', file: 'global-market-ticker.json', module: 'stocks', workflow: 'global-market-ticker.yml', days: 5, date: 'updated_at', schema: 'ticker' },
+  { id: 'ticker-feed', label: 'Bolsa · fechamento global', source: 'twelve', file: 'Fonte interna do portal', privateFeed: true, module: 'stocks', workflow: 'global-market-ticker.yml', days: 5, date: 'reference_date', schema: 'ticker' },
   { id: 'mpob-feed', label: 'MPOB · preços semanais', source: 'mpob', file: 'mpob-weekly-prices.json', module: 'definitive', workflow: 'mpob-weekly.yml', days: 45, date: 'fetched_at_utc', schema: 'mpob' },
   { id: 'palm-feed', label: 'USDA PSD · balanço de palma', source: 'usda-psd', file: 'palm-balance.json', module: 'supply', days: 45, date: 'reference_month', datePrecision: 'month', schema: 'palm' },
   { id: 'futures-feed', label: 'Mercado Futuro · cenários', source: 'futures-model', file: 'mercado-futuro.json', module: 'futures', workflow: 'mercado-futuro.yml', days: 3, date: 'cutoff', schema: 'futures' },
@@ -150,9 +150,9 @@ export function buildGraph(workflows) {
     edges.push({from:'actions',to:id,type:'orquestra'});
   }
   for (const probe of probes) {
-    const {id,label,file,source,module,workflow} = probe;
+    const {id,label,file,source,module,workflow,privateFeed} = probe;
     const job = 'job:' + workflow;
-    nodes.push({id,name:label,level:5,path:'data/' + file,probe:id});
+    nodes.push({id,name:label,level:5,path:privateFeed?undefined:'data/' + file,probe:id});
     nodes.push({id:'evidence:' + id,name:'Evidências · ' + label,level:7,probe:id});
     if (workflows.some(item => item.file === workflow)) {
       edges.push({from:source,to:job,type:'fornece dados'});

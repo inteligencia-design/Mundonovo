@@ -45,7 +45,7 @@ function timestamp(value, precision) {
 export function assess(probe, data, now = Date.now()) {
   if (probe.schema==='ticker' && data?.schema_version===1 && data.provider===null &&
       Array.isArray(data.quotes) && data.quotes.length===0) {
-    return {status:'unknown',issue:'ticker-unpublished',quality:'Arquivo ainda sem cotações publicadas',freshness:'Indeterminada'};
+    return {status:'unknown',issue:'ticker-unpublished',quality:'A fonte interna ainda está sem cotações',freshness:'Indeterminada'};
   }
   const valid = Boolean(record(data) && schemas[probe.schema]?.(data));
   const reference = field(data, probe.date);
@@ -53,11 +53,15 @@ export function assess(probe, data, now = Date.now()) {
   const referenceDay = observed !== null && !/(?:Z|[+-]\d{2}:\d{2})$/.test(reference) ? reference.slice(0,10) : null;
   const age = observed === null ? null : (now - observed) / 86400000;
   if (!valid) return {status:'failed',issue:'schema',quality:'Validação estrutural falhou',freshness:'Indeterminada',observed,referenceDay};
+  if (probe.privateFeed && data.quotes.length !== data.expected_markets) {
+    return {status:'unknown',issue:'ticker-incomplete',quality:data.quotes.length+' de '+data.expected_markets+' instrumentos',freshness:'Cobertura incompleta',quotes:data.quotes,observed,referenceDay};
+  }
   if (age !== null && age < -1) return {status:'stale',issue:'future-date',quality:'Estrutura válida',freshness:'Data futura incompatível com o relógio',observed,referenceDay};
   if (age === null) return {status:'stale',issue:'missing-date',quality:'Estrutura válida',freshness:'Sem data de referência validável',observed};
   return {
     status:age > probe.days ? 'stale' : 'operational', issue:age > probe.days?'stale-data':undefined, quality:'Estrutura válida',
-    freshness:age > probe.days ? 'Fora da janela de atualidade' : 'Dentro da janela de atualidade', observed,referenceDay
+    freshness:age > probe.days ? 'Fora da janela de atualidade' : 'Dentro da janela de atualidade', observed,referenceDay,
+    ...(probe.privateFeed?{quotes:data.quotes}:{})
   };
 }
 
@@ -88,6 +92,10 @@ export function createMonitor({fetchData = fetch, onChange = () => {}, concurren
         if (response.status >= 500 && attempts === 1) {
           await new Promise(resolve => setTimeout(resolve, 600));
           continue;
+        }
+        if (probe.privateFeed && [401,403].includes(response.status)) {
+          report = {status:'unknown',issue:'ticker-private-access',availability:'Acesso restrito',reason:'Sessão ou permissão de Mercado Acionário necessária.'};
+          break;
         }
         if (!response.ok) {
           report = {status:'failed',issue:'http',httpStatus:response.status,availability:'Falha HTTP',reason:'HTTP ' + response.status,latency:Math.round(performance.now() - sent)};
@@ -166,7 +174,13 @@ export function reviewProbe(report,probe) {
   let action;
   switch (report.issue) {
     case 'ticker-unpublished':
-      action='Confirme a autorização da Twelve Data para publicação e a configuração da coleta antes de executar a rotina.';
+      action='Configure uma fonte autorizada para uso interno no backend do portal.';
+      break;
+    case 'ticker-incomplete':
+      action='Confira quais instrumentos o plano da fonte cobre e complete a coleta interna.';
+      break;
+    case 'ticker-private-access':
+      action='Entre no portal com uma conta que tenha acesso ao módulo Mercado Acionário.';
       break;
     case 'schema':
     case 'invalid-json':
