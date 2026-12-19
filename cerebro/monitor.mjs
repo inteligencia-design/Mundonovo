@@ -44,11 +44,11 @@ export function assess(probe, data, now = Date.now()) {
   const observed = timestamp(reference);
   const referenceDay = observed !== null && !/(?:Z|[+-]\d{2}:\d{2})$/.test(reference) ? reference.slice(0,10) : null;
   const age = observed === null ? null : (now - observed) / 86400000;
-  if (!valid) return {status:'failed',quality:'Validação estrutural falhou',freshness:'Indeterminada',observed,referenceDay};
-  if (age !== null && age < -1) return {status:'stale',quality:'Estrutura válida',freshness:'Data futura incompatível com o relógio',observed,referenceDay};
-  if (age === null) return {status:'stale',quality:'Estrutura válida',freshness:'Sem data de referência validável',observed};
+  if (!valid) return {status:'failed',issue:'schema',quality:'Validação estrutural falhou',freshness:'Indeterminada',observed,referenceDay};
+  if (age !== null && age < -1) return {status:'stale',issue:'future-date',quality:'Estrutura válida',freshness:'Data futura incompatível com o relógio',observed,referenceDay};
+  if (age === null) return {status:'stale',issue:'missing-date',quality:'Estrutura válida',freshness:'Sem data de referência validável',observed};
   return {
-    status:age > probe.days ? 'stale' : 'operational', quality:'Estrutura válida',
+    status:age > probe.days ? 'stale' : 'operational', issue:age > probe.days?'stale-data':undefined, quality:'Estrutura válida',
     freshness:age > probe.days ? 'Fora da janela de atualidade' : 'Dentro da janela de atualidade', observed,referenceDay
   };
 }
@@ -74,7 +74,7 @@ export function createMonitor({fetchData = fetch, onChange = () => {}, concurren
       try {
         const response = await fetchData(probe, AbortSignal.timeout(9000));
         if (response.status === 429) {
-          report = { status:'unknown', availability:'Limite de requisições', reason:'Aguarde a janela do fornecedor.' };
+          report = { status:'unknown', issue:'rate-limit', availability:'Limite de requisições', reason:'Aguarde a janela do fornecedor.' };
           break;
         }
         if (response.status >= 500 && attempts === 1) {
@@ -82,7 +82,7 @@ export function createMonitor({fetchData = fetch, onChange = () => {}, concurren
           continue;
         }
         if (!response.ok) {
-          report = {status:'failed',availability:'Falha HTTP',reason:'HTTP ' + response.status,latency:Math.round(performance.now() - sent)};
+          report = {status:'failed',issue:'http',httpStatus:response.status,availability:'Falha HTTP',reason:'HTTP ' + response.status,latency:Math.round(performance.now() - sent)};
           break;
         }
         reachable = true;
@@ -92,14 +92,14 @@ export function createMonitor({fetchData = fetch, onChange = () => {}, concurren
         break;
       } catch (error) {
         if (reachable) {
-          report = {status:'failed',availability:'Artefato acessível',quality:'JSON inválido ou resposta interrompida',latency:Math.round(performance.now() - sent)};
+          report = {status:'failed',issue:'invalid-json',availability:'Artefato acessível',quality:'JSON inválido ou resposta interrompida',latency:Math.round(performance.now() - sent)};
           break;
         }
         if (attempts === 1) {
           await new Promise(resolve => setTimeout(resolve, 600));
           continue;
         }
-        report = {status:'unknown',availability:'Sem resposta verificável',reason:error.name === 'TimeoutError' ? 'Tempo limite atingido.' : 'A conexão ou a política do navegador impediu a verificação.'};
+        report = {status:'unknown',issue:'connection',availability:'Sem resposta verificável',reason:error.name === 'TimeoutError' ? 'Tempo limite atingido.' : 'A conexão ou a política do navegador impediu a verificação.'};
       }
     }
     const finished = Date.now();
@@ -148,4 +148,46 @@ export function createMonitor({fetchData = fetch, onChange = () => {}, concurren
   }
 
   return {enqueue,reports,history,pending,status:id => pending.has(id) ? 'running' : reports.get(id)?.status ?? 'unknown'};
+}
+
+export function reviewProbe(report,probe) {
+  if (report.status==='operational') {
+    return report.attempts>1?{reason:'A fonte respondeu e está em dia após a segunda tentativa.',recovered:true}:null;
+  }
+
+  let action;
+  switch (report.issue) {
+    case 'schema':
+    case 'invalid-json':
+      action='Confira o formato do arquivo publicado e valide a saída da coleta antes de republicar.';
+      break;
+    case 'future-date':
+      action='Confira a data de origem e o fuso horário usado na coleta.';
+      break;
+    case 'missing-date':
+      action=probe.date?'Confira se a coleta preenche uma data válida em '+probe.date+'.':
+        'Defina uma data de referência e uma janela de atualização para esta fonte.';
+      break;
+    case 'stale-data':
+      action=probe.workflow?'Confira a última execução da coleta e se a fonte já publicou dados mais recentes.':
+        'Confira se a fonte já publicou dados mais recentes e revise o arquivo publicado.';
+      break;
+    case 'rate-limit':
+      action='Aguarde a janela do fornecedor e execute a verificação novamente.';
+      break;
+    case 'connection':
+      action='Confirme a disponibilidade da fonte e a conexão antes de tentar novamente.';
+      break;
+    case 'http':
+      if (report.httpStatus===404) action='Confira o caminho e se o arquivo foi publicado.';
+      else if ([401,403].includes(report.httpStatus)) action='Peça ao responsável para confirmar a permissão de leitura do arquivo.';
+      else action='Confira a disponibilidade do serviço e o resultado da última publicação.';
+      break;
+    default:
+      action='Confira a coleta e o arquivo publicado.';
+  }
+  return {
+    reason:report.reason ?? (report.status==='failed'?report.quality:report.freshness) ?? 'Verificação inconclusiva.',
+    action
+  };
 }

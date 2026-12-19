@@ -8,8 +8,8 @@
  <title>SISTEMA CENTRAL | Central de Inteligência</title>
  <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
  <link rel="stylesheet" href="../assets/css/portal-banner.css">
- <link rel="stylesheet" href="ui.css?v=20261219-painel-sem-secoes-inferiores">
- <script type="module" src="app.mjs?v=20261219-painel-sem-secoes-inferiores"></script>
+ <link rel="stylesheet" href="ui.css?v=20261219-revisao-processos">
+ <script type="module" src="app.mjs?v=20261219-revisao-processos"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -40,6 +40,10 @@
    <p id="announcement" role="status" class="announcement"></p>
    <progress id="update-progress" aria-label="Progresso das verificações" hidden></progress>
   </div>
+  <details id="process-review" class="panel process-review" hidden>
+   <summary id="process-review-summary">Revisão de processos</summary>
+   <ul id="process-review-items"></ul>
+  </details>
   <section id="network" class="network">
    <div class="stage">
     <div class="stage-head">
@@ -51,10 +55,6 @@
     <p id="area-filter-empty" class="meta area-filter-empty" role="status" hidden>Sem cartões de verificação vinculados a esta seleção.</p>
     <div class="stage-layout">
      <div class="stage-side">
-      <section id="area-modules-left" class="area-module-side" aria-labelledby="area-modules-left-title" hidden>
-       <h4 id="area-modules-left-title">Módulos</h4>
-       <div id="area-modules-left-modules"></div>
-      </section>
       <aside id="area-updates" class="update-rail" aria-label="Áreas monitoradas" hidden>
        <ul id="area-update-cards" class="update-cards"></ul>
        <section aria-label="Fontes para verificação">
@@ -64,10 +64,6 @@
      </div>
      <canvas id="scene" aria-label="Rede interativa. Selecione componentes na lista abaixo para navegar por teclado."></canvas>
      <div class="stage-side">
-      <section id="area-modules-right" class="area-module-side" aria-labelledby="area-modules-right-title" hidden>
-       <h4 id="area-modules-right-title">Demais módulos</h4>
-       <div id="area-modules-right-modules"></div>
-      </section>
       <aside id="source-updates" class="update-rail" aria-label="Demais fontes para verificação" hidden>
        <ul id="source-update-cards" class="update-cards"></ul>
       </aside>
