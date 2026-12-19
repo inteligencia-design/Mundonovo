@@ -146,7 +146,7 @@ nav a {
 .field { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .55rem; font-size: .89rem; overflow-wrap: anywhere; }
 .field dt { color: var(--dim); }
 .field dd { margin: 0; }
-.directory { grid-column: 1/-1; }
+.directory { margin-top: .9rem; }
 .directory label { display: block; margin-bottom: .35rem; font-size: .9rem; }
 input {
   width: min(100%,35rem);
@@ -195,7 +195,6 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
 }
 .network:has(.chip-focus:not([hidden])) > .stage,
 .update-dashboard { grid-column: 1 / -1; }
-.network:has(.chip-focus:not([hidden])) > .directory { grid-column: auto; }
 #detail:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
 .stage:has(.chip-focus:not([hidden])) {
   min-height: 0;
@@ -241,15 +240,17 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
   background: transparent;
 }
 .legend-item {
-  display: grid;
-  place-items: center;
-  width: 2.55rem;
-  height: 2.55rem;
+  flex-direction: column;
+  gap: .3rem;
+  min-width: 5rem;
+  color: #edf2f7;
 }
+.area-filter-empty { margin: 0 .8rem; text-align: center; }
 .legend-item::before { display: none; }
 .legend-item .status-brain {
   width: 1.7rem;
   height: 1.7rem;
+  margin-top: .2rem;
   transition: transform .18s ease-out, filter .18s ease-out;
 }
 @media (hover: hover) {
