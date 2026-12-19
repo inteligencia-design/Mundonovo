@@ -233,7 +233,43 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
   justify-content: end;
   padding: .25rem .7rem .7rem;
 }
-.stage:has(.chip-focus:not([hidden])) .legend { position: static; }
+.stage:has(.chip-focus:not([hidden])) .legend {
+  position: static;
+  gap: .45rem clamp(.65rem, 2vw, 1.65rem);
+  padding: .15rem .65rem .65rem;
+  border: 0;
+  background: transparent;
+}
+.legend-item {
+  flex-direction: column;
+  gap: .3rem;
+  min-width: 5.2rem;
+  color: #edf2f7;
+}
+.legend-item::before { display: none; }
+.legend-icon {
+  display: grid;
+  place-items: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border: 1px solid color-mix(in srgb, var(--status-color) 42%, transparent);
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--status-color) 13%, #081018);
+}
+.legend-icon .status-brain {
+  width: 1.7rem;
+  height: 1.7rem;
+  transition: transform .18s ease-out, filter .18s ease-out;
+}
+@media (hover: hover) {
+  .legend-item:hover .status-brain {
+    transform: scale(1.27);
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legend-icon .status-brain { transition: none; }
+}
 .chip-focus {
   display: flex;
   justify-content: center;
@@ -383,7 +419,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
   gap: .42rem;
   align-items: start;
 }
-.update-card-heading svg {
+.status-brain {
   width: 1.42rem;
   height: 1.42rem;
   color: var(--status-color);
