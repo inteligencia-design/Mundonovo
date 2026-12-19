@@ -1,38 +1,27 @@
-name: Global Market Ticker - fechamento diario autorizado
+name: Fechamento global - validar integração interna
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 */3 * * *'
+  pull_request:
+    paths:
+      - 'cerebro/**'
+      - 'supabase/functions/mn-market-close/**'
+      - 'scripts/collect_market_ticker.py'
+      - 'tests/test_market_ticker.py'
+      - 'tests/market-close.test.mjs'
+      - '.github/workflows/global-market-ticker.yml'
 permissions:
-  contents: write
-concurrency:
-  group: global-market-ticker
-  cancel-in-progress: false
+  contents: read
 jobs:
-  collect:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
-      MARKET_SYMBOLS_JSON: ${{ secrets.MARKET_SYMBOLS_JSON }}
-      MARKET_DATA_PUBLICATION_AUTHORIZED: ${{ vars.MARKET_DATA_PUBLICATION_AUTHORIZED }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Testar parser antes de consultar API
-        run: python -m unittest discover -s tests -p 'test_market_ticker.py'
-      - name: Atualizar somente com licenca e credenciais configuradas
-        run: python scripts/collect_market_ticker.py
-      - name: Publicar somente se houve novos dados validados
-        run: |
-          if [ -n "$(git status --porcelain -- data/global-market-ticker.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/global-market-ticker.json
-            git commit -m "Atualiza fechamento validado dos indices globais"
-            git push
-          else
-            echo "Sem novos dados autorizados."
-          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests -p 'test_market_ticker.py'
+      - run: node --test tests/market-close.test.mjs
