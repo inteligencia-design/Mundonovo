@@ -1,42 +1,104 @@
 {
-  "updated_at_utc": "2026-12-18T23:46:14.833587+00:00",
+  "updated_at_utc": "2026-12-19T03:31:48.549688+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
   "errors": [
-    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests"
+    "Aviação: HTTP Error 429: Too Many Requests",
+    "Óleo de palma: HTTP Error 429: Too Many Requests",
+    "Comércio exterior: HTTP Error 429: Too Many Requests"
   ],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 1,
-      "Comércio exterior": 16,
+      "Comércio exterior": 12,
       "Conflitos Internacionais": 0,
-      "Câmbio": 15,
-      "Economia Brasileira": 85,
-      "Logística": 9,
-      "Mercado Financeiro Global": 80,
-      "Petróleo": 8,
+      "Câmbio": 13,
+      "Economia Brasileira": 79,
+      "Logística": 8,
+      "Mercado Financeiro Global": 73,
+      "Petróleo": 7,
       "Soja": 9,
-      "Óleo de palma": 7
+      "Óleo de palma": 6
     },
     "region": {
-      "Global": 141,
+      "Global": 125,
       "Malásia": 0,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 89,
+      "Brasil": 83,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 18,
-      "Baixo": 212
+      "Médio": 17,
+      "Baixo": 191
     }
   },
   "news": [
+    {
+      "id": "88f8eb67fe220aa2dc",
+      "title_original": "Lula critica fundo partidário, emendas e diz que PSOL “tem dado uma lição em nós” durante filiações ao PT",
+      "title_pt": "Lula critica fundo partidário, emendas e diz que PSOL “tem dado uma lição em nós” durante filiações ao PT",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/politica/lula-critica-fundo-partidario-emendas-e-diz-que-psol-tem-dado-uma-licao-em-nos-durante-filiacoes-ao-pt/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T00:49:25+00:00",
+      "collected_at": "2026-12-19T03:31:48.549688+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/77567e41ff1086db76fe9e47.jpg",
+        "page": "https://www.cnnbrasil.com.br/politica/lula-critica-fundo-partidario-emendas-e-diz-que-psol-tem-dado-uma-licao-em-nos-durante-filiacoes-ao-pt/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "62605a5962f3a349ba",
+      "title_original": "Zelensky diz que negociações de paz com a Rússia podem ser retomadas após os feriados",
+      "title_pt": "Zelensky diz que negociações de paz com a Rússia podem ser retomadas após os feriados",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/internacional/zelensky-diz-que-negociacoes-de-paz-com-a-russia-podem-ser-retomadas-apos-os-feriados/",
+      "link_kind": "article",
+      "published_at": "2026-12-18T23:42:56+00:00",
+      "collected_at": "2026-12-19T03:31:48.549688+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9b0f4ba08f560ef74642644a.jpg",
+        "page": "https://www.cnnbrasil.com.br/internacional/zelensky-diz-que-negociacoes-de-paz-com-a-russia-podem-ser-retomadas-apos-os-feriados/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "1b29631ef61d4f0dea",
       "title_original": "Avanço da soja no Brasil reduzirá ritmo em 10 anos, mas área ainda crescerá 24%, projeta governo",
@@ -138,7 +200,7 @@
       "source": "Agência Brasil",
       "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-cai-031-e-fecha-semana-cotado-r-565",
       "published_at": "2026-12-18T22:20:00+00:00",
-      "collected_at": "2026-12-18T23:46:14.833587+00:00",
+      "collected_at": "2026-12-19T03:31:48.549688+00:00",
       "regions": [
         "Brasil"
       ],
@@ -802,16 +864,15 @@
       }
     },
     {
-      "id": "03941a6aa2d887cc14",
-      "title_original": "STF mantém início da reforma tributária em janeiro",
-      "title_pt": "STF mantém início da reforma tributária em janeiro",
+      "id": "202db0cbfa521d2f2d",
+      "title_original": "STF mantém início da reforma tributária em janeiro - Valor Econômico",
+      "title_pt": "STF mantém início da reforma tributária em janeiro - Valor Econômico",
       "summary_pt": null,
       "summary_original": null,
       "source": "Valor Econômico",
       "url": "https://valor.globo.com/legislacao/noticia/2026/12/18/stf-mantem-inicio-da-reforma-tributaria-em-janeiro.ghtml",
-      "link_kind": "article",
       "published_at": "2026-12-18T16:49:02+00:00",
-      "collected_at": "2026-12-18T23:46:14.833587+00:00",
+      "collected_at": "2026-12-19T03:31:48.549688+00:00",
       "regions": [
         "Brasil"
       ],
@@ -821,9 +882,12 @@
       "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
       "context_confirmed": null,
       "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
       "language": "pt",
-      "source_type": "RSS do veículo",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOeU1kaW80ZVFsUmtfZEdpalVWQS1DcnFDYXZyYjJrWUdIMFk1ZUk4djlBVThKVUVnTWl4Qi1yaVF5b05RV3BrOUNGZ2tIVkh5eEFQaWlnLXRlcGpfeTdDU0h4R3c5Qkg5dzZvQVVHeGI1Zi1fRTY1c3U0d0xUWFNydGt3OG5oUnpYSUFsc2c0UERxYmxnQzl4SlIwbVQzc0pWU3JKNWNidGp4SDZFOXow0gG-AUFVX3lxTE5zUWJ3R2c4NmNsOFZqSjZlc3h2aHdmTER2ZUdPMm5TSGttMG55V1FJZ19kTkhkVTlfWkttdV9OdzY3TVBGWEhRU3NXaDJGRDlDN3RhdzZrYmJfMEpXRjNXX0YxclJRVTlETEI5OHMzVERWOHYzQjZ0WHA1THBobVRhaFFtUjBDVExrQkxJaXd0Ym4wR29vUWNUYzYxSTlseG5QOGhGMlo5dFpTQWt2ZXBnQ1BjMEpiTEtFRVpaTFE?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
       "image": {
         "url": "./data/news-images/35a2011c0fce8b57585d22a2.jpg",
         "page": "https://valor.globo.com/legislacao/noticia/2026/12/18/stf-mantem-inicio-da-reforma-tributaria-em-janeiro.ghtml",
@@ -5754,7 +5818,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-tem-negocios-limitados-e-precos-mistos-no-brasil-veja-as-cotacoes-por-regiao/",
       "published_at": "2026-12-17T00:57:49+00:00",
-      "collected_at": "2026-12-18T23:46:14.833587+00:00",
+      "collected_at": "2026-12-19T03:31:48.549688+00:00",
       "regions": [
         "Brasil"
       ],
@@ -5931,66 +5995,6 @@
       "image": {
         "url": "./data/news-images/66596105b80ce190f12acd6e.jpg",
         "page": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias",
-        "author": "Agência Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "ddedea8fa5ba1b862a",
-      "title_original": "Tarifas de preservativos femininos e simuladores médicos são zeradas",
-      "title_pt": "Tarifas de preservativos femininos e simuladores médicos são zeradas",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Agência Brasil",
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tarifas-de-preservativos-femininos-e-simuladores-medicos-sao-zeradas",
-      "link_kind": "article",
-      "published_at": "2026-12-16T23:45:00+00:00",
-      "collected_at": "2026-12-17T01:03:04.898320+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/d36b4c70932ee7a5f2374f21.jpg",
-        "page": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/tarifas-de-preservativos-femininos-e-simuladores-medicos-sao-zeradas",
-        "author": "Agência Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "14e7a18876a472c650",
-      "title_original": "Anvisa proíbe importação de insumos para canetas emagrecedoras",
-      "title_pt": "Anvisa proíbe importação de insumos para canetas emagrecedoras",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Agência Brasil",
-      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/anvisa-proibe-importacao-de-insumos-para-canetas-emagrecedoras",
-      "link_kind": "article",
-      "published_at": "2026-12-16T23:04:00+00:00",
-      "collected_at": "2026-12-17T01:03:04.898320+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/21d80c7b2474c894581d29a8.jpg",
-        "page": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/anvisa-proibe-importacao-de-insumos-para-canetas-emagrecedoras",
         "author": "Agência Brasil",
         "kind": "publisher"
       }
