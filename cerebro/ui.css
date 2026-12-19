@@ -476,7 +476,6 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
   gap: .45rem;
   align-items: start;
 }
-.business-grid:has(details) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .business-grid li { min-width: 0; }
 .business-area, .business-grid details, .business-shared {
   border: 1px solid #31546f;
@@ -516,7 +515,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
 .business-shared { margin-top: .45rem; }
 
 .stage-side { min-width: 0; }
-.corporate-side {
+.area-module-side {
   min-width: 0;
   margin: .55rem 0;
   padding: .55rem;
@@ -525,32 +524,40 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
   background: #0b1724f2;
   overflow-wrap: anywhere;
 }
-.corporate-side h4 { margin: 0 0 .45rem; color: #d9f0ff; font-size: .86rem; }
-.corporate-side .business-grid:has(details) { grid-template-columns: minmax(0, 1fr); }
-.corporate-side small { color: #9ec3dc; font-size: .75rem; }
-.corporate-side summary:focus-visible { outline: 2px solid #8cd8ff; outline-offset: 2px; }
-.stage:has(#corporate-left:not([hidden])) .stage-layout canvas { align-self: start; }
+.area-module-side h4 { margin: 0 0 .45rem; color: #d9f0ff; font-size: .86rem; }
+.area-module-side .business-grid { grid-template-columns: minmax(0, 1fr); }
+.area-module-side small { color: #9ec3dc; font-size: .75rem; }
+.area-module-side summary:focus-visible { outline: 2px solid #8cd8ff; outline-offset: 2px; }
+.stage:has(#area-modules-left:not([hidden])) .stage-layout canvas { align-self: start; }
 
 @media (min-width: 1680px) {
-  .stage:has(#corporate-left:not([hidden])) {
-    --corporate-gutter: clamp(165px, calc((100vw - 1336px) / 2), 235px);
-    margin-inline: calc(-1 * var(--corporate-gutter));
+  .stage:has(#area-modules-left:not([hidden])) {
+    --area-module-gutter: clamp(165px, calc((100vw - 1336px) / 2), 235px);
+    margin-inline: calc(-1 * var(--area-module-gutter));
   }
-  .stage:has(#corporate-left:not([hidden])) > :is(.stage-head, .chip-focus, .scene-controls, .legend) {
-    margin-inline: var(--corporate-gutter);
+  .stage:has(#area-modules-left:not([hidden])) > :is(.stage-head, .chip-focus, .scene-controls, .legend) {
+    margin-inline: var(--area-module-gutter);
   }
-  .stage:has(#corporate-left:not([hidden])) > .business-hierarchy {
-    margin-inline: calc(var(--corporate-gutter) + 1rem);
+  .stage:has(#area-modules-left:not([hidden])) > .business-hierarchy {
+    margin-inline: calc(var(--area-module-gutter) + 1rem);
   }
-  .stage:has(#corporate-left:not([hidden])) .stage-layout {
-    grid-template-columns: var(--corporate-gutter) var(--rail-width) minmax(0, 1fr) var(--rail-width) var(--corporate-gutter);
+  .stage:has(#area-modules-left:not([hidden])) .stage-layout {
+    grid-template-columns: var(--area-module-gutter) var(--rail-width) minmax(0, 1fr) var(--rail-width) var(--area-module-gutter);
     column-gap: .45rem;
   }
-  .stage:has(#corporate-left:not([hidden])) .stage-side { display: contents; }
-  .stage:has(#corporate-left:not([hidden])) .stage-layout > canvas { grid-column: 3; }
-  #corporate-left { grid-column: 1; }
-  #corporate-right { grid-column: 5; }
-  .stage:has(#corporate-left:not([hidden])) #area-updates { grid-column: 2; }
-  .stage:has(#corporate-left:not([hidden])) #source-updates { grid-column: 4; }
-  .stage:has(#corporate-left:not([hidden])) :is(.corporate-side, .update-rail, canvas) { grid-row: 1; }
+  .stage:has(#area-modules-left:not([hidden])) .stage-side { display: contents; }
+  .stage:has(#area-modules-left:not([hidden])) .stage-layout > canvas { grid-column: 3; }
+  #area-modules-left { grid-column: 1; }
+  #area-modules-right { grid-column: 5; }
+  .stage:has(#area-modules-left:not([hidden])) #area-updates { grid-column: 2; }
+  .stage:has(#area-modules-left:not([hidden])) #source-updates { grid-column: 4; }
+  .stage:has(#area-modules-left:not([hidden])) :is(.area-module-side, .update-rail, canvas) { grid-row: 1; }
+}
+
+@media (max-width: 480px) {
+  .stage:has(#area-modules-left:not([hidden])) .stage-side { display: contents; }
+  .stage:has(#area-modules-left:not([hidden])) #area-modules-left { grid-row: 2; }
+  .stage:has(#area-modules-left:not([hidden])) #area-modules-right { grid-row: 3; }
+  .stage:has(#area-modules-left:not([hidden])) #area-updates { grid-row: 4; }
+  .stage:has(#area-modules-left:not([hidden])) #source-updates { grid-row: 5; }
 }
