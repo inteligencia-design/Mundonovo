@@ -1,6 +1,5 @@
 import {agentRoles,areas,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs';
-import {createMonitor} from './monitor.mjs';
-import {buildBusinessHierarchy} from './business.mjs?v=20261218-hierarquia-areas';
+import {createMonitor,reviewProbe} from './monitor.mjs?v=20261219-revisao-processos';
 import {mountScene} from './scene.mjs?v=20261218-sistema-central';
 import {nextCron} from './schedule.mjs';
 import workflows from './workflows.mjs';
@@ -11,7 +10,6 @@ const sourceRoot = 'https://raw.githubusercontent.com/inteligencia-design/Mundon
 const apiRoot = 'https://api.github.com/repos/inteligencia-design/Mundonovo/actions/workflows/';
 const publishedPortal = 'https://inteligencia-design.github.io/Mundonovo/portal-v7.html';
 const graph = buildGraph(workflows);
-const business = buildBusinessHierarchy(graph,areas);
 const levelLabels = ['Núcleo','Área','Módulo','Serviço','Dados','Rotina','Evidência'];
 const nodes = new Map(graph.nodes.map(node=>[node.id,node]));
 const probeById = new Map(probes.map(probe=>[probe.id,probe]));
@@ -119,8 +117,8 @@ function selectNode(id) {
   scene.select(id);
   if (current==='cerebro') filterUpdateCards(nodes.get(id));
   if (current==='mundo') renderDetail();
-  for (const item of document.querySelectorAll('#node-list button, button.business-node[data-node]')) {
-    item.setAttribute('aria-pressed',String((item.dataset.node ?? item.dataset.id)===id));
+  for (const item of $('node-list').querySelectorAll('button')) {
+    item.setAttribute('aria-pressed',String(item.dataset.id===id));
   }
 }
 
@@ -204,58 +202,6 @@ function focusChip(id) {
   scene.focus(node?.level>5?'':id);
   for (const item of $('chip-focus').children) {
     item.setAttribute('aria-pressed',String(item.dataset.target===id));
-  }
-  const area=business.areas.find(area=>area.id===(node?.level===3?node.area:id));
-  const modules=node?.level===3?area?.modules.filter(module=>module.node.id===id):area?.modules;
-  renderAreaModuleSides(modules);
-}
-
-function businessNodeButton(node,label=node.name) {
-  const item=button(label,()=>{
-    selectNode(node.id);
-    if (node.level<=5) scene.focus(node.id);
-  },{pressed:node.id===selected,className:'business-node'});
-  item.dataset.node=node.id;
-  if (label!==node.name) item.setAttribute('aria-label',label+' · '+node.name);
-  return item;
-}
-
-function businessLinks(entries) {
-  const list=el('ul',undefined,'business-links');
-  for (const {node,children} of entries) {
-    const item=el('li');
-    const row=el('div',undefined,'business-link');
-    row.append(businessNodeButton(node),el('small',levelLabels[node.level-1]));
-    item.append(row);
-    if (children.length) item.append(businessLinks(children));
-    list.append(item);
-  }
-  return list;
-}
-
-function businessModuleCards(modules) {
-  const cards=el('ul',undefined,'business-grid');
-  for (const {node,children} of modules) {
-    const item=el('li');
-    const detail=el('details');
-    detail.name='business-module';
-    detail.append(el('summary',node.name),businessNodeButton(node,'Destacar no microchip'));
-    if (children.length) detail.append(businessLinks(children));
-    item.append(detail);
-    cards.append(item);
-  }
-  return cards;
-}
-
-function renderAreaModuleSides(modules=[]) {
-  const midpoint=Math.ceil(modules.length/2);
-  const left=modules.slice(0,midpoint);
-  const right=modules.slice(midpoint);
-  for (const [side,list] of [['left',left],['right',right]]) {
-    $('area-modules-'+side).hidden=!list.length;
-    const target=$('area-modules-'+side+'-modules');
-    if (list.length) target.replaceChildren(businessModuleCards(list));
-    else target.replaceChildren();
   }
 }
 
@@ -373,6 +319,41 @@ async function verify(selection, grouped = selection.length>1) {
     const title=batch?'Verificação concluída':selection[0].label;
     announce(title+' · '+resultSummary(reports));
   }
+  return reports;
+}
+
+async function runProcessReview() {
+  const panel=$('process-review');
+  panel.hidden=true;
+  const reports=await verify(probes,true);
+  if (!reports) return;
+
+  const findings=reports.flatMap((report,index)=>{
+    const probe=probes[index];
+    const finding=reviewProbe(report,probe);
+    return finding?[{probe,report,finding}]:[];
+  });
+  const recovered=findings.filter(({finding})=>finding.recovered).length;
+  const pending=findings.length-recovered;
+  const summary=[pending+' para revisar'];
+  if (recovered) summary.push(recovered+' em dia após nova tentativa');
+  $('process-review-summary').textContent='Revisão de processos · '+summary.join(' · ');
+  const list=$('process-review-items');
+  list.replaceChildren();
+  for (const {probe,report,finding} of findings) {
+    const item=el('li');
+    const heading=el('div',undefined,'process-review-heading');
+    heading.append(el('strong',probe.label),badge(report.status));
+    item.append(heading,el('p',finding.reason));
+    if (finding.action) item.append(el('p',finding.action,'meta'));
+    if (finding.action && probe.workflow) {
+      item.append(link('Abrir rotina no GitHub',repository+'/actions/workflows/'+probe.workflow));
+    }
+    list.append(item);
+  }
+  if (!findings.length) list.append(el('li','Todas as fontes verificadas estão em dia.'));
+  panel.open=false;
+  panel.hidden=false;
 }
 
 function searchBar(placeholder,options) {
@@ -411,7 +392,8 @@ function checks(output) {
     if (current==='diagnostico') {
       item.append(probeDetails(probe,report),el('p','Impacto potencial · '+(affected.join(', ') || 'A avaliar'),'meta'));
       if (report?.reason) item.append(el('p',report.reason,'error'));
-      if (report && report.status!=='operational') item.append(el('p','Ação sugerida · conferir a coleta e o artefato publicado.','meta'));
+      const finding=report && reviewProbe(report,probe);
+      if (finding?.action) item.append(el('p',finding.action,'meta'));
     }
     item.append(el('div',undefined,'check-actions'));
     item.lastChild.append(button('Verificar artefato',()=>verify([probe]),{disabled:monitor.pending.has(probe.id)}));
@@ -556,7 +538,6 @@ function route() {
   if (visual) {
     const world=current==='mundo';
     $('chip-focus').hidden=world;
-    if (world) renderAreaModuleSides();
     if (world) {
       $('area-updates').hidden=true;
       $('source-updates').hidden=true;
@@ -620,7 +601,7 @@ if (!location.hostname.endsWith('github.io')) {
   $('portal').href=publishedPortal;
   $('portal-logo').href=publishedPortal;
 }
-$('probe-all').addEventListener('click',()=>verify(probes,true));
+$('probe-all').addEventListener('click',runProcessReview);
 $('filter-nodes').addEventListener('input',renderDirectory);
 $('flat').setAttribute('aria-pressed',String(flat));
 $('flat').addEventListener('click',()=>{
