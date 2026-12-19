@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-19T19:09:48.665245+00:00",
+  "updated_at_utc": "2026-12-19T22:15:31.256481+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
   "errors": [],
@@ -9,32 +9,424 @@
       "Biodiesel": 1,
       "Comércio exterior": 12,
       "Conflitos Internacionais": 1,
-      "Câmbio": 12,
-      "Economia Brasileira": 80,
+      "Câmbio": 10,
+      "Economia Brasileira": 87,
       "Logística": 7,
-      "Mercado Financeiro Global": 84,
-      "Petróleo": 4,
-      "Soja": 10,
+      "Mercado Financeiro Global": 81,
+      "Petróleo": 5,
+      "Soja": 9,
       "Óleo de palma": 7
     },
     "region": {
-      "Global": 136,
+      "Global": 132,
       "Malásia": 0,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 82,
+      "Brasil": 89,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 19,
-      "Baixo": 199
+      "Médio": 17,
+      "Baixo": 203
     }
   },
   "news": [
+    {
+      "id": "017723d83e1651ddf1",
+      "title_original": "Trabuco está à frente das negociações sobre possível adiamento da reforma tributária",
+      "title_pt": "Trabuco está à frente das negociações sobre possível adiamento da reforma tributária",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/19/trabuco-esta-a-frente-das-negociacoes-sobre-possivel-adiamento-da-reforma-tributaria-segundo-fontes.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-19T21:42:09+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/c0337a10cbc573753d8df200.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/19/trabuco-esta-a-frente-das-negociacoes-sobre-possivel-adiamento-da-reforma-tributaria-segundo-fontes.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "e8604c37d611d3d29b",
+      "title_original": "Governo Adia Início da Reforma Tributária para 1º de Março de 2027, Aguardando Aprovação do STF e Ampliando Período de Adaptação para Empresas",
+      "title_pt": "Governo Adia Início da Reforma Tributária para 1º de Março de 2027, Aguardando Aprovação do STF e Ampliando Período de Adaptação para Empresas",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/governo-adia-inicio-da-reforma-tributaria-para-1o-de-marco-de-2027-aguardando-aprovacao-do-stf-e-ampliando-periodo-de-adaptacao-para-empresas/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T21:36:59+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/b7d781506604f18d85e5dea5.jpg",
+        "page": "https://reportermaceio.com.br/governo-adia-inicio-da-reforma-tributaria-para-1o-de-marco-de-2027-aguardando-aprovacao-do-stf-e-ampliando-periodo-de-adaptacao-para-empresas/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "f603dfd67850bce31b",
+      "title_original": "Houthis prometem atacar portos sauditas em resposta a ofensiva no Iémen, gerando preocupações sobre segurança na região do mar Vermelho.",
+      "title_pt": "Houthis prometem atacar portos sauditas em resposta a ofensiva no Iémen, gerando preocupações sobre segurança na região do mar Vermelho.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/houthis-prometem-atacar-portos-sauditas-em-resposta-a-ofensiva-no-iemen-gerando-preocupacoes-sobre-seguranca-na-regiao-do-mar-vermelho/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T21:29:54+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/5f48511d4667439be9e05bb2.jpg",
+        "page": "https://reportermaceio.com.br/houthis-prometem-atacar-portos-sauditas-em-resposta-a-ofensiva-no-iemen-gerando-preocupacoes-sobre-seguranca-na-regiao-do-mar-vermelho/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "9b60684d839f64d3fd",
+      "title_original": "Setor produtivo elogia adiamento da reforma tributária pelo governo",
+      "title_pt": "Setor produtivo elogia adiamento da reforma tributária pelo governo",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/setor-produtivo-elogia-adiamento-da-reforma-tributaria-pelo-governo",
+      "link_kind": "article",
+      "published_at": "2026-12-19T21:20:00+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/ab4cbfe198f1505f31d56756.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/setor-produtivo-elogia-adiamento-da-reforma-tributaria-pelo-governo",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "16b5f9573bd19194c6",
+      "title_original": "Ministério da Fazenda aceita adiamento da reforma tributária, decisão final ficará a cargo do Supremo Tribunal Federal e prazo de adaptação poderá se estender até 2027.",
+      "title_pt": "Ministério da Fazenda aceita adiamento da reforma tributária, decisão final ficará a cargo do Supremo Tribunal Federal e prazo de adaptação poderá se estender até 2027.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/ministerio-da-fazenda-aceita-adiamento-da-reforma-tributaria-decisao-final-ficara-a-cargo-do-supremo-tribunal-federal-e-prazo-de-adaptacao-podera-se-estender-ate-2027/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T21:14:28+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9da6f5f35c75917e08be4d2c.jpg",
+        "page": "https://reportermaceio.com.br/ministerio-da-fazenda-aceita-adiamento-da-reforma-tributaria-decisao-final-ficara-a-cargo-do-supremo-tribunal-federal-e-prazo-de-adaptacao-podera-se-estender-ate-2027/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "ba5684c51441794db0",
+      "title_original": "Governo propõe adiamento da Reforma Tributária para março de 2027 em resposta a preocupações do setor econômico sobre novos impostos.",
+      "title_pt": "Governo propõe adiamento da Reforma Tributária para março de 2027 em resposta a preocupações do setor econômico sobre novos impostos.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/governo-propoe-adiamento-da-reforma-tributaria-para-marco-de-2027-em-resposta-a-preocupacoes-do-setor-economico-sobre-novos-impostos/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T20:41:24+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/e2e9502b49b1db19cd3d86d0.jpg",
+        "page": "https://reportermaceio.com.br/governo-propoe-adiamento-da-reforma-tributaria-para-marco-de-2027-em-resposta-a-preocupacoes-do-setor-economico-sobre-novos-impostos/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "fe6494909e7a1ec5d3",
+      "title_original": "Prazo maior pode evitar ‘impacto desnecessário’ da reforma tributária na inflação, diz Eduardo Fleury",
+      "title_pt": "Prazo maior pode evitar ‘impacto desnecessário’ da reforma tributária na inflação, diz Eduardo Fleury",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/19/prazo-maior-pode-evitar-impacto-desnecessrio-da-reforma-tributria-na-inflao-diz-eduardo-fleury.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-19T20:37:32+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/e63027c8b45f2251c548d055.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/19/prazo-maior-pode-evitar-impacto-desnecessrio-da-reforma-tributria-na-inflao-diz-eduardo-fleury.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "932f30040e54448ebe",
+      "title_original": "Governo aceita aumentar período de testes da reforma tributária",
+      "title_pt": "Governo aceita aumentar período de testes da reforma tributária",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-aceita-aumentar-periodo-de-testes-da-reforma-tributaria",
+      "link_kind": "article",
+      "published_at": "2026-12-19T20:26:00+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/ce47d850c0d7875ac6dfad6e.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-aceita-aumentar-periodo-de-testes-da-reforma-tributaria",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "af6b59d6a033754083",
+      "title_original": "Prazo adicional para reforma tributária pode ser usado para ampla campanha de informação, diz Appy",
+      "title_pt": "Prazo adicional para reforma tributária pode ser usado para ampla campanha de informação, diz Appy",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/19/prazo-adicional-para-reforma-tributria-pode-ser-usado-para-ampla-campanha-de-informao-diz-appy.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-19T20:04:51+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/5d404ad0806ff2009f702c32.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/19/prazo-adicional-para-reforma-tributria-pode-ser-usado-para-ampla-campanha-de-informao-diz-appy.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "78599dc31a58de2ffe",
+      "title_original": "Adiamento da reforma tributária reduz riscos e dá mais tempo às empresas para ajustes, defendem organizações",
+      "title_pt": "Adiamento da reforma tributária reduz riscos e dá mais tempo às empresas para ajustes, defendem organizações",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/19/adiamento-da-reforma-tributaria-reduz-riscos-e-da-mais-tempo-as-empresas-para-ajustes-defendem-confederacoes.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-19T19:40:53+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/e805f388d3e25485bae53a64.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/19/adiamento-da-reforma-tributaria-reduz-riscos-e-da-mais-tempo-as-empresas-para-ajustes-defendem-confederacoes.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "44adda94c4c6a8d604",
+      "title_original": "Ministro Alexandre de Moraes reduz penas de condenados pelos atos de 8 de janeiro; total de reavaliações chega a 107 desde início das decisões",
+      "title_pt": "Ministro Alexandre de Moraes reduz penas de condenados pelos atos de 8 de janeiro; total de reavaliações chega a 107 desde início das decisões",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/ministro-alexandre-de-moraes-reduz-penas-de-condenados-pelos-atos-de-8-de-janeiro-total-de-reavaliacoes-chega-a-107-desde-inicio-das-decisoes/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T19:21:52+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/d7b6807b168238c6323954dc.jpg",
+        "page": "https://reportermaceio.com.br/ministro-alexandre-de-moraes-reduz-penas-de-condenados-pelos-atos-de-8-de-janeiro-total-de-reavaliacoes-chega-a-107-desde-inicio-das-decisoes/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "4e7b35e901140ac85a",
+      "title_original": "Irã amplia ataques para além do Estreito de Ormuz e ameaça sufocar fornecimento de petróleo",
+      "title_pt": "Irã amplia ataques para além do Estreito de Ormuz e ameaça sufocar fornecimento de petróleo",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/internacional/ira-amplia-ataques-para-alem-do-estreito-de-ormuz-e-ameaca-sufocar-fornecimento-de-petroleo/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T19:12:34+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/a19ba816e48d463091d07390.jpg",
+        "page": "https://www.cnnbrasil.com.br/internacional/ira-amplia-ataques-para-alem-do-estreito-de-ormuz-e-ameaca-sufocar-fornecimento-de-petroleo/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "693dde51f888b16624",
+      "title_original": "Governo propõe acordo para adiar início de novos impostos da reforma tributária para março",
+      "title_pt": "Governo propõe acordo para adiar início de novos impostos da reforma tributária para março",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/governo-propoe-acordo-para-adiar-inicio-de-novos-impostos-da-reforma-tributaria-para-marco/",
+      "link_kind": "article",
+      "published_at": "2026-12-19T19:11:47+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/09265275b25eecf4dadcd571.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/governo-propoe-acordo-para-adiar-inicio-de-novos-impostos-da-reforma-tributaria-para-marco/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "9a839165be7b14474e",
       "title_original": "Governo de Alagoas Destina Quase R$ 106 Milhões para Saúde, Mas Não Esclarece Obras e Contratações Previstas",
@@ -62,6 +454,38 @@
         "url": "./data/news-images/06dc264123ffb3cbe326cf02.jpg",
         "page": "https://reportermaceio.com.br/governo-de-alagoas-destina-quase-r-106-milhoes-para-saude-mas-nao-esclarece-obras-e-contratacoes-previstas/",
         "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "b1e76051e1f3016bc8",
+      "title_original": "Fazenda acolhe pedido de associações para propor ao STF adiamento do início de testes da reforma tributária - Valor Econômico",
+      "title_pt": "Fazenda acolhe pedido de associações para propor ao STF adiamento do início de testes da reforma tributária - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/legislacao/noticia/2026/12/19/fazenda-acolhe-pedido-de-associaes-para-propor-ao-stf-adiamento-para-maro-do-incio-de-testes-da-reforma-tributria.ghtml",
+      "published_at": "2026-12-19T19:01:52+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxObW1BVmdyU1lZOEU4RHB5VFYxTzVhWWd2VHRPMFpLNTBZQmxBelhla3BRNWRDMnN2dGxzLVExOWVTQWlQeWpDNWV0RVFMUGY0WXBwdDFyYWFocmNjQjBkelJqS1o2ak5fN2xFMHNqMDNrU2lNQUoxZEJ3TXFpNEJqOU5PVkRWLVpuVXAtSEdyZzNRTWFaeTZCMGJFWExCaE5OWXNqMlljVFVDZ3Nnd1llc3JveDZ0T2VfdFVuZ0xwWlIwNGlPNUpBSzM2Uktpa1pUZkVVbW9mZDFyZ29Wbm95NXVJcVdES3lmV016MUhvZXJEUkhvcUM0cUwzQy03SWdUaVlZ0gGSAkFVX3lxTFBWdmZDZ2ZLWF9mWU5fSXAwd0dJczhjMTJWM052cnBIV2VkNFZGcXVLaGpObkU1T004b0gzNk1ybGp2UzNFdk1Wd3RYcWNiSHRkXzQzZGdIcW1nLTR5LXZ5LTlsb0lINmJVMUpEejBsSkhLM1JOekROVXc0bnA5UDVYVWlRZ0xMdGtndlVCenpWSjJHTlE5TnV2TDgtTldkSlRMOExEVnNNcXlteWZMSGdiR0pyblFLQll1aU1LMXJsLTh5MWRYOFIzVC1aejlZRmx1UmR2N0R3WUJmc29VMkYzUnBiU1FDVkNqNlVJU2l0b3hyNFpYWF94dnQyMTVJOS1lSFB6Vk9rWXpvdFZqV3NRVFE?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/487908a910c5ae38e495564c.jpg",
+        "page": "https://valor.globo.com/legislacao/noticia/2026/12/19/fazenda-acolhe-pedido-de-associaes-para-propor-ao-stf-adiamento-para-maro-do-incio-de-testes-da-reforma-tributria.ghtml",
+        "author": "Valor Econômico",
         "kind": "publisher"
       }
     },
@@ -134,7 +558,7 @@
       "source": "Repórter Maceió",
       "url": "https://reportermaceio.com.br/ira-critica-europa-por-cumplicidade-em-guerra-dos-eua-e-israel-exigindo-responsabilidade-por-acoes-que-afetaram-a-estabilidade-do-oriente-medio/",
       "published_at": "2026-12-19T18:23:00+00:00",
-      "collected_at": "2026-12-19T19:09:48.665245+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
       "regions": [
         "Global"
       ],
@@ -800,7 +1224,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
       "published_at": "2026-12-19T12:03:00+00:00",
-      "collected_at": "2026-12-19T19:09:48.665245+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
       "regions": [
         "Global"
       ],
@@ -2198,9 +2622,10 @@
       "published_at": "2026-12-18T20:24:19+00:00",
       "collected_at": "2026-12-19T15:12:49.198066+00:00",
       "regions": [
+        "Brasil",
         "Global"
       ],
-      "category": "Câmbio",
+      "category": "Economia Brasileira",
       "commodities": [],
       "impact": "Baixo",
       "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
@@ -4532,7 +4957,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/alta-de-chicago-nao-reflete-nos-precos-da-soja-brasileira-que-cai-junto-com-o-dolar/",
       "published_at": "2026-12-17T21:59:42+00:00",
-      "collected_at": "2026-12-19T19:09:48.665245+00:00",
+      "collected_at": "2026-12-19T22:15:31.256481+00:00",
       "regions": [
         "Global"
       ],
@@ -5593,430 +6018,6 @@
       "image": {
         "url": "./data/news-images/6e6b0dbfd3b29b07ec73f8fb.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/17/cenario-de-eventual-descumprimento-da-meta-de-inflacao-e-diferente-dos-anteriores-diz-presidente-do-bc.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "68a41565437ef36b25",
-      "title_original": "Inflação determinará alta de juros nos EUA, diz dirigente do Fed",
-      "title_pt": "Inflação determinará alta de juros nos EUA, diz dirigente do Fed",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/intensidade-de-aumento-de-juros-sera-definida-por-fatores-ligados-a-inflacao-diz-membro-do-fed/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T16:01:11+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/e96c11d0690ebb63968ad00f.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/intensidade-de-aumento-de-juros-sera-definida-por-fatores-ligados-a-inflacao-diz-membro-do-fed/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "47904aa388b0120bc3",
-      "title_original": "Lagarde alerta para crescimento econômico modesto e inflação acima da meta",
-      "title_pt": "Lagarde alerta para crescimento econômico modesto e inflação acima da meta",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/lagarde-alerta-para-crescimento-economico-modesto-e-desigual-e-inflacao-acima-da-meta/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T16:00:59+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/161afec17f586add0b52df63.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/lagarde-alerta-para-crescimento-economico-modesto-e-desigual-e-inflacao-acima-da-meta/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "934556e87abbbd1ab0",
-      "title_original": "Indicações para o BC serão ‘nomes técnicos’, mas ficarão para 2027, diz Durigan",
-      "title_pt": "Indicações para o BC serão ‘nomes técnicos’, mas ficarão para 2027, diz Durigan",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/indicacoes-para-o-bc-serao-nomes-tecnicos-mas-ficarao-para-2027-diz-durigan.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T15:37:50+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/8959e4b076bf046496aa8710.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/indicacoes-para-o-bc-serao-nomes-tecnicos-mas-ficarao-para-2027-diz-durigan.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "6e44b50749e44bad4c",
-      "title_original": "DF e Fazenda chegam a consenso sobre rombo do BRB e propõem acordo ao STF",
-      "title_pt": "DF e Fazenda chegam a consenso sobre rombo do BRB e propõem acordo ao STF",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/df-e-fazenda-chegam-a-consenso-sobre-rombo-do-brb-e-propoem-acordo-ao-stf/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T15:25:20+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/728f0a8336d71a933aa3b1c1.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/df-e-fazenda-chegam-a-consenso-sobre-rombo-do-brb-e-propoem-acordo-ao-stf/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "c8329ff0f0986fb5d3",
-      "title_original": "Redes sociais levaram a ‘debate mais infantil’ em política fiscal e monetária, diz presidente do BC",
-      "title_pt": "Redes sociais levaram a ‘debate mais infantil’ em política fiscal e monetária, diz presidente do BC",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/redes-sociais-levaram-a-debate-mais-infantil-em-politica-fiscal-e-monetaria-diz-presidente-do-bc.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T15:22:10+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/6982a49cf5b14a57c486c63b.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/redes-sociais-levaram-a-debate-mais-infantil-em-politica-fiscal-e-monetaria-diz-presidente-do-bc.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "c0dcd94abea1c63563",
-      "title_original": "Galípolo: Medidas são positivas, mas desafio fiscal é “muito difícil”",
-      "title_pt": "Galípolo: Medidas são positivas, mas desafio fiscal é “muito difícil”",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/galipolo-medidas-sao-positivas-mas-desafio-fiscal-e-muito-dificil/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T15:19:27+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/e6f0e94cf65214aafd2c0622.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/galipolo-medidas-sao-positivas-mas-desafio-fiscal-e-muito-dificil/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "5f058607b714a92ed9",
-      "title_original": "Banco Central Liquida BK Instituição de Pagamento por Violações e Suspeitas de Ligação com o PCC em Operação da Polícia Federal.",
-      "title_pt": "Banco Central Liquida BK Instituição de Pagamento por Violações e Suspeitas de Ligação com o PCC em Operação da Polícia Federal.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/banco-central-liquida-bk-instituicao-de-pagamento-por-violacoes-e-suspeitas-de-ligacao-com-o-pcc-em-operacao-da-policia-federal/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T15:03:03+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/dd5a593d15147da5ad9876fe.jpg",
-        "page": "https://reportermaceio.com.br/banco-central-liquida-bk-instituicao-de-pagamento-por-violacoes-e-suspeitas-de-ligacao-com-o-pcc-em-operacao-da-policia-federal/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "00bb12f90687e3119b",
-      "title_original": "Banco Central Liquida BK Bank Após Violações Graves e Suspeitas de Lavagem de Dinheiro em Megaoperação “Carbono Oculto”",
-      "title_pt": "Banco Central Liquida BK Bank Após Violações Graves e Suspeitas de Lavagem de Dinheiro em Megaoperação “Carbono Oculto”",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/banco-central-liquida-bk-bank-apos-violacoes-graves-e-suspeitas-de-lavagem-de-dinheiro-em-megaoperacao-carbono-oculto/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T14:50:38+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/614586c47bbdfc5d6ecfedb6.jpg",
-        "page": "https://reportermaceio.com.br/banco-central-liquida-bk-bank-apos-violacoes-graves-e-suspeitas-de-lavagem-de-dinheiro-em-megaoperacao-carbono-oculto/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "da7805eec2139650b1",
-      "title_original": "Bolsas de NY avançam com ‘techs’ e ativos locais se beneficiam de melhor percepção de risco",
-      "title_pt": "Bolsas de NY avançam com ‘techs’ e ativos locais se beneficiam de melhor percepção de risco",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/bolsas-em-ny-recuperam-perdas-recentes-e-nasdaq-sobe-2percent-com-impulso-de-techs.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T14:50:32+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/13799bef9585ad92d08e553f.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/bolsas-em-ny-recuperam-perdas-recentes-e-nasdaq-sobe-2percent-com-impulso-de-techs.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "86153707af1aa9452d",
-      "title_original": "CVM Investirá R$ 120 Milhões em Inteligência Artificial para Combater Insider Trading e Manipulação de Preços na Bolsa até 2027.",
-      "title_pt": "CVM Investirá R$ 120 Milhões em Inteligência Artificial para Combater Insider Trading e Manipulação de Preços na Bolsa até 2027.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/cvm-investira-r-120-milhoes-em-inteligencia-artificial-para-combater-insider-trading-e-manipulacao-de-precos-na-bolsa-ate-2027/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T14:29:22+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/7abc7dc2e5b94ad0fbe6aa78.jpg",
-        "page": "https://reportermaceio.com.br/cvm-investira-r-120-milhoes-em-inteligencia-artificial-para-combater-insider-trading-e-manipulacao-de-precos-na-bolsa-ate-2027/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "9f98e6cb5c736cfe7a",
-      "title_original": "Um terço dos participantes do Questionário Pré-Copom do BC vê risco de contração da economia em 2027",
-      "title_pt": "Um terço dos participantes do Questionário Pré-Copom do BC vê risco de contração da economia em 2027",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/17/um-terco-dos-participantes-do-questionario-pre-copom-do-bc-ve-risco-de-contracao-da-economia-em-2027.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T14:21:43+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/28cd6921a85ff30b913c99dd.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/17/um-terco-dos-participantes-do-questionario-pre-copom-do-bc-ve-risco-de-contracao-da-economia-em-2027.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "2dc02fcb46e8e995ff",
-      "title_original": "BCE eleva juros novamente em meio a cenário de inflação persistente",
-      "title_pt": "BCE eleva juros novamente em meio a cenário de inflação persistente",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/bce-eleva-juros-novamente-em-meio-a-cenario-de-inflacao-persistente/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T14:08:08+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/7122fa7a9621ae658ad013d0.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/bce-eleva-juros-novamente-em-meio-a-cenario-de-inflacao-persistente/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "926cc82995f676a841",
-      "title_original": "Hammack, do Fed, diz temer ‘mentalidade inflacionária’ nos EUA e defende novas altas de juros - Valor Econômico",
-      "title_pt": "Hammack, do Fed, diz temer ‘mentalidade inflacionária’ nos EUA e defende novas altas de juros - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/hammack-do-fed-diz-temer-mentalidade-inflacionria-nos-eua-e-defende-novas-altas-de-juros.ghtml",
-      "published_at": "2026-12-17T14:07:23+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Médio",
-      "impact_reason": "A manchete menciona fatores de mercado: juros",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPUjVIRDhNOEYtT2dKc0tpcW9VZnZQNjA2YTgzblJTQVZYb3lkMzJsUDRwai1kTG1kZTdLbzJMd3RUcnhPc09aMjJLZHpsNFNPa2VrYkJ2S3pnTXQ4YVkyYjV2R0VrbHRkQllyQ0M0MS1XODN2V0NHVDVlZUVGdVVMZXpXRTdSSE5VbHRQR0tzTUgtb3ZhbE1YTUxCdVNTeS1ZWmlNME51dW9vSXBENC1TV0s3SmVpSUxaa0lvMkJvV3U2NTg0cURLQ0hzYThyd05FUnU0M3h3YUN4ODJ3MVpz0gHuAUFVX3lxTFAzdnk0dFdxSm9rdm10MDhhUUpBdmFkZVdxY19pWVUxcEc5Z2NGREl5d3poNHFnZXBmMUZlOTlpQ0dGd1QxZ01fR3RWMTRQRGZqOTg2My1GTmtmT2Jqd3FKc215UEtkS1d6STR1SzBMQUJBdXVTUUdSNExPNGswak8yd2tVaWh0dDdWMmVZaldOOW5XOHZaSFcwRDhjbWs1QndDYTZ4bUlTWWtGWk82VXdvbENkZm9wbEM3WVNkS2tqVkpXMlpYUmJDSTgxYWZBcVl2cDZoclBoa0xWQmt0MXBhRzdjSlBSeFYxZVNYU3c?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/de5087d91c09f28dd1fec788.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/hammack-do-fed-diz-temer-mentalidade-inflacionria-nos-eua-e-defende-novas-altas-de-juros.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "bb137685290f6cc0d6",
-      "title_original": "Ecopetrol aprova estratégia com foco em petróleo e gás e investimento de até US$ 13 bi ao ano",
-      "title_pt": "Ecopetrol aprova estratégia com foco em petróleo e gás e investimento de até US$ 13 bi ao ano",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/17/ecopetrol-aprova-estratgia-com-foco-em-petrleo-e-gs-e-investimento-de-at-us-13-bi-ao-ano.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T14:05:51+00:00",
-      "collected_at": "2026-12-17T14:37:22.256215+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/6ab344e437885258639b7d50.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/17/ecopetrol-aprova-estratgia-com-foco-em-petrleo-e-gs-e-investimento-de-at-us-13-bi-ao-ano.ghtml",
         "author": "Valor Econômico",
         "kind": "publisher"
       }
