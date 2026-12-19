@@ -17,7 +17,6 @@ const nodes = new Map(graph.nodes.map(node=>[node.id,node]));
 const probeById = new Map(probes.map(probe=>[probe.id,probe]));
 const probesByArea = new Map(areas.map(([id])=>[id,probes.filter(probe=>nodes.get(probe.module)?.area===id)]));
 const runReports = new Map();
-const dashboardStatuses = new Map();
 const updateCards = [];
 const areaStatusOrder = ['failed','stale','running','maintenance','unknown','operational'];
 const tabs = [
@@ -119,7 +118,7 @@ function selectNode(id) {
   selected=id;
   scene.select(id);
   if (current==='cerebro') filterUpdateCards(nodes.get(id));
-  renderDetail();
+  if (current==='mundo') renderDetail();
   for (const item of document.querySelectorAll('#node-list button, button.business-node[data-node]')) {
     item.setAttribute('aria-pressed',String((item.dataset.node ?? item.dataset.id)===id));
   }
@@ -156,11 +155,6 @@ function renderDetail() {
       el('p','Comex Stat · '+trade.month+' · origens com localização disponível. Os arcos ligam países, sem traçar a rota dos navios.','meta'),
       fields(trade.routes.slice(0,6).map(row=>[row.country,quantities.format(row.kg)+' kg'])),
       button('Consultar dados mais recentes',()=>verify([probeById.get('comex-feed')]),{disabled:monitor.pending.has('comex-feed')}));
-  }
-  if (node.id==='brain') {
-    target.append(el('p','Selecione um componente para ver as fontes que o alimentam e os módulos que dependem dele.','meta'),
-      fields([['Componentes',String(graph.nodes.length)],['Conexões',String(graph.edges.length)],['Artefatos verificáveis',String(probes.length)]]));
-    return;
   }
   if (node.note) target.append(el('p',node.note,'meta'));
   if (node.path) target.append(link('Evidência no repositório',repository+'/blob/'+revision+'/'+node.path));
@@ -220,7 +214,6 @@ function businessNodeButton(node,label=node.name) {
   const item=button(label,()=>{
     selectNode(node.id);
     if (node.level<=5) scene.focus(node.id);
-    else $('detail').focus();
   },{pressed:node.id===selected,className:'business-node'});
   item.dataset.node=node.id;
   if (label!==node.name) item.setAttribute('aria-label',label+' · '+node.name);
@@ -341,70 +334,8 @@ function renderUpdateCards() {
   }
 }
 
-function buildUpdateTree() {
-  for (const [areaId,areaName] of areas) {
-    const branch=el('li',undefined,'tree-branch');
-    const areaProbes=probesByArea.get(areaId);
-    branch.append(el('h4',areaName));
-    if (!areaProbes.length) {
-      branch.append(el('p','Sem fontes públicas monitoradas','meta'));
-    } else {
-      const modules=new Map();
-      for (const probe of areaProbes) {
-        if (!modules.has(probe.module)) modules.set(probe.module,[]);
-        modules.get(probe.module).push(probe);
-      }
-      const groups=el('ul',undefined,'tree-modules');
-      for (const [moduleId,sources] of modules) {
-        const group=el('li');
-        const details=el('details');
-        const list=el('ul',undefined,'tree-sources');
-        for (const probe of sources) {
-          const item=el('li');
-          const status=el('span');
-          const checked=el('small',undefined,'meta');
-          dashboardStatuses.set(probe.id,{status,checked});
-          item.append(el('span',probe.label),status,checked);
-          list.append(item);
-        }
-        details.append(el('summary',nodes.get(moduleId).name+' ('+sources.length+')'),list);
-        group.append(details);
-        groups.append(group);
-      }
-      branch.append(groups);
-    }
-    $('update-tree').append(branch);
-  }
-}
-
-function renderUpdateDashboard() {
-  const counts={operational:0,stale:0,failed:0,running:0,maintenance:0,unknown:0};
-  for (const [id,{status,checked}] of dashboardStatuses) {
-    const state=monitor.status(id);
-    counts[state]+=1;
-    status.className='badge '+state;
-    status.textContent=statusLabels[state];
-    const report=monitor.reports.get(id);
-    checked.textContent=report?'Verificado em '+date(report.finished):'';
-  }
-  const metrics=[
-    ['Fontes monitoradas',probes.length],['Em dia',counts.operational],
-    ['Com atenção ou falha',counts.stale+counts.failed],['Em verificação',counts.running],
-    ['Sem confirmação',counts.unknown]
-  ];
-  $('dashboard-counts').replaceChildren(...metrics.map(([label,count])=>{
-    const metric=el('div');
-    metric.append(el('dt',label),el('dd',String(count)));
-    return metric;
-  }));
-  $('dashboard-time').textContent=lastChecked?'Última verificação · '+date(lastChecked):'Aguardando a primeira verificação';
-}
-
 function renderUpdateControls() {
-  if (current==='cerebro') {
-    renderUpdateDashboard();
-    renderUpdateCards();
-  }
+  if (current==='cerebro') renderUpdateCards();
   const progress=$('update-progress');
   progress.hidden=!updateBatch;
   if (updateBatch) {
@@ -601,7 +532,7 @@ function renderDynamic() {
   if (!rendered) return;
   const latestTrade=monitor.reports.get('comex-feed')?.trade;
   if (latestTrade && latestTrade!==trade) {trade=latestTrade;scene.trade(trade.routes);}
-  if (current==='cerebro'||current==='mundo') renderDetail();
+  if (current==='mundo') renderDetail();
   if (['atualizacoes','diagnostico','historico'].includes(current)) renderRows();
   renderUpdateControls();
 }
@@ -615,6 +546,9 @@ function route() {
   $('component-directory').hidden=!visual;
   $('network').hidden=!visual;
   $('workspace').hidden=visual;
+  $('detail').hidden=current!=='mundo';
+  $('navigation').hidden=current==='cerebro';
+  $('module-footer').hidden=current==='cerebro';
   for (const item of $('navigation').children) {
     if (item.hash==='#'+current) item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
@@ -628,8 +562,6 @@ function route() {
       $('source-updates').hidden=true;
       $('area-filter-empty').hidden=true;
     }
-    $('component-details').hidden=world;
-    $('update-dashboard').hidden=world;
     $('scene-title').textContent=world?'Geografia das fontes':'Sistema Central';
     $('scene-kicker').textContent=world?'Mundo':'I.A';
     $('scene').setAttribute('aria-label',world?'Globo das fontes de dados. Use a lista de locais para navegar por teclado.':'Rede interativa. Use a lista de componentes para navegar por teclado.');
@@ -672,14 +604,12 @@ function route() {
   renderUpdateControls();
 }
 
-buildUpdateTree();
 buildUpdateCards();
 for (const [id,label] of [['','Visão geral'],['brain','Núcleo'],...areas]) {
   const item=button(label,()=>focusChip(id),{pressed:!id});
   item.dataset.target=id;
   $('chip-focus').append(item);
 }
-$('component-details').addEventListener('click',()=>$('detail').focus());
 
 for (const [id,label] of tabs) {
   const anchor=el('a',label);
