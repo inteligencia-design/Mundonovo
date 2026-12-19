@@ -49,7 +49,7 @@ def parse_daily(payload, market_id, symbol):
     if not isinstance(currency, str) or not currency.strip():
         raise ValueError("Provider currency missing")
     # Market status is not inferred from weekdays: exchange calendars vary.
-    return {"id": market_id, "price": latest[1], "previous_close": previous[1],
+    return {"id": market_id, "symbol": symbol.strip(), "price": latest[1], "previous_close": previous[1],
             "currency": currency, "as_of": latest[0].isoformat(),
             "market_status": "STATUS NÃO CONFIRMADO",
             "source": "Twelve Data · fechamento diário", "delayed": True,
@@ -99,7 +99,9 @@ def main():
     if not collected:
         print("No valid new data; keeping last validated prices.")
         return 0
-    result={"schema_version":1,"provider":"Twelve Data","data_type":"daily_close","quotes":list(existing.values())}
+    quotes = list(existing.values())
+    result = {"schema_version": 1, "provider": "Twelve Data", "data_type": "daily_close",
+              "updated_at": max(q["as_of"] for q in quotes), "quotes": quotes}
     content=json.dumps(result,ensure_ascii=False,indent=2)+"\n"
     if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8")!=content:
         OUTPUT.parent.mkdir(parents=True,exist_ok=True)
