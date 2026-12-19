@@ -77,11 +77,11 @@ function statusBrain() {
 }
 
 function legendStatus(status) {
-  const entry=badge(status);
-  entry.classList.add('legend-item');
-  const emblem=el('span',undefined,'legend-icon');
-  emblem.append(statusBrain());
-  entry.prepend(emblem);
+  const entry=el('span',undefined,'badge legend-item '+status);
+  entry.setAttribute('role','img');
+  entry.setAttribute('aria-label',statusLabels[status]);
+  entry.title=statusLabels[status];
+  entry.append(statusBrain());
   return entry;
 }
 function date(value) {return Number.isFinite(value)?new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(value):'Sem registro';}
