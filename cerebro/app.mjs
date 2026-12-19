@@ -188,7 +188,7 @@ function focusChip(id) {
   for (const item of $('chip-focus').children) {
     item.setAttribute('aria-pressed',String(item.dataset.target===id));
   }
-  renderBusinessHierarchy(id);
+  renderAreaModuleSides(business.areas.find(area=>area.id===id)?.modules);
 }
 
 function businessNodeButton(node,label=node.name) {
@@ -238,41 +238,6 @@ function renderAreaModuleSides(modules=[]) {
     const target=$('area-modules-'+side+'-modules');
     if (list.length) target.replaceChildren(businessModuleCards(list));
     else target.replaceChildren();
-  }
-}
-
-function renderBusinessHierarchy(id) {
-  const content=$('business-content');
-  const area=business.areas.find(item=>item.id===id);
-  content.hidden=Boolean(area);
-  renderAreaModuleSides(area?.modules);
-  $('business-heading').textContent=area?area.name:nodes.get('brain').name;
-  const moduleCount=area?area.modules.length:business.areas.reduce((count,item)=>count+item.modules.length,0);
-  const sourceCount=area?probesByArea.get(area.id).length:probes.length;
-  $('business-count').textContent=(area?'':areas.length+' áreas · ')+moduleCount+' módulos · '+sourceCount+' fontes verificáveis';
-
-  if (area) {
-    content.replaceChildren();
-    return;
-  }
-
-  const cards=el('ul',undefined,'business-grid');
-  for (const branch of business.areas) {
-    const item=el('li');
-    const open=button(branch.name,()=>{
-      focusChip(branch.id);
-      $('business-heading').focus({preventScroll:true});
-    },{className:'business-area'});
-    open.append(el('small',branch.modules.length+' módulos'));
-    item.append(open);
-    cards.append(item);
-  }
-  content.replaceChildren(cards);
-  if (business.shared.length) {
-    const more=el('details',undefined,'business-shared');
-    more.append(el('summary','Componentes sem área vinculada ('+business.shared.length+')'),
-      businessLinks(business.shared.map(node=>({node,children:[]}))));
-    content.append(more);
   }
 }
 
@@ -620,7 +585,6 @@ function route() {
   if (visual) {
     const world=current==='mundo';
     $('chip-focus').hidden=world;
-    $('business-hierarchy').hidden=world;
     if (world) renderAreaModuleSides();
     $('area-updates').hidden=world;
     $('source-updates').hidden=world;
