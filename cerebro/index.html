@@ -8,8 +8,8 @@
  <title>SISTEMA CENTRAL | Central de Inteligência</title>
  <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
  <link rel="stylesheet" href="../assets/css/portal-banner.css">
- <link rel="stylesheet" href="ui.css?v=20261218-painel-compacto">
- <script type="module" src="app.mjs?v=20261218-painel-compacto"></script>
+ <link rel="stylesheet" href="ui.css?v=20261218-legenda-cerebros">
+ <script type="module" src="app.mjs?v=20261218-legenda-cerebros"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -43,6 +43,7 @@
      <div class="stage-actions"><button id="component-details" type="button" hidden>Detalhes ↓</button><button id="flat" aria-pressed="false">Modo 2D</button></div>
     </div>
     <div id="chip-focus" class="chip-focus" role="group" aria-label="Foco do microchip" hidden></div>
+    <div id="legend" class="legend" role="group" aria-label="Legenda de status"></div>
     <div class="stage-layout">
      <div class="stage-side">
       <section id="area-modules-left" class="area-module-side" aria-labelledby="area-modules-left-title" hidden>
@@ -68,7 +69,6 @@
      </div>
     </div>
     <div class="scene-controls"><button id="left" aria-label="Girar à esquerda">↶</button><button id="right" aria-label="Girar à direita">↷</button><button id="zoom-out" aria-label="Afastar">−</button><button id="zoom-in" aria-label="Aproximar">+</button><button id="reset">Redefinir</button></div>
-    <div id="legend" class="legend"></div>
    </div>
    <aside id="detail" class="panel" aria-label="Detalhes do componente" tabindex="-1"></aside>
    <div class="directory panel"><label for="filter-nodes">Localizar componente</label><input id="filter-nodes" type="search" placeholder="Buscar na rede"><div id="node-list"></div></div>

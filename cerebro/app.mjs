@@ -63,6 +63,27 @@ function link(label,url) {
 }
 
 function badge(status) {return el('span',statusLabels[status],'badge '+status);}
+
+function statusBrain() {
+  const ns='http://www.w3.org/2000/svg';
+  const icon=document.createElementNS(ns,'svg');
+  const outline=document.createElementNS(ns,'path');
+  icon.setAttribute('class','status-brain');
+  icon.setAttribute('viewBox','0 0 24 24');
+  icon.setAttribute('aria-hidden','true');
+  outline.setAttribute('d','M12 5a3 3 0 0 0-5.8-1A3.7 3.7 0 0 0 3.8 9a4 4 0 0 0 .1 6A3.8 3.8 0 0 0 7 20a3 3 0 0 0 5-.7A3 3 0 0 0 17 20a3.8 3.8 0 0 0 3.1-5 4 4 0 0 0 .1-6 3.7 3.7 0 0 0-2.4-5A3 3 0 0 0 12 5v14.3M6.2 4a3.5 3.5 0 0 0 1 3m-3.4 2a3.5 3.5 0 0 1 3.3 1.5M3.9 15a3.5 3.5 0 0 1 3.7-.5M7 20a3.5 3.5 0 0 1 1.2-2.6M17.8 4a3.5 3.5 0 0 1-1 3m3.4 2a3.5 3.5 0 0 0-3.3 1.5m3.2 4.5a3.5 3.5 0 0 0-3.7-.5M17 20a3.5 3.5 0 0 0-1.2-2.6');
+  icon.append(outline);
+  return icon;
+}
+
+function legendStatus(status) {
+  const entry=badge(status);
+  entry.classList.add('legend-item');
+  const emblem=el('span',undefined,'legend-icon');
+  emblem.append(statusBrain());
+  entry.prepend(emblem);
+  return entry;
+}
 function date(value) {return Number.isFinite(value)?new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(value):'Sem registro';}
 function section(title,body) {
   const item=el('article',undefined,'entry');
@@ -244,18 +265,11 @@ function renderAreaModuleSides(modules=[]) {
 function updateCard(list,name,context,selection,grouped) {
   const card=el('li',undefined,'update-card');
   const heading=el('div',undefined,'update-card-heading');
-  const ns='http://www.w3.org/2000/svg';
-  const icon=document.createElementNS(ns,'svg');
-  const outline=document.createElementNS(ns,'path');
-  icon.setAttribute('viewBox','0 0 24 24');
-  icon.setAttribute('aria-hidden','true');
-  outline.setAttribute('d','M12 5a3 3 0 0 0-5.8-1A3.7 3.7 0 0 0 3.8 9a4 4 0 0 0 .1 6A3.8 3.8 0 0 0 7 20a3 3 0 0 0 5-.7A3 3 0 0 0 17 20a3.8 3.8 0 0 0 3.1-5 4 4 0 0 0 .1-6 3.7 3.7 0 0 0-2.4-5A3 3 0 0 0 12 5v14.3M6.2 4a3.5 3.5 0 0 0 1 3m-3.4 2a3.5 3.5 0 0 1 3.3 1.5M3.9 15a3.5 3.5 0 0 1 3.7-.5M7 20a3.5 3.5 0 0 1 1.2-2.6M17.8 4a3.5 3.5 0 0 1-1 3m3.4 2a3.5 3.5 0 0 0-3.3 1.5m3.2 4.5a3.5 3.5 0 0 0-3.7-.5M17 20a3.5 3.5 0 0 0-1.2-2.6');
-  icon.append(outline);
   const copy=el('div');
   copy.append(el('h4',name));
   const note=el('p',context,'update-card-note');
   if (context || grouped) copy.append(note);
-  heading.append(icon,copy);
+  heading.append(statusBrain(),copy);
   const status=el('span',undefined,'update-card-status');
   const foot=el('div',undefined,'update-card-foot');
   foot.append(status);
@@ -593,7 +607,9 @@ function route() {
     $('scene-title').textContent=world?'Geografia das fontes':'Sistema Central';
     $('scene-kicker').textContent=world?'Mundo':'I.A';
     $('scene').setAttribute('aria-label',world?'Globo das fontes de dados. Use a lista de locais para navegar por teclado.':'Rede interativa. Use a lista de componentes para navegar por teclado.');
-    $('legend').replaceChildren(...(world?[el('span','Pontos de referência e fluxos agregados do Comex Stat · mapa Natural Earth')]:Object.keys(statusLabels).map(badge)));
+    const legend=$('legend');
+    legend.setAttribute('aria-label',world?'Legenda do mapa':'Legenda de status');
+    legend.replaceChildren(...(world?[el('span','Pontos de referência e fluxos agregados do Comex Stat · mapa Natural Earth')]:Object.keys(statusLabels).map(legendStatus)));
     $('filter-nodes').value='';
     scene.mode(world?'world':'brain');
     if (world) selectNode('stat');
