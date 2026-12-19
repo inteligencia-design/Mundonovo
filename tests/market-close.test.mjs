@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {marketHandler,marketSnapshot} from '../supabase/functions/mn-market-close/handler.mjs';
+import {marketHandler,marketSnapshot,verifyPortalSession} from '../supabase/functions/mn-market-close/handler.mjs';
 import {assess} from '../cerebro/monitor.mjs';
 
 const token = 'x'.repeat(43);
@@ -47,4 +47,19 @@ test('Counts a complete fresh feed and flags incomplete or old observations',() 
   assert.equal(assess(probe,read(rows),now).status,'stale');
   assert.throws(()=>read([quote('dow'),quote('dow')]));
   assert.throws(()=>read([quote('dow','2026-12-32')]));
+});
+
+test('Sends the portal origin and delegates session validation to the existing route',async () => {
+  const signal = AbortSignal.timeout(1000);
+  const result = await verifyPortalSession('https://example.com/portal-v7',token,signal,async (url,options) => {
+    assert.equal(url,'https://example.com/portal-v7');
+    assert.equal(options.headers.Origin,'https://inteligencia-design.github.io');
+    assert.equal(options.headers.Authorization,'Bearer '+token);
+    assert.equal(options.redirect,'error');
+    assert.equal(options.signal,signal);
+    assert.deepEqual(JSON.parse(options.body),{action:'validate',screen:'home'});
+    return new Response(null,{status:204});
+  });
+  assert.equal(result,true);
+  assert.equal(await verifyPortalSession('https://example.com/portal-v7',token,signal,async()=>new Response(null,{status:401})),false);
 });
