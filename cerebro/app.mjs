@@ -1,5 +1,5 @@
-import {agentRoles,areas,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs';
-import {createMonitor,reviewProbe} from './monitor.mjs?v=20261219-revisao-processos';
+import {agentRoles,areas,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs?v=20261219-atualidade-fontes';
+import {createMonitor,reviewProbe} from './monitor.mjs?v=20261219-atualidade-fontes';
 import {mountScene} from './scene.mjs?v=20261218-sistema-central';
 import {nextCron} from './schedule.mjs';
 import workflows from './workflows.mjs';
