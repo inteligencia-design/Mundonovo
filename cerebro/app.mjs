@@ -1,5 +1,5 @@
-import {agentRoles,areas,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs?v=20261219-atualidade-fontes';
-import {createMonitor,reviewProbe} from './monitor.mjs?v=20261219-atualidade-fontes';
+import {agentRoles,areas,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs?v=20261219-fechamento-interno';
+import {createMonitor,reviewProbe} from './monitor.mjs?v=20261219-fechamento-interno';
 import {mountScene} from './scene.mjs?v=20261218-sistema-central';
 import {nextCron} from './schedule.mjs';
 import workflows from './workflows.mjs';
@@ -31,8 +31,18 @@ let rendered = false;
 let trade = tradeSnapshot;
 let updateBatch = null;
 let lastChecked = 0;
+const marketEndpoint = 'https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-market-close';
+
+function fetchProbe(probe, signal) {
+  const options = {signal,cache:'no-store',credentials:'omit',redirect:'error'};
+  if (!probe.privateFeed) return fetch(new URL(probe.file,sourceRoot), options);
+  const token = localStorage.getItem('mundonovo.v7.homologacao.session');
+  if (!token) return Promise.resolve(new Response(null,{status:401}));
+  return fetch(marketEndpoint,{...options,method:'POST',headers:{Authorization:'Bearer '+token}});
+}
+
 const monitor = createMonitor({
-  fetchData:(probe,signal)=>fetch(new URL(probe.file,sourceRoot), {signal,cache:'no-store',credentials:'omit',redirect:'error'}),
+  fetchData:fetchProbe,
   onChange:()=>{scene.refresh();renderDynamic();}
 });
 const scene = mountScene($('scene'),graph,geography,selectNode,id=>monitor.status(id));
@@ -225,8 +235,17 @@ function updateCard(list,id,name,context,selection,grouped) {
     foot.append(action);
   }
   card.append(heading,foot);
+  let market;
+  if (id==='ticker-feed') {
+    const details=el('details');
+    const rows=el('dl');
+    details.hidden=true;
+    details.append(el('summary','Fechamentos'),rows);
+    card.append(details);
+    market={details,rows,quotes:null};
+  }
   list.append(card);
-  updateCards.push({id,card,selection,grouped,note,status,action});
+  updateCards.push({id,card,selection,grouped,note,status,action,market});
 }
 
 function needsVerification(state) {
@@ -264,13 +283,26 @@ function filterUpdateCards(node) {
   $('area-filter-empty').hidden=visible;
 }
 
+const marketNumber = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:3});
+
 function renderUpdateCards() {
-  for (const {card,selection,grouped,note,status,action} of updateCards) {
+  for (const {card,selection,grouped,note,status,action,market} of updateCards) {
+    if (market) {
+      const quotes=monitor.reports.get('ticker-feed')?.quotes ?? null;
+      if (market.quotes!==quotes) {
+        market.quotes=quotes;
+        market.details.hidden=!quotes?.length;
+        market.rows.replaceChildren(...(quotes??[]).flatMap(quote=>[
+          el('dt',quote.name),
+          el('dd',marketNumber.format(quote.price)+' pts · '+quote.as_of.split('-').reverse().join('/'))
+        ]));
+      }
+    }
     const states=selection.map(probe=>monitor.status(probe.id));
     const state=areaStatusOrder.find(candidate=>states.includes(candidate))??'unknown';
     const pending=states.filter(needsVerification).length;
     card.dataset.state=state;
-    status.textContent=states.length?statusLabels[state]:'Sem fontes públicas';
+    status.textContent=states.length?statusLabels[state]:'Sem fontes';
     if (grouped && states.length) {
       const healthy=states.filter(value=>value==='operational').length;
       const running=states.filter(value=>value==='running').length;
@@ -287,9 +319,9 @@ function renderUpdateControls() {
   if (updateBatch) {
     progress.max=updateBatch.total;
     progress.value=updateBatch.finished;
-    announce('Verificando fontes públicas · '+updateBatch.finished+' de '+updateBatch.total+' concluídas');
+    announce('Verificando fontes · '+updateBatch.finished+' de '+updateBatch.total+' concluídas');
   }
-  $('update-time').textContent=lastChecked?'Última verificação · '+date(lastChecked):probes.length+' fontes públicas disponíveis';
+  $('update-time').textContent=lastChecked?'Última verificação · '+date(lastChecked):probes.length+' fontes disponíveis';
   $('probe-all').disabled=Boolean(updateBatch) || probes.every(probe=>monitor.pending.has(probe.id));
   if ($('probe-selection')) $('probe-selection').disabled=Boolean(updateBatch);
   if ($('probe-pending')) {
