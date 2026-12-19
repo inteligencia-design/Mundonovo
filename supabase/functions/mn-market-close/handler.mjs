@@ -47,6 +47,20 @@ export function marketSnapshot(raw, now = new Date()) {
   };
 }
 
+export async function verifyPortalSession(portal, token, signal, send=fetch) {
+  const response = await send(portal, {
+    method: 'POST',
+    headers: {Origin:portalOrigin, Authorization:'Bearer '+token, 'Content-Type':'application/json'},
+    body: JSON.stringify({action:'validate', screen:'home'}),
+    cache: 'no-store',
+    redirect: 'error',
+    signal,
+  });
+  if (response.status === 401 || response.status === 403) return false;
+  if (response.status !== 204) throw new Error('Session verification unavailable');
+  return true;
+}
+
 export function marketHandler({verifySession, authorizeMarket, readSnapshot}) {
   return async request => {
     const origin = request.headers.get('Origin');
