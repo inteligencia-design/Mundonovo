@@ -28,7 +28,11 @@ function field(value, path) {
   return path ? value : null;
 }
 
-function timestamp(value) {
+function timestamp(value, precision) {
+  if (precision==='month') {
+    if (typeof value!=='string' || !/^\d{4}-\d{2}$/.test(value)) return null;
+    value+='-01';
+  }
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(value)) return null;
   // Sem fuso explícito, a comparação é feita na granularidade do dia de referência.
   const normalized = /(?:Z|[+-]\d{2}:\d{2})$/.test(value) ? value : value.slice(0, 10);
@@ -39,9 +43,13 @@ function timestamp(value) {
 }
 
 export function assess(probe, data, now = Date.now()) {
+  if (probe.schema==='ticker' && data?.schema_version===1 && data.provider===null &&
+      Array.isArray(data.quotes) && data.quotes.length===0) {
+    return {status:'unknown',issue:'ticker-unpublished',quality:'Arquivo ainda sem cotações publicadas',freshness:'Indeterminada'};
+  }
   const valid = Boolean(record(data) && schemas[probe.schema]?.(data));
   const reference = field(data, probe.date);
-  const observed = timestamp(reference);
+  const observed = timestamp(reference,probe.datePrecision);
   const referenceDay = observed !== null && !/(?:Z|[+-]\d{2}:\d{2})$/.test(reference) ? reference.slice(0,10) : null;
   const age = observed === null ? null : (now - observed) / 86400000;
   if (!valid) return {status:'failed',issue:'schema',quality:'Validação estrutural falhou',freshness:'Indeterminada',observed,referenceDay};
@@ -157,6 +165,9 @@ export function reviewProbe(report,probe) {
 
   let action;
   switch (report.issue) {
+    case 'ticker-unpublished':
+      action='Confirme a autorização da Twelve Data para publicação e a configuração da coleta antes de executar a rotina.';
+      break;
     case 'schema':
     case 'invalid-json':
       action='Confira o formato do arquivo publicado e valide a saída da coleta antes de republicar.';
@@ -187,7 +198,7 @@ export function reviewProbe(report,probe) {
       action='Confira a coleta e o arquivo publicado.';
   }
   return {
-    reason:report.reason ?? (report.status==='failed'?report.quality:report.freshness) ?? 'Verificação inconclusiva.',
+    reason:report.reason ?? (report.status==='failed'||report.issue==='ticker-unpublished'?report.quality:report.freshness) ?? 'Verificação inconclusiva.',
     action
   };
 }

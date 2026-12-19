@@ -25,7 +25,7 @@ export const probes = [
   { id: 'usda-feed', label: 'USDA AMS · óleo de soja', source: 'usda-ams', file: 'usda-soybean-oil.json', module: 'quotes', workflow: 'collect-usda-soybean-oil.yml', days: 16, date: 'history.last.period_end', schema: 'usda' },
   { id: 'ticker-feed', label: 'Bolsa · fechamento global', source: 'twelve', file: 'global-market-ticker.json', module: 'stocks', workflow: 'global-market-ticker.yml', days: 5, date: 'updated_at', schema: 'ticker' },
   { id: 'mpob-feed', label: 'MPOB · preços semanais', source: 'mpob', file: 'mpob-weekly-prices.json', module: 'definitive', workflow: 'mpob-weekly.yml', days: 45, date: 'fetched_at_utc', schema: 'mpob' },
-  { id: 'palm-feed', label: 'USDA PSD · balanço de palma', source: 'usda-psd', file: 'palm-balance.json', module: 'supply', schema: 'palm' },
+  { id: 'palm-feed', label: 'USDA PSD · balanço de palma', source: 'usda-psd', file: 'palm-balance.json', module: 'supply', days: 45, date: 'reference_month', datePrecision: 'month', schema: 'palm' },
   { id: 'futures-feed', label: 'Mercado Futuro · cenários', source: 'futures-model', file: 'mercado-futuro.json', module: 'futures', workflow: 'mercado-futuro.yml', days: 3, date: 'cutoff', schema: 'futures' },
   { id: 'weather-feed', label: 'NASA POWER · climatologia', source: 'nasa-power', file: 'mercado-clima-outlook.json', module: 'futures', workflow: 'mercado-futuro.yml', days: 3, date: 'generated_at', schema: 'weather' }
 ];
