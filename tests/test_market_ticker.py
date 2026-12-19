@@ -27,14 +27,13 @@ class MarketTickerTests(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as directory:
             output = pathlib.Path(directory) / "ticker.json"
-            with patch("collect_market_ticker.OUTPUT", output), \
-                 patch("collect_market_ticker.collect", return_value=quotes), \
+            with patch("collect_market_ticker.collect", return_value=quotes), \
                  patch.dict("collect_market_ticker.os.environ", {
-                     "MARKET_DATA_PUBLICATION_AUTHORIZED": "yes",
+                     "MARKET_DATA_INTERNAL_USE_AUTHORIZED": "yes",
                      "TWELVE_DATA_API_KEY": "unused-in-test",
                      "MARKET_SYMBOLS_JSON": '{"dow":"DJI","sp500":"SPX"}',
                  }):
-                self.assertEqual(main(), 0)
+                self.assertEqual(main(output), 0)
             result = json.loads(output.read_text(encoding="utf-8"))
         self.assertEqual(result["updated_at"], "2026-11-20")
         self.assertEqual(result["quotes"], quotes)
