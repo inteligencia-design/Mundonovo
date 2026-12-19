@@ -78,10 +78,7 @@ function statusBrain() {
 
 function legendStatus(status) {
   const entry=el('span',undefined,'badge legend-item '+status);
-  entry.setAttribute('role','img');
-  entry.setAttribute('aria-label',statusLabels[status]);
-  entry.title=statusLabels[status];
-  entry.append(statusBrain());
+  entry.append(statusBrain(),el('span',statusLabels[status]));
   return entry;
 }
 function date(value) {return Number.isFinite(value)?new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(value):'Sem registro';}
@@ -121,6 +118,7 @@ function selectNode(id) {
   }
   selected=id;
   scene.select(id);
+  if (current==='cerebro') filterUpdateCards(nodes.get(id));
   renderDetail();
   for (const item of document.querySelectorAll('#node-list button, button.business-node[data-node]')) {
     item.setAttribute('aria-pressed',String((item.dataset.node ?? item.dataset.id)===id));
@@ -180,7 +178,10 @@ function renderDirectory() {
   target.replaceChildren();
   const shown=current==='mundo'?geography.map(place=>({id:place.id,name:place.name+' · '+place.note})):graph.nodes;
   for (const node of shown.filter(item=>matches(item.name,$('filter-nodes').value))) {
-    const item=button(node.name,()=>selectNode(node.id),{pressed:node.id===selected});
+    const item=button(node.name,()=>{
+      if (current==='mundo') selectNode(node.id);
+      else focusChip(node.id==='brain'?'':node.id);
+    },{pressed:node.id===selected});
     item.dataset.id=node.id;
     target.append(item);
   }
@@ -205,11 +206,14 @@ function resultSummary(reports) {
 
 function focusChip(id) {
   selectNode(id || 'brain');
-  scene.focus(id);
+  const node=nodes.get(id);
+  scene.focus(node?.level>5?'':id);
   for (const item of $('chip-focus').children) {
     item.setAttribute('aria-pressed',String(item.dataset.target===id));
   }
-  renderAreaModuleSides(business.areas.find(area=>area.id===id)?.modules);
+  const area=business.areas.find(area=>area.id===(node?.level===3?node.area:id));
+  const modules=node?.level===3?area?.modules.filter(module=>module.node.id===id):area?.modules;
+  renderAreaModuleSides(modules);
 }
 
 function businessNodeButton(node,label=node.name) {
@@ -262,7 +266,7 @@ function renderAreaModuleSides(modules=[]) {
   }
 }
 
-function updateCard(list,name,context,selection,grouped) {
+function updateCard(list,id,name,context,selection,grouped) {
   const card=el('li',undefined,'update-card');
   const heading=el('div',undefined,'update-card-heading');
   const copy=el('div');
@@ -283,7 +287,7 @@ function updateCard(list,name,context,selection,grouped) {
   }
   card.append(heading,foot);
   list.append(card);
-  updateCards.push({card,selection,grouped,note,status,action});
+  updateCards.push({id,card,selection,grouped,note,status,action});
 }
 
 function needsVerification(state) {
@@ -291,16 +295,34 @@ function needsVerification(state) {
 }
 
 function buildUpdateCards() {
-  for (const [id,name] of areas) updateCard($('area-update-cards'),name,'',probesByArea.get(id),true);
+  for (const [id,name] of areas) updateCard($('area-update-cards'),id,name,'',probesByArea.get(id),true);
   const leftList=$('left-source-update-cards');
   const rightList=$('source-update-cards');
   // As áreas já ocupam a coluna esquerda. Divida as fontes para equilibrar o total de cartões.
   const leftCount=Math.max(0,Math.floor((probes.length-areas.length)/2));
   for (const [index,probe] of probes.entries()) {
     const list=index<leftCount?leftList:rightList;
-    updateCard(list,probe.label,nodes.get(probe.module).name,[probe],false);
+    updateCard(list,probe.id,probe.label,nodes.get(probe.module).name,[probe],false);
   }
   leftList.closest('section').hidden=leftCount===0;
+}
+
+function filterUpdateCards(node) {
+  const overview=node.level===1;
+  const area=node.level===2;
+  const relatedProbes=area?probesByArea.get(node.id):
+    probes.filter(probe=>node.probe===probe.id || node.id===probe.module || node.id===probe.source ||
+      (probe.workflow && node.id==='job:'+probe.workflow));
+  const allowed=new Set(relatedProbes.map(probe=>probe.id));
+  for (const {id,card,grouped} of updateCards) {
+    card.hidden=!(overview || (grouped?area && id===node.id:allowed.has(id)));
+  }
+  let visible=false;
+  for (const rail of [$('area-updates'),$('source-updates')]) {
+    rail.hidden=!rail.querySelector('.update-card:not([hidden])');
+    visible ||= !rail.hidden;
+  }
+  $('area-filter-empty').hidden=visible;
 }
 
 function renderUpdateCards() {
@@ -590,6 +612,7 @@ function route() {
   if (rendered && next===current) return;
   current=next;query='';filter='';
   const visual=current==='cerebro'||current==='mundo';
+  $('component-directory').hidden=!visual;
   $('network').hidden=!visual;
   $('workspace').hidden=visual;
   for (const item of $('navigation').children) {
@@ -600,8 +623,11 @@ function route() {
     const world=current==='mundo';
     $('chip-focus').hidden=world;
     if (world) renderAreaModuleSides();
-    $('area-updates').hidden=world;
-    $('source-updates').hidden=world;
+    if (world) {
+      $('area-updates').hidden=true;
+      $('source-updates').hidden=true;
+      $('area-filter-empty').hidden=true;
+    }
     $('component-details').hidden=world;
     $('update-dashboard').hidden=world;
     $('scene-title').textContent=world?'Geografia das fontes':'Sistema Central';

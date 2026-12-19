@@ -8,8 +8,8 @@
  <title>SISTEMA CENTRAL | Central de Inteligência</title>
  <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
  <link rel="stylesheet" href="../assets/css/portal-banner.css">
- <link rel="stylesheet" href="ui.css?v=20261218-legenda-sem-molduras">
- <script type="module" src="app.mjs?v=20261218-legenda-sem-molduras"></script>
+ <link rel="stylesheet" href="ui.css?v=20261218-filtro-componentes">
+ <script type="module" src="app.mjs?v=20261218-filtro-componentes"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -31,7 +31,11 @@
   </div>
  </header>
  <main id="conteudo">
-  <nav id="navigation" aria-label="Ambientes"></nav>
+  <section id="component-directory" class="directory panel" aria-label="Localizar componente">
+   <label for="filter-nodes">Localizar componente</label>
+   <input id="filter-nodes" type="search" placeholder="Buscar na rede">
+   <div id="node-list"></div>
+  </section>
   <div class="updates-bar">
    <p id="announcement" role="status" class="announcement"></p>
    <progress id="update-progress" aria-label="Progresso das verificações" hidden></progress>
@@ -44,6 +48,7 @@
     </div>
     <div id="chip-focus" class="chip-focus" role="group" aria-label="Foco do microchip" hidden></div>
     <div id="legend" class="legend" role="group" aria-label="Legenda de status"></div>
+    <p id="area-filter-empty" class="meta area-filter-empty" role="status" hidden>Sem cartões de verificação vinculados a esta seleção.</p>
     <div class="stage-layout">
      <div class="stage-side">
       <section id="area-modules-left" class="area-module-side" aria-labelledby="area-modules-left-title" hidden>
@@ -71,7 +76,6 @@
     <div class="scene-controls"><button id="left" aria-label="Girar à esquerda">↶</button><button id="right" aria-label="Girar à direita">↷</button><button id="zoom-out" aria-label="Afastar">−</button><button id="zoom-in" aria-label="Aproximar">+</button><button id="reset">Redefinir</button></div>
    </div>
    <aside id="detail" class="panel" aria-label="Detalhes do componente" tabindex="-1"></aside>
-   <div class="directory panel"><label for="filter-nodes">Localizar componente</label><input id="filter-nodes" type="search" placeholder="Buscar na rede"><div id="node-list"></div></div>
    <section id="update-dashboard" class="panel update-dashboard" aria-labelledby="update-dashboard-title" hidden>
     <header class="dashboard-head">
      <h2 id="update-dashboard-title">Análise de atualizações</h2>
@@ -83,6 +87,7 @@
    </section>
   </section>
   <section id="workspace" class="panel" hidden></section>
+  <nav id="navigation" aria-label="Ambientes"></nav>
  </main>
  <footer><span>Mundo Novo Trading</span><span>Central de Inteligência e Conectividade</span></footer>
 </body>
