@@ -1,29 +1,31 @@
 {
-  "updated_at_utc": "2026-12-20T06:29:23.130343+00:00",
+  "updated_at_utc": "2026-12-20T12:51:06.000608+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [],
+  "errors": [
+    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests"
+  ],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 1,
       "Comércio exterior": 11,
-      "Conflitos Internacionais": 1,
+      "Conflitos Internacionais": 0,
       "Câmbio": 8,
-      "Economia Brasileira": 80,
-      "Logística": 8,
-      "Mercado Financeiro Global": 80,
+      "Economia Brasileira": 81,
+      "Logística": 10,
+      "Mercado Financeiro Global": 83,
       "Petróleo": 4,
-      "Soja": 9,
+      "Soja": 10,
       "Óleo de palma": 7
     },
     "region": {
-      "Global": 128,
+      "Global": 133,
       "Malásia": 0,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 82,
+      "Brasil": 83,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
@@ -31,10 +33,312 @@
     "impact": {
       "Alto": 0,
       "Médio": 16,
-      "Baixo": 193
+      "Baixo": 199
     }
   },
   "news": [
+    {
+      "id": "f2f2a834c86aefa9ce",
+      "title_original": "Zelensky enfrenta dificuldades para encontrar embaixador nos EUA, com candidatos rejeitando o cargo por motivos pessoais e profissionais.",
+      "title_pt": "Zelensky enfrenta dificuldades para encontrar embaixador nos EUA, com candidatos rejeitando o cargo por motivos pessoais e profissionais.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/zelensky-enfrenta-dificuldades-para-encontrar-embaixador-nos-eua-com-candidatos-rejeitando-o-cargo-por-motivos-pessoais-e-profissionais/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T12:49:26+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9e3e6c5f7ba898de69236115.jpg",
+        "page": "https://reportermaceio.com.br/zelensky-enfrenta-dificuldades-para-encontrar-embaixador-nos-eua-com-candidatos-rejeitando-o-cargo-por-motivos-pessoais-e-profissionais/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "45390a6dd867ccfc6d",
+      "title_original": "O que muda com o possível adiamento da reforma tributária, segundo especialistas",
+      "title_pt": "O que muda com o possível adiamento da reforma tributária, segundo especialistas",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/20/o-que-muda-com-o-adiamento-da-reforma-tributaria-segundo-especialistas.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-20T12:23:46+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9e06a9511fc0e60905654a2e.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/20/o-que-muda-com-o-adiamento-da-reforma-tributaria-segundo-especialistas.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "fa6ef4427bd10cbbbd",
+      "title_original": "Previsão do Tempo no Litoral Norte: Calor e Pancadas de Chuva Marcam o Dia em Maragogi e Porto Calvo",
+      "title_pt": "Previsão do Tempo no Litoral Norte: Calor e Pancadas de Chuva Marcam o Dia em Maragogi e Porto Calvo",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/previsao-do-tempo-no-litoral-norte-calor-e-pancadas-de-chuva-marcam-o-dia-em-maragogi-e-porto-calvo/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T11:51:07+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/646a211d216b4d36e458fcec.jpg",
+        "page": "https://reportermaceio.com.br/previsao-do-tempo-no-litoral-norte-calor-e-pancadas-de-chuva-marcam-o-dia-em-maragogi-e-porto-calvo/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "b248e9a8584305080c",
+      "title_original": "Risco de recessão e apetite estrangeiro derrubam juros no Brasil",
+      "title_pt": "Risco de recessão e apetite estrangeiro derrubam juros no Brasil",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/intraday/post/2026/12/risco-de-recessao-e-apetite-estrangeiro-derrubam-juros-no-brasil.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-20T11:03:00+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/efef60f666019dbe39b13280.jpg",
+        "page": "https://valor.globo.com/financas/intraday/post/2026/12/risco-de-recessao-e-apetite-estrangeiro-derrubam-juros-no-brasil.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "fa7aa4f333df25b6c0",
+      "title_original": "Agenda de mercados: IPCA-15 e PIB dos EUA são destaque",
+      "title_pt": "Agenda de mercados: IPCA-15 e PIB dos EUA são destaque",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/20/agenda-de-mercados-ipca-15-e-pib-dos-eua-sao-destaque.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-20T10:57:02+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/d30395ac4929ab63b591adbf.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/20/agenda-de-mercados-ipca-15-e-pib-dos-eua-sao-destaque.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "1cb7d5b2a66400ce04",
+      "title_original": "EUA Consideram Ações em Cuba Dependendo de Decisão de Trump, Afirma Embaixador nas Nações Unidas",
+      "title_pt": "EUA Consideram Ações em Cuba Dependendo de Decisão de Trump, Afirma Embaixador nas Nações Unidas",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/eua-consideram-acoes-em-cuba-dependendo-de-decisao-de-trump-afirma-embaixador-nas-nacoes-unidas/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T09:39:36+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/ef626d4d873d6916b1b6f8e9.jpg",
+        "page": "https://reportermaceio.com.br/eua-consideram-acoes-em-cuba-dependendo-de-decisao-de-trump-afirma-embaixador-nas-nacoes-unidas/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "17c43223dcbc262ed0",
+      "title_original": "Safra de soja em Alagoas pode alcançar 27 mil toneladas em 2026, superando recordes anteriores com grande aumento na área plantada e produtividade.",
+      "title_pt": "Safra de soja em Alagoas pode alcançar 27 mil toneladas em 2026, superando recordes anteriores com grande aumento na área plantada e produtividade.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/safra-de-soja-em-alagoas-pode-alcancar-27-mil-toneladas-em-2026-superando-recordes-anteriores-com-grande-aumento-na-area-plantada-e-produtividade/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T08:20:21+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/5c945ef729ee74797c32db1c.jpg",
+        "page": "https://reportermaceio.com.br/safra-de-soja-em-alagoas-pode-alcancar-27-mil-toneladas-em-2026-superando-recordes-anteriores-com-grande-aumento-na-area-plantada-e-produtividade/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "0ea845c2eea8763b47",
+      "title_original": "Tarot Revela Renovação e Reflexão nas Relações para Este Domingo Antes do Natal",
+      "title_pt": "Tarot Revela Renovação e Reflexão nas Relações para Este Domingo Antes do Natal",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/tarot-revela-renovacao-e-reflexao-nas-relacoes-para-este-domingo-antes-do-natal/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T07:55:41+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/f76e4da072fa3834bd215025.jpg",
+        "page": "https://reportermaceio.com.br/tarot-revela-renovacao-e-reflexao-nas-relacoes-para-este-domingo-antes-do-natal/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "9fb539ff099e0d20b8",
+      "title_original": "Céu de mudanças: domingo convida signos a refletirem sobre emoções e finanças, prometendo oportunidades para fortalecimento pessoal e equilíbrio nas relações.",
+      "title_pt": "Céu de mudanças: domingo convida signos a refletirem sobre emoções e finanças, prometendo oportunidades para fortalecimento pessoal e equilíbrio nas relações.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/ceu-de-mudancas-domingo-convida-signos-a-refletirem-sobre-emocoes-e-financas-prometendo-oportunidades-para-fortalecimento-pessoal-e-equilibrio-nas-relacoes/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T06:50:17+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/63a5d9a8be0cd37c47e1a49d.jpg",
+        "page": "https://reportermaceio.com.br/ceu-de-mudancas-domingo-convida-signos-a-refletirem-sobre-emocoes-e-financas-prometendo-oportunidades-para-fortalecimento-pessoal-e-equilibrio-nas-relacoes/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "2008791b37164eb1cd",
+      "title_original": "Ex-general ucraniano renuncia, gera especulações sobre retorno político e pressiona Zelensky em meio a crise eleitoral e influências externas.",
+      "title_pt": "Ex-general ucraniano renuncia, gera especulações sobre retorno político e pressiona Zelensky em meio a crise eleitoral e influências externas.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/ex-general-ucraniano-renuncia-gera-especulacoes-sobre-retorno-politico-e-pressiona-zelensky-em-meio-a-crise-eleitoral-e-influencias-externas/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T06:46:26+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/87b798e4ff695ee2e6382718.jpg",
+        "page": "https://reportermaceio.com.br/ex-general-ucraniano-renuncia-gera-especulacoes-sobre-retorno-politico-e-pressiona-zelensky-em-meio-a-crise-eleitoral-e-influencias-externas/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "282feb4704862f5404",
       "title_original": "Bolívia cria nova guarda de segurança em meio a aumento de crimes e narcotráfico em Santa Cruz, gerando preocupações sobre eficácia e autonomia regional.",
@@ -62,40 +366,6 @@
         "url": "./data/news-images/dbcc2830000264a7f43ad2a2.jpg",
         "page": "https://reportermaceio.com.br/bolivia-cria-nova-guarda-de-seguranca-em-meio-a-aumento-de-crimes-e-narcotrafico-em-santa-cruz-gerando-preocupacoes-sobre-eficacia-e-autonomia-regional/",
         "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "51dcff3027ff431e1d",
-      "title_original": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba - Canal Rural",
-      "title_pt": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba - Canal Rural",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
-      "published_at": "2026-12-20T02:57:00+00:00",
-      "collected_at": "2026-12-20T06:29:23.130343+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTU1hVGxJbGFOajB3WHN2akZiVHdOLVRESjlRTXJlRVBZTC1pVExyYjI4aUQzbG02VTJvR2Rzb01hbEZ5MWRwNkdMaUE5THozY2dIbm1WSElhd015ekYyQVpqQm41WkNqWGJmdXRuMEh0YzhQVTd3RWtWREJmS25EZFhlUGQ0T0pYWVczbTJBZW0tOF90SjVWRWx2cmZVODZzSnJlMWczRkdHd3NVcnY2elRra2E0T1ljRWprVlhkWTFPR290Z2xXY040SmtLWllETUE?oc=5",
-      "publisher_url": "https://www.canalrural.com.br",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/c7bdccff70ff2d3cbf10f13e.jpg",
-        "page": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
-        "author": "Canal Rural",
         "kind": "publisher"
       }
     },
@@ -942,38 +1212,6 @@
       }
     },
     {
-      "id": "aca1a1a661330456cf",
-      "title_original": "Irã critica Europa por \"cumplicidade\" em guerra dos EUA e Israel, exigindo responsabilidade por ações que afetaram a estabilidade do Oriente Médio. - Repórter Maceió",
-      "title_pt": "Irã critica Europa por \"cumplicidade\" em guerra dos EUA e Israel, exigindo responsabilidade por ações que afetaram a estabilidade do Oriente Médio. - Repórter Maceió",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/ira-critica-europa-por-cumplicidade-em-guerra-dos-eua-e-israel-exigindo-responsabilidade-por-acoes-que-afetaram-a-estabilidade-do-oriente-medio/",
-      "published_at": "2026-12-19T18:23:00+00:00",
-      "collected_at": "2026-12-20T06:29:23.130343+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Conflitos Internacionais",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPdTRmcGNsV19IeV9UWkpRTGFqUVB2ZXhxcWV5MERQdHMyS2M3aWpVcU9lcjYwRzRCM18xdEljbk9UT1F2akgwdEFRNTd6MFlwYU0wazF2MTRkWXFURnRvSWI0VVpwcXVZa21BaVlFN0dYam05d2cwOVk4d0ozWkJtR1loZnFac1hnQXVnUFo3SkdUblFBVDRIbE90YmtSc3FmQzZ6WVp5MkRNalFGQzdWYkpScXA5aEdTYkRrNHNJSGNQeU9QdmZYbU5Lb0RyTUtYQWptbFdRUFFoV0Z6RkN1ai1jOVVVVlVVZTJmSzg5U1IyY2RfZnpic09TUjg2ZG53NW1Hbg?oc=5",
-      "publisher_url": "https://reportermaceio.com.br",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/3df0b144d4de4425a3859075.jpg",
-        "page": "https://reportermaceio.com.br/ira-critica-europa-por-cumplicidade-em-guerra-dos-eua-e-israel-exigindo-responsabilidade-por-acoes-que-afetaram-a-estabilidade-do-oriente-medio/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "ad2c41d346534ef66a",
       "title_original": "Alagoas Determina Designação de Servidores para Expedição em Caso de Vacância de Cargos até 26 de Dezembro.",
       "title_pt": "Alagoas Determina Designação de Servidores para Expedição em Caso de Vacância de Cargos até 26 de Dezembro.",
@@ -1604,6 +1842,40 @@
         "url": "./data/news-images/c3406f7a0ad747539e1c6139.jpg",
         "page": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/receita-recupera-r-30-bilhoes-em-negociacoes-tributarias",
         "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "51dcff3027ff431e1d",
+      "title_original": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba - Canal Rural",
+      "title_pt": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
+      "published_at": "2026-12-19T12:03:00+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTU1hVGxJbGFOajB3WHN2akZiVHdOLVRESjlRTXJlRVBZTC1pVExyYjI4aUQzbG02VTJvR2Rzb01hbEZ5MWRwNkdMaUE5THozY2dIbm1WSElhd015ekYyQVpqQm41WkNqWGJmdXRuMEh0YzhQVTd3RWtWREJmS25EZFhlUGQ0T0pYWVczbTJBZW0tOF90SjVWRWx2cmZVODZzSnJlMWczRkdHd3NVcnY2elRra2E0T1ljRWprVlhkWTFPR290Z2xXY040SmtLWllETUE?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/c7bdccff70ff2d3cbf10f13e.jpg",
+        "page": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
+        "author": "Canal Rural",
         "kind": "publisher"
       }
     },
@@ -5315,7 +5587,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/alta-de-chicago-nao-reflete-nos-precos-da-soja-brasileira-que-cai-junto-com-o-dolar/",
       "published_at": "2026-12-17T21:59:42+00:00",
-      "collected_at": "2026-12-20T06:29:23.130343+00:00",
+      "collected_at": "2026-12-20T12:51:06.000608+00:00",
       "regions": [
         "Global"
       ],
@@ -5741,156 +6013,6 @@
       }
     },
     {
-      "id": "345e12d8b36e2ce2ee",
-      "title_original": "Dólar à vista tem queda forte com exterior favorável e suporte de ‘panda bonds’",
-      "title_pt": "Dólar à vista tem queda forte com exterior favorável e suporte de ‘panda bonds’",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/dolar-a-vista-tem-queda-forte-com-exterior-favoravel-e-suporte-de-panda-bonds.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T20:14:41+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/0b5932eac683586799dd6cae.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/dolar-a-vista-tem-queda-forte-com-exterior-favoravel-e-suporte-de-panda-bonds.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "fc4382d6d428416120",
-      "title_original": "Conselho do FGTS aprova redução de juros e aumento dos limites em faixas do Minha Casa, Minha Vida",
-      "title_pt": "Conselho do FGTS aprova redução de juros e aumento dos limites em faixas do Minha Casa, Minha Vida",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/17/conselho-do-fgts-aprova-reducao-de-juros-e-aumento-dos-limites-em-faixas-do-minha-casa-minha-vida.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T20:06:34+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/fdf9f6f71c14908e67bf9fae.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/17/conselho-do-fgts-aprova-reducao-de-juros-e-aumento-dos-limites-em-faixas-do-minha-casa-minha-vida.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "41b6d942913c000490",
-      "title_original": "FGTS reduz juros do Minha Casa, Minha Vida para classe média",
-      "title_pt": "FGTS reduz juros do Minha Casa, Minha Vida para classe média",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/fgts-reduz-juros-do-minha-casa-minha-vida-para-classe-media/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T20:05:38+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/5a264a6a1e3333dba9a0f3ed.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/fgts-reduz-juros-do-minha-casa-minha-vida-para-classe-media/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "7f1803a4a9e0342f2a",
-      "title_original": "Anthropic oferece até US$ 100 milhões em bolsas para cientistas testarem 'conjecturas' biológicas",
-      "title_pt": "Anthropic oferece até US$ 100 milhões em bolsas para cientistas testarem 'conjecturas' biológicas",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/inovacao/noticia/2026/12/17/anthropic-oferece-ate-us-100-milhoes-em-bolsas-para-cientistas-testarem-conjecturas-biologicas.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T19:53:24+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/90b96434bed22d4cb5a1ccae.jpg",
-        "page": "https://valor.globo.com/inovacao/noticia/2026/12/17/anthropic-oferece-ate-us-100-milhoes-em-bolsas-para-cientistas-testarem-conjecturas-biologicas.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "53378798e93bfe1f5d",
-      "title_original": "Lutnick defende regra de exportação suspensa por Trump em acordo com China",
-      "title_pt": "Lutnick defende regra de exportação suspensa por Trump em acordo com China",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/lutnick-defende-regra-de-exportacao-suspensa-por-trump-em-acordo-com-china/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T19:43:58+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/576af3954d7699113a28a596.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/lutnick-defende-regra-de-exportacao-suspensa-por-trump-em-acordo-com-china/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "a583510439a612e4ef",
       "title_original": "Parcela de petróleo da União no pré-sal bate recorde em outubro, diz PPSA",
       "title_pt": "Parcela de petróleo da União no pré-sal bate recorde em outubro, diz PPSA",
@@ -5918,128 +6040,6 @@
       "image": {
         "url": "./data/news-images/268ba0cd8ade42da9f55575e.jpg",
         "page": "https://valor.globo.com/brasil/noticia/2026/12/17/parcela-de-petrleo-da-unio-no-pr-sal-bate-recorde-em-outubro-diz-ppsa.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "ee74d40820f2b524fb",
-      "title_original": "Ações da Nvidia disparam após depoimento de Lutnick sem provas decisivas",
-      "title_pt": "Ações da Nvidia disparam após depoimento de Lutnick sem provas decisivas",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/acoes-da-nvidia-disparam-apos-depoimento-de-lutnick-sem-provas-decisivas/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T19:28:28+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/5c7c507ec4823a3cfdf3f452.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/mercado/acoes-da-nvidia-disparam-apos-depoimento-de-lutnick-sem-provas-decisivas/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "536926a8ce5fdf1042",
-      "title_original": "Nvidia impulsiona bolsas dos EUA após depoimento de Lutnick",
-      "title_pt": "Nvidia impulsiona bolsas dos EUA após depoimento de Lutnick",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/nvidia-impulsiona-bolsas-dos-eua-apos-depoimento-de-lutnick/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T19:22:54+00:00",
-      "collected_at": "2026-12-17T23:03:46.255693+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/faa9479431f1d9b7f659554f.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/mercado/nvidia-impulsiona-bolsas-dos-eua-apos-depoimento-de-lutnick/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "d9e86788120f29a036",
-      "title_original": "Ministro do Meio Ambiente adverte: ações globais são cruciais para preservar biomas brasileiros como a Amazônia diante da crise climática atual.",
-      "title_pt": "Ministro do Meio Ambiente adverte: ações globais são cruciais para preservar biomas brasileiros como a Amazônia diante da crise climática atual.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/ministro-do-meio-ambiente-adverte-acoes-globais-sao-cruciais-para-preservar-biomas-brasileiros-como-a-amazonia-diante-da-crise-climatica-atual/",
-      "link_kind": "article",
-      "published_at": "2026-12-17T19:15:26+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/b89a32d2d816e561b6cae534.jpg",
-        "page": "https://reportermaceio.com.br/ministro-do-meio-ambiente-adverte-acoes-globais-sao-cruciais-para-preservar-biomas-brasileiros-como-a-amazonia-diante-da-crise-climatica-atual/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "60d3049bbdfb14fe85",
-      "title_original": "Ouro recupera parte das perdas da véspera com preços descontados e recuo do dólar - Valor Econômico",
-      "title_pt": "Ouro recupera parte das perdas da véspera com preços descontados e recuo do dólar - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/ouro-recupera-parte-das-perdas-da-vespera-com-precos-descontados-e-recuo-do-dolar.ghtml",
-      "published_at": "2026-12-17T19:05:24+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Médio",
-      "impact_reason": "A manchete menciona fatores de mercado: preço",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNcWxXUTZPQXpXVUlNRG11cHFKczhQM25HdHVZb2FkWkJ1eDlXXzlSTFpibTE1aGMycDR1TXAwaS1KVEl0bkJrbUhvakJWZ3JZWjgwSUo4SWhrVjNXbWx4akhfelhlbXJ0SDdqOGR4Mi1wQmFrUWdIQ210ZmRFSnh2Z2Y5NE85YVZGTXV2S0xVX0NiT1hnQmFxUE9GREZ6Q2MyTmxyZ2JyQkRqZEJBY3BlQWpxb084ZVNFU3hURkM4MzZwanFCX0ZtTmpKeHhvOV9WMEVnZjNn0gHkAUFVX3lxTE1xS2pWblVGOHFYdjhYRV9qSlVGVDdudkdUNkR3NXQ2aTQ0dUhsRkhnODFMSUpMa3U2TERZVm0tTGN1cnluTHV3cG15Tl9SbWRvTkVTS0pIbjFJajhpbTBZNTI3djA0ZFdpdWFMMU5QV2dBcS1yRTY4eHJCM1dBa0NTSnBhYW1Ha2pJTm9USUxhck9QeFc4bmZaQ052R1JfWVhISkhCLVRaNHBUc2x5VFhBZExIRE5ZR2ExWXd2TzNySl8yZ0Y4YmZGUEtjMmM1aUJXME9iQkZVdkJaZjhHNDN1WXJidQ?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/370fcd435c0afdc037f80d95.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/ouro-recupera-parte-das-perdas-da-vespera-com-precos-descontados-e-recuo-do-dolar.ghtml",
         "author": "Valor Econômico",
         "kind": "publisher"
       }
