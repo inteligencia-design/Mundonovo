@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-20T01:06:20.780171+00:00",
+  "updated_at_utc": "2026-12-20T06:29:23.130343+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
   "errors": [],
@@ -7,34 +7,158 @@
     "category": {
       "Aviação": 0,
       "Biodiesel": 1,
-      "Comércio exterior": 12,
+      "Comércio exterior": 11,
       "Conflitos Internacionais": 1,
       "Câmbio": 8,
-      "Economia Brasileira": 83,
+      "Economia Brasileira": 80,
       "Logística": 8,
-      "Mercado Financeiro Global": 81,
+      "Mercado Financeiro Global": 80,
       "Petróleo": 4,
       "Soja": 9,
-      "Óleo de palma": 6
+      "Óleo de palma": 7
     },
     "region": {
-      "Global": 129,
+      "Global": 128,
       "Malásia": 0,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 85,
+      "Brasil": 82,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 15,
-      "Baixo": 198
+      "Médio": 16,
+      "Baixo": 193
     }
   },
   "news": [
+    {
+      "id": "282feb4704862f5404",
+      "title_original": "Bolívia cria nova guarda de segurança em meio a aumento de crimes e narcotráfico em Santa Cruz, gerando preocupações sobre eficácia e autonomia regional.",
+      "title_pt": "Bolívia cria nova guarda de segurança em meio a aumento de crimes e narcotráfico em Santa Cruz, gerando preocupações sobre eficácia e autonomia regional.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/bolivia-cria-nova-guarda-de-seguranca-em-meio-a-aumento-de-crimes-e-narcotrafico-em-santa-cruz-gerando-preocupacoes-sobre-eficacia-e-autonomia-regional/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T06:23:20+00:00",
+      "collected_at": "2026-12-20T06:29:23.130343+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/dbcc2830000264a7f43ad2a2.jpg",
+        "page": "https://reportermaceio.com.br/bolivia-cria-nova-guarda-de-seguranca-em-meio-a-aumento-de-crimes-e-narcotrafico-em-santa-cruz-gerando-preocupacoes-sobre-eficacia-e-autonomia-regional/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "51dcff3027ff431e1d",
+      "title_original": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba - Canal Rural",
+      "title_pt": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
+      "published_at": "2026-12-20T02:57:00+00:00",
+      "collected_at": "2026-12-20T06:29:23.130343+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTU1hVGxJbGFOajB3WHN2akZiVHdOLVRESjlRTXJlRVBZTC1pVExyYjI4aUQzbG02VTJvR2Rzb01hbEZ5MWRwNkdMaUE5THozY2dIbm1WSElhd015ekYyQVpqQm41WkNqWGJmdXRuMEh0YzhQVTd3RWtWREJmS25EZFhlUGQ0T0pYWVczbTJBZW0tOF90SjVWRWx2cmZVODZzSnJlMWczRkdHd3NVcnY2elRra2E0T1ljRWprVlhkWTFPR290Z2xXY040SmtLWllETUE?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/c7bdccff70ff2d3cbf10f13e.jpg",
+        "page": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "9753ba7253806dac86",
+      "title_original": "Altas Horas de Serginho Groisman celebra 26 anos com especial gravado em comunidade de Heliópolis e apresentações orquestradas com grandes nomes da música",
+      "title_pt": "Altas Horas de Serginho Groisman celebra 26 anos com especial gravado em comunidade de Heliópolis e apresentações orquestradas com grandes nomes da música",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/altas-horas-de-serginho-groisman-celebra-26-anos-com-especial-gravado-em-comunidade-de-heliopolis-e-apresentacoes-orquestradas-com-grandes-nomes-da-musica/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T02:22:59+00:00",
+      "collected_at": "2026-12-20T06:29:23.130343+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/22f5137963e63440538c7b24.jpg",
+        "page": "https://reportermaceio.com.br/altas-horas-de-serginho-groisman-celebra-26-anos-com-especial-gravado-em-comunidade-de-heliopolis-e-apresentacoes-orquestradas-com-grandes-nomes-da-musica/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "51102217f2e8483932",
+      "title_original": "Sesc Parque Dom Pedro II é inaugurado em São Paulo com programação diversificada e exposição sobre a história do rio e transformações urbanas.",
+      "title_pt": "Sesc Parque Dom Pedro II é inaugurado em São Paulo com programação diversificada e exposição sobre a história do rio e transformações urbanas.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/sesc-parque-dom-pedro-ii-e-inaugurado-em-sao-paulo-com-programacao-diversificada-e-exposicao-sobre-a-historia-do-rio-e-transformacoes-urbanas/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T01:40:20+00:00",
+      "collected_at": "2026-12-20T06:29:23.130343+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9432e0301434e9a84d9b96ba.jpg",
+        "page": "https://reportermaceio.com.br/sesc-parque-dom-pedro-ii-e-inaugurado-em-sao-paulo-com-programacao-diversificada-e-exposicao-sobre-a-historia-do-rio-e-transformacoes-urbanas/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "942fc5e152f07802cc",
       "title_original": "Rio Mapocho em Santiago muda para tom esverdeado após contaminação da mineradora, levando autoridades a suspender atividades e fechando captações de água.",
@@ -57,7 +181,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/065c203970411c1e30d18e42.jpg",
+        "page": "https://reportermaceio.com.br/rio-mapocho-em-santiago-muda-para-tom-esverdeado-apos-contaminacao-da-mineradora-levando-autoridades-a-suspender-atividades-e-fechando-captacoes-de-agua/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "00e8683a03500ddc69",
@@ -111,7 +241,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/f6591f0c285aad7c89ba97fb.jpg",
+        "page": "https://reportermaceio.com.br/governo-adia-reforma-tributaria-e-cria-incertezas-juridicas-aumentando-complexidade-e-custos-para-empresas-alertam-especialistas/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "fae7c4d2e87d8c1efe",
@@ -136,6 +272,38 @@
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
       "source_type": "RSS do veículo"
+    },
+    {
+      "id": "febd9f3c3a8dd5a9d0",
+      "title_original": "Palm oil holds near $987/MT as stock overhang meets El Niño risk",
+      "title_pt": null,
+      "summary_pt": null,
+      "source": "Palm Oil Economics",
+      "url": "https://palmoileconomics.com/news/2026-12-20-market-brief",
+      "link_kind": "article",
+      "published_at": "2026-12-20T00:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-20T06:29:23.130343+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Boletim de mercado do óleo de palma.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Título, data e endereço conferidos no editor.",
+      "language": "en",
+      "source_type": "Boletim direto do editor",
+      "image": {
+        "url": "./data/news-images/c71501bde75dcf917428c38e.jpg",
+        "page": "https://palmoileconomics.com/news/2026-12-20-market-brief",
+        "author": "Palm Oil Economics",
+        "kind": "publisher"
+      }
     },
     {
       "id": "091826f5021bbb46bd",
@@ -219,7 +387,13 @@
       "commercial_analysis": null,
       "verification": "Link publicado diretamente no RSS do veículo.",
       "language": "pt",
-      "source_type": "RSS do veículo"
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/91543df49c981568ff203c71.jpg",
+        "page": "https://reportermaceio.com.br/inundacoes-no-equador-11-mortos-e-12-desaparecidos-em-san-vicente-e-manta-devido-a-chuvas-intensas-e-fenomeno-el-nino/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
     },
     {
       "id": "f70625a972718a92a5",
@@ -776,7 +950,7 @@
       "source": "Repórter Maceió",
       "url": "https://reportermaceio.com.br/ira-critica-europa-por-cumplicidade-em-guerra-dos-eua-e-israel-exigindo-responsabilidade-por-acoes-que-afetaram-a-estabilidade-do-oriente-medio/",
       "published_at": "2026-12-19T18:23:00+00:00",
-      "collected_at": "2026-12-20T01:06:20.780171+00:00",
+      "collected_at": "2026-12-20T06:29:23.130343+00:00",
       "regions": [
         "Global"
       ],
@@ -1430,40 +1604,6 @@
         "url": "./data/news-images/c3406f7a0ad747539e1c6139.jpg",
         "page": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/receita-recupera-r-30-bilhoes-em-negociacoes-tributarias",
         "author": "Agência Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "51dcff3027ff431e1d",
-      "title_original": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba - Canal Rural",
-      "title_pt": "Calor e seca elevam o risco de estresse hídrico na soja e no milho em áreas do Matopiba - Canal Rural",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
-      "published_at": "2026-12-19T12:03:00+00:00",
-      "collected_at": "2026-12-20T01:06:20.780171+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTU1hVGxJbGFOajB3WHN2akZiVHdOLVRESjlRTXJlRVBZTC1pVExyYjI4aUQzbG02VTJvR2Rzb01hbEZ5MWRwNkdMaUE5THozY2dIbm1WSElhd015ekYyQVpqQm41WkNqWGJmdXRuMEh0YzhQVTd3RWtWREJmS25EZFhlUGQ0T0pYWVczbTJBZW0tOF90SjVWRWx2cmZVODZzSnJlMWczRkdHd3NVcnY2elRra2E0T1ljRWprVlhkWTFPR290Z2xXY040SmtLWllETUE?oc=5",
-      "publisher_url": "https://www.canalrural.com.br",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/c7bdccff70ff2d3cbf10f13e.jpg",
-        "page": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
-        "author": "Canal Rural",
         "kind": "publisher"
       }
     },
@@ -5175,7 +5315,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/alta-de-chicago-nao-reflete-nos-precos-da-soja-brasileira-que-cai-junto-com-o-dolar/",
       "published_at": "2026-12-17T21:59:42+00:00",
-      "collected_at": "2026-12-20T01:06:20.780171+00:00",
+      "collected_at": "2026-12-20T06:29:23.130343+00:00",
       "regions": [
         "Global"
       ],
@@ -5905,100 +6045,6 @@
       }
     },
     {
-      "id": "a9f067798eec74f22c",
-      "title_original": "Durigan diz que cumprirá quarentena após deixar Fazenda e descarta ida para banco público - Valor Econômico",
-      "title_pt": "Durigan diz que cumprirá quarentena após deixar Fazenda e descarta ida para banco público - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/17/durigan-diz-que-cumprir-quarentena-aps-deixar-fazenda-e-descarta-ida-para-banco-pblico.ghtml",
-      "published_at": "2026-12-17T18:49:11+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPa2VjamtNbllBbU9PckdUTWJnMlpiNU92VTZaS2ZFUDBzbzEyaE9mWEZBSTJTc3hRS2tFZGNkdEg5T1g2TWNnbEllcVFxOFdHMHBrVXVxWFhmZE1CUGM0MWlGTl9qcmlsV0M2MU1YOUVEUWdQc1ZGb3k3c3FuT2FnNnBqNXZyTElpdWNnUVZ5ZXJMYlE2N3Jmd2VwcEpvOUl0TVFqSkpWTXAzLUc2b0tVRWdiVGpMQTN4UER0Z1o5NWxZeHBndm1JS3I2dmUtUmFhV3o4aTR2ZE1idw?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/5acaf82554d7e0251607aa65.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/17/durigan-diz-que-cumprir-quarentena-aps-deixar-fazenda-e-descarta-ida-para-banco-pblico.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "41065aa9d970c90fdc",
-      "title_original": "Bolsas europeias sobem após decisões de política monetária e com suporte de ‘techs’",
-      "title_pt": "Bolsas europeias sobem após decisões de política monetária e com suporte de ‘techs’",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/17/bolsas-europeias-sobem-apos-decisoes-de-politica-monetaria-e-com-suporte-de-techs.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-17T18:45:32+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/d6905c98562951f3833b4496.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/17/bolsas-europeias-sobem-apos-decisoes-de-politica-monetaria-e-com-suporte-de-techs.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "d50033c369d8abfde9",
-      "title_original": "Durigan afirma que ‘nada está fora da mesa’ nas discussões sobre o ajuste fiscal em 2027 - Valor Econômico",
-      "title_pt": "Durigan afirma que ‘nada está fora da mesa’ nas discussões sobre o ajuste fiscal em 2027 - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/17/durigan-afirma-que-nada-est-fora-da-mesa-nas-discusses-sobre-o-ajuste-fiscal-em-2027.ghtml",
-      "published_at": "2026-12-17T18:29:32+00:00",
-      "collected_at": "2026-12-17T19:20:46.019397+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbFVpdnVWTmQzTloyVlJJbEd3bGFjWGhPR0dFNTlibHEtcHdlVXROdU14ZEwwVWpaS052cU5CcGs4a1RUTG1tT2VzNGN3NFM0VmwwM3FrcGkzdG1YbWJHNldJaXUtdlphenBMX0dueXZaRmZNSTBqSFdQbVB0VEVOX25nS21xWElLUzRjVWFXdjZRVGstbnRDaFlnNUJjWDFNcVQ3cUk0U0g1cEpDV05kY2RrZG9tdHIwZ2hqN1dDU0pSUG9rNmlkVlRBb2oxOTJHM0lSUzdKONIB5gFBVV95cUxQOG9mMzdGamNyUThTWkE5X2hWOTFZSFpjdXB1UTZQcndCb0lUQ040blR5Z1Fub1pSR3lFd1BZb1ExQTYyYUJRc1hhMTlqdWk5bHZHOU1iVW1ES3lwZXRmQVBvc0Y0RnJuRVlsS2NJblVHNW1aY0hzYV9UZ3cwbXZTUFFEenBLMlpUUDJPYmJlUENrZGJORGdtY1FVeXlMbU11Z0o3WVBjQm9kZ2p1clZzM01HNG96WFpTYkdGZUxtejQ5WVBiOS1felAxWk15ektPdlE1V083Zl9uYVZmYzNoQm1rMk5pdw?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/04bfd44ef9566e67a8a53e07.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/17/durigan-afirma-que-nada-est-fora-da-mesa-nas-discusses-sobre-o-ajuste-fiscal-em-2027.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "13621f6983cc078f57",
       "title_original": "Palm steadies near RM4,030 as heavy stocks cap a demand-led bounce",
       "title_pt": "Estações de palma perto RM4,030 como estoques pesados tampa uma demanda-led salto",
@@ -6057,38 +6103,6 @@
         "url": "./data/news-images/b12364e6f1066cc4bae24d63.jpg",
         "page": "https://valor.globo.com/brasil/noticia/2026/12/16/anp-aprova-regras-para-certificao-de-biocombustvel-para-aviao.ghtml",
         "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "bdd4255efa1d8461af",
-      "title_original": "CPO holds near RM 4,049 as stock overhang caps rally; duty cut, India buying support",
-      "title_pt": "CPO detém perto de RM 4.049 como estoque overhang caps rali; corte de dever, Índia compra apoio",
-      "summary_pt": null,
-      "source": "Palm Oil Economics",
-      "url": "https://palmoileconomics.com/news/2026-12-16-market-brief",
-      "link_kind": "article",
-      "published_at": "2026-12-16T00:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-16T09:05:27.291573+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Óleo de palma",
-      "commodities": [
-        "Óleo de palma"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Boletim de mercado do óleo de palma.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Título, data e endereço conferidos no editor.",
-      "language": "en",
-      "source_type": "Boletim direto do editor",
-      "image": {
-        "url": "./data/news-images/cb30334f7846fc2a5538df07.jpg",
-        "page": "https://palmoileconomics.com/news/2026-12-16-market-brief",
-        "author": "Palm Oil Economics",
         "kind": "publisher"
       }
     }
