@@ -5,15 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boletim de Mercado | Mundo Novo</title>
 <link rel="stylesheet" href="assets/css/mn-earth-background.css">
+<link rel="stylesheet" href="assets/css/portal-banner.css">
 <style>
 :root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#111113;color:#faf6f0;--gold:#ebc477;--line:#ffffff28;--dim:#d3c9ba}
 *{box-sizing:border-box}body{margin:0}main{width:min(1120px,92%);margin:auto;padding:36px 0 64px}
 h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(34px,6vw,66px);line-height:1.03;letter-spacing:-.045em;margin:.16em 0}
 h2{font-size:clamp(23px,3vw,31px);line-height:1.15;margin-bottom:16px}h3{font-size:1rem;color:var(--gold)}
 a{color:var(--gold);text-underline-offset:4px}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-header{padding:clamp(22px,4vw,38px);border:1px solid #9b7a45;border-radius:14px;background:linear-gradient(115deg,#2b2115f5,#100f11e8 72%)}
-.back{display:inline-flex;align-items:center;min-height:42px;padding:7px 13px;margin-bottom:18px;font-weight:650;text-decoration:none;border:1px solid #9b7a45;border-radius:7px;background:#211b15;color:#fff}
-.back:hover{background:#3c2d1b;color:var(--gold)}
 section.reading,section.references{padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:12px;background:#141315e6}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.77rem}
 .lead{max-width:70ch;font-size:1.12rem}.muted{color:var(--dim);font-size:.87rem;margin-top:10px}
 section{margin-top:26px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -21,19 +19,30 @@ section{margin-top:26px}.grid{display:grid;grid-template-columns:repeat(3,minmax
 .quote dt{color:var(--gold);font-weight:650}.quote dd{font-size:1.42rem;font-weight:680;font-variant-numeric:tabular-nums}.quote small{display:block;color:var(--dim);margin-top:4px}
 .panel p+p{margin-top:10px}.sources{display:flex;flex-wrap:wrap;gap:7px 22px}
 .market-reading{margin-top:14px;padding-left:14px;border-left:2px solid var(--gold);max-width:85ch}
-@media(max-width:650px){main{padding-top:20px}.grid{grid-template-columns:1fr}}
+main{width:calc(100% - 32px);padding-top:8px}
+main>section,main>.edition{width:min(100%,1120px);margin-inline:auto}
+main>.edition{margin-top:12px;padding-inline:4px}
+header.mn-portal-banner{background:linear-gradient(90deg,#080808dc,#08080897 65%,#08080828),url("data/home-images/quotes.jpg") center 48%/cover}
+@media(max-width:650px){main{width:calc(100% - 20px)}.grid{grid-template-columns:1fr}}
 </style>
 <script type="module" src="assets/js/boletim-mercado.mjs"></script>
 </head>
 <body>
 <main>
-<header>
-  <a class="back" href="portal-v7.html?page=home" target="_top">← Voltar à Central</a>
-  <p class="eyebrow">Óleo de palma</p>
-  <h1>Boletim de Mercado</h1>
-  <p class="lead">Estoques elevados limitam o preço no curto prazo. Para 2027, o risco é a Indonésia ter menos óleo disponível para exportação.</p>
-  <p class="muted">Contexto estrutural da edição de 21/12/2026. Os indicadores de mercado abaixo seguem a data de cada fonte.</p>
+<header class="mn-portal-banner">
+  <div class="mn-portal-brand">
+    <a class="mn-portal-logo" href="portal-v7.html?page=home" target="_top" aria-label="Mundo Novo Trade — Central de Inteligência">
+      <img src="assets/mundonovo-trade-logo-oficial.svg" width="1130" height="800" alt="Mundo Novo Trade">
+    </a>
+    <span class="mn-portal-divider" aria-hidden="true"></span>
+    <div class="mn-portal-copy">
+      <h1>BOLETIM DE MERCADO</h1>
+      <p class="lead">Estoques elevados limitam o preço no curto prazo. Para 2027, o risco é a Indonésia ter menos óleo disponível para exportação.</p>
+      <a class="mn-portal-return" href="portal-v7.html?page=home" target="_top">← CENTRAL DE INTELIGÊNCIA</a>
+    </div>
+  </div>
 </header>
+<p class="muted edition">Contexto estrutural da edição de 21/12/2026. Os indicadores de mercado abaixo seguem a data de cada fonte.</p>
 <section class="reading" aria-labelledby="mercado">
   <h2 id="mercado">Leitura do mercado</h2>
   <dl class="grid" id="indicadores"></dl>
