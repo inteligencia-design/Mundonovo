@@ -24,8 +24,17 @@ main>header,main>section,main>.edition{width:min(100%,1120px);margin-inline:auto
 main>.edition{margin-top:12px;padding-inline:4px}
 header.mn-portal-banner{background:linear-gradient(90deg,#080808dc,#08080897 65%,#08080828),url("data/home-images/quotes.jpg") center 48%/cover}
 @media(max-width:650px){main{width:calc(100% - 20px)}.grid{grid-template-columns:1fr}}
+#abrir-voz,.voice button{border:1px solid #9b7a45;border-radius:7px;background:#302518;color:#fff4df;padding:8px 13px;font:inherit;font-weight:650;cursor:pointer}
+#abrir-voz{margin-top:6px;font-size:.86rem}
+#abrir-voz:focus-visible,.voice :is(button,input):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.voice button:disabled{opacity:.55;cursor:default}
+.voice form{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin-top:12px}
+.voice label{flex:1 1 220px}.voice input{display:block;width:100%;padding:9px;margin-top:3px;border:1px solid #8b7250;border-radius:7px;background:#141315;color:#fff;font:inherit}
+.voice .voice-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#resposta-voz:not(:empty){margin-top:14px;padding-left:12px;border-left:2px solid var(--gold)}
 </style>
 <script type="module" src="assets/js/boletim-mercado.mjs"></script>
+<script type="module" src="assets/js/boletim-voz.mjs"></script>
 </head>
 <body>
 <main>
@@ -39,10 +48,25 @@ header.mn-portal-banner{background:linear-gradient(90deg,#080808dc,#08080897 65%
       <h1>BOLETIM DE MERCADO</h1>
       <p class="lead">Estoques elevados limitam o preço no curto prazo. Para 2027, o risco é a Indonésia ter menos óleo disponível para exportação.</p>
       <a class="mn-portal-return" href="portal-v7.html?page=home" target="_top">← CENTRAL DE INTELIGÊNCIA</a>
+      <button id="abrir-voz" type="button" aria-controls="boletim-voz" aria-expanded="false">Conversar por voz</button>
     </div>
   </div>
 </header>
 <p class="muted edition">Contexto estrutural da edição de 21/12/2026. Os indicadores de mercado abaixo seguem a data de cada fonte.</p>
+<section class="panel voice" id="boletim-voz" aria-labelledby="titulo-voz" hidden>
+  <h2 id="titulo-voz">Converse com o boletim</h2>
+  <p>Pergunte sobre a edição, por exemplo: “O que mudou na semana?” ou “Como estão os estoques na Malásia?”.</p>
+  <div class="voice-controls">
+    <button id="ouvir-pergunta" type="button">Ativar microfone</button>
+    <button id="parar-resposta" type="button" disabled>Parar leitura</button>
+  </div>
+  <form>
+    <label>Sua pergunta <input type="text" maxlength="250" required></label>
+    <button type="submit">Perguntar</button>
+  </form>
+  <p class="muted" id="status-voz" role="status"></p>
+  <p id="resposta-voz" aria-live="polite"></p>
+</section>
 <section class="reading" aria-labelledby="mercado">
   <h2 id="mercado">Leitura do mercado</h2>
   <dl class="grid" id="indicadores"></dl>
