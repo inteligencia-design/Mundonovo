@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-20T20:45:20.900865+00:00",
+  "updated_at_utc": "2026-12-21T00:06:43.424071+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
   "errors": [],
@@ -7,34 +7,336 @@
     "category": {
       "Aviação": 0,
       "Biodiesel": 1,
-      "Comércio exterior": 14,
+      "Comércio exterior": 13,
       "Conflitos Internacionais": 0,
       "Câmbio": 5,
-      "Economia Brasileira": 80,
+      "Economia Brasileira": 81,
       "Logística": 12,
-      "Mercado Financeiro Global": 81,
+      "Mercado Financeiro Global": 83,
       "Petróleo": 4,
-      "Soja": 10,
-      "Óleo de palma": 7
+      "Soja": 11,
+      "Óleo de palma": 6
     },
     "region": {
-      "Global": 133,
+      "Global": 134,
       "Malásia": 0,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 82,
+      "Brasil": 83,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 14,
-      "Baixo": 200
+      "Médio": 13,
+      "Baixo": 203
     }
   },
   "news": [
+    {
+      "id": "54d1a211eecfcccfe6",
+      "title_original": "Israel impõe prazo de três meses para o desarmamento do Hamas e alerta sobre possíveis ações militares em caso de falha nas negociações.",
+      "title_pt": "Israel impõe prazo de três meses para o desarmamento do Hamas e alerta sobre possíveis ações militares em caso de falha nas negociações.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/israel-impoe-prazo-de-tres-meses-para-o-desarmamento-do-hamas-e-alerta-sobre-possiveis-acoes-militares-em-caso-de-falha-nas-negociacoes/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T23:53:41+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/31f9739657b75f0641c8df06.jpg",
+        "page": "https://reportermaceio.com.br/israel-impoe-prazo-de-tres-meses-para-o-desarmamento-do-hamas-e-alerta-sobre-possiveis-acoes-militares-em-caso-de-falha-nas-negociacoes/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "52801673808b41a6f4",
+      "title_original": "Importações chinesas de soja do Brasil caíram em novembro em meio à fraca demanda",
+      "title_pt": "Importações chinesas de soja do Brasil caíram em novembro em meio à fraca demanda",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/agro/importacoes-chinesas-de-soja-3/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T23:33:33+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/97c2eff3e04608604d73590c.jpg",
+        "page": "https://www.cnnbrasil.com.br/agro/importacoes-chinesas-de-soja-3/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "aeaf848547b5ac5c81",
+      "title_original": "Sindicato dos Servidores do Itamaraty apresenta dez propostas ao novo chanceler para fortalecer o Ministério das Relações Exteriores e garantir mais recursos.",
+      "title_pt": "Sindicato dos Servidores do Itamaraty apresenta dez propostas ao novo chanceler para fortalecer o Ministério das Relações Exteriores e garantir mais recursos.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/sindicato-dos-servidores-do-itamaraty-apresenta-dez-propostas-ao-novo-chanceler-para-fortalecer-o-ministerio-das-relacoes-exteriores-e-garantir-mais-recursos/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T22:21:45+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/5e3cd0b2def5f76f8bddc214.jpg",
+        "page": "https://reportermaceio.com.br/sindicato-dos-servidores-do-itamaraty-apresenta-dez-propostas-ao-novo-chanceler-para-fortalecer-o-ministerio-das-relacoes-exteriores-e-garantir-mais-recursos/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "7a98a4cf77cf4c2db0",
+      "title_original": "Frigorífico de SC anuncia encerramento das atividades e cita Reforma Tributária e escala 5×2",
+      "title_pt": "Frigorífico de SC anuncia encerramento das atividades e cita Reforma Tributária e escala 5×2",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/agro/frigorifico-de-sc-anuncia-encerramento-das-atividades-e-cita-reforma-tributaria-e-escala-5x2/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T22:12:29+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/6687ecf78abca11b8ed0bd41.jpg",
+        "page": "https://www.cnnbrasil.com.br/agro/frigorifico-de-sc-anuncia-encerramento-das-atividades-e-cita-reforma-tributaria-e-escala-5x2/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "d8f52dfca7cfd75294",
+      "title_original": "Adiar a reforma tributária no ‘apagar das luzes’ mostra baixa convicção nas medidas, avalia Gabriel Leal de Barros",
+      "title_pt": "Adiar a reforma tributária no ‘apagar das luzes’ mostra baixa convicção nas medidas, avalia Gabriel Leal de Barros",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/20/adiar-a-reforma-tributaria-no-apagar-das-luzes-mostra-baixa-conviccao-nas-medidas-avalia-gabriel-leal-de-barros.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-20T22:04:17+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/20/adiar-a-reforma-tributaria-no-apagar-das-luzes-mostra-baixa-conviccao-nas-medidas-avalia-gabriel-leal-de-barros.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "36d4c1d7a60f40ca97",
+      "title_original": "Adiamento da reforma tributária é necessário, mas veio tarde e por um caminho frágil, diz tributarista",
+      "title_pt": "Adiamento da reforma tributária é necessário, mas veio tarde e por um caminho frágil, diz tributarista",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/20/adiamento-da-reforma-tributria-necessrio-mas-veio-tarde-e-por-um-caminho-frgil-diz-tributarista.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-20T22:02:36+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/c8779c494f7ce6f8c15ab888.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/20/adiamento-da-reforma-tributria-necessrio-mas-veio-tarde-e-por-um-caminho-frgil-diz-tributarista.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "09fa52782452e34e09",
+      "title_original": "Rebeldes Houthis realizam ataques em Arábia Saudita, incluindo estação de oleoduto e instalações da Gasco, afirmando danos materiais significativos.",
+      "title_pt": "Rebeldes Houthis realizam ataques em Arábia Saudita, incluindo estação de oleoduto e instalações da Gasco, afirmando danos materiais significativos.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/rebeldes-houthis-realizam-ataques-em-arabia-saudita-incluindo-estacao-de-oleoduto-e-instalacoes-da-gasco-afirmando-danos-materiais-significativos/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T21:36:27+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/533b67761ad700a1cc873ea9.jpg",
+        "page": "https://reportermaceio.com.br/rebeldes-houthis-realizam-ataques-em-arabia-saudita-incluindo-estacao-de-oleoduto-e-instalacoes-da-gasco-afirmando-danos-materiais-significativos/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "bc1092e903a21c129c",
+      "title_original": "Mauro Vieira se despede do Itamaraty; Audo Faleiro é o novo ministro das Relações Exteriores do Brasil após anúncio de Lula.",
+      "title_pt": "Mauro Vieira se despede do Itamaraty; Audo Faleiro é o novo ministro das Relações Exteriores do Brasil após anúncio de Lula.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/mauro-vieira-se-despede-do-itamaraty-audo-faleiro-e-o-novo-ministro-das-relacoes-exteriores-do-brasil-apos-anuncio-de-lula/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T21:12:59+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/4150198d01ec318909cdc779.jpg",
+        "page": "https://reportermaceio.com.br/mauro-vieira-se-despede-do-itamaraty-audo-faleiro-e-o-novo-ministro-das-relacoes-exteriores-do-brasil-apos-anuncio-de-lula/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "8ef814d0b5e33fb81a",
+      "title_original": "Milan Decide Esperar e Não Retoma Negociações por Endrick Após Postura Inflexível do Real Madrid em Mercado de Inverno Europeu",
+      "title_pt": "Milan Decide Esperar e Não Retoma Negociações por Endrick Após Postura Inflexível do Real Madrid em Mercado de Inverno Europeu",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/milan-decide-esperar-e-nao-retoma-negociacoes-por-endrick-apos-postura-inflexivel-do-real-madrid-em-mercado-de-inverno-europeu/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T21:05:18+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/0cee97a4293de17c97529a5d.jpg",
+        "page": "https://reportermaceio.com.br/milan-decide-esperar-e-nao-retoma-negociacoes-por-endrick-apos-postura-inflexivel-do-real-madrid-em-mercado-de-inverno-europeu/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "a928c6dc9bba774c08",
+      "title_original": "Serginho Hondjakoff protagoniza documentário sobre sua trajetória em ‘A Fazenda’ após polêmicas e acusações de racismo e homofobia durante o reality show.",
+      "title_pt": "Serginho Hondjakoff protagoniza documentário sobre sua trajetória em ‘A Fazenda’ após polêmicas e acusações de racismo e homofobia durante o reality show.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/serginho-hondjakoff-protagoniza-documentario-sobre-sua-trajetoria-em-a-fazenda-apos-polemicas-e-acusacoes-de-racismo-e-homofobia-durante-o-reality-show/",
+      "link_kind": "article",
+      "published_at": "2026-12-20T20:49:24+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/dcaf142f93343ccc91374217.jpg",
+        "page": "https://reportermaceio.com.br/serginho-hondjakoff-protagoniza-documentario-sobre-sua-trajetoria-em-a-fazenda-apos-polemicas-e-acusacoes-de-racismo-e-homofobia-durante-o-reality-show/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "89bf5c4c0cd58c22cc",
       "title_original": "Mauro Vieira publica nota com tom de despedida das Relações Exteriores e deseja sucesso ao sucessor",
@@ -2576,7 +2878,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/previsao-do-tempo/calor-e-seca-elevam-o-risco-de-estresse-hidrico-na-soja-e-no-milho-em-areas-do-matopiba/",
       "published_at": "2026-12-19T12:03:00+00:00",
-      "collected_at": "2026-12-20T20:45:20.900865+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
       "regions": [
         "Global"
       ],
@@ -4337,7 +4639,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/abiove-eleva-pela-4a-vez-projecao-de-exportacao-de-oleo-de-soja-em-2026-para-22-milhoes-de-t/",
       "published_at": "2026-12-18T17:46:59+00:00",
-      "collected_at": "2026-12-20T20:45:20.900865+00:00",
+      "collected_at": "2026-12-21T00:06:43.424071+00:00",
       "regions": [
         "Global"
       ],
@@ -5663,308 +5965,6 @@
         "url": "./data/news-images/d30395ac4929ab63b591adbf.jpg",
         "page": "https://valor.globo.com/financas/intraday/post/2026/12/wall-street-se-prepara-para-o-maior-vencimento-de-opcoes-da-historia.ghtml",
         "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "07bfc2ffb299bf9fbf",
-      "title_original": "Bolsas globais oscilam com temor sobre IA; euro e iene têm suporte",
-      "title_pt": "Bolsas globais oscilam com temor sobre IA; euro e iene têm suporte",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/18/bolsas-globais-oscilam-com-temor-sobre-ia-euro-e-iene-tem-suporte.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-18T10:01:33+00:00",
-      "collected_at": "2026-12-18T15:34:11.435818+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/18/bolsas-globais-oscilam-com-temor-sobre-ia-euro-e-iene-tem-suporte.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "8d4c25c9bd970a58a8",
-      "title_original": "Falta de currículos qualificados afetou contratações em 2026",
-      "title_pt": "Falta de currículos qualificados afetou contratações em 2026",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/carreira/noticia/2026/12/18/falta-de-curriculos-qualificados-afetou-contratacoes-em-2026.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-18T09:00:01+00:00",
-      "collected_at": "2026-12-18T15:34:11.435818+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/dc8521d416806ee09d35fa61.jpg",
-        "page": "https://valor.globo.com/carreira/noticia/2026/12/18/falta-de-curriculos-qualificados-afetou-contratacoes-em-2026.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "8823cd373901963d27",
-      "title_original": "Banco Central piora projeções e espera cumprir meta apenas em 2028",
-      "title_pt": "Banco Central piora projeções e espera cumprir meta apenas em 2028",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/18/banco-central-piora-projecoes-e-espera-cumprir-meta-apenas-em-2028.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-18T08:00:01+00:00",
-      "collected_at": "2026-12-18T08:45:32.771886+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/01a395737dd7995fd149ac84.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/18/banco-central-piora-projecoes-e-espera-cumprir-meta-apenas-em-2028.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "8a527bb54f3ea4c011",
-      "title_original": "Dólar cai a R$ 5,67 com apoio de exterior favorável - Valor Econômico",
-      "title_pt": "Dólar cai a R$ 5,67 com apoio de exterior favorável - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/18/dolar-cai-a-r-567-com-apoio-de-exterior-favoravel.ghtml",
-      "published_at": "2026-12-18T08:00:00+00:00",
-      "collected_at": "2026-12-18T08:45:32.771886+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbHZZV1pFLXNpdVBfWVpnMmFpVzMydG9FUmtYR2JsZVBZaGFvT1FoOUxzazh0VGhKT2tvX2pCR2VaOGFvdnlnMmpxdFFiNlZDZFlsZjA3S1hiQ1p3VlJXV2tqYjhFSi1iYjdqbzFyZy10V1RjNTUyczBFdXIyLVo4cFdjN0U2bHhhTjFaQjhmR09oSDFfTDRhTFVZZnBSVDZ1MHl1SzY3bERzdU3SAboBQVVfeXFMTll3cUJYMF9nMzhJUndfYVRqWWNmZ18tVkZfZ3VicXVZODRhTlpuZHJLZC0yS2hiZDJwUWRWRW9uNUFENm1ibE9vb0dFenJMTzl3bVZvQVZQam1lWHNlMFROeWRsRDdrTEtSZG9FYVdoSEhkdUotdWRyeTEza3lYT19QeGp6NGJWbVl6S2pKbFBLd25lckgyaS0tMmtjd3FFUmNZb3hvRTlFOUttTW5pdWhMcDUxUU56b0Nn?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/6ce7b6d7d61e7d47fb75adfe.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/18/dolar-cai-a-r-567-com-apoio-de-exterior-favoravel.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "34832c95691cb8490f",
-      "title_original": "‘Nada está fora da mesa’ no ajuste fiscal, afirma Durigan",
-      "title_pt": "‘Nada está fora da mesa’ no ajuste fiscal, afirma Durigan",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/18/nada-esta-fora-da-mesa-no-ajuste-fiscal-afirma-durigan.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-18T08:00:00+00:00",
-      "collected_at": "2026-12-18T08:45:32.771886+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/18/nada-esta-fora-da-mesa-no-ajuste-fiscal-afirma-durigan.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "6da890ef0098381df1",
-      "title_original": "BC traça cenário indigesto para 2027, com mais inflação e menos PIB",
-      "title_pt": "BC traça cenário indigesto para 2027, com mais inflação e menos PIB",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/opiniao/coluna/bc-traca-cenario-indigesto-para-2027-com-mais-inflacao-e-menos-pib.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-18T08:00:00+00:00",
-      "collected_at": "2026-12-18T08:45:32.771886+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/154fa4b9cbe9d6f613219268.jpg",
-        "page": "https://valor.globo.com/opiniao/coluna/bc-traca-cenario-indigesto-para-2027-com-mais-inflacao-e-menos-pib.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "30916ba94e266c1b7a",
-      "title_original": "Recuperação de ‘techs’ ganha força e Nasdaq sobe mais de 4%",
-      "title_pt": "Recuperação de ‘techs’ ganha força e Nasdaq sobe mais de 4%",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/18/recuperacao-de-techs-ganha-forca-e-nasdaq-sobe-mais-de-4.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-18T08:00:00+00:00",
-      "collected_at": "2026-12-18T08:45:32.771886+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/5e05db20d93c1d6fb1861906.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/18/recuperacao-de-techs-ganha-forca-e-nasdaq-sobe-mais-de-4.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "727ad9cc8cb53bf9d7",
-      "title_original": "Novo app do Valor ganha áudio, cotações e mais recursos",
-      "title_pt": "Novo app do Valor ganha áudio, cotações e mais recursos",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/18/novo-app-do-valor-ganha-audio-cotacoes-e-mais-recursos.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-18T08:00:00+00:00",
-      "collected_at": "2026-12-18T08:45:32.771886+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/ce07bea0f48bf1de060bfc25.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/18/novo-app-do-valor-ganha-audio-cotacoes-e-mais-recursos.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "5577df7aca756d977e",
-      "title_original": "“A Fazenda 18”: Serginho Hondjakoff vence com 73,72% dos votos",
-      "title_pt": "“A Fazenda 18”: Serginho Hondjakoff vence com 73,72% dos votos",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/pop/realities/a-fazenda-18-serginho-hondjakoff-vence-com-7372-dos-votos/",
-      "link_kind": "article",
-      "published_at": "2026-12-18T04:23:57+00:00",
-      "collected_at": "2026-12-18T08:45:32.771886+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/a8c8d5c4bdbb3686c0839ea7.jpg",
-        "page": "https://www.cnnbrasil.com.br/pop/realities/a-fazenda-18-serginho-hondjakoff-vence-com-7372-dos-votos/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "4ed8542ece4f345f5e",
-      "title_original": "Conselho de Segurança da ONU Avalia Novo Candidato Para Substituir António Guterres Após Impasse em Votações",
-      "title_pt": "Conselho de Segurança da ONU Avalia Novo Candidato Para Substituir António Guterres Após Impasse em Votações",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/conselho-de-seguranca-da-onu-avalia-novo-candidato-para-substituir-antonio-guterres-apos-impasse-em-votacoes/",
-      "link_kind": "article",
-      "published_at": "2026-12-18T04:15:23+00:00",
-      "collected_at": "2026-12-18T15:34:11.435818+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/bc84cd59b31e43f6da83c442.jpg",
-        "page": "https://reportermaceio.com.br/conselho-de-seguranca-da-onu-avalia-novo-candidato-para-substituir-antonio-guterres-apos-impasse-em-votacoes/",
-        "author": "Repórter Maceió",
         "kind": "publisher"
       }
     },
