@@ -113,7 +113,79 @@ function mountVoice() {
   let listening = false;
   let pauseTimer;
 
-  function speak(text) {
+  let audio;
+  let audioUrl;
+  let request;
+  let generation = 0;
+  let replay;
+
+  function clearRemote() {
+    generation++;
+    request?.abort();
+    request = null;
+    if (audio) { audio.pause(); audio.removeAttribute('src'); audio = null; }
+    if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+    replay?.remove();
+    replay = null;
+  }
+
+  async function speak(text) {
+    clearRemote();
+    utterance = null;
+    clearTimeout(pauseTimer);
+    synth?.cancel();
+    const id = generation;
+    let session;
+    try { session = localStorage.getItem('mundonovo.v7.homologacao.session'); } catch {}
+    if (!session) { speakLocally(text); return; }
+    request = new AbortController();
+    stop.disabled = false;
+    status.textContent = 'Preparando a voz Liz…';
+    try {
+      const response = await fetch('https://hdsjwbgnlfqgnlidthrc.supabase.co/functions/v1/mn-boletim-sonex', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-mn-session': session },
+        body: JSON.stringify({ text: prepareNarration(text).slice(0, 1500) }),
+        signal: request.signal
+      });
+      if (!response.ok) throw new Error('Sonex unavailable');
+      const blob = await response.blob();
+      if (id !== generation) return;
+      audioUrl = URL.createObjectURL(blob);
+      audio = new Audio(audioUrl);
+      const current = audio;
+      current.onended = () => {
+        if (id !== generation) return;
+        clearRemote();
+        stop.disabled = true;
+        status.textContent = '';
+      };
+      current.onerror = () => {
+        if (id !== generation) return;
+        clearRemote();
+        status.textContent = 'Voz local do navegador.';
+        speakLocally(text);
+      };
+      status.textContent = 'Voz Liz · Sonex';
+      try { await current.play(); }
+      catch {
+        if (id !== generation) return;
+        replay = document.createElement('button');
+        replay.type = 'button';
+        replay.textContent = 'Reproduzir voz Liz';
+        replay.addEventListener('click', () => { current.play().then(() => { replay?.remove(); replay = null; }).catch(() => {}); });
+        status.after(replay);
+        status.textContent = 'Toque para reproduzir a voz Liz.';
+      }
+    } catch {
+      if (id !== generation) return;
+      clearRemote();
+      status.textContent = 'Sonex indisponível. Usando a voz local.';
+      speakLocally(text);
+    }
+  }
+
+  function speakLocally(text) {
     if (!synth) return;
     utterance = null;
     clearTimeout(pauseTimer);
@@ -176,6 +248,8 @@ function mountVoice() {
     answer(question);
   });
   stop.addEventListener('click', () => {
+    clearRemote();
+    status.textContent = '';
     clearTimeout(pauseTimer);
     utterance = null;
     synth?.cancel();
@@ -218,6 +292,7 @@ function mountVoice() {
     });
   }
   window.addEventListener('pagehide', () => {
+    clearRemote();
     clearTimeout(pauseTimer);
     utterance = null;
     if (listening) recognition?.abort();
