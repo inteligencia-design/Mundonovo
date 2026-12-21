@@ -230,9 +230,29 @@
     const coords=points=>points.map(p=>x(p.date)+','+y(p.value)).join(' ');
     const line=(points,color,dash='')=>c.append(svg('polyline',{points:coords(points),fill:'none',stroke:color,'stroke-width':2.5,'stroke-linejoin':'round','stroke-dasharray':dash}));
     if(future.length){
-      const upper=[last,...future.map(p=>({date:p.target,value:p.upper}))];
-      const lower=[last,...future.map(p=>({date:p.target,value:p.lower}))];
-      if(future.every(p=>Number.isFinite(p.lower)&&Number.isFinite(p.upper))) c.append(svg('polygon',{points:coords([...upper,...lower.reverse()]),fill:'#e5c48733'}));
+      let band=[{target:last.date,lower:last.value,upper:last.value}];
+      function drawBand(){
+        if(!band.length)return;
+        const upper=band.map(p=>({date:p.target,value:p.upper}));
+        const lower=band.map(p=>({date:p.target,value:p.lower}));
+        if(band.length>1){
+          c.append(svg('polygon',{points:coords([...upper,...lower.slice().reverse()]),fill:'#e5c48744'}));
+          line(upper,'#e5c487','3 4');
+          line(lower,'#e5c487','3 4');
+        }else{
+          line([lower[0],upper[0]],'#e5c487');
+        }
+        band=[];
+      }
+      for(const p of future){
+        if(Number.isFinite(p.lower)&&Number.isFinite(p.upper)){
+          band.push(p);
+        }else{
+          if(band.length>1||band[0]?.target!==last.date)drawBand();
+          band=[];
+        }
+      }
+      if(band.length)drawBand();
       line([last,...future.map(p=>({date:p.target,value:p.central}))],'#fff','6 4');
       c.append(svg('line',{x1:x(last.date),x2:x(last.date),y1:15,y2:222,stroke:'#78858a','stroke-dasharray':'3 4'}));
     }
