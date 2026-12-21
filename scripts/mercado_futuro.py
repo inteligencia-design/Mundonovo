@@ -63,11 +63,6 @@ def refresh_official(cutoff):
     result, errors = {}, {}
     for key, series in (("brent", "DCOILBRENTEU"), ("wti", "DCOILWTICO")):
         try:
-            result[key] = eia_spot(key, cutoff)
-            continue
-        except (OSError, ValueError):
-            pass
-        try:
             url = "https://fred.stlouisfed.org/graph/fredgraph.csv?" + urlencode({"id": series, "cosd": (cutoff - dt.timedelta(days=1500)).isoformat()})
             rows = csv.DictReader(io.StringIO(fetch_text(url)))
             points = []
@@ -83,7 +78,10 @@ def refresh_official(cutoff):
                 raise ValueError("Série incompleta")
             result[key] = {"history": points, "source": "EIA via FRED", "source_url": "https://fred.stlouisfed.org/series/" + series}
         except Exception as exc:
-            errors[key] = type(exc).__name__
+            try:
+                result[key] = eia_spot(key, cutoff)
+            except Exception:
+                errors[key] = type(exc).__name__
     try:
         start = cutoff - dt.timedelta(days=365)
         params = {"@moeda": "'USD'", "@dataInicial": "'" + start.strftime("%m-%d-%Y") + "'", "@dataFinalCotacao": "'" + cutoff.strftime("%m-%d-%Y") + "'", "$format": "json", "$top": "10000"}
