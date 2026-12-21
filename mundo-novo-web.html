@@ -1850,6 +1850,49 @@ main > section#unidades .portfolio-brand,
   }
 }
 </style>
+<style id="jornada-foto-clara">
+#jornada::before { content: none; }
+#jornada .journey-head h2, #jornada .journey-kicker,
+#jornada .track, #jornada .detail, #jornada .move button {
+  background: rgb(255 255 255 / .94);
+  color: #242229;
+  text-shadow: none;
+  box-shadow: none;
+}
+#jornada .journey-head h2 {
+  padding: .16em .28em;
+  border-radius: 8px;
+  white-space: normal;
+}
+#jornada .journey-kicker {
+  color: #6e4b0f;
+  padding: .45em .7em;
+  border-radius: 6px;
+}
+#jornada .track {
+  padding-block: .45rem;
+  border-radius: 10px;
+  background-image: linear-gradient(#b9a6b0, #b9a6b0);
+  background-repeat: no-repeat;
+  background-position: center 2rem;
+  background-size: 86% 1px;
+}
+#jornada .track button { color: #242229; text-shadow: none; }
+#jornada .track button:is([aria-pressed="true"], :hover) { color: #75063d; }
+#jornada .track button::before { color: white; }
+#jornada .detail, #jornada .detail:hover {
+  border-color: #fff;
+  box-shadow: none;
+}
+#jornada .detail h3, #jornada .detail p, #jornada .detail:hover h3 { color: #242229; }
+#jornada .move button { padding-inline: .7rem; border-radius: 6px; }
+#jornada .move button:disabled { opacity: 1; color: #625b63; }
+#jornada .move button:enabled:hover { color: #75063d; }
+@media (max-width: 700px) {
+  #jornada .journey-kicker { white-space: normal; }
+  #jornada .track { background-position: center calc(15px + .45rem); }
+}
+</style>
 </head><body>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#inicio" aria-label="Mundo Novo Trading, início"><img width="1130" height="800" alt="Mundo Novo Trade" src="assets/mundonovo-trade-logo-oficial.svg" data-mundo-novo-logo></a>
