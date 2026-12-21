@@ -25,7 +25,7 @@ main>.edition-bar{display:flex;align-items:center;justify-content:space-between;
 .edition-bar .muted,#abrir-voz{margin-top:0}
 .edition-bar #abrir-voz{flex:none}
 @media(max-width:650px){.edition-bar{flex-wrap:wrap}.edition-bar #abrir-voz{margin-left:auto}}
-header.mn-portal-banner{background:linear-gradient(90deg,#080808dc,#08080897 65%,#08080828),url("data/home-images/quotes.jpg") center 48%/cover}
+
 @media(max-width:650px){main{width:calc(100% - 20px)}.grid{grid-template-columns:1fr}}
 #abrir-voz,.voice button{border:1px solid #9b7a45;border-radius:7px;background:#302518;color:#fff4df;padding:8px 13px;font:inherit;font-weight:650;cursor:pointer}
 #abrir-voz{margin-top:6px;font-size:.86rem}
@@ -35,6 +35,24 @@ header.mn-portal-banner{background:linear-gradient(90deg,#080808dc,#08080897 65%
 .voice label{flex:1 1 220px}.voice input{display:block;width:100%;padding:9px;margin-top:3px;border:1px solid #8b7250;border-radius:7px;background:#141315;color:#fff;font:inherit}
 .voice .voice-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #resposta-voz:not(:empty){margin-top:14px;padding-left:12px;border-left:2px solid var(--gold)}
+
+/* Full image, without a dark overlay. */
+header.mn-portal-banner.market-hero{
+  position:relative;display:block!important;padding:0!important;overflow:hidden;
+  background:none!important;
+}
+.market-hero > .market-hero-image{display:block;width:100%;height:auto;aspect-ratio:3/1}
+.market-hero > .mn-portal-brand{
+  position:absolute;top:50%;left:clamp(12px,2vw,28px);transform:translateY(-50%);
+  max-width:55%;
+}
+.market-hero .mn-portal-copy p{color:#e5e5e5!important}
+.market-hero .mn-portal-copy :is(h1,p){text-shadow:0 1px 3px #0008}
+@media(max-width:700px){
+  header.mn-portal-banner.market-hero{display:flex!important;flex-direction:column!important;gap:0!important;background:#161b1e!important}
+  .market-hero > .mn-portal-brand{position:static;transform:none;max-width:100%;padding:12px;order:0}
+  .market-hero > .market-hero-image{order:1}
+}
 </style>
 <script type="module" src="assets/js/boletim-mercado.mjs"></script>
 <script type="module" src="assets/js/boletim-voz.mjs?v=20261221-liz"></script>
@@ -43,7 +61,8 @@ header.mn-portal-banner{background:linear-gradient(90deg,#080808dc,#08080897 65%
 </head>
 <body>
 <main>
-<header class="mn-portal-banner">
+<header class="mn-portal-banner market-hero">
+  <img class="market-hero-image" src="assets/images/boletim-oleo-porto.jpg" width="2172" height="724" alt="">
   <div class="mn-portal-brand">
     <a class="mn-portal-logo" href="portal-v7.html?page=home" target="_top" aria-label="Mundo Novo Trade — Central de Inteligência">
       <img src="assets/mundonovo-trade-logo-oficial.svg" width="1130" height="800" alt="Mundo Novo Trade">
