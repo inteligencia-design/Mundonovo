@@ -57,6 +57,45 @@ function readReport() {
   return { topics: answers, quotes, summary: [intro, reading].filter(Boolean).join(' ') };
 }
 
+export function prepareNarration(text) {
+  return text
+    .replace(/R\$\/US\$/g, 'reais por dólar')
+    .replace(/US\$\/barril/g, 'dólares por barril')
+    .replace(/RM\s*\/\s*t\b/g, 'ringgits por tonelada')
+    .replace(/\bRM\s+([\d.,]+)\s*\/\s*t\b/g, '$1 ringgits por tonelada')
+    .replace(/\bUS\$\s+([\d.,]+)\s*\/\s*t\b/g, '$1 dólares por tonelada')
+    .replace(/([\d.,]+)\s*%/g, '$1 por cento')
+    .replace(/([\d.,]+)\s*°C\b/g, '$1 graus Celsius')
+    .replace(/\b(?:milhões?|mil)\s+t\b/g, word => word.startsWith('milh') ? word.slice(0, -1) + 'de toneladas' : 'mil toneladas')
+    .replace(/(^|[\s(])([+−-])(?=\d)/g, (_, space, sign) => space + (sign === '+' ? 'mais ' : 'menos '))
+    .replace(/\bB50\b/gi, 'B cinquenta')
+    .replace(/\bFCPO\b/g, 'efe cê pê ó')
+    .replace(/\bPTAX\b/g, 'pê táx')
+    .replace(/\bCPO\b/g, 'cê pê ó')
+    .replace(/\bPKO\b/g, 'pê cá ó')
+    .replace(/\bMPOB\b/g, 'eme pê ó bê')
+    .replace(/\bNOAA\b/g, 'Nôa')
+    .replace(/\bBMKG\b/g, 'bê eme cá gê')
+    .replace(/\s*·\s*/g, '. ')
+    .replace(/\s*;\s*/g, '. ');
+}
+
+export function narrationPhrases(text) {
+  const sentences = prepareNarration(text).match(/.+?(?:[.!?](?=\s|$)|$)/g) ?? [];
+  const phrases = [];
+  for (const sentence of sentences) {
+    const clean = sentence.trim();
+    if (!clean) continue;
+    const previous = phrases.at(-1);
+    if (previous && previous.length + clean.length < 215) {
+      phrases[phrases.length - 1] = previous + ' ' + clean;
+    } else {
+      phrases.push(clean);
+    }
+  }
+  return phrases;
+}
+
 function mountVoice() {
   const panel = document.getElementById('boletim-voz');
   if (!panel) return;
@@ -72,18 +111,25 @@ function mountVoice() {
   let recognition;
   let utterance;
   let listening = false;
+  let pauseTimer;
 
   function speak(text) {
     if (!synth) return;
     utterance = null;
+    clearTimeout(pauseTimer);
     synth.cancel();
-    const chunks = text.match(/.{1,155}(?:\s|$)|\S+/g) || [text];
+    const chunks = narrationPhrases(text);
     const voices = synth.getVoices();
-    const voice = voices.find(v => /^pt-br$/i.test(v.lang) && /francisca|maria|luciana|fernanda/i.test(v.name))
-      || voices.find(v => /^pt-br$/i.test(v.lang)) || null;
+    const brazilian = voices.filter(v => /^pt[-_]br$/i.test(v.lang));
+    const female = /francisca|maria|luciana|fernanda|thalita|let[ií]cia|female/i;
+    const natural = /natural|neural|premium|enhanced/i;
+    const voice = brazilian.find(v => female.test(v.name) && natural.test(v.name))
+      || brazilian.find(v => natural.test(v.name))
+      || brazilian.find(v => female.test(v.name)) || brazilian[0] || null;
     const play = index => {
       const current = new SpeechSynthesisUtterance(chunks[index].trim());
       current.lang = 'pt-BR';
+      current.rate = .95;
       current.voice = voice;
       utterance = current;
       const finish = () => {
@@ -93,7 +139,9 @@ function mountVoice() {
       };
       current.onend = () => {
         if (current !== utterance) return;
-        if (index + 1 < chunks.length) play(index + 1);
+        if (index + 1 < chunks.length) {
+          pauseTimer = setTimeout(() => { if (current === utterance) play(index + 1); }, 150);
+        }
         else finish();
       };
       current.onerror = finish;
@@ -128,6 +176,7 @@ function mountVoice() {
     answer(question);
   });
   stop.addEventListener('click', () => {
+    clearTimeout(pauseTimer);
     utterance = null;
     synth?.cancel();
     stop.disabled = true;
@@ -169,6 +218,8 @@ function mountVoice() {
     });
   }
   window.addEventListener('pagehide', () => {
+    clearTimeout(pauseTimer);
+    utterance = null;
     if (listening) recognition?.abort();
     synth?.cancel();
   });
