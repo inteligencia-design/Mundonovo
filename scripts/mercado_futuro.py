@@ -297,9 +297,13 @@ def main():
         if key == "fcpo" and price_basis == "reference_quote":
             name += " (referência)"
             result["price_basis"] = price_basis
+        if key in ("brent", "wti") and price_basis == "reference_cfd":
+            name = name.split(" · ", 1)[0] + " · CFD (referência)"
+            result["price_basis"] = price_basis
         assets.append({"id": key, "name": name, "unit": unit, "frequency": frequency,
                        "source": source.get("source") or source.get("market") or "Fonte não identificada",
-                       "source_url": url, "refresh_error": errors.get(key) or (cached.get("refresh_error") if not fresh and not errors else None), **result})
+                       "source_url": url, "refresh_error": None if price_basis == "reference_cfd" else (
+                           errors.get(key) or (cached.get("refresh_error") if not fresh and not errors else None)), **result})
     payload = {"schema_version": 1, "model_version": 4, "generated_at": now.isoformat(), "cutoff": cutoff.isoformat(),
                "method_note": "Combinação de tendências amortecidas, reversão à média e referência ingênua. Pesos calibrados por erro histórico; intervalos empíricos sujeitos a mudança de regime.",
                "assets": assets}
