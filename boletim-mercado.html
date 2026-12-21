@@ -36,22 +36,29 @@ main>.edition-bar{display:flex;align-items:center;justify-content:space-between;
 .voice .voice-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #resposta-voz:not(:empty){margin-top:14px;padding-left:12px;border-left:2px solid var(--gold)}
 
-/* Full image, without a dark overlay. */
+/* Compact banner with the oil and terminal centered in the crop. */
 header.mn-portal-banner.market-hero{
-  position:relative;display:block!important;padding:0!important;overflow:hidden;
-  background:none!important;
+  position:relative;display:flex!important;align-items:center!important;
+  height:clamp(145px,15vw,180px)!important;min-height:0!important;
+  padding:0!important;overflow:hidden;background:none!important;
 }
-.market-hero > .market-hero-image{display:block;width:100%;height:auto;aspect-ratio:3/1}
+.market-hero > .market-hero-image{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center 62%;aspect-ratio:auto;
+}
 .market-hero > .mn-portal-brand{
-  position:absolute;top:50%;left:clamp(12px,2vw,28px);transform:translateY(-50%);
-  max-width:55%;
+  position:relative;top:auto;left:auto;transform:none;
+  margin-left:clamp(12px,2vw,28px);max-width:72%;
 }
-.market-hero .mn-portal-copy p{color:#e5e5e5!important}
-.market-hero .mn-portal-copy :is(h1,p){text-shadow:0 1px 3px #0008}
+.market-hero .mn-portal-copy p{color:#e5e5e5!important;max-width:58ch}
+.market-hero .mn-portal-copy :is(h1,p){text-shadow:0 1px 3px #0009}
+@media(min-width:901px){
+  .market-hero .mn-portal-copy h1{white-space:nowrap}
+}
 @media(max-width:700px){
-  header.mn-portal-banner.market-hero{display:flex!important;flex-direction:column!important;gap:0!important;background:#161b1e!important}
-  .market-hero > .mn-portal-brand{position:static;transform:none;max-width:100%;padding:12px;order:0}
-  .market-hero > .market-hero-image{order:1}
+  header.mn-portal-banner.market-hero{height:160px!important;gap:0!important}
+  .market-hero > .market-hero-image{object-position:26% 62%}
+  .market-hero > .mn-portal-brand{max-width:calc(100% - 24px);margin-left:12px}
 }
 </style>
 <script type="module" src="assets/js/boletim-mercado.mjs"></script>
