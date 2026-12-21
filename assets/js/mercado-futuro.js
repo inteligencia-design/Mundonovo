@@ -359,7 +359,7 @@
     const stamp=Date.parse(d.generated_at);
     if(!Number.isFinite(stamp)||!d.assets?.length)throw Error();
     if(stamp<generated)return;
-    $('stamp').textContent='Análise calculada em '+new Date(stamp).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+' · Brasília';
+    $('stamp').textContent='Projeções calculadas em '+new Date(stamp).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+' (Brasília). Cada ativo mostra a data da última cotação disponível.';
     if(stamp===generated)return;
     const selected=state.asset?.id;
     $('assets').replaceChildren();
@@ -368,6 +368,7 @@
       const b=el('button',undefined,'market');b.type='button';b.dataset.id=a.id;
       const v=change(a.history||[],30,a.frequency);
       b.append(el('small',a.name+' · '+(a.last_date?(a.frequency==='monthly'?dateLabel(a.last_date).slice(3):(a.frequency==='weekly'?'semana até ':'')+dateLabel(a.last_date)):'sem data')),el('strong',a.id==='usd-brl'&&a.last_value!=null?Number(a.last_value).toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4}):fmt(a.last_value)),el('small',pct(v)+' · 30d',tone(v)),spark(a.history||[]));
+      if(a.refresh_error)b.append(el('small','Cotação mantida após falha na coleta'));
       b.onclick=()=>showAsset(a);$('assets').append(b);
     }
     if(state.assets.length)showAsset(state.assets.find(a=>a.id===selected)||state.assets[0]);
