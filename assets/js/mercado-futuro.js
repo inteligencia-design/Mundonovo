@@ -367,7 +367,7 @@
     for(const a of state.assets){
       const b=el('button',undefined,'market');b.type='button';b.dataset.id=a.id;
       const v=change(a.history||[],30,a.frequency);
-      b.append(el('small',a.name+' · '+(a.last_date?(a.frequency==='monthly'?dateLabel(a.last_date).slice(3):(a.frequency==='weekly'?'semana até ':'')+dateLabel(a.last_date)):'sem data')),el('strong',a.id==='usd-brl'&&a.last_value!=null?Number(a.last_value).toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4}):fmt(a.last_value)),el('small',pct(v)+' · 30d',tone(v)),spark(a.history||[]));
+      b.append(el('small',a.name+' · '+(a.last_date?((a.frequency==='weekly'?'semana até ':'')+dateLabel(a.last_date)):'sem data')),el('strong',a.id==='usd-brl'&&a.last_value!=null?Number(a.last_value).toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4}):fmt(a.last_value)),el('small',pct(v)+' · 30d',tone(v)),spark(a.history||[]));
       if(a.refresh_error)b.append(el('small','Cotação mantida após falha na coleta'));
       b.onclick=()=>showAsset(a);$('assets').append(b);
     }
