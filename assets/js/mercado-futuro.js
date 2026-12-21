@@ -399,11 +399,11 @@
         const balanced=Math.abs(h.change_pct)<0.25&&changes.some(([,v])=>v>0)&&changes.some(([,v])=>v<0);
         if(balanced){
           const up=changes.reduce((top,entry)=>entry[1]>(top?.[1]??0)?entry:top,null);
-          const down=changes.reduce((top,entry)=>entry[1]<(top?.[1]??0)?entry:top,null);
-          card.append(el('p',factors[up[0]]+' aponta alta, mas '+factors[down[0]].toLowerCase()+' compensa quase todo o avanço.'));
+          card.append(el('p',factors[up[0]]+' aponta alta, mas os fatores de baixa quase anulam o avanço.'));
         }else if(lead){
           const pp=lead[1].toLocaleString('pt-BR',{maximumFractionDigits:2,signDisplay:'always'});
-          card.append(el('p',factors[lead[0]]+' foi o principal fator de '+(lead[1]>0?'alta':'queda')+' no modelo ('+pp+' p.p.).'));
+          const why=lead[0]==='reversion'?'A média histórica ficou '+(lead[1]>0?'acima':'abaixo')+' da última cotação e':factors[lead[0]];
+          card.append(el('p',why+' foi o principal fator de '+(lead[1]>0?'alta':'queda')+' no modelo ('+pp+' p.p.).'));
         }
       }
       return card;
