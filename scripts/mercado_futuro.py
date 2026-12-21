@@ -62,7 +62,7 @@ def refresh_official(cutoff):
     result, errors = {}, {}
     for key, series in (("brent", "DCOILBRENTEU"), ("wti", "DCOILWTICO")):
         try:
-            url = "https://fred.stlouisfed.org/graph/fredgraph.csv?" + urlencode({"id": series})
+            url = "https://fred.stlouisfed.org/graph/fredgraph.csv?" + urlencode({"id": series, "cosd": (cutoff - dt.timedelta(days=1500)).isoformat()})
             rows = csv.DictReader(io.StringIO(fetch_text(url)))
             points = []
             for row in rows:
@@ -253,8 +253,10 @@ def main():
     cutoff = now.date()
     fresh, errors = refresh_official(cutoff) if os.environ.get("REFRESH_OFFICIAL") == "1" else ({}, {})
     try:
-        previous = {a["id"]: a for a in json.loads((DATA / "mercado-futuro.json").read_text(encoding="utf8"))["assets"]}
+        prior_payload = json.loads((DATA / "mercado-futuro.json").read_text(encoding="utf8"))
+        previous = {a["id"]: a for a in prior_payload["assets"]}
     except (OSError, ValueError, KeyError):
+        prior_payload = {}
         previous = {}
     assets = []
     for key, name, filename, unit, frequency, kind in SPECS:
@@ -286,14 +288,19 @@ def main():
                     horizon.update(historical_scenario_band(points, horizon["days"], horizon["central"], frequency))
         if key == "soja-usda" and raw.get("filters", {}).get("quote_type") == "Basis":
             result = {**result, "status": "needs_review", "horizons": []}
-        url = source.get("source_url") or (raw.get("observations") or [{}])[-1].get("source_url")
+        latest_record = (raw.get(kind) or [{}])[-1]
+        url = source.get("source_url") or latest_record.get("source_url")
+        if key in ("soja-maringa", "oleo-soja") and source is raw:
+            url = latest_record.get("source_url") or url
         assets.append({"id": key, "name": name, "unit": unit, "frequency": frequency,
                        "source": source.get("source") or source.get("market") or "Fonte não identificada",
                        "source_url": url, "refresh_error": errors.get(key) or (cached.get("refresh_error") if not fresh and not errors else None), **result})
     payload = {"schema_version": 1, "model_version": 4, "generated_at": now.isoformat(), "cutoff": cutoff.isoformat(),
                "method_note": "Combinação de tendências amortecidas, reversão à média e referência ingênua. Pesos calibrados por erro histórico; intervalos empíricos sujeitos a mudança de regime.",
                "assets": assets}
-    write_json(DATA / "mercado-futuro.json", payload)
+    if {k: v for k, v in payload.items() if k != "generated_at"} != {
+            k: v for k, v in prior_payload.items() if k != "generated_at"}:
+        write_json(DATA / "mercado-futuro.json", payload)
     print("Mercado futuro:", len(assets), "séries;", len(errors), "falhas de coleta externa.")
 
 if __name__ == "__main__":

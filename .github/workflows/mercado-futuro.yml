@@ -3,10 +3,27 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '15 9 * * *'
-    - cron: '37 0,6,12,15,16,17,18,19,20,21,22,23 * * 1-6'
+    - cron: '37 0,6,12,13,14,15,16,17,18,19,20,21,22,23 * * 1-6'
+    - cron: '7 12-22 * * 1-5'
+  workflow_run:
+    workflows:
+      - Atualizar histórico PTAX
+      - Collect USDA soybean oil
+      - Importar FCPO de CSV autorizado
+      - Trading Global - Update All Commodities
+    types: [completed]
+    branches: [main]
   push:
+    branches: [main]
     paths:
       - 'scripts/mercado_futuro.py'
+      - 'scripts/collect_sima_maringa.py'
+      - 'data/cpo-history.json'
+      - 'data/usda-soybean-oil.json'
+      - 'data/soy-maringa-history.json'
+      - 'data/usd-brl-history.json'
+      - 'data/brent-open-history.json'
+      - 'data/wti-open-history.json'
       - '.github/workflows/mercado-futuro.yml'
 permissions:
   contents: write
@@ -15,15 +32,21 @@ concurrency:
   cancel-in-progress: false
 jobs:
   forecast:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Validar metodologia
         run: python -m unittest discover -s tests -p 'test_mercado_*.py'
+      - name: Consultar soja de Maringá no SIMA
+        continue-on-error: true
+        run: python scripts/collect_sima_maringa.py
       - name: Atualizar fontes públicas e recalcular
         env:
           REFRESH_OFFICIAL: '1'
@@ -40,7 +63,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/mercado-futuro.json data/mercado-clima.json data/mercado-clima-outlook.json
+          git add data/soy-maringa-history.json data/mercado-futuro.json data/mercado-clima.json data/mercado-clima-outlook.json
           if ! git diff --cached --quiet; then
             git commit -m "data: atualizar Mercado Futuro"
             for attempt in 1 2 3 4; do
