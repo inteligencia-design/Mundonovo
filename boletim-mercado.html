@@ -20,8 +20,11 @@ section{margin-top:26px}.grid{display:grid;grid-template-columns:repeat(3,minmax
 .panel p+p{margin-top:10px}.research{margin-top:16px}.research h3,.conclusions h3{margin-bottom:5px}.conclusions article+article{margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}.sources{display:flex;flex-wrap:wrap;gap:7px 22px}
 .market-reading{margin-top:14px;padding-left:14px;border-left:2px solid var(--gold);max-width:85ch}
 main{width:calc(100% - 32px);padding-top:8px}
-main>header,main>section,main>.edition{width:min(100%,1120px);margin-inline:auto}
-main>.edition{margin-top:12px;padding-inline:4px}
+main>header,main>section,main>.edition-bar{width:min(100%,1120px);margin-inline:auto}
+main>.edition-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-inline:4px}
+.edition-bar .muted,#abrir-voz{margin-top:0}
+.edition-bar #abrir-voz{flex:none}
+@media(max-width:650px){.edition-bar{flex-wrap:wrap}.edition-bar #abrir-voz{margin-left:auto}}
 header.mn-portal-banner{background:linear-gradient(90deg,#080808dc,#08080897 65%,#08080828),url("data/home-images/quotes.jpg") center 48%/cover}
 @media(max-width:650px){main{width:calc(100% - 20px)}.grid{grid-template-columns:1fr}}
 #abrir-voz,.voice button{border:1px solid #9b7a45;border-radius:7px;background:#302518;color:#fff4df;padding:8px 13px;font:inherit;font-weight:650;cursor:pointer}
@@ -48,11 +51,13 @@ header.mn-portal-banner{background:linear-gradient(90deg,#080808dc,#08080897 65%
       <h1>BOLETIM DE MERCADO</h1>
       <p class="lead">Estoques elevados limitam o preço no curto prazo. Para 2027, o risco é a Indonésia ter menos óleo disponível para exportação.</p>
       <a class="mn-portal-return" href="portal-v7.html?page=home" target="_top">← CENTRAL DE INTELIGÊNCIA</a>
-      <button id="abrir-voz" type="button" aria-controls="boletim-voz" aria-expanded="false">Conversar por voz</button>
     </div>
   </div>
 </header>
-<p class="muted edition">Contexto estrutural da edição de 21/12/2026. Os indicadores de mercado abaixo seguem a data de cada fonte.</p>
+<div class="edition-bar">
+  <p class="muted">Contexto estrutural da edição de 21/12/2026. Os indicadores de mercado abaixo seguem a data de cada fonte.</p>
+  <button id="abrir-voz" type="button" aria-controls="boletim-voz" aria-expanded="false">Conversar por voz</button>
+</div>
 <section class="panel voice" id="boletim-voz" aria-labelledby="titulo-voz" hidden>
   <h2 id="titulo-voz">Converse com o boletim</h2>
   <p>Pergunte sobre a edição, por exemplo: “O que mudou na semana?” ou “Como estão os estoques na Malásia?”.</p>
