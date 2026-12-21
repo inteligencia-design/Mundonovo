@@ -283,9 +283,9 @@ def main():
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 pass
         result = evaluate(points, frequency, cutoff)
-        if key in ("fcpo", "brent", "wti", "oleo-soja"):
+        if key in ("usd-brl", "fcpo", "brent", "wti", "oleo-soja"):
             for horizon in result.get("horizons", []):
-                if "lower" not in horizon:
+                if "lower" not in horizon and (key != "usd-brl" or horizon["days"] == 120):
                     horizon.update(historical_scenario_band(points, horizon["days"], horizon["central"], frequency))
         if key == "soja-usda" and raw.get("filters", {}).get("quote_type") == "Basis":
             result = {**result, "status": "needs_review", "horizons": []}
