@@ -1,4 +1,4 @@
-import { answerQuestion } from './portal-voice-data.mjs?v=voz-central-20261221';
+import { answerQuestion } from './portal-voice-data.mjs?v=voz-boletins-20261221';
 import { startRealtime } from './portal-voice-realtime.mjs';
 
 const markup = `
@@ -13,7 +13,8 @@ const markup = `
   <details class="mn-voice-text" open>
   <summary>Enviar por texto</summary>
   <div class="mn-voice-examples" aria-label="Perguntas sugeridas">
-    <button type="button">Resumo do Mercado Futuro</button>
+    <button type="button">Boletim diário</button>
+    <button type="button">Boletim semanal</button>
     <button type="button">Qual é a projeção do dólar para 90 dias?</button>
     <button type="button">Notícias sobre óleo de palma</button>
   </div>
@@ -23,7 +24,10 @@ const markup = `
     <button type="submit">Enviar</button>
     <button type="button" data-mic>Falar</button>
     <label class="mn-voice-audio"><input type="checkbox" data-speak> Ler respostas em voz alta</label>
-    <small data-privacy>O reconhecimento de voz pode usar o serviço do navegador. Revise a transcrição antes de enviar.</small>
+    <label class="mn-voice-audio" data-voice-settings hidden>Voz da leitura
+      <select data-voice aria-label="Voz da leitura"><option value="">Automática</option></select>
+    </label>
+    <small data-privacy>O reconhecimento da fala pode usar o serviço do navegador.</small>
   </form>
   </details>`;
 
@@ -40,6 +44,8 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
   const send = form.querySelector('[type=submit]');
   const mic = form.querySelector('[data-mic]');
   const speak = form.querySelector('[data-speak]');
+  const voiceSettings = form.querySelector('[data-voice-settings]');
+  const voiceSelect = form.querySelector('[data-voice]');
   const close = panel.querySelector('[data-close]');
   const status = panel.querySelector('[role=status]');
   const log = panel.querySelector('[role=log]');
@@ -51,6 +57,9 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
   let recognition;
   let pending;
   let utterance;
+  let speechTurn=0;
+  let speechTimer;
+  let voices=[];
   let topic;
   let realtime;
   let realtimeTimer;
@@ -71,9 +80,54 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
   speak.checked = !speak.disabled;
   close.hidden = inline;
 
+  const synth=window.speechSynthesis;
+  const voiceRank=voice=>{
+    const language=voice.lang.replace('_','-').toLowerCase();
+    return (language==='pt-br'?100:0)+(/natural|neural|premium|enhanced|compact plus/i.test(voice.name)?20:0)+(voice.default?1:0);
+  };
+  function loadVoices(){
+    const previous=voiceSelect.value;
+    voices=(synth?.getVoices()||[]).filter(v=>/^pt(?:[-_]|$)/i.test(v.lang))
+      .sort((a,b)=>voiceRank(b)-voiceRank(a));
+    voiceSelect.replaceChildren(new Option('Automática', ''),...voices.map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));
+    if(voices.some(v=>v.voiceURI===previous))voiceSelect.value=previous;
+    voiceSettings.hidden=voices.length===0;
+  }
+  if(synth){
+    loadVoices();
+    synth.addEventListener?.('voiceschanged',loadVoices);
+  }
+  voiceSelect.onchange=()=>stopSpeech();
+
   function stopSpeech() {
-    if (utterance) window.speechSynthesis.cancel();
-    utterance = undefined;
+    speechTurn++;
+    clearTimeout(speechTimer);
+    if(utterance)synth?.cancel();
+    utterance=undefined;
+  }
+
+  function narrate(message) {
+    if(!speak.checked||!synth||!window.SpeechSynthesisUtterance)return;
+    const sections=message.split(/\n+/).map(part=>part.trim()).filter(Boolean);
+    const turn=++speechTurn;
+    let index=0;
+    const advance=()=>{
+      if(turn!==speechTurn||index>=sections.length)return;
+      const line=new SpeechSynthesisUtterance(sections[index++]);
+      const voice=voices.find(v=>v.voiceURI===voiceSelect.value)||voices[0];
+      line.lang=voice?.lang||'pt-BR';
+      if(voice)line.voice=voice;
+      line.rate=.94;
+      line.onend=()=>{
+        if(turn!==speechTurn)return;
+        utterance=undefined;
+        if(index<sections.length)speechTimer=setTimeout(advance,230);
+      };
+      line.onerror=()=>{if(turn===speechTurn)utterance=undefined;};
+      utterance=line;
+      synth.speak(line);
+    };
+    advance();
   }
 
   function addTurn(author, message, sources = []) {
@@ -173,11 +227,7 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
       topic = answer.topic ?? topic;
       addTurn('portal', answer.text, answer.sources);
       status.textContent = '';
-      if (speak.checked && window.speechSynthesis && window.SpeechSynthesisUtterance) {
-        utterance = new SpeechSynthesisUtterance(answer.text);
-        utterance.lang = 'pt-BR';
-        window.speechSynthesis.speak(utterance);
-      }
+      narrate(answer.text);
     } catch {
       if (!request.signal.aborted) {
         addTurn('portal', 'A fonte está temporariamente indisponível. Tente consultar novamente.');

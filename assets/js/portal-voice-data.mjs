@@ -65,6 +65,64 @@ async function marketAnswer(query, previous, read, today, yesterday) {
   return result(lines.join('\n'),sources);
 }
 
+const spokenDate = new Intl.DateTimeFormat('pt-BR', { day:'numeric', month:'long', timeZone:'UTC' });
+const spokenPercent = new Intl.NumberFormat('pt-BR', { maximumFractionDigits:2 });
+const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone:'America/Sao_Paulo' });
+
+async function narrateBulletin(weekly, read, now, today) {
+  const start = new Date(Date.parse(today)-(weekly?6:0)*86400000).toISOString().slice(0,10);
+  const longDate = date => spokenDate.format(new Date(date+'T12:00:00Z'));
+  const [market, radar] = (await Promise.allSettled([
+    read('mercado-futuro.json'), read('market-news.json')
+  ])).map(r=>r.value);
+  const sources = [{ label:'Mercado Futuro', href:'portal-v7.html?page=intelligence' }];
+  const paragraphs = [weekly
+    ? 'Aqui vai o resumo da semana, de '+longDate(start)+' a '+longDate(today)+'.'
+    : 'Aqui vai o boletim de '+longDate(today)+'.'];
+  const prices = [['usd-brl','O dólar de referência', 'reais por dólar'],
+    ['fcpo','O óleo de palma', 'ringgits por tonelada'],
+    ['brent','O petróleo Brent', 'dólares por barril']];
+  for (const [id, label, unit] of prices) {
+    const a=market?.assets?.find(item=>item.id===id);
+    const ref=day(a?.last_date);
+    if(!ref||ref>today||!Number.isFinite(a.last_value))continue;
+    let text=label+' ficou em '+number.format(a.last_value)+' '+unit+'.';
+    if(ref!==today)text+=' A última cotação disponível é de '+longDate(ref)+'.';
+    if(a.price_basis==='reference_cfd'||a.price_basis==='reference_quote'){
+      text+=' Esse valor é uma referência de mercado.';
+    }else{
+      const points=(a.history||[]).filter(p=>p.date<ref&&p.value>0&&(!weekly||p.date>=start));
+      const base=weekly?points[0]:points.at(-1);
+      if(base && ref>=start && Date.parse(ref)-Date.parse(base.date)<=7*86400000){
+        const delta=100*(a.last_value/base.value-1);
+        const direction=Math.abs(delta)<.005?'ficou estável':(delta>0?'subiu ':'caiu ')+spokenPercent.format(Math.abs(delta))+' por cento';
+        text+=' Na comparação com '+longDate(base.date)+', '+direction+'.';
+      }
+    }
+    paragraphs.push(text);
+    if(a.source_url?.startsWith('https://'))sources.push({label:a.source,href:a.source_url});
+  }
+  if(paragraphs.length===1)paragraphs.push('As cotações do portal estão temporariamente indisponíveis.');
+  const seen=new Set();
+  const recent=(radar?.news||[]).filter(item=>{
+    const t=Date.parse(item.published_at);
+    if(!Number.isFinite(t)||t>now)return false;
+    const ref=marketDate.format(t);
+    return ref>=start&&ref<=today&&item.url?.startsWith('https://')&&(item.title_pt||item.title_original);
+  }).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
+  for(const item of recent){
+    const title=item.title_pt||item.title_original;
+    const key=normalize(title);
+    if(seen.has(key))continue;
+    if(!seen.size)paragraphs.push('Agora, os destaques do Radar.');
+    seen.add(key);
+    paragraphs.push((item.source?'Segundo '+item.source+', ':'')+title.replace(/[.!?]+$/,'')+'.');
+    sources.push({label:item.source||'Radar de Notícias',href:item.url});
+    if(seen.size===2)break;
+  }
+  return {text:paragraphs.join('\n\n'),topic:null,sources};
+}
+
 export async function answerQuestion(question, previous, read, now = Date.now(), page) {
   const query = normalize(question);
   const result = (text, topic = null, sources = []) => ({ text, topic, sources });
@@ -73,6 +131,8 @@ export async function answerQuestion(question, previous, read, now = Date.now(),
   }
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(now);
   const yesterday = new Date(Date.parse(today) - 86400000).toISOString().slice(0, 10);
+  const weekly=/\b(boletim semanal|resumo semanal|resumo da semana)\b/.test(query);
+  if(weekly||/\b(boletim diario|boletim de hoje|resumo diario|resumo do dia|resumo de hoje)\b/.test(query))return narrateBulletin(weekly,read,now,today);
   const market = await marketAnswer(query, previous, read, today, yesterday);
   if (market) return market;
   const matches = topics.filter(item => item.match.test(query));
