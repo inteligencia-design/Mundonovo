@@ -293,6 +293,10 @@ def main():
         url = source.get("source_url") or latest_record.get("source_url")
         if key in ("soja-maringa", "oleo-soja") and source is raw:
             url = latest_record.get("source_url") or url
+        price_basis = source.get("price_basis")
+        if key == "fcpo" and price_basis == "reference_quote":
+            name += " (referência)"
+            result["price_basis"] = price_basis
         assets.append({"id": key, "name": name, "unit": unit, "frequency": frequency,
                        "source": source.get("source") or source.get("market") or "Fonte não identificada",
                        "source_url": url, "refresh_error": errors.get(key) or (cached.get("refresh_error") if not fresh and not errors else None), **result})
