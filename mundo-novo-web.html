@@ -319,6 +319,7 @@ main>section#essencia>.wrap{flex:1 0 auto;display:flex;flex-direction:column;jus
 @media(max-width:500px){#essencia .oil-list{grid-template-columns:1fr}}
 #essencia .oil-list>div:first-child{border-top:0}
 #essencia .landscape canvas{z-index:1;mix-blend-mode:screen;transform:translateZ(65px) rotateY(var(--turn,0deg)) rotateX(var(--rise,0deg));transition:transform 1s ease}
+#essencia .landscape canvas.oil-pour-effect[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#essencia .landscape canvas{transform:none}}
 
 #essencia .landscape img:nth-child(2){object-position:50% 40%}
@@ -1929,7 +1930,7 @@ let x=0,y=0,w,h,visible=false,frame=0
 const stars=Array.from({length:110},()=>[Math.random()*2-1,Math.random()*2-1,Math.random(),Math.random()*6.28])
 
 const oil=images[0],gold=document.createElement('canvas'),g=gold.getContext('2d')
-gold.className='oil-pour-effect'
+gold.className='oil-pour-effect';gold.hidden=true
 gold.setAttribute('aria-hidden','true')
 area.querySelector('.landscape').append(gold)
 function fitGold(){
@@ -1942,11 +1943,13 @@ function fitGold(){
  paintGold(0)
 }
 function paintGold(time){
+ gold.hidden=!oil.classList.contains('active');
+ if(gold.hidden)return
  g.save()
  g.resetTransform()
  g.clearRect(0,0,gold.width,gold.height)
  g.restore()
- if(!oil.classList.contains('active'))return
+
  g.save();g.globalCompositeOperation='lighter'
  function shine(x,y,w,h,power){
  g.save();g.translate(x,y);g.scale(w,h)
@@ -2042,14 +2045,14 @@ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bio)
 drawWind=seconds=>{gl.uniform1f(time,seconds);gl.drawArrays(gl.TRIANGLES,0,3)}
 }
 function animateBio(seconds){
-const active=bio.classList.contains('active')&&visible&&!paused&&!motionMode.matches&&bio.naturalWidth
+const active=bio.classList.contains('active')&&visible&&!motionMode.matches&&bio.naturalWidth
 if(active&&drawWind===null){drawWind=false;setupWind()}
 wind.hidden=!active||!drawWind
 if(!wind.hidden)drawWind(seconds)
 }
 
 
-const waterImage=images[2],waterCanvas=document.createElement('canvas')
+const waterImage=images[3],waterCanvas=document.createElement('canvas')
 waterCanvas.className='water-motion';waterCanvas.setAttribute('aria-hidden','true');area.append(waterCanvas)
 let drawWater=null
 function setupWater(){
@@ -2068,14 +2071,14 @@ drawWater=seconds=>{gl.uniform1f(time,seconds);gl.drawArrays(gl.TRIANGLES,0,3)}
 }
 function glClearWater(){const gl=waterCanvas.getContext('webgl');if(gl)gl.clearColor(0,0,0,0),gl.clear(gl.COLOR_BUFFER_BIT)}
 function animateWater(seconds){
-const active=waterImage.classList.contains('active')&&visible&&!paused&&!motionMode.matches&&waterImage.naturalWidth
+const active=waterImage.classList.contains('active')&&visible&&!motionMode.matches&&waterImage.naturalWidth
 if(active&&drawWater===null){drawWater=false;setupWater()}
 waterCanvas.hidden=!active||!drawWater
 if(!waterCanvas.hidden){glClearWater();drawWater(seconds)}
 }
 
 function render(ms){
-const moving=!motionMode.matches&&!paused,t=moving?ms*.00005:0
+const moving=!motionMode.matches,t=moving?ms*.00005:0
 animateBio(t*20);animateWater(t*18);paintGold(t*20);ctx.clearRect(0,0,w,h)
 for(const [a,b,z,phase] of stars){
 const depth=1/(1.55-z*.85),u=w*(.5+a*depth)+depth*(x*23+Math.sin(t+phase)*13),v=h*(.5+b*depth)+depth*(y*19+Math.cos(t+phase)*18)
@@ -2087,7 +2090,7 @@ if(visible&&moving)frame=requestAnimationFrame(render)
 function startScene(){cancelAnimationFrame(frame);render(performance.now())}
 new ResizeObserver(()=>{w=area.clientWidth;h=area.clientHeight;const d=Math.min(devicePixelRatio,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);startScene()}).observe(area)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;startScene()}).observe(area)
-area.onpointermove=e=>{if(e.pointerType!=='mouse'||paused||motionMode.matches)return;const r=area.getBoundingClientRect();x=(e.clientX-r.left)/w-.5;y=(e.clientY-r.top)/h-.5;area.style.setProperty('--turn',x*2+'deg');area.style.setProperty('--rise',-y*2+'deg')}
+area.onpointermove=e=>{if(e.pointerType!=='mouse'||motionMode.matches)return;const r=area.getBoundingClientRect();x=(e.clientX-r.left)/w-.5;y=(e.clientY-r.top)/h-.5;area.style.setProperty('--turn',x*2+'deg');area.style.setProperty('--rise',-y*2+'deg')}
 buttons.forEach(button=>button.addEventListener('click',startScene));motionMode.addEventListener('change',startScene)
 })()
 </script><script>
