@@ -370,7 +370,7 @@
     const container=$('forecast-inputs');
     if(!container)return;
     const names={'usd-brl':'Dólar / real','fcpo':'Óleo de palma','brent':'Petróleo Brent','wti':'Petróleo WTI','soja-maringa':'Soja de Maringá','oleo-soja':'Óleo de soja'};
-    const models={naive:'Última cotação',trend_short:'Tendência recente',trend_long:'Tendência de janela mais longa',reversion:'Retorno à média',seasonal:'Sazonalidade'};
+    const factors={trend_short:'A tendência recente do histórico',trend_long:'A tendência de prazo mais longo',reversion:'O retorno à média histórica',seasonal:'A sazonalidade do histórico'};
     const sources={'oleo-soja':'https://mymarketnews.ams.usda.gov/viewReport/3618'};
     const cards=assets.map(a=>{
       const card=el('article',undefined,'forecast-input');
@@ -391,10 +391,20 @@
         card.append(el('p','Projeção de 90 dias indisponível.'));
         return card;
       }
-      const leading=Object.entries(h.weights||{}).reduce((top,entry)=>entry[1]>(top?.[1]??0)?entry:top,null);
       card.append(el('p','Projeção de 90 dias · '+fmt(h.central)+' '+a.unit+' ('+pct(h.change_pct)+')'));
-      if(leading&&models[leading[0]]){
-        card.append(el('p','Maior peso no cálculo · '+models[leading[0]]+' ('+Math.round(leading[1]*100)+'%).'));
+      const changes=Object.entries(h.contributions_pp||{}).filter(([key,value])=>factors[key]&&Number.isFinite(value)&&value!==0);
+      if(changes.length){
+        const drivers=changes.filter(([,value])=>Math.sign(value)===Math.sign(h.change_pct));
+        const lead=drivers.reduce((top,entry)=>Math.abs(entry[1])>Math.abs(top?.[1]??0)?entry:top,null);
+        const balanced=Math.abs(h.change_pct)<0.25&&changes.some(([,v])=>v>0)&&changes.some(([,v])=>v<0);
+        if(balanced){
+          const up=changes.reduce((top,entry)=>entry[1]>(top?.[1]??0)?entry:top,null);
+          const down=changes.reduce((top,entry)=>entry[1]<(top?.[1]??0)?entry:top,null);
+          card.append(el('p',factors[up[0]]+' aponta alta, mas '+factors[down[0]].toLowerCase()+' compensa quase todo o avanço.'));
+        }else if(lead){
+          const pp=lead[1].toLocaleString('pt-BR',{maximumFractionDigits:2,signDisplay:'always'});
+          card.append(el('p',factors[lead[0]]+' foi o principal fator de '+(lead[1]>0?'alta':'queda')+' no modelo ('+pp+' p.p.).'));
+        }
       }
       return card;
     });

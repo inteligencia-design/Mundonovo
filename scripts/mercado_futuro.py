@@ -209,11 +209,14 @@ def evaluate(points, frequency, cutoff):
         independent = len(training) >= 20 and len(holdout) >= 20
         calibration = training if independent else samples
         weights = ensemble_weights(calibration, methods) if calibration else {m: float(m == "naive") for m in methods}
-        central = sum(weights[m] * prediction(points, target, frequency, m) for m in methods)
+        projections = {m: prediction(points, target, frequency, m) for m in methods}
+        central = sum(weights[m] * projections[m] for m in methods)
         h = {"days": days, "target": target.isoformat(), "status": "estimated" if independent else "reference",
              "central": central, "change_pct": 100 * (central / last_value - 1), "method": "ensemble",
              "origins": len(holdout) if independent else len(samples), "weights": weights,
              "validation": "holdout" if independent else "limited"}
+        if days == 90:
+            h["contributions_pp"] = {m: 100 * weights[m] * (projections[m] / last_value - 1) for m in methods}
         if independent:
             pairs = [(s["actual"], sum(weights[m] * s["pred"][m] for m in methods), s["last"]) for s in holdout]
             residuals = [math.log(a / p) for a, p, _ in pairs]

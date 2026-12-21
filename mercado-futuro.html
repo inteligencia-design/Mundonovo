@@ -59,13 +59,14 @@ body{text-shadow:0 1px 3px #000}
 .news-body .news-credit{font-size:10px;color:var(--muted);margin-top:auto;padding-top:8px}
 .news-credit a{font-size:inherit;font-weight:normal;color:inherit}
 
-.forecast-inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:12px; margin-top:14px }
+.forecast-inputs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px }
+@media(max-width:700px) { .forecast-inputs { grid-template-columns:1fr } }
 .forecast-input { min-width:0; padding:14px; border:1px solid var(--line); border-radius:10px; background:var(--panel) }
 .forecast-input h3 { margin:0 0 8px }
 .forecast-input p { margin:7px 0 0; font-size:.9rem; line-height:1.45; overflow-wrap:anywhere }
 .forecast-input .forecast-origin { color:var(--muted) }
 </style>
-<script defer src="assets/js/mercado-futuro.js?v=mercados-resumo-por-ativo-20261221"></script>
+<script defer src="assets/js/mercado-futuro.js?v=mercados-fatores-por-ativo-20261221"></script>
 <script defer src="assets/js/mercado-clima-outlook.js?v=1"></script>
 <style>
 .outlook-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr);gap:14px;margin-top:12px}

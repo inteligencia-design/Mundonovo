@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "model_version": 4,
-  "generated_at": "2026-12-21T17:01:55Z",
+  "generated_at": "2026-12-21T17:10:46Z",
   "cutoff": "2026-12-21",
   "method_note": "Combinação de tendências amortecidas, reversão à média e referência ingênua. Pesos calibrados por erro histórico; intervalos empíricos sujeitos a mudança de regime.",
   "assets": [
@@ -1094,7 +1094,13 @@
           "mase": 14.462097042709114,
           "wape": 0.07989740234612895,
           "direction_accuracy": 0.7446808510638298,
-          "calibration_coverage": 0.7872340425531915
+          "calibration_coverage": 0.7872340425531915,
+          "contributions_pp": {
+            "naive": 0,
+            "trend_short": 0.012004195594595797,
+            "trend_long": 6.4280805703628765,
+            "reversion": -0.03444016677193065
+          }
         },
         {
           "days": 120,
@@ -2790,7 +2796,13 @@
           "lower": 4198.45178960778,
           "upper": 5045.322307341135,
           "band_method": "historical_scenario",
-          "band_samples": 46
+          "band_samples": 46,
+          "contributions_pp": {
+            "naive": 0,
+            "trend_short": 0.5580035429685255,
+            "trend_long": -0.21486434796273646,
+            "reversion": -1.3348805377747952
+          }
         },
         {
           "days": 120,
@@ -3952,7 +3964,13 @@
           "mase": 5.125159148856199,
           "wape": 0.15493409345076228,
           "direction_accuracy": 0.6,
-          "calibration_coverage": 0.8
+          "calibration_coverage": 0.8,
+          "contributions_pp": {
+            "naive": 0,
+            "trend_short": -0.31989631915013456,
+            "trend_long": -0.8516606655426144,
+            "reversion": 6.975718532901379
+          }
         },
         {
           "days": 120,
@@ -5114,7 +5132,13 @@
           "mase": 5.054620207346289,
           "wape": 0.13132948856476584,
           "direction_accuracy": 0.803921568627451,
-          "calibration_coverage": 0.803921568627451
+          "calibration_coverage": 0.803921568627451,
+          "contributions_pp": {
+            "naive": 0,
+            "trend_short": -0.5089731432486375,
+            "trend_long": -0.8358122254765726,
+            "reversion": 3.8765943939753673
+          }
         },
         {
           "days": 120,
@@ -5955,7 +5979,14 @@
           "mase": 2.612550757226044,
           "wape": 0.09298169744950835,
           "direction_accuracy": 0.4418604651162791,
-          "calibration_coverage": 0.813953488372093
+          "calibration_coverage": 0.813953488372093,
+          "contributions_pp": {
+            "naive": 0,
+            "trend_short": 0.7914567785206338,
+            "trend_long": 0.3189219983035295,
+            "reversion": -0.5444731265392634,
+            "seasonal": -0.5090215653535962
+          }
         },
         {
           "days": 120,
@@ -7534,7 +7565,13 @@
           "lower": 50.1912580360205,
           "upper": 71.66059409703229,
           "band_method": "historical_scenario",
-          "band_samples": 91
+          "band_samples": 91,
+          "contributions_pp": {
+            "naive": 0,
+            "trend_short": -2.7662312175564248,
+            "trend_long": -0.1845537289019328,
+            "reversion": 1.8136497610856201
+          }
         },
         {
           "days": 120,
