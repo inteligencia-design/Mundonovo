@@ -1,16 +1,20 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="mn-earth-page">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boletim de Mercado | Mundo Novo</title>
+<link rel="stylesheet" href="assets/css/mn-earth-background.css">
 <style>
 :root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#111113;color:#faf6f0;--gold:#ebc477;--line:#ffffff28;--dim:#d3c9ba}
 *{box-sizing:border-box}body{margin:0}main{width:min(1120px,92%);margin:auto;padding:36px 0 64px}
 h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(34px,6vw,66px);line-height:1.03;letter-spacing:-.045em;margin:.16em 0}
 h2{font-size:clamp(23px,3vw,31px);line-height:1.15;margin-bottom:16px}h3{font-size:1rem;color:var(--gold)}
 a{color:var(--gold);text-underline-offset:4px}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-header{padding:24px 0 28px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.77rem}
+header{padding:clamp(22px,4vw,38px);border:1px solid #9b7a45;border-radius:14px;background:linear-gradient(115deg,#2b2115f5,#100f11e8 72%)}
+.back{display:inline-flex;align-items:center;min-height:42px;padding:7px 13px;margin-bottom:18px;font-weight:650;text-decoration:none;border:1px solid #9b7a45;border-radius:7px;background:#211b15;color:#fff}
+.back:hover{background:#3c2d1b;color:var(--gold)}
+section.reading,section.references{padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:12px;background:#141315e6}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.77rem}
 .lead{max-width:70ch;font-size:1.12rem}.muted{color:var(--dim);font-size:.87rem;margin-top:10px}
 section{margin-top:26px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .quote,.panel{padding:18px;border:1px solid var(--line);border-radius:10px;background:#1d1b1a}
@@ -24,12 +28,13 @@ section{margin-top:26px}.grid{display:grid;grid-template-columns:repeat(3,minmax
 <body>
 <main>
 <header>
+  <a class="back" href="portal-v7.html?page=home" target="_top">← Voltar à Central</a>
   <p class="eyebrow">Óleo de palma</p>
   <h1>Boletim de Mercado</h1>
   <p class="lead">Estoques elevados limitam o preço no curto prazo. Para 2027, o risco é a Indonésia ter menos óleo disponível para exportação.</p>
   <p class="muted">Contexto estrutural da edição de 21/12/2026. Os indicadores de mercado abaixo seguem a data de cada fonte.</p>
 </header>
-<section aria-labelledby="mercado">
+<section class="reading" aria-labelledby="mercado">
   <h2 id="mercado">Leitura do mercado</h2>
   <dl class="grid" id="indicadores"></dl>
   <p id="leitura" class="market-reading">Carregando os dados do portal…</p>
@@ -48,7 +53,7 @@ section{margin-top:26px}.grid{display:grid;grid-template-columns:repeat(3,minmax
   <h2 id="observar">O que acompanhar</h2>
   <p>Uma queda persistente dos estoques na Malásia enfraqueceria a pressão baixista. Na Indonésia, acompanhe embarques, execução do B50 e publicação das regras de exportação. As taxas mencionadas no boletim ainda eram propostas.</p>
 </section>
-<section aria-labelledby="fontes">
+<section class="references" aria-labelledby="fontes">
   <h2 id="fontes">Fontes</h2>
   <div class="sources">
     <a href="https://gapki.id/news/2026/12/21/ekspor-sawit-oktober-2026-turun-stok-meningkat/">GAPKI</a>
