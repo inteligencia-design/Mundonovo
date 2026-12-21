@@ -366,6 +366,40 @@
   document.addEventListener('climate-outlook-select',e=>{const r=state.regions.find(x=>x.id===e.detail);if(r){$('crop').value=r.crop;state.region=r;renderRegions();}});
   const load = path => fetch(new URL(path,document.baseURI),{cache:'no-cache',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error();return r.json();});
   let busy=false, generated=0;
+  function renderForecastInputs(assets) {
+    const container=$('forecast-inputs');
+    if(!container)return;
+    const names={'usd-brl':'Dólar / real','fcpo':'Óleo de palma','brent':'Petróleo Brent','wti':'Petróleo WTI','soja-maringa':'Soja de Maringá','oleo-soja':'Óleo de soja'};
+    const models={naive:'Última cotação',trend_short:'Tendência recente',trend_long:'Tendência de janela mais longa',reversion:'Retorno à média',seasonal:'Sazonalidade'};
+    const sources={'oleo-soja':'https://mymarketnews.ams.usda.gov/viewReport/3618'};
+    const cards=assets.map(a=>{
+      const card=el('article',undefined,'forecast-input');
+      card.append(el('h3',names[a.id]||a.name));
+      const period=a.last_date?(a.frequency==='weekly'?'semana até ':'')+dateLabel(a.last_date):'data indisponível';
+      const quote=a.id==='usd-brl'&&Number.isFinite(a.last_value)?a.last_value.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4}):fmt(a.last_value);
+      const observed=el('p',undefined,'forecast-origin');
+      observed.append(el('strong',quote+' '+a.unit+' · '+period),document.createTextNode(' · '+a.source));
+      const url=a.source_url||sources[a.id];
+      if(/^https:\/\//.test(url||'')){
+        const link=el('a','Fonte');
+        link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+        observed.append(document.createTextNode(' · '),link);
+      }
+      card.append(observed);
+      const h=(a.horizons||[]).find(p=>p.days===90&&Number.isFinite(p.central));
+      if(!h){
+        card.append(el('p','Projeção de 90 dias indisponível.'));
+        return card;
+      }
+      const leading=Object.entries(h.weights||{}).reduce((top,entry)=>entry[1]>(top?.[1]??0)?entry:top,null);
+      card.append(el('p','Projeção de 90 dias · '+fmt(h.central)+' '+a.unit+' ('+pct(h.change_pct)+')'));
+      if(leading&&models[leading[0]]){
+        card.append(el('p','Maior peso no cálculo · '+models[leading[0]]+' ('+Math.round(leading[1]*100)+'%).'));
+      }
+      return card;
+    });
+    container.replaceChildren(...cards);
+  }
   async function refreshMarkets(){
     if(busy)return;
     busy=true;
@@ -391,9 +425,11 @@
       if(a.refresh_error)b.append(el('small','Cotação mantida após falha na coleta'));
       b.onclick=()=>showAsset(a);$('assets').append(b);
     }
+    renderForecastInputs(state.assets);
     if(state.assets.length)showAsset(state.assets.find(a=>a.id===selected)||state.assets[0]);
     generated=stamp;
     }catch{
+      if(!generated&&$('forecast-inputs'))$('forecast-inputs').textContent='Base das projeções indisponível.';
       $('stamp').textContent=generated?'Falha na consulta · análise mantida de '+new Date(generated).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'Análise de mercado indisponível.';
     }finally{busy=false;}
   }

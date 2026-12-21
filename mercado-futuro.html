@@ -58,8 +58,14 @@ body{text-shadow:0 1px 3px #000}
 .news-body{padding:11px 12px 13px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .news-body .news-credit{font-size:10px;color:var(--muted);margin-top:auto;padding-top:8px}
 .news-credit a{font-size:inherit;font-weight:normal;color:inherit}
+
+.forecast-inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:12px; margin-top:14px }
+.forecast-input { min-width:0; padding:14px; border:1px solid var(--line); border-radius:10px; background:var(--panel) }
+.forecast-input h3 { margin:0 0 8px }
+.forecast-input p { margin:7px 0 0; font-size:.9rem; line-height:1.45; overflow-wrap:anywhere }
+.forecast-input .forecast-origin { color:var(--muted) }
 </style>
-<script defer src="assets/js/mercado-futuro.js?v=mercados-faixa-projecao-20261221"></script>
+<script defer src="assets/js/mercado-futuro.js?v=mercados-resumo-por-ativo-20261221"></script>
 <script defer src="assets/js/mercado-clima-outlook.js?v=1"></script>
 <style>
 .outlook-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr);gap:14px;margin-top:12px}
@@ -180,6 +186,11 @@ body{text-shadow:0 1px 3px #000}
  <p class="note">Resultados retrospectivos de seleção e calibração. A cobertura ainda não foi validada em teste independente.</p>
  <div class="scroll"><table><thead><tr><th>Prazo</th><th>Origens</th><th>MAE</th><th>RMSE</th><th>MASE</th><th>WAPE</th><th>Viés</th><th>Direção</th><th>Cobertura</th></tr></thead><tbody id="validation"></tbody></table></div>
 </details></section>
+<section class="panel" aria-labelledby="forecast-inputs-title">
+ <h2 id="forecast-inputs-title">O que entra nas projeções</h2>
+ <p class="note">O modelo combina o último preço, tendências do histórico e retorno à média. Na soja de Maringá, também considera a sazonalidade. Os pesos dependem do desempenho em dados passados. Notícias e clima são contexto de leitura.</p>
+ <div class="forecast-inputs" id="forecast-inputs"><p class="note">Carregando a base das projeções…</p></div>
+</section>
 <footer class="summary-footer"><button type="button" id="export-summary">Baixar boletins diário e semanal</button><a href="stories/latest.mp4" download>Baixar Story diário · MP4</a><a href="stories/latest.txt" download>Legenda diária</a></footer>
 </main>
 </body></html>
