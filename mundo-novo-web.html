@@ -1870,14 +1870,24 @@ main > section#unidades .portfolio-brand,
   border-radius: 6px;
 }
 #jornada .track {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  width: min(86%, 1200px);
+  margin-inline: auto;
   padding-block: .45rem;
   border-radius: 10px;
   background-image: linear-gradient(#b9a6b0, #b9a6b0);
   background-repeat: no-repeat;
-  background-position: center 2rem;
-  background-size: 86% 1px;
+  background-position: center calc(.45rem + 31px);
+  background-size: 85.714% 1px;
 }
-#jornada .track button { color: #242229; text-shadow: none; }
+#jornada .track button { color: #242229; text-shadow: none; text-align: center; }
+#jornada .track button::before {
+  width: 42px;
+  height: 42px;
+  margin-inline: auto;
+}
 #jornada .track button:is([aria-pressed="true"], :hover) { color: #75063d; }
 #jornada .track button::before { color: white; }
 #jornada .detail, #jornada .detail:hover {
@@ -1890,7 +1900,8 @@ main > section#unidades .portfolio-brand,
 #jornada .move button:enabled:hover { color: #75063d; }
 @media (max-width: 700px) {
   #jornada .journey-kicker { white-space: normal; }
-  #jornada .track { background-position: center calc(15px + .45rem); }
+  #jornada .track { width: 100%; background-position: center calc(15px + .45rem); }
+  #jornada .track button::before { width: 30px; height: 30px; }
 }
 </style>
 </head><body>
