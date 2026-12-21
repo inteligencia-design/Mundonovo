@@ -1,9 +1,9 @@
-import { answerQuestion } from './portal-voice-data.mjs';
+import { answerQuestion } from './portal-voice-data.mjs?v=voz-central-20261221';
 import { startRealtime } from './portal-voice-realtime.mjs';
 
 const markup = `
   <header class="mn-voice-heading">
-    <div><h2 id="mn-voice-title">Assistente de voz</h2><p data-page-context>PTAX, FCPO e Radar de Notícias</p></div>
+    <div><h2 id="mn-voice-title">Assistente de voz</h2><p data-page-context>Mercado Futuro e Radar de Notícias</p></div>
     <button type="button" data-close>Fechar</button>
   </header>
   <button type="button" data-live hidden>Iniciar conversa</button>
@@ -13,8 +13,8 @@ const markup = `
   <details class="mn-voice-text" open>
   <summary>Enviar por texto</summary>
   <div class="mn-voice-examples" aria-label="Perguntas sugeridas">
-    <button type="button">Qual foi a última PTAX?</button>
-    <button type="button">Qual foi o ajuste do FCPO?</button>
+    <button type="button">Resumo do Mercado Futuro</button>
+    <button type="button">Qual é a projeção do dólar para 90 dias?</button>
     <button type="button">Notícias sobre óleo de palma</button>
   </div>
   <form class="mn-voice-form">
@@ -56,7 +56,7 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
   let realtimeTimer;
   const canDictate = !!Recognition && window.isSecureContext;
   const pageNames = { home: 'Central', quotes: 'Cotações', news: 'Radar de Notícias' };
-  if (pageNames[page]) panel.querySelector('[data-page-context]').textContent = pageNames[page] + ' · PTAX, FCPO e notícias';
+  if (pageNames[page]) panel.querySelector('[data-page-context]').textContent = pageNames[page] + ' · Mercado Futuro e notícias';
 
   if (!canDictate) {
     mic.disabled = true;
@@ -68,6 +68,7 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
     status.textContent = 'Use o microfone para conversar. O áudio é processado pela OpenAI.';
   }
   speak.disabled = !('speechSynthesis' in window);
+  speak.checked = !speak.disabled;
   close.hidden = inline;
 
   function stopSpeech() {
@@ -102,11 +103,19 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
 
   function consult(question, context, signal) {
     return answerQuestion(question, context, async file => {
-      const response = await fetch(new URL('../../data/' + file, import.meta.url), {
-        cache: 'no-cache', signal: AbortSignal.any([signal, AbortSignal.timeout(8000)])
-      });
-      if (!response.ok) throw Error('Feed indisponível');
-      return response.json();
+      const load = async url => {
+        const response = await fetch(url, { cache:'no-cache', signal:AbortSignal.any([signal,AbortSignal.timeout(8000)]) });
+        if(!response.ok)throw Error('Feed indisponível');
+        return response.json();
+      };
+      const local = new URL('../../data/' + file, import.meta.url);
+      if(file!=='mercado-futuro.json')return load(local);
+      const mirror = 'https://raw.githubusercontent.com/inteligencia-design/Mundonovo/main/data/mercado-futuro.json';
+      const candidates = (await Promise.allSettled([load(local),load(mirror)]))
+        .map(r=>r.value).filter(v=>v?.assets?.length&&Number.isFinite(Date.parse(v.generated_at)));
+      const current=candidates.sort((a,b)=>Date.parse(b.generated_at)-Date.parse(a.generated_at))[0];
+      if(!current)throw Error('Feed indisponível');
+      return current;
     }, Date.now(), page);
   }
 
@@ -164,7 +173,7 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
       topic = answer.topic ?? topic;
       addTurn('portal', answer.text, answer.sources);
       status.textContent = '';
-      if (speak.checked) {
+      if (speak.checked && window.speechSynthesis && window.SpeechSynthesisUtterance) {
         utterance = new SpeechSynthesisUtterance(answer.text);
         utterance.lang = 'pt-BR';
         window.speechSynthesis.speak(utterance);
@@ -214,9 +223,8 @@ export function mountVoice(trigger, { mount = document.body, inline = false, neg
     };
     session.onresult = event => {
       if (recognition !== session) return;
-      input.value = event.results[0][0].transcript.slice(0, 300);
-      input.focus();
-      status.textContent = 'Confira a pergunta e envie quando estiver pronta.';
+      const transcript=event.results[0][0].transcript.slice(0, 300);
+      if (transcript.trim()) void ask(transcript);
     };
     session.onerror = event => {
       if (recognition === session && event.error !== 'aborted') {
