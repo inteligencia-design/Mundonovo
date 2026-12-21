@@ -43,3 +43,33 @@ section.conclusions{display:flex;flex-direction:column;gap:9px}
 @media(max-width:650px){
   .conclusions article[data-market-photo]{--thumb:84px;padding:10px 11px 10px calc(var(--thumb) + 11px)}
 }
+
+/* Gentle lift and a clipped photo zoom. */
+.quote[data-market-photo]:has(> .market-card-photo)::before,
+.research .panel[data-market-photo]:has(> .market-card-photo)::before,
+.conclusions article[data-market-photo]:has(> .market-card-photo)::before{display:none}
+.market-card-photo{
+  display:block;position:relative;overflow:hidden;height:78px;margin:-18px -18px 13px;
+  border-bottom:1px solid #b58c434d;isolation:isolate;
+}
+.market-card-photo img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;
+  transform:scale(1);transition:transform .4s cubic-bezier(.2,.65,.3,1);
+}
+.market-card-photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,#17130d50,transparent 75%);
+}
+.conclusions article[data-market-photo] > .market-card-photo{
+  position:absolute;top:0;bottom:0;left:0;width:var(--thumb);height:auto;margin:0;
+  border-bottom:0;border-right:1px solid #b58c434d;
+}
+.quote[data-market-photo],.research .panel[data-market-photo],.conclusions article[data-market-photo]{
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.quote[data-market-photo]:is(:hover,:focus-within) > .market-card-photo img,
+.research .panel[data-market-photo]:is(:hover,:focus-within) > .market-card-photo img,
+.conclusions article[data-market-photo]:is(:hover,:focus-within) > .market-card-photo img{transform:scale(1.045)}
+@media(prefers-reduced-motion:reduce){
+  .market-card-photo img{transition:none;transform:none!important}
+}

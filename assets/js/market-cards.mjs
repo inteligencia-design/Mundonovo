@@ -5,7 +5,19 @@ const conclusionPhotos = ['semana','alta','baixa','perspectiva','riscos'];
 function setPhoto(card, name) {
   if (!name || card.dataset.marketPhoto === name) return;
   card.dataset.marketPhoto = name;
-  card.style.setProperty('--market-photo','url("'+image(name)+'")');
+  let frame = card.querySelector(':scope > .market-card-photo');
+  if (!frame) {
+    frame = document.createElement('span');
+    frame.className = 'market-card-photo';
+    frame.setAttribute('aria-hidden', 'true');
+    const img = document.createElement('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    frame.append(img);
+    card.prepend(frame);
+  }
+  frame.querySelector('img').src = image(name);
 }
 function decorate() {
   document.querySelectorAll('#indicadores .quote').forEach((card,i)=>setPhoto(card,quotePhotos[i]));
