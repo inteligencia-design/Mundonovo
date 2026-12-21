@@ -43,13 +43,14 @@ def eia_spot(key, cutoff):
     points = []
     for row in fetch_text(url).split("</tr>"):
         week = re.search(r"(\d{4} [A-Z][a-z]{2}-\s*\d{1,2}) to ", row)
-        cells = re.findall(r"<td class='B3'>([^<]*)</td>", row)
+        cells = re.findall(r"""<td\s+class=["']B3["']\s*>([^<]*)</td>""", row, flags=re.I)
         if not week or len(cells) != 5:
             continue
         monday = dt.datetime.strptime(week[1].replace("- ", "-"), "%Y %b-%d").date()
         if monday.weekday() != 0:
             continue
         for offset, price in enumerate(cells):
+            price = price.strip()
             day = monday + dt.timedelta(days=offset)
             if day <= cutoff and re.fullmatch(r"\d+(?:\.\d+)?", price) and float(price) > 0:
                 points.append({"date": day.isoformat(), "value": float(price)})
@@ -61,6 +62,11 @@ def refresh_official(cutoff):
     """Cotações spot em arquivos próprios, sem sobrescrever coletores existentes."""
     result, errors = {}, {}
     for key, series in (("brent", "DCOILBRENTEU"), ("wti", "DCOILWTICO")):
+        try:
+            result[key] = eia_spot(key, cutoff)
+            continue
+        except (OSError, ValueError):
+            pass
         try:
             url = "https://fred.stlouisfed.org/graph/fredgraph.csv?" + urlencode({"id": series, "cosd": (cutoff - dt.timedelta(days=1500)).isoformat()})
             rows = csv.DictReader(io.StringIO(fetch_text(url)))
@@ -77,10 +83,7 @@ def refresh_official(cutoff):
                 raise ValueError("Série incompleta")
             result[key] = {"history": points, "source": "EIA via FRED", "source_url": "https://fred.stlouisfed.org/series/" + series}
         except Exception as exc:
-            try:
-                result[key] = eia_spot(key, cutoff)
-            except Exception:
-                errors[key] = type(exc).__name__
+            errors[key] = type(exc).__name__
     try:
         start = cutoff - dt.timedelta(days=365)
         params = {"@moeda": "'USD'", "@dataInicial": "'" + start.strftime("%m-%d-%Y") + "'", "@dataFinalCotacao": "'" + cutoff.strftime("%m-%d-%Y") + "'", "$format": "json", "$top": "10000"}
