@@ -26,3 +26,20 @@ section.conclusions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));g
 @media(max-width:800px){section.conclusions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){section.conclusions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){[data-market-photo]{transition:none!important;transform:none!important}}
+
+/* Conclusions use full-width rows with a compact photo on the left. */
+section.conclusions{display:flex;flex-direction:column;gap:9px}
+.conclusions h2{margin:0 0 5px}
+.conclusions article[data-market-photo]{
+  --thumb:clamp(110px,18%,210px);
+  width:100%;min-height:90px;margin:0;padding:12px 16px 12px calc(var(--thumb) + 16px);
+}
+.conclusions article[data-market-photo]::before{
+  position:absolute;top:0;bottom:0;left:0;width:var(--thumb);height:auto;margin:0;
+  background-position:center,center 48%;border-bottom:0;border-right:1px solid #b58c434d;
+}
+.conclusions article[data-market-photo] h3{margin:0 0 3px}
+.conclusions article[data-market-photo] p{margin:0}
+@media(max-width:650px){
+  .conclusions article[data-market-photo]{--thumb:84px;padding:10px 11px 10px calc(var(--thumb) + 11px)}
+}
