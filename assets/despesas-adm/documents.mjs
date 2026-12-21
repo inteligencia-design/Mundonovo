@@ -102,3 +102,26 @@ export function readFiscalText(text) {
   const cnpj = candidate && isCnpj(candidate) ? candidate.replace(/[.\/-]/g, '').toUpperCase() : '';
   return {fiscal: keys.length ? readKey(keys[0]) : null, fields: {total, issued, cnpj}};
 }
+
+export function readReceiptText(text) {
+  const data = readFiscalText(text);
+  // Ignore accents in labels while keeping the original text for the supplier name.
+  const labels = text.normalize('NFD').replace(/\p{M}/gu, '');
+  const amount = exactMatch(labels,
+    /(?:^|\n)[ \t]*(?:(?:VALOR[ \t]+)?TOTAL(?:[ \t]+(?:DA[ \t]+NOTA|DO[ \t]+DOCUMENTO|GERAL|A[ \t]+PAGAR))?|VALOR[ \t]+A[ \t]+PAGAR)[ \t:.-]*(?:R\$[ \t]*)?(?:\r?\n[ \t]*(?:R\$[ \t]*)?)?(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})(?![\d.,])/gi);
+  const date = exactMatch(labels,
+    /(?:^|\n)[ \t]*(?:DATA(?:[ \t]+(?:D[EA][ \t]+)?(?:EMISSAO|COMPRA|TRANSACAO))?|EMISSAO)[ \t:.-]*(?:\r?\n[ \t]*)?(\d{2}\/\d{2}\/\d{4})\b/gi);
+  const issued = date ? date.split('/').reverse().join('-') : '';
+  const candidateDate = data.fields.issued || issued;
+  const parsed = new Date(candidateDate + 'T00:00:00Z');
+  data.fields.issued = Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === candidateDate
+    ? candidateDate : '';
+  data.fields.total ||= amount.replace(/\./g, '').replace(',', '.');
+  const supplier = exactMatch(text,
+    /(?:^|\n)[ \t]*(?:ESTABELECIMENTO|RAZ[ÃA]O SOCIAL|FORNECEDOR|EMITENTE)[ \t]*:[ \t]*([^\r\n]{2,160})/gi).trim();
+  const normalizedSupplier = supplier.normalize('NFD').replace(/\p{M}/gu, '');
+  if (/\p{L}/u.test(supplier) && !/^(?:CNPJ|CPF|DATA|VALOR|ENDERECO)\b/i.test(normalizedSupplier)) {
+    data.fields.supplier = supplier;
+  }
+  return data;
+}
