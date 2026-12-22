@@ -1,42 +1,892 @@
 {
-  "updated_at_utc": "2026-12-22T17:49:51.019453+00:00",
+  "updated_at_utc": "2026-12-22T22:42:32.775515+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Logística: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 1,
-      "Comércio exterior": 16,
-      "Conflitos Internacionais": 1,
-      "Câmbio": 7,
-      "Economia Brasileira": 78,
-      "Logística": 17,
-      "Mercado Financeiro Global": 96,
-      "Petróleo": 8,
+      "Comércio exterior": 19,
+      "Conflitos Internacionais": 0,
+      "Câmbio": 6,
+      "Economia Brasileira": 69,
+      "Logística": 13,
+      "Mercado Financeiro Global": 95,
+      "Petróleo": 10,
       "Soja": 11,
       "Óleo de palma": 7
     },
     "region": {
-      "Global": 164,
+      "Global": 162,
       "Malásia": 0,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 78,
+      "Brasil": 69,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
-      "Alto": 1,
-      "Médio": 14,
-      "Baixo": 227
+      "Alto": 0,
+      "Médio": 12,
+      "Baixo": 219
     }
   },
   "news": [
+    {
+      "id": "c8478b92e7e1055087",
+      "title_original": "Rússia Propõe Rodada de Negociações com Ucrânia para 2024 e Prepara Nova Troca de Prisioneiros",
+      "title_pt": "Rússia Propõe Rodada de Negociações com Ucrânia para 2024 e Prepara Nova Troca de Prisioneiros",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/russia-propoe-rodada-de-negociacoes-com-ucrania-para-2024-e-prepara-nova-troca-de-prisioneiros/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T22:40:22+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/f5d63daa9695fcd2a0908bf7.jpg",
+        "page": "https://reportermaceio.com.br/russia-propoe-rodada-de-negociacoes-com-ucrania-para-2024-e-prepara-nova-troca-de-prisioneiros/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "a8d36e4e494da4f2a9",
+      "title_original": "Rússia aguarda nova rodada de negociações trilaterais com EUA e Ucrânia após o Ano Novo, revela porta-voz do Kremlin.",
+      "title_pt": "Rússia aguarda nova rodada de negociações trilaterais com EUA e Ucrânia após o Ano Novo, revela porta-voz do Kremlin.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/russia-aguarda-nova-rodada-de-negociacoes-trilaterais-com-eua-e-ucrania-apos-o-ano-novo-revela-porta-voz-do-kremlin/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T22:33:28+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/1c54d2f6914e378de65849c5.jpg",
+        "page": "https://reportermaceio.com.br/russia-aguarda-nova-rodada-de-negociacoes-trilaterais-com-eua-e-ucrania-apos-o-ano-novo-revela-porta-voz-do-kremlin/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "57ddc57347f93c61c5",
+      "title_original": "Banco Central Alerta sobre Vazamento de Dados de 471 mil Chaves Pix em Incidente com a Neon Pagamentos, Aumentando Preocupações sobre Segurança Financeira.",
+      "title_pt": "Banco Central Alerta sobre Vazamento de Dados de 471 mil Chaves Pix em Incidente com a Neon Pagamentos, Aumentando Preocupações sobre Segurança Financeira.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/banco-central-alerta-sobre-vazamento-de-dados-de-471-mil-chaves-pix-em-incidente-com-a-neon-pagamentos-aumentando-preocupacoes-sobre-seguranca-financeira/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T22:33:18+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/cdd387d39aca7df241ed9cbb.jpg",
+        "page": "https://reportermaceio.com.br/banco-central-alerta-sobre-vazamento-de-dados-de-471-mil-chaves-pix-em-incidente-com-a-neon-pagamentos-aumentando-preocupacoes-sobre-seguranca-financeira/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "50a7fd6348a61da6f7",
+      "title_original": "Tarifa Hora Certa aprovada muda sua conta de energia",
+      "title_pt": "Tarifa Hora Certa aprovada muda sua conta de energia",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/22/tarifa-hora-certa-aprovada-muda-sua-conta-de-energia-1.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-22T22:10:47+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
+        "page": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/22/tarifa-hora-certa-aprovada-muda-sua-conta-de-energia-1.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "f6c0c109dbc5f9ac6f",
+      "title_original": "Carlos Bolsonaro defende irmão Flávio após operação da PF que investiga lavagem de dinheiro em plataformas de apostas e movimentações financeiras suspeitas.",
+      "title_pt": "Carlos Bolsonaro defende irmão Flávio após operação da PF que investiga lavagem de dinheiro em plataformas de apostas e movimentações financeiras suspeitas.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/carlos-bolsonaro-defende-irmao-flavio-apos-operacao-da-pf-que-investiga-lavagem-de-dinheiro-em-plataformas-de-apostas-e-movimentacoes-financeiras-suspeitas/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T22:09:23+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/2eafdd8ec09a58590a83bcf6.jpg",
+        "page": "https://reportermaceio.com.br/carlos-bolsonaro-defende-irmao-flavio-apos-operacao-da-pf-que-investiga-lavagem-de-dinheiro-em-plataformas-de-apostas-e-movimentacoes-financeiras-suspeitas/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "797a8ab5301cc497b2",
+      "title_original": "Assembleia Legislativa de Alagoas Cria Consultoria-Geral com 25 Cargos comissionados para Apoio Técnico e Fiscalização Legislativa",
+      "title_pt": "Assembleia Legislativa de Alagoas Cria Consultoria-Geral com 25 Cargos comissionados para Apoio Técnico e Fiscalização Legislativa",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/assembleia-legislativa-de-alagoas-cria-consultoria-geral-com-25-cargos-comissionados-para-apoio-tecnico-e-fiscalizacao-legislativa/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T21:21:09+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/ceae629494b86ce5cce87c4f.jpg",
+        "page": "https://reportermaceio.com.br/assembleia-legislativa-de-alagoas-cria-consultoria-geral-com-25-cargos-comissionados-para-apoio-tecnico-e-fiscalizacao-legislativa/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "2020afeceb721cd682",
+      "title_original": "Eisenkot busca repactuar as relações de Israel com aliados antigos, diz professor",
+      "title_pt": "Eisenkot busca repactuar as relações de Israel com aliados antigos, diz professor",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/internacional/eisenkot-busca-repactuar-as-relacoes-de-israel-com-aliados-antigos-diz-professor/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T21:17:06+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/026545c39c322f30359cabc4.jpg",
+        "page": "https://www.cnnbrasil.com.br/internacional/eisenkot-busca-repactuar-as-relacoes-de-israel-com-aliados-antigos-diz-professor/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "b2652323fdf0d8a5ad",
+      "title_original": "Soja: queda em Chicago pressiona preços no Brasil e negócios devem ser retomados apenas em janeiro",
+      "title_pt": "Soja: queda em Chicago pressiona preços no Brasil e negócios devem ser retomados apenas em janeiro",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-queda-em-chicago-pressiona-precos-no-brasil-e-negocios-devem-ser-retomados-apenas-em-janeiro/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T21:14:33+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/cf710471a5e40ed76f8fe127.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-queda-em-chicago-pressiona-precos-no-brasil-e-negocios-devem-ser-retomados-apenas-em-janeiro/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "d8ebfb8da0d3611799",
+      "title_original": "Bolsas caem em NY com correção em 'techs' após restrições a exportações de chips e rebaixamento da Nvidia",
+      "title_pt": "Bolsas caem em NY com correção em 'techs' após restrições a exportações de chips e rebaixamento da Nvidia",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/22/bolsas-caem-em-ny-com-correcao-em-techs-apos-restricoes-a-exportacoes-de-chips-e-rebaixamento-da-nvidia.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-22T21:11:53+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/22/bolsas-caem-em-ny-com-correcao-em-techs-apos-restricoes-a-exportacoes-de-chips-e-rebaixamento-da-nvidia.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "e91ac0a88fb4dee0e8",
+      "title_original": "Premiê do Iraque pede aos EUA que não use o país para atacar nações vizinhas",
+      "title_pt": "Premiê do Iraque pede aos EUA que não use o país para atacar nações vizinhas",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/internacional/premie-do-iraque-pede-aos-eua-que-nao-use-o-pais-para-atacar-nacoes-vizinhas/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T20:54:43+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/da164a3083f9a837f91aa343.jpg",
+        "page": "https://www.cnnbrasil.com.br/internacional/premie-do-iraque-pede-aos-eua-que-nao-use-o-pais-para-atacar-nacoes-vizinhas/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "632f96cd926b092c43",
+      "title_original": "Soja, milho e trigo caem em Chicago enquanto operadores aguardam relatório de inflação dos EUA",
+      "title_pt": "Soja, milho e trigo caem em Chicago enquanto operadores aguardam relatório de inflação dos EUA",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/agro/soja-milho-e-trigo-caem/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T20:49:04+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/de5ab26d3e7baa195caf10dd.jpg",
+        "page": "https://www.cnnbrasil.com.br/agro/soja-milho-e-trigo-caem/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "ea6b4c8b457d7a59f4",
+      "title_original": "Petróleo sobe com aumento de ataques a navios no Estreito de Ormuz",
+      "title_pt": "Petróleo sobe com aumento de ataques a navios no Estreito de Ormuz",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/22/petroleo-sobe-com-aumento-de-ataques-a-navios-no-estreito-de-ormuz.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-22T20:37:55+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/67f4ab8ac4cc45d1dc345cfd.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/22/petroleo-sobe-com-aumento-de-ataques-a-navios-no-estreito-de-ormuz.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "b74ba75838f6ce5f88",
+      "title_original": "Dólar à vista ronda estabilidade em dia de baixa liquidez - Valor Econômico",
+      "title_pt": "Dólar à vista ronda estabilidade em dia de baixa liquidez - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/22/dolar-a-vista-ronda-estabilidade-em-dia-de-baixa-liquidez.ghtml",
+      "published_at": "2026-12-22T20:28:22+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcEZ0d0hrTVJpWkZ2bzhyUDNuNGVOX183ZGxkajF4VFhtcWZwN1E0NVh0YXI1bEZQeWZCdzFISXFpbkVveWJnSFU0UlJ1ck9xTzczelQzcE90S2FxbGg4aGNUYU9TQVdyZF9WMmpVYVVSeXZNc0ljMkh5VVdGa2lWQUw4dHNjaGlwcXEwSTNmR0VUYzhOd3psQlFqYWJUdjlGZ3I1MU9ROWNROTJUUGdzY1RsMDNyUdIBxAFBVV95cUxNSzktR3F3QzlHX2ZQNzF2YV9JRlZFZlEzcnZ0Z1lBLWZ1RzVtTTF3NXFvclRNQUk0dTBiaXJFMnAyWTFSMXhnY2l3MXl0cnQ5SkdoWGZXTFZoTnVlSi1PZ0Rua3VWVENQS0E2TWRfSDhDZjVTN1V6eTBHUmctVnYzbWxHTm83R1pzekNQWDFRZVh4VG0yWWVmM29pUVQyamg3bFN2LWxOSjJyRnp1ZWExWmd6UmV3SVh3Wl80b202aUthemU5?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/0b768ae443ee1b9d7be8db49.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/22/dolar-a-vista-ronda-estabilidade-em-dia-de-baixa-liquidez.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "b4c7e31e8ee381548e",
+      "title_original": "Juros futuros têm queda firme com rumores de que Samuel Pessôa poderia integrar equipe de Trabuco",
+      "title_pt": "Juros futuros têm queda firme com rumores de que Samuel Pessôa poderia integrar equipe de Trabuco",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/22/juros-futuros-tem-queda-firme-com-chance-de-samuel-pessoa-integrar-equipe-de-trabuco.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-22T20:25:57+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/f15963c57884d19ea5ea7d1f.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/22/juros-futuros-tem-queda-firme-com-chance-de-samuel-pessoa-integrar-equipe-de-trabuco.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "eeada66fbc1dbaa484",
+      "title_original": "Parque de Natal em Maceió terá horários especiais e atrações para toda a família nos dias 24 e 25 de dezembro durante o Viva o Natal 2026.",
+      "title_pt": "Parque de Natal em Maceió terá horários especiais e atrações para toda a família nos dias 24 e 25 de dezembro durante o Viva o Natal 2026.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/parque-de-natal-em-maceio-tera-horarios-especiais-e-atracoes-para-toda-a-familia-nos-dias-24-e-25-de-dezembro-durante-o-viva-o-natal-2026/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T19:59:14+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/5a03ba1dfdaa24f341ee518b.jpg",
+        "page": "https://reportermaceio.com.br/parque-de-natal-em-maceio-tera-horarios-especiais-e-atracoes-para-toda-a-familia-nos-dias-24-e-25-de-dezembro-durante-o-viva-o-natal-2026/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "bdf83c6362f4963191",
+      "title_original": "Ministério da Saúde Cria Painel Nacional para Monitorar Internações por Mpox e Reforça Recomendações Durante Festas de Fim de Ano e Carnaval",
+      "title_pt": "Ministério da Saúde Cria Painel Nacional para Monitorar Internações por Mpox e Reforça Recomendações Durante Festas de Fim de Ano e Carnaval",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/ministerio-da-saude-cria-painel-nacional-para-monitorar-internacoes-por-mpox-e-reforca-recomendacoes-durante-festas-de-fim-de-ano-e-carnaval/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T19:25:06+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/f378094a3a641f68247ed2c2.jpg",
+        "page": "https://reportermaceio.com.br/ministerio-da-saude-cria-painel-nacional-para-monitorar-internacoes-por-mpox-e-reforca-recomendacoes-durante-festas-de-fim-de-ano-e-carnaval/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "db5cf3251e2ff309d9",
+      "title_original": "Ouro recua em meio ao avanço do petróleo e dos receios com a inflação",
+      "title_pt": "Ouro recua em meio ao avanço do petróleo e dos receios com a inflação",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/22/ouro-recua-em-meio-ao-avanco-do-petroleo-e-dos-receios-com-a-inflacao.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-22T19:16:04+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/22/ouro-recua-em-meio-ao-avanco-do-petroleo-e-dos-receios-com-a-inflacao.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "e62689fdf19fdf27a3",
+      "title_original": "Escândalo em Cidade do Cabo: Famílias recebem urnas com cimento em vez de cinzas de entes queridos em esquema de falsas cremações.",
+      "title_pt": "Escândalo em Cidade do Cabo: Famílias recebem urnas com cimento em vez de cinzas de entes queridos em esquema de falsas cremações.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/escandalo-em-cidade-do-cabo-familias-recebem-urnas-com-cimento-em-vez-de-cinzas-de-entes-queridos-em-esquema-de-falsas-cremacoes/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T19:13:51+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/18a8358edf96e7506e172783.jpg",
+        "page": "https://reportermaceio.com.br/escandalo-em-cidade-do-cabo-familias-recebem-urnas-com-cimento-em-vez-de-cinzas-de-entes-queridos-em-esquema-de-falsas-cremacoes/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "a6fde912fc8bf06e54",
+      "title_original": "MME abre consulta pública sobre exportação de energia eólica e solar para reduzir cortes de geração",
+      "title_pt": "MME abre consulta pública sobre exportação de energia eólica e solar para reduzir cortes de geração",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/22/mme-abre-consulta-pblica-sobre-exportao-de-energia-elica-e-solar-para-reduzir-cortes-de-gerao.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-22T19:03:57+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/32cd752758bea888da34a2f1.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/22/mme-abre-consulta-pblica-sobre-exportao-de-energia-elica-e-solar-para-reduzir-cortes-de-gerao.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "a23e5f7d97ca31b0a9",
+      "title_original": "Festas de final de ano: cuidados essenciais com empréstimos e antecipações financeiras para evitar dívidas em janeiro e garantir um 2024 equilibrado.",
+      "title_pt": "Festas de final de ano: cuidados essenciais com empréstimos e antecipações financeiras para evitar dívidas em janeiro e garantir um 2024 equilibrado.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/festas-de-final-de-ano-cuidados-essenciais-com-emprestimos-e-antecipacoes-financeiras-para-evitar-dividas-em-janeiro-e-garantir-um-2024-equilibrado/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T19:02:38+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/6094a30bfb6e172d16f6b15c.jpg",
+        "page": "https://reportermaceio.com.br/festas-de-final-de-ano-cuidados-essenciais-com-emprestimos-e-antecipacoes-financeiras-para-evitar-dividas-em-janeiro-e-garantir-um-2024-equilibrado/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "92c6aa991133adba56",
+      "title_original": "Décimo terceiro salário em dólar: como parte do bônus pode virar reserva internacional",
+      "title_pt": "Décimo terceiro salário em dólar: como parte do bônus pode virar reserva internacional",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/negocios/decimo-terceiro-salario-em-dolar-como-parte-do-bonus-pode-virar-reserva-internacional/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T19:00:53+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Câmbio",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/73e178bd2b827624fb080747.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/negocios/decimo-terceiro-salario-em-dolar-como-parte-do-bonus-pode-virar-reserva-internacional/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "3306e2ba9d766b1943",
+      "title_original": "Soja: consultoria vê cenário de ajustes nos preços e oportunidades de valorização em 2027",
+      "title_pt": "Soja: consultoria vê cenário de ajustes nos preços e oportunidades de valorização em 2027",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-consultoria-ve-cenario-de-ajustes-nos-precos-e-oportunidades-de-valorizacao-em-2027/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T18:55:28+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/7a8b3c19ed73abf278eb8be7.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-consultoria-ve-cenario-de-ajustes-nos-precos-e-oportunidades-de-valorizacao-em-2027/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "da02df39aa59e3694c",
+      "title_original": "Réveillon 2027 no Rio: 2,5 milhões de pessoas e espetáculo inédito de drones em Copacabana prometem uma virada memorável com grandes atrações musicais.",
+      "title_pt": "Réveillon 2027 no Rio: 2,5 milhões de pessoas e espetáculo inédito de drones em Copacabana prometem uma virada memorável com grandes atrações musicais.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/reveillon-2027-no-rio-25-milhoes-de-pessoas-e-espetaculo-inedito-de-drones-em-copacabana-prometem-uma-virada-memoravel-com-grandes-atracoes-musicais/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T18:51:34+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/957c93a3b07babefea6d1ce6.jpg",
+        "page": "https://reportermaceio.com.br/reveillon-2027-no-rio-25-milhoes-de-pessoas-e-espetaculo-inedito-de-drones-em-copacabana-prometem-uma-virada-memoravel-com-grandes-atracoes-musicais/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "0173a7ba469847ecfe",
+      "title_original": "Congresso derruba veto de Lula e aprova Contrato de Primeiro Emprego para jovens, reduzindo encargos trabalhistas e impulsionando contratação no Brasil.",
+      "title_pt": "Congresso derruba veto de Lula e aprova Contrato de Primeiro Emprego para jovens, reduzindo encargos trabalhistas e impulsionando contratação no Brasil.",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/congresso-derruba-veto-de-lula-e-aprova-contrato-de-primeiro-emprego-para-jovens-reduzindo-encargos-trabalhistas-e-impulsionando-contratacao-no-brasil/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T18:40:41+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/ecca37cab808595363c8b51d.jpg",
+        "page": "https://reportermaceio.com.br/congresso-derruba-veto-de-lula-e-aprova-contrato-de-primeiro-emprego-para-jovens-reduzindo-encargos-trabalhistas-e-impulsionando-contratacao-no-brasil/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "915fdb80e20273ed51",
+      "title_original": "Imprensa internacional repercute condenações no caso Maradona: “Deixado para morrer”",
+      "title_pt": "Imprensa internacional repercute condenações no caso Maradona: “Deixado para morrer”",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/imprensa-internacional-repercute-condenacoes-no-caso-maradona-deixado-para-morrer/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T18:39:15+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/39932c21d9c900243f2746e5.jpg",
+        "page": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/imprensa-internacional-repercute-condenacoes-no-caso-maradona-deixado-para-morrer/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "98a3297356f94b1357",
+      "title_original": "Cuidados com instalações hidráulicas antes de viagens podem ajudar a evitar desperdício de água",
+      "title_pt": "Cuidados com instalações hidráulicas antes de viagens podem ajudar a evitar desperdício de água",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Repórter Maceió",
+      "url": "https://reportermaceio.com.br/cuidados-com-instalacoes-hidraulicas-antes-de-viagens-podem-ajudar-a-evitar-desperdicio-de-agua/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T18:28:23+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/748c451c697d50fe52c2008a.jpg",
+        "page": "https://reportermaceio.com.br/cuidados-com-instalacoes-hidraulicas-antes-de-viagens-podem-ajudar-a-evitar-desperdicio-de-agua/",
+        "author": "Repórter Maceió",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "42d1c5f3b4a656d4ac",
+      "title_original": "Como o Brasil pode ser afetado pela proibição de exportações de chips de IA pelos EUA?",
+      "title_pt": "Como o Brasil pode ser afetado pela proibição de exportações de chips de IA pelos EUA?",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/como-o-brasil-pode-ser-afetado-pela-proibicao-de-exportacoes-de-chips-de-ia-pelos-eua/",
+      "link_kind": "article",
+      "published_at": "2026-12-22T18:20:48+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/ff35ec6b9632e90edc3f1c00.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/como-o-brasil-pode-ser-afetado-pela-proibicao-de-exportacoes-de-chips-de-ia-pelos-eua/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "87458f53c7a49ca07e",
+      "title_original": "Com 3.379 casos de Mpox, Brasil reforça importância da vacinação",
+      "title_pt": "Com 3.379 casos de Mpox, Brasil reforça importância da vacinação",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/brasil-com-3379-casos-de--mpox-em-2026-brasil-reforca-importancia-vacinacao",
+      "link_kind": "article",
+      "published_at": "2026-12-22T17:33:00+00:00",
+      "collected_at": "2026-12-22T22:42:32.775515+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/99640647c2748baabb76f1eb.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/brasil-com-3379-casos-de--mpox-em-2026-brasil-reforca-importancia-vacinacao",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "89f9de81debeb71bc4",
       "title_original": "Juros altos limitam retomada de fusões e aquisições em bens de consumo em 2027",
@@ -787,36 +1637,6 @@
       "image": {
         "url": "./data/news-images/b15ed6c72497666ff62ddfa4.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/22/juros-futuros-iniciam-sessao-em-alta-em-mais-um-dia-de-liquidez-baixa.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "06e2b67e2e4aa29053",
-      "title_original": "Dólar à vista ronda estabilidade em dia de baixa liquidez",
-      "title_pt": "Dólar à vista ronda estabilidade em dia de baixa liquidez",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/22/dolar-a-vista-inicia-sessao-em-leve-alta-perto-da-estabilidade.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-22T12:30:28+00:00",
-      "collected_at": "2026-12-22T17:49:51.019453+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/76c9a140f166774d8f2092fa.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/22/dolar-a-vista-inicia-sessao-em-leve-alta-perto-da-estabilidade.ghtml",
         "author": "Valor Econômico",
         "kind": "publisher"
       }
@@ -1678,38 +2498,6 @@
         "url": "./data/news-images/608ebbb233d0396bca732ab3.jpg",
         "page": "https://www.cnnbrasil.com.br/politica/congresso-adia-para-2027-votacoes-do-marco-da-ia-fim-da-reeleicao-misoginia-e-maioridade-penal/",
         "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "ba9d0b045c295ca857",
-      "title_original": "Tensão Energética na Europa: Fatores como Sanções à Rússia e Conflitos no Oriente Médio Elevam Preços a Níveis Recordes e Agravam Crise. - Repórter Maceió",
-      "title_pt": "Tensão Energética na Europa: Fatores como Sanções à Rússia e Conflitos no Oriente Médio Elevam Preços a Níveis Recordes e Agravam Crise. - Repórter Maceió",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/tensao-energetica-na-europa-fatores-como-sancoes-a-russia-e-conflitos-no-oriente-medio-elevam-precos-a-niveis-recordes-e-agravam-crise/",
-      "published_at": "2026-12-22T06:34:00+00:00",
-      "collected_at": "2026-12-22T17:49:51.019453+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Conflitos Internacionais",
-      "commodities": [],
-      "impact": "Alto",
-      "impact_reason": "Termo de possível impacto elevado na manchete: sanções",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOYlgtOW1INUNCUHdqamlPZHZ1dnVBa3A3Z0xsa3Fpcmx1d2p5QnVPdnJWLVRnVFBMSFVjQVdBT0FiQ0hRNUVDalFfc0JQbHJNQ1Fob1B6dWVubTh3S3dhbjY2MVk3VnJaUjdicEdpZjExcEw0U3V5b2g5YURYYlFZQm5ZRkhaY1lnU0toVzhGWi1WeDB2cHJ2THdjR0VCZFZWTXFYZVFQWXpvUUJhX3ZTREt4U1Vncm9PZlJuSERHaHpTS0RubDNQN25jZG9oUHR2ZWVSdkR2UnRMNjNjeGZyb1hPVExJenlaVlV3QjlRdHdlZDloc3VQcQ?oc=5",
-      "publisher_url": "https://reportermaceio.com.br",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/3f46b7bc376b4d346dbe12d7.jpg",
-        "page": "https://reportermaceio.com.br/tensao-energetica-na-europa-fatores-como-sancoes-a-russia-e-conflitos-no-oriente-medio-elevam-precos-a-niveis-recordes-e-agravam-crise/",
-        "author": "Repórter Maceió",
         "kind": "publisher"
       }
     },
@@ -5236,790 +6024,6 @@
         "url": "./data/news-images/31f9739657b75f0641c8df06.jpg",
         "page": "https://reportermaceio.com.br/israel-impoe-prazo-de-tres-meses-para-o-desarmamento-do-hamas-e-alerta-sobre-possiveis-acoes-militares-em-caso-de-falha-nas-negociacoes/",
         "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "52801673808b41a6f4",
-      "title_original": "Importações chinesas de soja do Brasil caíram em novembro em meio à fraca demanda",
-      "title_pt": "Importações chinesas de soja do Brasil caíram em novembro em meio à fraca demanda",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/agro/importacoes-chinesas-de-soja-3/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T23:33:33+00:00",
-      "collected_at": "2026-12-21T00:06:43.424071+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/97c2eff3e04608604d73590c.jpg",
-        "page": "https://www.cnnbrasil.com.br/agro/importacoes-chinesas-de-soja-3/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "aeaf848547b5ac5c81",
-      "title_original": "Sindicato dos Servidores do Itamaraty apresenta dez propostas ao novo chanceler para fortalecer o Ministério das Relações Exteriores e garantir mais recursos.",
-      "title_pt": "Sindicato dos Servidores do Itamaraty apresenta dez propostas ao novo chanceler para fortalecer o Ministério das Relações Exteriores e garantir mais recursos.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/sindicato-dos-servidores-do-itamaraty-apresenta-dez-propostas-ao-novo-chanceler-para-fortalecer-o-ministerio-das-relacoes-exteriores-e-garantir-mais-recursos/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T22:21:45+00:00",
-      "collected_at": "2026-12-21T00:06:43.424071+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/5e3cd0b2def5f76f8bddc214.jpg",
-        "page": "https://reportermaceio.com.br/sindicato-dos-servidores-do-itamaraty-apresenta-dez-propostas-ao-novo-chanceler-para-fortalecer-o-ministerio-das-relacoes-exteriores-e-garantir-mais-recursos/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "7a98a4cf77cf4c2db0",
-      "title_original": "Frigorífico de SC anuncia encerramento das atividades e cita Reforma Tributária e escala 5×2",
-      "title_pt": "Frigorífico de SC anuncia encerramento das atividades e cita Reforma Tributária e escala 5×2",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/agro/frigorifico-de-sc-anuncia-encerramento-das-atividades-e-cita-reforma-tributaria-e-escala-5x2/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T22:12:29+00:00",
-      "collected_at": "2026-12-21T00:06:43.424071+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/6687ecf78abca11b8ed0bd41.jpg",
-        "page": "https://www.cnnbrasil.com.br/agro/frigorifico-de-sc-anuncia-encerramento-das-atividades-e-cita-reforma-tributaria-e-escala-5x2/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "d8f52dfca7cfd75294",
-      "title_original": "Adiar a reforma tributária no ‘apagar das luzes’ mostra baixa convicção nas medidas, avalia Gabriel Leal de Barros",
-      "title_pt": "Adiar a reforma tributária no ‘apagar das luzes’ mostra baixa convicção nas medidas, avalia Gabriel Leal de Barros",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/20/adiar-a-reforma-tributaria-no-apagar-das-luzes-mostra-baixa-conviccao-nas-medidas-avalia-gabriel-leal-de-barros.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-20T22:04:17+00:00",
-      "collected_at": "2026-12-21T00:06:43.424071+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/20/adiar-a-reforma-tributaria-no-apagar-das-luzes-mostra-baixa-conviccao-nas-medidas-avalia-gabriel-leal-de-barros.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "36d4c1d7a60f40ca97",
-      "title_original": "Adiamento da reforma tributária é necessário, mas veio tarde e por um caminho frágil, diz tributarista",
-      "title_pt": "Adiamento da reforma tributária é necessário, mas veio tarde e por um caminho frágil, diz tributarista",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/20/adiamento-da-reforma-tributria-necessrio-mas-veio-tarde-e-por-um-caminho-frgil-diz-tributarista.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-20T22:02:36+00:00",
-      "collected_at": "2026-12-21T00:06:43.424071+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/c8779c494f7ce6f8c15ab888.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/20/adiamento-da-reforma-tributria-necessrio-mas-veio-tarde-e-por-um-caminho-frgil-diz-tributarista.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "09fa52782452e34e09",
-      "title_original": "Rebeldes Houthis realizam ataques em Arábia Saudita, incluindo estação de oleoduto e instalações da Gasco, afirmando danos materiais significativos.",
-      "title_pt": "Rebeldes Houthis realizam ataques em Arábia Saudita, incluindo estação de oleoduto e instalações da Gasco, afirmando danos materiais significativos.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/rebeldes-houthis-realizam-ataques-em-arabia-saudita-incluindo-estacao-de-oleoduto-e-instalacoes-da-gasco-afirmando-danos-materiais-significativos/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T21:36:27+00:00",
-      "collected_at": "2026-12-21T00:06:43.424071+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/533b67761ad700a1cc873ea9.jpg",
-        "page": "https://reportermaceio.com.br/rebeldes-houthis-realizam-ataques-em-arabia-saudita-incluindo-estacao-de-oleoduto-e-instalacoes-da-gasco-afirmando-danos-materiais-significativos/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "bc1092e903a21c129c",
-      "title_original": "Mauro Vieira se despede do Itamaraty; Audo Faleiro é o novo ministro das Relações Exteriores do Brasil após anúncio de Lula.",
-      "title_pt": "Mauro Vieira se despede do Itamaraty; Audo Faleiro é o novo ministro das Relações Exteriores do Brasil após anúncio de Lula.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/mauro-vieira-se-despede-do-itamaraty-audo-faleiro-e-o-novo-ministro-das-relacoes-exteriores-do-brasil-apos-anuncio-de-lula/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T21:12:59+00:00",
-      "collected_at": "2026-12-21T00:06:43.424071+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/4150198d01ec318909cdc779.jpg",
-        "page": "https://reportermaceio.com.br/mauro-vieira-se-despede-do-itamaraty-audo-faleiro-e-o-novo-ministro-das-relacoes-exteriores-do-brasil-apos-anuncio-de-lula/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "8ef814d0b5e33fb81a",
-      "title_original": "Milan Decide Esperar e Não Retoma Negociações por Endrick Após Postura Inflexível do Real Madrid em Mercado de Inverno Europeu",
-      "title_pt": "Milan Decide Esperar e Não Retoma Negociações por Endrick Após Postura Inflexível do Real Madrid em Mercado de Inverno Europeu",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/milan-decide-esperar-e-nao-retoma-negociacoes-por-endrick-apos-postura-inflexivel-do-real-madrid-em-mercado-de-inverno-europeu/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T21:05:18+00:00",
-      "collected_at": "2026-12-21T00:06:43.424071+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/0cee97a4293de17c97529a5d.jpg",
-        "page": "https://reportermaceio.com.br/milan-decide-esperar-e-nao-retoma-negociacoes-por-endrick-apos-postura-inflexivel-do-real-madrid-em-mercado-de-inverno-europeu/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "a928c6dc9bba774c08",
-      "title_original": "Serginho Hondjakoff protagoniza documentário sobre sua trajetória em ‘A Fazenda’ após polêmicas e acusações de racismo e homofobia durante o reality show.",
-      "title_pt": "Serginho Hondjakoff protagoniza documentário sobre sua trajetória em ‘A Fazenda’ após polêmicas e acusações de racismo e homofobia durante o reality show.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/serginho-hondjakoff-protagoniza-documentario-sobre-sua-trajetoria-em-a-fazenda-apos-polemicas-e-acusacoes-de-racismo-e-homofobia-durante-o-reality-show/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T20:49:24+00:00",
-      "collected_at": "2026-12-21T00:06:43.424071+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/dcaf142f93343ccc91374217.jpg",
-        "page": "https://reportermaceio.com.br/serginho-hondjakoff-protagoniza-documentario-sobre-sua-trajetoria-em-a-fazenda-apos-polemicas-e-acusacoes-de-racismo-e-homofobia-durante-o-reality-show/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "89bf5c4c0cd58c22cc",
-      "title_original": "Mauro Vieira publica nota com tom de despedida das Relações Exteriores e deseja sucesso ao sucessor",
-      "title_pt": "Mauro Vieira publica nota com tom de despedida das Relações Exteriores e deseja sucesso ao sucessor",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/20/mauro-vieira-publica-nota-com-tom-de-despedida-das-relaes-exteriores-e-deseja-sucesso-ao-sucessor.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-20T19:55:36+00:00",
-      "collected_at": "2026-12-20T20:45:20.900865+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/e4e0f683036e6ba0a5682b8e.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/20/mauro-vieira-publica-nota-com-tom-de-despedida-das-relaes-exteriores-e-deseja-sucesso-ao-sucessor.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "5d3d6c0db453b30c36",
-      "title_original": "Adiamento da reforma tributária terá impacto de até R$ 10 bi para a União, indicam estimativas",
-      "title_pt": "Adiamento da reforma tributária terá impacto de até R$ 10 bi para a União, indicam estimativas",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/20/adiamento-da-reforma-tributaria-tera-impacto-de-ate-r-10-bi-para-a-uniao-indicam-estimativas.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-20T19:40:02+00:00",
-      "collected_at": "2026-12-20T20:45:20.900865+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/20/adiamento-da-reforma-tributaria-tera-impacto-de-ate-r-10-bi-para-a-uniao-indicam-estimativas.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "ab450152087b861ea5",
-      "title_original": "Sindusfarma aguarda decisão do STF sobre adiamento da reforma tributária e aponta dúvidas sobre regras",
-      "title_pt": "Sindusfarma aguarda decisão do STF sobre adiamento da reforma tributária e aponta dúvidas sobre regras",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/20/sindusfarma-aguarda-deciso-do-stf-sobre-adiamento-da-reforma-tributria-e-aponta-dvidas-sobre-regras.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-20T19:39:51+00:00",
-      "collected_at": "2026-12-20T20:45:20.900865+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/20/sindusfarma-aguarda-deciso-do-stf-sobre-adiamento-da-reforma-tributria-e-aponta-dvidas-sobre-regras.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "c61a1fb66ec86787ed",
-      "title_original": "ABBD, de bebidas destiladas, saúda proposta de adiar reforma tributária e diz que foco agora é regulamentar Imposto Seletivo",
-      "title_pt": "ABBD, de bebidas destiladas, saúda proposta de adiar reforma tributária e diz que foco agora é regulamentar Imposto Seletivo",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/20/abbd-de-bebidas-destiladas-sada-proposta-de-adiar-reforma-tributria-e-diz-que-foco-agora-regulamentar-imposto-seletivo.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-20T19:38:14+00:00",
-      "collected_at": "2026-12-20T20:45:20.900865+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/d96f52a3d8bc41281a8551b1.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/20/abbd-de-bebidas-destiladas-sada-proposta-de-adiar-reforma-tributria-e-diz-que-foco-agora-regulamentar-imposto-seletivo.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "fab29bdcb08067ca09",
-      "title_original": "Juros alto nos EUA ameaça empresas de inteligência artificial",
-      "title_pt": "Juros alto nos EUA ameaça empresas de inteligência artificial",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/juros-alto-nos-eua-ameaca-empresas-de-inteligencia-artificial/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T18:20:07+00:00",
-      "collected_at": "2026-12-20T20:45:20.900865+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/e879d9814af0ac3d0340e516.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/juros-alto-nos-eua-ameaca-empresas-de-inteligencia-artificial/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "7d6b8c02bb9caa8183",
-      "title_original": "Ucrânia alcança dívida pública de 105,7% do PIB e caminha para colapso financeiro irreversível, alarmam especialistas sobre futuro econômico do país.",
-      "title_pt": "Ucrânia alcança dívida pública de 105,7% do PIB e caminha para colapso financeiro irreversível, alarmam especialistas sobre futuro econômico do país.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/ucrania-alcanca-divida-publica-de-1057-do-pib-e-caminha-para-colapso-financeiro-irreversivel-alarmam-especialistas-sobre-futuro-economico-do-pais/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T18:07:05+00:00",
-      "collected_at": "2026-12-20T20:45:20.900865+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/877eb8f759c231b7705f879a.jpg",
-        "page": "https://reportermaceio.com.br/ucrania-alcanca-divida-publica-de-1057-do-pib-e-caminha-para-colapso-financeiro-irreversivel-alarmam-especialistas-sobre-futuro-economico-do-pais/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "c77962396d364d0a0b",
-      "title_original": "Mauro Vieira Agradece a Lula e Destaca Importância do Itamaraty em Mensagem de Despedida da Chancelaria Brasileira",
-      "title_pt": "Mauro Vieira Agradece a Lula e Destaca Importância do Itamaraty em Mensagem de Despedida da Chancelaria Brasileira",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/mauro-vieira-agradece-a-lula-e-destaca-importancia-do-itamaraty-em-mensagem-de-despedida-da-chancelaria-brasileira/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T17:55:49+00:00",
-      "collected_at": "2026-12-20T20:45:20.900865+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/ad0aec2af7a09a4745475a5f.jpg",
-        "page": "https://reportermaceio.com.br/mauro-vieira-agradece-a-lula-e-destaca-importancia-do-itamaraty-em-mensagem-de-despedida-da-chancelaria-brasileira/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "ff15f2bb6ee5305922",
-      "title_original": "Lula Anuncia Permanência de Ministros e Novo Chefe das Relações Exteriores em Transmissão Ao Vivo",
-      "title_pt": "Lula Anuncia Permanência de Ministros e Novo Chefe das Relações Exteriores em Transmissão Ao Vivo",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/lula-anuncia-permanencia-de-ministros-e-novo-chefe-das-relacoes-exteriores-em-transmissao-ao-vivo/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T17:15:16+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/b45b7dd5cef01457584aab63.jpg",
-        "page": "https://reportermaceio.com.br/lula-anuncia-permanencia-de-ministros-e-novo-chefe-das-relacoes-exteriores-em-transmissao-ao-vivo/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "a08e6025040b6fc496",
-      "title_original": "Tragédia na Música: Cantora Fabiana Oliveira, Ex-The Voice, Morre aos 48 Anos Após Complicações de Cirurgia Cardíaca e Deixa Legado Emocionante",
-      "title_pt": "Tragédia na Música: Cantora Fabiana Oliveira, Ex-The Voice, Morre aos 48 Anos Após Complicações de Cirurgia Cardíaca e Deixa Legado Emocionante",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/tragedia-na-musica-cantora-fabiana-oliveira-ex-the-voice-morre-aos-48-anos-apos-complicacoes-de-cirurgia-cardiaca-e-deixa-legado-emocionante/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T17:11:28+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/2e7b0c68a53a2a52a3d97bc8.jpg",
-        "page": "https://reportermaceio.com.br/tragedia-na-musica-cantora-fabiana-oliveira-ex-the-voice-morre-aos-48-anos-apos-complicacoes-de-cirurgia-cardiaca-e-deixa-legado-emocionante/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "7ad497dc800fc74b9e",
-      "title_original": "Elefante-marinho Saturnino ganha companhia e conquista corações na praia de Mar del Plata",
-      "title_pt": "Elefante-marinho Saturnino ganha companhia e conquista corações na praia de Mar del Plata",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/elefante-marinho-saturnino-ganha-companhia-e-conquista-coracoes-na-praia-de-mar-del-plata/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T16:59:44+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/212120b4ec99ce154a27903d.jpg",
-        "page": "https://reportermaceio.com.br/elefante-marinho-saturnino-ganha-companhia-e-conquista-coracoes-na-praia-de-mar-del-plata/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "cf67bebdabdd1cd63f",
-      "title_original": "Exportações americanas de madeira, papel e celulose para a UE terão impacto de US$ 3,4 bi com nova regra de antidesmatamento",
-      "title_pt": "Exportações americanas de madeira, papel e celulose para a UE terão impacto de US$ 3,4 bi com nova regra de antidesmatamento",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/agro/exportacoes-americanas-de-madeira-papel-e-celulose-para-a-ue-terao-impacto-de-us-34-bi-com-nova-regra-de-antidesmatamento/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T16:54:18+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/ad7dd78a1d47120563f18deb.jpg",
-        "page": "https://www.cnnbrasil.com.br/agro/exportacoes-americanas-de-madeira-papel-e-celulose-para-a-ue-terao-impacto-de-us-34-bi-com-nova-regra-de-antidesmatamento/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "91dcf62e66e00e7433",
-      "title_original": "Análise: Possível adiamento da reforma tributária dá fôlego ao setor aéreo",
-      "title_pt": "Análise: Possível adiamento da reforma tributária dá fôlego ao setor aéreo",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/20/analise-possivel-adiamento-da-reforma-tributaria-da-folego-ao-setor-aereo.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-20T16:28:47+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/6d22167007b4f203db27b931.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/20/analise-possivel-adiamento-da-reforma-tributaria-da-folego-ao-setor-aereo.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "9c51478f52e21faf6f",
-      "title_original": "Lula Rejeita Jantar com Trump e Critica Relações Baseadas em Bajulação com Líderes Estrangeiros, Defendendo Integração Sul-Americana para Fortalecer Economias.",
-      "title_pt": "Lula Rejeita Jantar com Trump e Critica Relações Baseadas em Bajulação com Líderes Estrangeiros, Defendendo Integração Sul-Americana para Fortalecer Economias.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/lula-rejeita-jantar-com-trump-e-critica-relacoes-baseadas-em-bajulacao-com-lideres-estrangeiros-defendendo-integracao-sul-americana-para-fortalecer-economias/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T16:12:49+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/68502da28cff2eea5996ce68.jpg",
-        "page": "https://reportermaceio.com.br/lula-rejeita-jantar-com-trump-e-critica-relacoes-baseadas-em-bajulacao-com-lideres-estrangeiros-defendendo-integracao-sul-americana-para-fortalecer-economias/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "7ca1aba500c49a2066",
-      "title_original": "Em live de Lula com Janones, Janja anuncia novas atrações da posse presidencial",
-      "title_pt": "Em live de Lula com Janones, Janja anuncia novas atrações da posse presidencial",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/politica/noticia/2026/12/20/em-live-de-lula-com-janones-janja-anuncia-novas-atraes-da-posse-presidencial.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-20T16:01:40+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/eca530e556cea25904cdc34a.jpg",
-        "page": "https://valor.globo.com/politica/noticia/2026/12/20/em-live-de-lula-com-janones-janja-anuncia-novas-atraes-da-posse-presidencial.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "6d3ed286de9a901b12",
-      "title_original": "Polícia Militar de Alagoas apreende quatro quilos de maconha e prende homem armado em operações nas cidades de Taquarana e Porto Real do Colégio.",
-      "title_pt": "Polícia Militar de Alagoas apreende quatro quilos de maconha e prende homem armado em operações nas cidades de Taquarana e Porto Real do Colégio.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/policia-militar-de-alagoas-apreende-quatro-quilos-de-maconha-e-prende-homem-armado-em-operacoes-nas-cidades-de-taquarana-e-porto-real-do-colegio/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T15:50:08+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Logística",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/94995a4de27bef3ca0b63d38.jpg",
-        "page": "https://reportermaceio.com.br/policia-militar-de-alagoas-apreende-quatro-quilos-de-maconha-e-prende-homem-armado-em-operacoes-nas-cidades-de-taquarana-e-porto-real-do-colegio/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "72f3190e3b0abf9a6b",
-      "title_original": "Lula confirma nomes para Ministérios da Gestão e Inovação, Relações Exteriores, Cultura e Trabalho",
-      "title_pt": "Lula confirma nomes para Ministérios da Gestão e Inovação, Relações Exteriores, Cultura e Trabalho",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/politica/noticia/2026/12/20/lula-confirma-nomes-para-ministrios-da-gesto-e-inovao-relaes-exteriores-cultura-e-trabalho.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-20T15:27:01+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/9e6d5787ef010559bb21e61a.jpg",
-        "page": "https://valor.globo.com/politica/noticia/2026/12/20/lula-confirma-nomes-para-ministrios-da-gesto-e-inovao-relaes-exteriores-cultura-e-trabalho.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "706a0ee074b91d6864",
-      "title_original": "Irã amplia ataques para além do Estreito de Ormuz e ameaça restringir o abastecimento global de petróleo",
-      "title_pt": "Irã amplia ataques para além do Estreito de Ormuz e ameaça restringir o abastecimento global de petróleo",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/ira-amplia-ataques-para-alem-do-estreito-de-ormuz-ameacando-restringir-o-abastecimento-global-de-petroleo/",
-      "link_kind": "article",
-      "published_at": "2026-12-20T15:01:47+00:00",
-      "collected_at": "2026-12-20T17:36:36.251319+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/2eec4c21174790374d7fcf2a.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/mercado/ira-amplia-ataques-para-alem-do-estreito-de-ormuz-ameacando-restringir-o-abastecimento-global-de-petroleo/",
-        "author": "CNN Brasil",
         "kind": "publisher"
       }
     },
