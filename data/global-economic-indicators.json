@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T23:11:48.914048+00:00",
+  "checked_at": "2026-12-22T11:57:50.263622+00:00",
   "series": {
     "rate_BR": {
       "label": "Taxa básica · Brasil",
@@ -5095,28 +5095,28 @@
       "series": 7
     },
     "Focus câmbio": {
-      "state": "ok",
-      "series": 1
+      "state": "error",
+      "detail": "Expecting value: line 1 column 1 (char 0)"
     },
     "Focus Selic": {
-      "state": "ok",
-      "series": 1
+      "state": "error",
+      "detail": "Expecting value: line 1 column 1 (char 0)"
     },
     "Focus PIB": {
-      "state": "ok",
-      "series": 1
+      "state": "error",
+      "detail": "Expecting value: line 1 column 1 (char 0)"
     },
     "Focus IPCA": {
-      "state": "ok",
-      "series": 1
+      "state": "error",
+      "detail": "Expecting value: line 1 column 1 (char 0)"
     },
     "BCB Selic": {
-      "state": "ok",
-      "series": 1
+      "state": "error",
+      "detail": "Expecting value: line 1 column 1 (char 0)"
     },
     "BCB IBC-Br": {
-      "state": "ok",
-      "series": 1
+      "state": "error",
+      "detail": "Expecting value: line 1 column 1 (char 0)"
     }
   },
   "attribution": "Fontes originais por série; rótulos e análises próprias, sem endosso institucional."
