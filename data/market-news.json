@@ -1,44 +1,528 @@
 {
-  "updated_at_utc": "2026-12-23T17:26:54.488878+00:00",
+  "updated_at_utc": "2026-12-23T22:10:47.107606+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Conflitos Internacionais: HTTP Error 429: Too Many Requests",
-    "Logística: HTTP Error 429: Too Many Requests",
-    "Logística: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 2,
-      "Comércio exterior": 21,
+      "Comércio exterior": 15,
       "Conflitos Internacionais": 0,
       "Câmbio": 10,
-      "Economia Brasileira": 80,
-      "Logística": 10,
-      "Mercado Financeiro Global": 93,
-      "Petróleo": 10,
-      "Soja": 10,
+      "Economia Brasileira": 76,
+      "Logística": 9,
+      "Mercado Financeiro Global": 83,
+      "Petróleo": 11,
+      "Soja": 9,
       "Óleo de palma": 7
     },
     "region": {
-      "Global": 162,
+      "Global": 145,
       "Malásia": 0,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 81,
+      "Brasil": 77,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 14,
-      "Baixo": 229
+      "Médio": 13,
+      "Baixo": 209
     }
   },
   "news": [
+    {
+      "id": "ed139c5a3f99241cf8",
+      "title_original": "Receita e Comitê Gestor ampliam prazo para empresas se adaptarem à reforma tributária",
+      "title_pt": "Receita e Comitê Gestor ampliam prazo para empresas se adaptarem à reforma tributária",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/23/receita-e-comit-gestor-ampliam-prazo-para-empresas-se-adaptarem-reforma-tributria.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T22:03:01+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/07007992d6b030927cbb39d0.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/23/receita-e-comit-gestor-ampliam-prazo-para-empresas-se-adaptarem-reforma-tributria.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "268f15d41865608029",
+      "title_original": "Bolsas em NY sobem com retomada da recuperação em ‘techs’",
+      "title_pt": "Bolsas em NY sobem com retomada da recuperação em ‘techs’",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/23/bolsas-em-ny-sobem-com-retomada-da-recuperacao-em-techs.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T21:13:16+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/34537ad095bdc4b89975d1df.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/23/bolsas-em-ny-sobem-com-retomada-da-recuperacao-em-techs.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "1dedc8d0fd36ea62c5",
+      "title_original": "Projeto prevê biodiesel a 20% até 2030 e pode aquecer mercado da soja - Canal Rural",
+      "title_pt": "Projeto prevê biodiesel a 20% até 2030 e pode aquecer mercado da soja - Canal Rural",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-preve-biodiesel-a-20-ate-2030-e-pode-aquecer-mercado-da-soja/",
+      "published_at": "2026-12-23T21:03:15+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Biodiesel",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: biodiesel",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPOTZzSXlDT0FlMmtkUjAycGw2ci1rLXJaeVJPLWoycGdvU1pzRHFlb1NmalRvMzhILWpaS3pFYlBhYVo2b0pLWjdnYWtFSzFaUGpETVBWTlJlaFU2ZjV1dVQ1di1fUWxaNUNHWnZHTk9qZVVhVFJJYThjWEdGUHlyUlBKRUdRNEMwUmR4ODJyakY0X2ljZTIxWndrS0dLQi1iTHlNbmQ5NmpGR3pLX1d3Sg?oc=5",
+      "publisher_url": "https://www.canalrural.com.br",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/c4683c23779cb67c7fcb15e9.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-preve-biodiesel-a-20-ate-2030-e-pode-aquecer-mercado-da-soja/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "7eb6cdc43a9c94e7fe",
+      "title_original": "Fazenda confirma permanência de Mathias Alencastro, Cristina Reis e Daniele Cardoso na gestão Trabuco - Valor Econômico",
+      "title_pt": "Fazenda confirma permanência de Mathias Alencastro, Cristina Reis e Daniele Cardoso na gestão Trabuco - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/23/fazenda-confirma-permanencia-de-mathias-alencastro-cristina-reis-e-daniele-cardoso-na-gestao-trabuco.ghtml",
+      "published_at": "2026-12-23T20:46:53+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQYXNtZHlyQUF2Zld5Njh5bjNXS0JOT0laOXFUMmNueWx4TUZ5dG9SN0pxR2RaR2gyS1NDUWk3cnlYbDJOb3VyMHZYZExtWXFSYXV2LUp4RmxMY1IwNElORFhmQXhZR21CVldaczFUNXpXTDdzMDlXWEtJLVVHcEphWVB3UWVyZVRIX05YTTFWVzJlaERPc25za1NpWEhIanRITXRiZVJad254Y0VudlZDelhKNGtqZjdRTUdlTDE0akxyMjhLM1hrTnZkOFBFU2dmTDFHQ08zcXU4Rm4xZjZ5RWhwM3phWVVvazd4adIB-wFBVV95cUxOX0ZKOU16NVNVNzNnZGNicUxNQUlZcnFQVGg5ZmRFMHh5VVhUYlFFVHhtVXBrTk9vOUZyN2R3aUI5SmE0cWctdjZGZEVVNlFmZlk1eUw5QWFuZ1BJRktHM1EwUnE4SWxtTy1XQXJUbmpfX2RKVml6QllEVjI3MjJWTTBXZU5DV29iendlZWFIcTBZR3BBQ29fUnVQNEpJVmE0ZGR6Rng4dDgySldGUkxSaGVpNlEzY21MODNkM1UyOW0yak02RS0wUHQ3NkFfbk44dEd2MzFhYUFsN3NOMVl4b0pRaEdVTkNEbzlvMnFMeVliOHlNMV9yclVXUQ?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/1c2ead14e45897dc12ec9729.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/23/fazenda-confirma-permanencia-de-mathias-alencastro-cristina-reis-e-daniele-cardoso-na-gestao-trabuco.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "7a02e56e4150593105",
+      "title_original": "Juros futuros terminam perto dos ajustes na última sessão antes do Natal",
+      "title_pt": "Juros futuros terminam perto dos ajustes na última sessão antes do Natal",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/23/juros-futuros-terminam-perto-dos-ajustes-na-ultima-sessao-antes-do-natal.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T20:44:38+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/23/juros-futuros-terminam-perto-dos-ajustes-na-ultima-sessao-antes-do-natal.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "8bcc5477b6157b53eb",
+      "title_original": "Dólar à vista tem leve recuo em mais um dia de baixa liquidez - Valor Econômico",
+      "title_pt": "Dólar à vista tem leve recuo em mais um dia de baixa liquidez - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/23/dolar-a-vista-tem-leve-recuo-em-mais-um-dia-de-baixa-liquidez.ghtml",
+      "published_at": "2026-12-23T20:32:11+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRHA2UGdTeDlNVTVYcjdqM3FlZkNtWDdaVG52NjA5VWdkTkhqcHd3NjZ1MS1PZlVReDI0QTdfLU1BQlZQRnI2ZTRYLUlQQ2M0VEVDdGhPTlY5NW9idmhJN2V6MzJqcXZvaGZ1NHFvMjNpaklQOXBFcXhncV9taXNoZVFwQm92a2psYS1obWdFUkdSWGJDWjRZVE9mQWRaWm9BdGtBOXJadk01R2Z2bVZORnJ6NnJCeW96T2Rr0gHKAUFVX3lxTE9PRVc2WHVkY0stU3loeWNmX3B2WVNyV3pVUkZwdjI3RDMtSTQ3QkR0eFVpMWo3Vm1rSG9zS291VHVNend6YjN6bzd6TG1LV0pwVE4zVnlFWHh4dXZkbnBlSHptQmlVUjVNb1hJbWp2NVJwSU1mYXRuMmZEZFJRc1FqazBxa21WMzk0Ylh6ZE12aFBDQmNSXzR1NXdER09vTnBMbE9nMmJrRVA0b3dTdDU4LVplem5jME5tdnVCXzUxZUt3ZGpORkNKMGc?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/0e4491c203759355a3d08806.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/23/dolar-a-vista-tem-leve-recuo-em-mais-um-dia-de-baixa-liquidez.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "7b1f595bc2664f020a",
+      "title_original": "IPCA-15 fecha ano pressionado por energia elétrica e transportes",
+      "title_pt": "IPCA-15 fecha ano pressionado por energia elétrica e transportes",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/infra/ipca-15-fecha-2026-pressionado-por-energia-eletrica-e-transportes/",
+      "link_kind": "article",
+      "published_at": "2026-12-23T20:28:01+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9ffa08da575fd960a7a2e7d1.jpg",
+        "page": "https://www.cnnbrasil.com.br/infra/ipca-15-fecha-2026-pressionado-por-energia-eletrica-e-transportes/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "6bbb2c4eaf404ce66f",
+      "title_original": "Petróleo tem queda de 3% após Trump minimizar ataque contra Irã",
+      "title_pt": "Petróleo tem queda de 3% após Trump minimizar ataque contra Irã",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/23/petroleo-tem-queda-de-3percent-apos-trump-minimizar-ataque-contra-ira.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T20:01:23+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/f832cc3556bc2b473436932a.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/23/petroleo-tem-queda-de-3percent-apos-trump-minimizar-ataque-contra-ira.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "da62099fad7a1303b4",
+      "title_original": "Análise: Trabuco busca diversidade de ideias na formação da Fazenda",
+      "title_pt": "Análise: Trabuco busca diversidade de ideias na formação da Fazenda",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/analise-trabuco-busca-diversidade-de-ideias-na-formacao-da-fazenda/",
+      "link_kind": "article",
+      "published_at": "2026-12-23T19:36:42+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/cefabe828e2466c84ae63942.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/analise-trabuco-busca-diversidade-de-ideias-na-formacao-da-fazenda/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "53eb0f1438b4969fd7",
+      "title_original": "Temor de ataques cibernéticos com IA faz ações da Xerox dispararem 127%",
+      "title_pt": "Temor de ataques cibernéticos com IA faz ações da Xerox dispararem 127%",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/inovacao/noticia/2026/12/23/temor-de-ataques-ciberneticos-com-ia-faz-acoes-da-xerox-dispararem-127percent.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T19:20:29+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/7021977968bb6120d157d595.jpg",
+        "page": "https://valor.globo.com/inovacao/noticia/2026/12/23/temor-de-ataques-ciberneticos-com-ia-faz-acoes-da-xerox-dispararem-127percent.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "60b2b8dbfd3727c24f",
+      "title_original": "Nomes indicados por Trabuco mostram pragmatismo, mas trazem desafios para articulações, dizem especialistas",
+      "title_pt": "Nomes indicados por Trabuco mostram pragmatismo, mas trazem desafios para articulações, dizem especialistas",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/nomes-indicados-por-trabuco-mostram-pragmatismo-mas-trazem-desafios-para-articulacoes-dizem-especialistas/",
+      "link_kind": "article",
+      "published_at": "2026-12-23T19:02:57+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/d963d469559216edf93720d2.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/nomes-indicados-por-trabuco-mostram-pragmatismo-mas-trazem-desafios-para-articulacoes-dizem-especialistas/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "c41d14679b745275fd",
+      "title_original": "Datafolha: escolha de Trabuco para Fazenda é ótima ou boa para 34% e ruim ou péssima para 19%",
+      "title_pt": "Datafolha: escolha de Trabuco para Fazenda é ótima ou boa para 34% e ruim ou péssima para 19%",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/datafolha-escolha-de-trabuco-para-fazenda-e-otima-ou-boa-para-34-e-ruim-ou-pessima-para-19/",
+      "link_kind": "article",
+      "published_at": "2026-12-23T18:42:29+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/e8056db60d2673000a236c03.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/datafolha-escolha-de-trabuco-para-fazenda-e-otima-ou-boa-para-34-e-ruim-ou-pessima-para-19/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "9f2077952a0b974e64",
+      "title_original": "Alimentação em alta: veja o ranking dos grupos de despesa que mais pesaram no IPCA-15 em 2026",
+      "title_pt": "Alimentação em alta: veja o ranking dos grupos de despesa que mais pesaram no IPCA-15 em 2026",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/23/alimentacao-em-alta-veja-o-ranking-dos-grupos-de-despesa-que-mais-pesaram-no-ipca-15-em-2026.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T17:32:07+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/16271fc078ae565adb79c922.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/23/alimentacao-em-alta-veja-o-ranking-dos-grupos-de-despesa-que-mais-pesaram-no-ipca-15-em-2026.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "2c0e1b757ad9db3728",
+      "title_original": "Ibovespa ganha fôlego e vai às máximas com equipe econômica da Fazenda",
+      "title_pt": "Ibovespa ganha fôlego e vai às máximas com equipe econômica da Fazenda",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/23/ibovespa-ganha-folego-e-vai-as-maximas-com-equipe-economica-da-fazenda.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T17:31:08+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/36a7c0c0c305b8b29fb8b748.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/23/ibovespa-ganha-folego-e-vai-as-maximas-com-equipe-economica-da-fazenda.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "44dc10dcc81d3c3b0e",
+      "title_original": "IA pode ajudar a administrar finanças, mas bancos têm preocupações",
+      "title_pt": "IA pode ajudar a administrar finanças, mas bancos têm preocupações",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/inovacao/noticia/2026/12/23/ia-pode-ajudar-a-administrar-financas-mas-bancos-tem-preocupacoes.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T17:29:59+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9a41934ff77ec8a1eb9c171b.jpg",
+        "page": "https://valor.globo.com/inovacao/noticia/2026/12/23/ia-pode-ajudar-a-administrar-financas-mas-bancos-tem-preocupacoes.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "97535b17493a413075",
+      "title_original": "Santander lança oferta de permuta por ações do Santander Brasil",
+      "title_pt": "Santander lança oferta de permuta por ações do Santander Brasil",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/23/santander-lana-oferta-de-permuta-por-aes-do-santander-brasil.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T17:28:14+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/23/santander-lana-oferta-de-permuta-por-aes-do-santander-brasil.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "be5ead08b9bc4169b2",
       "title_original": "Carnes, tomate e cursos regulares: confira as principais pressões no IPCA-15 em 2026",
@@ -96,6 +580,66 @@
         "url": "./data/news-images/669c93dbb1185a983d33de37.jpg",
         "page": "https://valor.globo.com/legislacao/noticia/2026/12/23/resoluo-traz-regras-de-adaptao-das-empresas-no-simples-reforma-tributria.ghtml",
         "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "04e49c2f6064cdb8c0",
+      "title_original": "Entidades cobram transparência e rapidez no leilão de megaterminal de contêineres em Santos",
+      "title_pt": "Entidades cobram transparência e rapidez no leilão de megaterminal de contêineres em Santos",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/infra/entidades-cobram-transparencia-e-rapidez-no-leilao-de-megaterminal-de-conteineres-em-santos/",
+      "link_kind": "article",
+      "published_at": "2026-12-23T17:04:31+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/97a54aba4e3498cf471cbe45.jpg",
+        "page": "https://www.cnnbrasil.com.br/infra/entidades-cobram-transparencia-e-rapidez-no-leilao-de-megaterminal-de-conteineres-em-santos/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "55e7b2cf91c5cc4fab",
+      "title_original": "Onde investir o 13º salário: conta remunerada, CDB de liquidez diária ou Tesouro Selic?",
+      "title_pt": "Onde investir o 13º salário: conta remunerada, CDB de liquidez diária ou Tesouro Selic?",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/negocios/onde-investir-o-13o-salario-conta-remunerada-cdb-de-liquidez-diaria-ou-tesouro-selic/",
+      "link_kind": "article",
+      "published_at": "2026-12-23T17:00:41+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9ac08218a09d3cebbe08e92c.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/negocios/onde-investir-o-13o-salario-conta-remunerada-cdb-de-liquidez-diaria-ou-tesouro-selic/",
+        "author": "CNN Brasil",
         "kind": "publisher"
       }
     },
@@ -2568,7 +3112,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-queda-em-chicago-pressiona-precos-no-brasil-e-negocios-devem-ser-retomados-apenas-em-janeiro/",
       "published_at": "2026-12-22T21:14:33+00:00",
-      "collected_at": "2026-12-23T17:26:54.488878+00:00",
+      "collected_at": "2026-12-23T22:10:47.107606+00:00",
       "regions": [
         "Brasil"
       ],
@@ -5512,526 +6056,6 @@
       }
     },
     {
-      "id": "6286f9b9168052b9b4",
-      "title_original": "Senado aprova criação de 48 cargos de desembargador federal",
-      "title_pt": "Senado aprova criação de 48 cargos de desembargador federal",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/politica/noticia/2026/12/21/senado-aprova-criao-de-48-cargos-de-desembargador-federal.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-21T23:24:45+00:00",
-      "collected_at": "2026-12-22T03:23:27.153986+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Logística",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/6f4cc03491714881748a8116.jpg",
-        "page": "https://valor.globo.com/politica/noticia/2026/12/21/senado-aprova-criao-de-48-cargos-de-desembargador-federal.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "32d5b81c1f32c388d4",
-      "title_original": "MACEIÓ – Procon Maceió Destaca Diferenças de Preços da Cesta Básica e Ressalta Importância da Comparação nas Compras de Fim de Ano",
-      "title_pt": "MACEIÓ – Procon Maceió Destaca Diferenças de Preços da Cesta Básica e Ressalta Importância da Comparação nas Compras de Fim de Ano",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/maceio-procon-maceio-destaca-diferencas-de-precos-da-cesta-basica-e-ressalta-importancia-da-comparacao-nas-compras-de-fim-de-ano/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T23:04:10+00:00",
-      "collected_at": "2026-12-22T03:23:27.153986+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/9dceaca3a90d560ba9279a16.jpg",
-        "page": "https://reportermaceio.com.br/maceio-procon-maceio-destaca-diferencas-de-precos-da-cesta-basica-e-ressalta-importancia-da-comparacao-nas-compras-de-fim-de-ano/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "2fa7eae51752486206",
-      "title_original": "Fux acompanha Toffoli, e STF tem 2 votos para adiar reforma tributária - Agência Brasil",
-      "title_pt": "Fux acompanha Toffoli, e STF tem 2 votos para adiar reforma tributária - Agência Brasil",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Agência Brasil",
-      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fux-acompanha-toffoli-e-stf-tem-2-votos-para-adiar-reforma-tributaria",
-      "published_at": "2026-12-21T23:02:00+00:00",
-      "collected_at": "2026-12-22T10:45:17.462327+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbDhObmNiRGtrSmMteGZwSkZHYjlWRlhvclZxeHBydHEwQUhKQmRTc0k3ZVFSN1RBMWJnMDhQYnBTdU9mUWdNcVoxSDlKT2JWUGdIN3puZFVUclRNN3BxRFA5Z2dWR0VrbFY0R2Yxc3ZEOE8xTFZHTUd1RVRCZFBCbjZ3MGV1aW1CWWZaaGtUZVBYWElYTWJhaHIyUV9kRnJEbFVEV1IwajU3OTJFem1LYmwtMGVZUGlXbE8zb3BybjF1LXFQ?oc=5",
-      "publisher_url": "https://agenciabrasil.ebc.com.br",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/3b64bf50b095c500d97f0d3e.jpg",
-        "page": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fux-acompanha-toffoli-e-stf-tem-2-votos-para-adiar-reforma-tributaria",
-        "author": "Agência Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "879fa27fc7497fb631",
-      "title_original": "Ações da GM sobem mais de 7% em estreia no Nasdaq 100",
-      "title_pt": "Ações da GM sobem mais de 7% em estreia no Nasdaq 100",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/21/aes-da-gm-sobem-mais-de-7-pontos-percentuais-em-estreia-no-nasdaq-100.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-21T23:00:19+00:00",
-      "collected_at": "2026-12-22T03:23:27.153986+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/8d985ecf1a86ed927e98c286.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/21/aes-da-gm-sobem-mais-de-7-pontos-percentuais-em-estreia-no-nasdaq-100.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "689fb4213772d8dfaf",
-      "title_original": "Praça Jornalista Denis Agra se transforma em palco comunitário em celebração vibrante e espontânea do ‘Som na Praça’, unindo gerações em torno da música.",
-      "title_pt": "Praça Jornalista Denis Agra se transforma em palco comunitário em celebração vibrante e espontânea do ‘Som na Praça’, unindo gerações em torno da música.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/praca-jornalista-denis-agra-se-transforma-em-palco-comunitario-em-celebracao-vibrante-e-espontanea-do-som-na-praca-unindo-geracoes-em-torno-da-musica/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T22:28:40+00:00",
-      "collected_at": "2026-12-22T03:23:27.153986+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/2604ec94d9abe395ea3d175f.jpg",
-        "page": "https://reportermaceio.com.br/praca-jornalista-denis-agra-se-transforma-em-palco-comunitario-em-celebracao-vibrante-e-espontanea-do-som-na-praca-unindo-geracoes-em-torno-da-musica/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "c086126d70cd7b751c",
-      "title_original": "Senado Aprova Projeto de Lei para Fortalecer Negociações Coletivas e Representação Sindical de Servidores Públicos no Brasil",
-      "title_pt": "Senado Aprova Projeto de Lei para Fortalecer Negociações Coletivas e Representação Sindical de Servidores Públicos no Brasil",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/senado-aprova-projeto-de-lei-para-fortalecer-negociacoes-coletivas-e-representacao-sindical-de-servidores-publicos-no-brasil/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T22:17:57+00:00",
-      "collected_at": "2026-12-22T03:23:27.153986+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/c475291f59d9fc175eb23345.jpg",
-        "page": "https://reportermaceio.com.br/senado-aprova-projeto-de-lei-para-fortalecer-negociacoes-coletivas-e-representacao-sindical-de-servidores-publicos-no-brasil/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "3769c066547169b85b",
-      "title_original": "Encceja 2026: Participantes com notas suficientes podem solicitar certificado; prazos e orientações são divulgados pela Secretaria de Educação de Alagoas",
-      "title_pt": "Encceja 2026: Participantes com notas suficientes podem solicitar certificado; prazos e orientações são divulgados pela Secretaria de Educação de Alagoas",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/encceja-2026-participantes-com-notas-suficientes-podem-solicitar-certificado-prazos-e-orientacoes-sao-divulgados-pela-secretaria-de-educacao-de-alagoas/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T21:53:59+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/efedc09c4d536812049cc7b2.jpg",
-        "page": "https://reportermaceio.com.br/encceja-2026-participantes-com-notas-suficientes-podem-solicitar-certificado-prazos-e-orientacoes-sao-divulgados-pela-secretaria-de-educacao-de-alagoas/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "418747226dbee025de",
-      "title_original": "Senado aprova criação de 48 cargos de desembargador federal; texto vai à sanção",
-      "title_pt": "Senado aprova criação de 48 cargos de desembargador federal; texto vai à sanção",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/politica/senado-aprova-criacao-de-48-cargos-de-desembargador-federal-texto-vai-a-sancao/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T21:47:25+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Logística",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/b877de5d943733a41911a81c.jpg",
-        "page": "https://www.cnnbrasil.com.br/politica/senado-aprova-criacao-de-48-cargos-de-desembargador-federal-texto-vai-a-sancao/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "f2f7f23c86293a4a9a",
-      "title_original": "Toffoli e Fux votam para validar acordo que adia implementação da reforma tributária",
-      "title_pt": "Toffoli e Fux votam para validar acordo que adia implementação da reforma tributária",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/legislacao/noticia/2026/12/21/toffoli-e-fux-votam-para-validar-acordo-que-adia-implementacao-da-reforma-tributaria.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-21T21:46:23+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/legislacao/noticia/2026/12/21/toffoli-e-fux-votam-para-validar-acordo-que-adia-implementacao-da-reforma-tributaria.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "d37fc6dc5e024f00e5",
-      "title_original": "STF tem 2 votos para manter acordo que adia reforma tributária para março de 2027",
-      "title_pt": "STF tem 2 votos para manter acordo que adia reforma tributária para março de 2027",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/stf-julga-acordo-que-adia-reforma-tributaria-para-marco-de-2027/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T21:30:55+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/7ef3d66bcdd24b4381e63046.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/stf-julga-acordo-que-adia-reforma-tributaria-para-marco-de-2027/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "348f1958a6447d62a6",
-      "title_original": "Prio, PetroChina, TotalEnergies e ExxonMobil vencem leilão de petróleo da União",
-      "title_pt": "Prio, PetroChina, TotalEnergies e ExxonMobil vencem leilão de petróleo da União",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/infra/prio-petrochina-totalenergies-e-exxonmobil-vencem-leilao-de-petroleo-da-uniao/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T21:23:19+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/bd63a38cb96ec94f63613c56.jpg",
-        "page": "https://www.cnnbrasil.com.br/infra/prio-petrochina-totalenergies-e-exxonmobil-vencem-leilao-de-petroleo-da-uniao/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "57e753f47706c78d8c",
-      "title_original": "Bolsas em NY estendem recuperação e sobem com apoio de 'techs'",
-      "title_pt": "Bolsas em NY estendem recuperação e sobem com apoio de 'techs'",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/21/bolsas-em-ny-estendem-recuperacao-e-sobem-com-apoio-de-techs.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-21T21:18:06+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/d7dca0ce3542a8c5f2f0c957.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/21/bolsas-em-ny-estendem-recuperacao-e-sobem-com-apoio-de-techs.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "721c2f865d8b729805",
-      "title_original": "Estudante baiana conquista bolsa integral de mais de R$ 2,3 milhões para estudar Neurociência na concorrida Northwestern University nos EUA.",
-      "title_pt": "Estudante baiana conquista bolsa integral de mais de R$ 2,3 milhões para estudar Neurociência na concorrida Northwestern University nos EUA.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/estudante-baiana-conquista-bolsa-integral-de-mais-de-r-23-milhoes-para-estudar-neurociencia-na-concorrida-northwestern-university-nos-eua/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T21:00:23+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/fe7cea1382ff4338c7d81713.jpg",
-        "page": "https://reportermaceio.com.br/estudante-baiana-conquista-bolsa-integral-de-mais-de-r-23-milhoes-para-estudar-neurociencia-na-concorrida-northwestern-university-nos-eua/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "66fae9e54860710ad2",
-      "title_original": "Juros futuros se afastam das máximas e longos voltam a cair com fluxo no radar - Valor Econômico",
-      "title_pt": "Juros futuros se afastam das máximas e longos voltam a cair com fluxo no radar - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/21/juros-futuros-se-afastam-das-maximas-e-longos-voltam-a-cair-com-fluxo-no-radar.ghtml",
-      "published_at": "2026-12-21T20:53:02+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Médio",
-      "impact_reason": "A manchete menciona fatores de mercado: juros",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdUdmZF9ZLUd0bzA1TmFvLTR0T0wwZXdCOE9xOEhtVW9lV0tOZmZmYXZaT1B0Z0NFYnE1bXA4dHUzMkh2aGFUNU5Wa2FxdG15RDZpMmtlbUxiUHVTN3h5c1U1NFVrZGRJVTdrTldlNmlYSzdmQ1FKQTZyeG9lQ2pqUEJSQ194Qi1RM2VnM1lkY0NzYV9XdFltNDZHamtwbVl3NUpMSGRkWWctX1ZENVEwdWdtQTVZa3Y1ZkNZNTRvZ2xZY3VyRkRqNndoSkQyVHdNaXfSAeABQVVfeXFMT2FXazdOM1Q0dDNvS1c4U0ZncTl4ekU4Tk9YYnZlMHBkckVfM0FtQkhZMVR5ekctN01vRU8tb0lPLVZXM0ZCN2lQOWEwZDVMSUxvZ3ZhVjEzZE9FekNVTER3ZWxvS2kyNktzeDd5c0RoVVdnZWtwbmxBUURKcTVNMFpkZVlvWl93dTdUUlBMaVNTWHdmbWh1cDdDYXJIRi1pcUVuZXE2dGRHZGdwQ1Z5bURUVVpUUmNWN0s1azZBd3ZaN2k5ZlBZZXdjck1KSS1YMGozSE1RZEFTQ2c3cVIxNmg?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/21/juros-futuros-se-afastam-das-maximas-e-longos-voltam-a-cair-com-fluxo-no-radar.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "9c2e71ad761648f40f",
-      "title_original": "Santana do Ipanema Lança Campanha de Recuperação Fiscal com Descontos de Até 100% em Multas e Juros para Regularização de Débitos Municipais",
-      "title_pt": "Santana do Ipanema Lança Campanha de Recuperação Fiscal com Descontos de Até 100% em Multas e Juros para Regularização de Débitos Municipais",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/santana-do-ipanema-lanca-campanha-de-recuperacao-fiscal-com-descontos-de-ate-100-em-multas-e-juros-para-regularizacao-de-debitos-municipais/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T20:45:48+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/062348afaf7e4b8aab5d4e61.jpg",
-        "page": "https://reportermaceio.com.br/santana-do-ipanema-lanca-campanha-de-recuperacao-fiscal-com-descontos-de-ate-100-em-multas-e-juros-para-regularizacao-de-debitos-municipais/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "df0a7b1fe41828b037",
-      "title_original": "Soja avança 1,99% em Chicago com preocupações sobre clima no Brasil",
-      "title_pt": "Soja avança 1,99% em Chicago com preocupações sobre clima no Brasil",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/agro/soja-avanca-199-em-chicago-com-preocupacoes-sobre-clima-no-brasil/",
-      "link_kind": "article",
-      "published_at": "2026-12-21T20:44:01+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/826ebc3c794fb4dd9af5fd07.jpg",
-        "page": "https://www.cnnbrasil.com.br/agro/soja-avanca-199-em-chicago-com-preocupacoes-sobre-clima-no-brasil/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "c27940479d1b84934d",
-      "title_original": "Petróleo sobe com ataques a petroleiros no Oriente Médio em foco",
-      "title_pt": "Petróleo sobe com ataques a petroleiros no Oriente Médio em foco",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/21/petroleo-sobe-com-ataques-a-petroleiros-no-oriente-medio-em-foco.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-21T20:42:47+00:00",
-      "collected_at": "2026-12-21T22:07:59.796674+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/05402f15027c8b1416c7ef54.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/21/petroleo-sobe-com-ataques-a-petroleiros-no-oriente-medio-em-foco.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "ff97023b85ebe4e459",
       "title_original": "Palm holds breakout as stocks cap upside; buyers eye Indonesia, India",
       "title_pt": null,
@@ -6092,36 +6116,6 @@
         "url": "./data/news-images/c71501bde75dcf917428c38e.jpg",
         "page": "https://palmoileconomics.com/news/2026-12-20-market-brief",
         "author": "Palm Oil Economics",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "19d3deaabf0891430f",
-      "title_original": "ANP aprova regras para certificação de biocombustível para aviação",
-      "title_pt": "ANP aprova regras para certificação de biocombustível para aviação",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/16/anp-aprova-regras-para-certificao-de-biocombustvel-para-aviao.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-16T20:18:36+00:00",
-      "collected_at": "2026-12-16T20:51:57.793690+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Biodiesel",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/b12364e6f1066cc4bae24d63.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/16/anp-aprova-regras-para-certificao-de-biocombustvel-para-aviao.ghtml",
-        "author": "Valor Econômico",
         "kind": "publisher"
       }
     }
