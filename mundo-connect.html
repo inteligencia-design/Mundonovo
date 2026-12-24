@@ -46,7 +46,7 @@ dialog:has(#taskForm){width:min(940px,calc(100vw - 32px));padding:clamp(16px,3vw
 <section id="routineAlerts" class="routine-alerts" aria-label="Notificações do Mundo Connect" aria-live="polite"></section>
 <dialog id="editor" aria-labelledby="editorTitle"></dialog>
 <script>
-const areas=['Fluxo de Trabalho','Pessoas','Conversas','Agenda','Conhecimento','Meu Mundo','Vida na empresa'];
+const areas=['Fluxo de Trabalho','Pessoas','Conversas','Agenda','Conhecimento','Meu Mundo','Vida na empresa','Mundo Viagens'];
 const areaIconPaths=[
  '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16M6 8v4m6-4v7m6-7v3"/>',
  '<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m3-7a4 4 0 0 1 3 4v3m-4-16a3 3 0 0 1 0 6"/>',
@@ -54,7 +54,8 @@ const areaIconPaths=[
  '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 4-4"/>',
  '<path d="M12 7a7 7 0 0 0-6-3H3v15h4a6 6 0 0 1 5 2 6 6 0 0 1 5-2h4V4h-3a7 7 0 0 0-6 3zm0 0v14"/>',
  '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/>',
- '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/>'
+ '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/>',
+ '<path d="M3 12h18M12 3v18M5 7h14M5 17h14"/><circle cx="12" cy="12" r="9"/>'
 ];
 const stages=['Entrada','Em andamento','Em revisão','Concluído'];
 const team=[['Ana Ribeiro','Comercial'],['Bruno Martins','Operações'],['Clara Lima','Financeiro']];
@@ -92,6 +93,31 @@ const options=(values,selected)=>values.map((value,i)=>'<option value="'+i+'"'+(
 const progress=task=>task.checks.length?Math.round(100*task.checks.filter(x=>x[1]).length/task.checks.length):0;
 function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{notice('O navegador bloqueou o armazenamento local.');return false}}
 function heading(title,action=''){return '<div class="toolbar"><h2>'+title+'</h2>'+action+'</div>'}
+function renderTravel(){
+ view.innerHTML=heading('Mundo Viagens')+
+  '<section class="card"><strong>Planeje sua próxima viagem</strong><p>Pesquise voos e hospedagens em parceiros. A reserva e o pagamento são concluídos no site da agência escolhida.</p>'+
+  '<form id="travelSearch" class="travel-search">'+
+   '<label>O que você procura<select name="kind"><option value="flight">Passagem aérea</option><option value="hotel">Hospedagem</option></select></label>'+
+   '<label>Origem (voos)<input name="origin" maxlength="80" placeholder="São Paulo" autocomplete="off"></label>'+
+   '<label>Destino<input name="destination" required maxlength="100" placeholder="Cidade ou região"></label>'+
+   '<label>Ida / check-in<input name="start" type="date" required></label>'+
+   '<label>Volta / check-out<input name="end" type="date" required></label>'+
+   '<label>Viajantes<input name="travelers" type="number" min="1" max="9" value="1" required></label>'+
+   '<button class="primary" type="submit">Pesquisar opções</button></form></section>'+
+  '<section class="grid travel-results" id="travelResults" aria-live="polite"><article class="card"><strong>Voos</strong><p>Compare datas e rotas no Google Flights.</p></article><article class="card"><strong>Hotéis</strong><p>Consulte disponibilidade no Booking.com e na Expedia.</p></article></section>'+
+  '<section class="card"><h3>Conexões de parceiros</h3><p>As buscas acima encaminham para os fornecedores. A integração por API e a emissão dentro do Mundo Viagens dependem de aprovação comercial, contratos, credenciais seguras e configuração do backend.</p><div class="grid"><article class="card"><strong>Booking.com · hospedagem</strong><small>Acesso à Demand API exige cadastro Managed Affiliate Partner e credenciais. Voos constam como em breve.</small></article><article class="card"><strong>Expedia Rapid · hotéis e voos</strong><small>Requer parceria, credenciais e aprovação de produção. Podemos conectar após a adesão.</small></article><article class="card"><strong>Amadeus · voos</strong><small>Busca pode ser explorada; para emitir bilhetes em produção é necessário contrato com consolidador aéreo.</small></article><article class="card"><strong>Skyscanner · voos</strong><small>API comercial sujeita a seleção. Podemos começar com links e solicitar acesso quando o produto estiver pronto.</small></article></div></section>';
+ const form=view.querySelector('#travelSearch'),results=view.querySelector('#travelResults');
+ form.elements.start.min=today;form.elements.end.min=today;
+ form.elements.start.addEventListener('change',()=>{form.elements.end.min=form.elements.start.value;if(form.elements.end.value<form.elements.start.value)form.elements.end.value=form.elements.start.value});
+ form.onsubmit=e=>{e.preventDefault();const data=new FormData(form),kind=data.get('kind'),destination=String(data.get('destination')).trim(),origin=String(data.get('origin')).trim(),start=String(data.get('start')),end=String(data.get('end')),travelers=Math.max(1,Math.min(9,Number(data.get('travelers'))||1));
+ if(!destination||!start||!end||end<start){notice('Confira destino e datas da viagem.');return}
+ const safeText=safe(destination),booking=new URL('https://www.booking.com/searchresults.html');booking.searchParams.set('ss',destination);booking.searchParams.set('checkin',start);booking.searchParams.set('checkout',end);booking.searchParams.set('group_adults',String(travelers));booking.searchParams.set('no_rooms','1');booking.searchParams.set('group_children','0');
+ const expedia=new URL('https://www.expedia.com/Hotel-Search');expedia.searchParams.set('destination',destination);expedia.searchParams.set('startDate',start);expedia.searchParams.set('endDate',end);expedia.searchParams.set('rooms','1');expedia.searchParams.set('adults',String(travelers));
+ if(kind==='hotel'){results.innerHTML='<article class="card"><strong>Booking.com · '+safeText+'</strong><small>Confira tarifas, cancelamento e condições no fornecedor.</small><a target="_blank" rel="noopener noreferrer" href="'+safe(booking.href)+'">Buscar hospedagem no Booking.com ↗</a></article><article class="card"><strong>Expedia · '+safeText+'</strong><small>Confira disponibilidade e condições no fornecedor.</small><a target="_blank" rel="noopener noreferrer" href="'+safe(expedia.href)+'">Buscar hospedagem na Expedia ↗</a></article>'}
+ else{const query='Flights from '+(origin||'Brazil')+' to '+destination+' on '+start+' returning '+end;const flights=new URL('https://www.google.com/travel/flights');flights.searchParams.set('q',query);results.innerHTML='<article class="card"><strong>Google Flights · '+safeText+'</strong><small>Compare rotas e horários; a compra acontece com a companhia ou agência indicada.</small><a target="_blank" rel="noopener noreferrer" href="'+safe(flights.href)+'">Comparar voos ↗</a></article><article class="card"><strong>Próxima conexão aérea</strong><p>Booking.com, Expedia Rapid, Amadeus e Skyscanner exigem habilitação comercial ou consolidador para uma integração de reservas.</p></article>'}
+ notice('Pesquisa preparada. A disponibilidade e o preço final são confirmados pelo fornecedor.');
+ };
+}
 function render(){
  document.querySelector('nav').innerHTML=areas.map((name,i)=>'<button data-area="'+i+'" aria-pressed="'+(name===area)+'"><svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+areaIconPaths[i]+'</svg><span>'+name+'</span></button>').join('');
  if(area===areas[0]){
@@ -120,6 +146,8 @@ function render(){
   view.innerHTML=heading(area)+'<div class="grid">'+[['Passagem entre áreas','Registre quem entrega, quem recebe e qual é a próxima ação.'],['Revisão com checklist','Use passos curtos e verificáveis antes de concluir a atividade.'],['Como usar o quadro','Capture em Entrada, escolha a próxima ação e acompanhe o andamento.']].map(([t,p])=>'<details class="card"><summary>'+t+'</summary><p>'+p+'</p></details>').join('')+'</div>';
  }else if(area===areas[6]){
   renderCompanyLife();
+ }else if(area===areas[7]){
+  renderTravel();
  }else{
   renderRoutine();
  }
