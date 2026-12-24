@@ -88,6 +88,48 @@ function legendStatus(status) {
   entry.append(statusBrain(),el('span',statusLabels[status]));
   return entry;
 }
+// Faixa de componentes e seus estados de verificação.
+const tickerItems = [];
+function buildComponentTicker() {
+  const track=$('component-ticker-track');
+  const groups=[el('div',undefined,'component-ticker-group'),el('div',undefined,'component-ticker-group')];
+  groups[1].setAttribute('aria-hidden','true');
+  for (const node of graph.nodes) {
+    const relatedProbes=probes.filter(probe=>
+      node.level===1 || (node.level===2 && nodes.get(probe.module)?.area===node.id) ||
+      node.probe===probe.id || node.id===probe.module || node.id===probe.source ||
+      (probe.workflow && node.id==='job:'+probe.workflow));
+    const copies=groups.map(group=>{
+      const item=el('span',undefined,'component-ticker-item badge unknown');
+      item.append(statusBrain(),el('span',node.name));
+      group.append(item);
+      return item;
+    });
+    tickerItems.push({copies,relatedProbes,name:node.name});
+  }
+  track.append(...groups);
+  const pause=$('component-ticker-pause');
+  pause.addEventListener('click',()=>{
+    const paused=pause.getAttribute('aria-pressed')!=='true';
+    pause.setAttribute('aria-pressed',String(paused));
+    pause.textContent=paused?'Retomar faixa':'Pausar faixa';
+    $('component-ticker').classList.toggle('is-paused',paused);
+  });
+  renderComponentTicker();
+}
+
+function renderComponentTicker() {
+  for (const {copies,relatedProbes,name} of tickerItems) {
+    const states=relatedProbes.map(probe=>monitor.status(probe.id));
+    const state=areaStatusOrder.find(candidate=>states.includes(candidate))??'unknown';
+    for (const item of copies) {
+      item.className='component-ticker-item badge '+state;
+      item.title=name+' · '+statusLabels[state];
+      item.setAttribute('aria-label',name+' · '+statusLabels[state]);
+    }
+  }
+}
+
 function date(value) {return Number.isFinite(value)?new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(value):'Sem registro';}
 function section(title,body) {
   const item=el('article',undefined,'entry');
@@ -544,6 +586,7 @@ function renderRows() {
 
 function renderDynamic() {
   if (!rendered) return;
+  renderComponentTicker();
   const latestTrade=monitor.reports.get('comex-feed')?.trade;
   if (latestTrade && latestTrade!==trade) {trade=latestTrade;scene.trade(trade.routes);}
   if (current==='mundo') renderDetail();
@@ -578,6 +621,7 @@ function route() {
     $('scene-title').textContent=world?'Geografia das fontes':'Sistema Central';
     $('scene-kicker').textContent=world?'Mundo':'I.A';
     $('scene').setAttribute('aria-label',world?'Globo das fontes de dados. Use a lista de locais para navegar por teclado.':'Rede interativa. Use a lista de componentes para navegar por teclado.');
+    $('component-ticker').hidden=world;
     const legend=$('legend');
     legend.setAttribute('aria-label',world?'Legenda do mapa':'Legenda de status');
     legend.replaceChildren(...(world?[el('span','Pontos de referência e fluxos agregados do Comex Stat · mapa Natural Earth')]:Object.keys(statusLabels).map(legendStatus)));
@@ -617,6 +661,7 @@ function route() {
   renderUpdateControls();
 }
 
+buildComponentTicker();
 buildUpdateCards();
 for (const [id,label] of [['','Visão geral'],['brain','Núcleo'],...areas]) {
   const item=button(label,()=>focusChip(id),{pressed:!id});

@@ -8,8 +8,8 @@
  <title>SISTEMA CENTRAL | Central de Inteligência</title>
  <link rel="stylesheet" href="../assets/css/mn-earth-background.css">
  <link rel="stylesheet" href="../assets/css/portal-banner.css">
- <link rel="stylesheet" href="ui.css?v=20261219-fechamento-interno">
- <script type="module" src="app.mjs?v=20261219-fechamento-interno"></script>
+ <link rel="stylesheet" href="ui.css?v=20261224-faixa">
+ <script type="module" src="app.mjs?v=20261224-faixa"></script>
 </head>
 <body>
  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -51,6 +51,12 @@
      <div class="stage-actions"><button id="flat" aria-pressed="false">Modo 2D</button></div>
     </div>
     <div id="chip-focus" class="chip-focus" role="group" aria-label="Foco do microchip" hidden></div>
+    <section id="component-ticker" class="component-ticker" aria-label="Componentes e status">
+      <div class="component-ticker-viewport">
+       <div id="component-ticker-track" class="component-ticker-track"></div>
+      </div>
+      <button id="component-ticker-pause" type="button" aria-pressed="false">Pausar faixa</button>
+    </section>
     <div id="legend" class="legend" role="group" aria-label="Legenda de status"></div>
     <p id="area-filter-empty" class="meta area-filter-empty" role="status" hidden>Sem cartões de verificação vinculados a esta seleção.</p>
     <div class="stage-layout">
