@@ -13,6 +13,15 @@ Usar uma camada de provedores no backend autenticado; o navegador nunca recebe t
 - **Amadeus Self-Service:** busca e preço de voos; emissão em produção requer contrato com consolidador de passagens.
 - **Skyscanner Travel API:** acesso comercial sujeito a seleção; enquanto não aprovado, manter links/afiliados permitidos.
 
+## Opção para reserva dentro do Mundo Viagens
+
+- **Google Flights:** não é um motor de reservas plug-and-play. A integração oficial de pesquisa é para parceiros selecionados e entrega links para concluir a compra com companhias aéreas/OTAs. Serve para comparação e encaminhamento, não para emitir e devolver o comprovante ao Mundo Viagens.
+- **Duffel (voos):** oferece busca, atualização de preço e criação de pedido. O portal ainda precisa coletar passageiros, cobrar por meio seguro, mostrar avisos/condições exigidos e apresentar o recibo/itinerário devolvido pelo provedor.
+- **Hotelbeds (hotéis):** oferece disponibilidade, revalidação da tarifa, criação e consulta de reserva, alteração e cancelamento. O caminho de produção inclui perfil, certificação e liberação comercial.
+- **Booking.com / Expedia:** também podem suportar reservas no portal com acesso de parceiro e credenciais aprovadas. A disponibilidade varia por programa e contrato.
+
+Caminho recomendado para um MVP transacional: Duffel para voos + Hotelbeds para hospedagem, em backend seguro e com ambiente de teste. Confirmar antes o modelo de cobrança corporativa, quem paga, quem recebe o comprovante e quem atende alterações/cancelamentos. Google Flights pode ficar como comparação externa.
+
 ## Sequência para ativar reservas no próprio portal
 
 1. Definir se o produto será benefício interno para colaboradores ou agência aberta a clientes, e quem será o vendedor/merchant of record.
