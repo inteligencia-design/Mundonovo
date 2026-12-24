@@ -321,7 +321,7 @@ export function mountScene(canvas, catalog, places, choose, status) {
       line(trace,highlight?'#9de9ffef':edge.type==='agrupamento'?'#4cb9e0a0':'#457da160',highlight?1.7:.8);
       const info = nodeById.get(edge.from);
       if (edge.type==='agrupamento' || (!highlight && (reduced() || status(info?.probe)!=='running'))) continue;
-      const fraction = reduced()? .65 : ((time/2100+Math.abs(a[0])*.007)%1);
+      const fraction = reduced()? .65 : ((time/6000+Math.abs(a[0])*.007)%1);
       const [x,y,angle]=tracePosition(trace,fraction);
       line([[x-6*Math.cos(angle-.46),y-6*Math.sin(angle-.46)],[x,y],[x-6*Math.cos(angle+.46),y-6*Math.sin(angle+.46)]],'#b7eaff',1.4);
     }

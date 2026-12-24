@@ -433,3 +433,6 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem
   .component-ticker-group[aria-hidden=true] { display: none; }
   .component-ticker button { display: none; }
 }
+
+/* Remove a lista de componentes do painel do Sistema Central. */
+#component-directory { display: none !important; }
