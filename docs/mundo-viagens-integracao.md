@@ -13,6 +13,10 @@ Usar uma camada de provedores no backend autenticado; o navegador nunca recebe t
 - **Amadeus Self-Service:** busca e preço de voos; emissão em produção requer contrato com consolidador de passagens.
 - **Skyscanner Travel API:** acesso comercial sujeito a seleção; enquanto não aprovado, manter links/afiliados permitidos.
 
+## Opção corporativa no Brasil: Onfly
+
+A Onfly publica uma API para clientes Premium e Enterprise, com credenciais solicitadas pelo administrador e ambiente de testes opcional. A documentação pública informa automações para gestão de colaboradores, despesas/relatórios, adiantamentos, projetos e centros de custo. Ela não confirma se a API permite pesquisar e emitir bilhetes/hotéis, recuperar comprovantes ou cancelar reservas. Antes de escolher Onfly como motor da jornada, solicitar confirmação desses endpoints e escopos à equipe de integração. Se a API não cobrir reserva completa, a Onfly continua sendo opção de operação por encaminhamento, ou seguimos com provedores de inventário próprios.
+
 ## Opção para reserva dentro do Mundo Viagens
 
 - **Google Flights:** não é um motor de reservas plug-and-play. A integração oficial de pesquisa é para parceiros selecionados e entrega links para concluir a compra com companhias aéreas/OTAs. Serve para comparação e encaminhamento, não para emitir e devolver o comprovante ao Mundo Viagens.
