@@ -24,7 +24,7 @@ A Onfly publica uma API para clientes Premium e Enterprise, com credenciais soli
 - **Hotelbeds (hotéis):** oferece disponibilidade, revalidação da tarifa, criação e consulta de reserva, alteração e cancelamento. O caminho de produção inclui perfil, certificação e liberação comercial.
 - **Booking.com / Expedia:** também podem suportar reservas no portal com acesso de parceiro e credenciais aprovadas. A disponibilidade varia por programa e contrato.
 
-Caminho recomendado para um MVP transacional: Duffel para voos + Hotelbeds para hospedagem, em backend seguro e com ambiente de teste. Confirmar antes o modelo de cobrança corporativa, quem paga, quem recebe o comprovante e quem atende alterações/cancelamentos. Google Flights pode ficar como comparação externa.
+Caminho recomendado para reduzir integrações separadas: solicitar parceria com a Expedia Rapid e confirmar habilitação de voos + hospedagem para o modelo corporativo. Se aprovada, implementar ambas as categorias na mesma integração, em backend seguro e usando primeiro o ambiente de teste. Google Flights fica como comparação externa. Se o acesso à Expedia não for aprovado, alternativa técnica é Duffel para voos + Hotelbeds para hospedagem. Onfly pode ser o caminho operacional mais simples se a empresa já contratar o produto, mas é preciso confirmar com o fornecedor se sua API disponibiliza pesquisa, reserva, comprovante e cancelamento dentro do Mundo Viagens. Confirmar o modelo de cobrança corporativa, quem paga, quem recebe o comprovante e quem atende alterações/cancelamentos.
 
 ## Sequência para ativar reservas no próprio portal
 
