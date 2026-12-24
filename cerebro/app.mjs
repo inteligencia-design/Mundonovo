@@ -1,6 +1,6 @@
 import {agentRoles,areas,buildGraph,geography,memory,probes,related,repository,revision,statusLabels} from './catalog.mjs?v=20261219-fechamento-interno';
 import {createMonitor,reviewProbe} from './monitor.mjs?v=20261219-fechamento-interno';
-import {mountScene} from './scene.mjs?v=20261224-circuito-lento';
+import {mountScene} from './scene.mjs?v=20261224-circuito-bem-mais-lento';
 import {nextCron} from './schedule.mjs';
 import workflows from './workflows.mjs';
 import tradeSnapshot from './trade.mjs';
