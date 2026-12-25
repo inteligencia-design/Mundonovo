@@ -1,48 +1,160 @@
 {
-  "updated_at_utc": "2026-12-24T22:01:37.832108+00:00",
+  "updated_at_utc": "2026-12-25T02:39:47.735890+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests",
-    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests",
-    "Conflitos Internacionais: HTTP Error 429: Too Many Requests",
-    "Conflitos Internacionais: HTTP Error 429: Too Many Requests",
-    "Biodiesel: HTTP Error 429: Too Many Requests",
-    "Logística: HTTP Error 429: Too Many Requests",
-    "Câmbio: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 2,
-      "Comércio exterior": 14,
+      "Comércio exterior": 16,
       "Conflitos Internacionais": 0,
       "Câmbio": 11,
-      "Economia Brasileira": 68,
-      "Logística": 8,
-      "Mercado Financeiro Global": 84,
+      "Economia Brasileira": 64,
+      "Logística": 7,
+      "Mercado Financeiro Global": 80,
       "Petróleo": 12,
       "Soja": 9,
-      "Óleo de palma": 8
+      "Óleo de palma": 7
     },
     "region": {
-      "Global": 144,
+      "Global": 140,
       "Malásia": 0,
       "Indonésia": 1,
       "China": 0,
       "Índia": 0,
-      "Brasil": 71,
+      "Brasil": 67,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 1,
-      "Médio": 13,
-      "Baixo": 202
+      "Médio": 11,
+      "Baixo": 196
     }
   },
   "news": [
+    {
+      "id": "3255d6d9ca045d95e9",
+      "title_original": "Governadora do DF sanciona lei que cria de estatal para assumir obrigações do BRB",
+      "title_pt": "Governadora do DF sanciona lei que cria de estatal para assumir obrigações do BRB",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/24/governadora-do-df-sanciona-lei-que-cria-de-estatal-para-assumir-obrigaes-do-brb.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-24T23:59:11+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/7ad7121ea01518de1db824ea.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/24/governadora-do-df-sanciona-lei-que-cria-de-estatal-para-assumir-obrigaes-do-brb.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "6d83eed92515f76a64",
+      "title_original": "Em pronunciamento de Natal, Lula promete tarifa zero no transporte público e redução do preço dos alimentos",
+      "title_pt": "Em pronunciamento de Natal, Lula promete tarifa zero no transporte público e redução do preço dos alimentos",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/politica/noticia/2026/12/24/em-pronunciamento-de-natal-lula-promete-tarifa-zero-no-transporte-publico-e-reducao-do-preco-dos-alimentos.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-24T23:45:27+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/59acef4d3cde0a2b08ec1fdb.jpg",
+        "page": "https://valor.globo.com/politica/noticia/2026/12/24/em-pronunciamento-de-natal-lula-promete-tarifa-zero-no-transporte-publico-e-reducao-do-preco-dos-alimentos.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "b8f1250999f890da70",
+      "title_original": "Calor nível 5 no Rio: Concessionária pede uso consciente de energia e aponta ligações clandestinas como risco à rede",
+      "title_pt": "Calor nível 5 no Rio: Concessionária pede uso consciente de energia e aponta ligações clandestinas como risco à rede",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/calor-nivel-5-no-rio-concessionaria-pede-uso-consciente-de-energia-e-aponta-ligacoes-clandestinas-como-risco-a-rede/",
+      "link_kind": "article",
+      "published_at": "2026-12-24T23:38:07+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/1d0c0382986024ff16e744d7.jpg",
+        "page": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/calor-nivel-5-no-rio-concessionaria-pede-uso-consciente-de-energia-e-aponta-ligacoes-clandestinas-como-risco-a-rede/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "eab6769bf8f330b452",
+      "title_original": "Lula promete tarifa zero no transporte público aos fins de semana em 2027",
+      "title_pt": "Lula promete tarifa zero no transporte público aos fins de semana em 2027",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/politica/lula-promete-tarifa-zero-no-transporte-publico-aos-fins-de-semana-em-2027/",
+      "link_kind": "article",
+      "published_at": "2026-12-24T23:37:04+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/77a1a4082469db42ecdbe020.jpg",
+        "page": "https://www.cnnbrasil.com.br/politica/lula-promete-tarifa-zero-no-transporte-publico-aos-fins-de-semana-em-2027/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "03a4a7575e586bb961",
       "title_original": "Rússia e Ucrânia trocam acusações de violação do cessar-fogo de Natal",
@@ -990,16 +1102,15 @@
       }
     },
     {
-      "id": "a5c95d5a4a0f685327",
-      "title_original": "IPCA-15 reacende temor do mercado sobre efeito inflacionário do fim da 6x1",
-      "title_pt": "IPCA-15 reacende temor do mercado sobre efeito inflacionário do fim da 6x1",
+      "id": "8c613bf8503a4e723f",
+      "title_original": "IPCA-15 reacende temor do mercado sobre efeito inflacionário do fim da 6x1 - Valor Econômico",
+      "title_pt": "IPCA-15 reacende temor do mercado sobre efeito inflacionário do fim da 6x1 - Valor Econômico",
       "summary_pt": null,
       "summary_original": null,
       "source": "Valor Econômico",
       "url": "https://valor.globo.com/financas/intraday/post/2026/12/ipca-15-reacende-temor-do-mercado-sobre-efeito-inflacionario-do-fim-da-6x1.ghtml",
-      "link_kind": "article",
       "published_at": "2026-12-24T11:01:00+00:00",
-      "collected_at": "2026-12-24T14:59:23.764193+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
       "regions": [
         "Brasil"
       ],
@@ -1009,9 +1120,12 @@
       "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
       "context_confirmed": null,
       "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
       "language": "pt",
-      "source_type": "RSS do veículo",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNQks4RGdsNDM0S21aU1c2VFJsUnpkeFNHLWpWcmJOZXhFQW02dFo5UEJpYlVjY0N3VUR4R0Y4aDRXNjY0VUhKS0RPdndlVlVLUVJuN1ktQzhKRDlEV1lFakhLblhVcmx4X0ZlVU1RaUpBT1FMWlFCRW1TQVRrTXpEX1hCWHdoLTJQSGZfZU1lUXFFMXZUZlh1bHNsNWg1ZkRwNlhsdGJMeWF3SEVLMThVX3JGVFVJRTJFZkswbGd5NEgwMEFFYThVZGpRNjdZazFF0gHfAUFVX3lxTE1BTWplbTgyYlB1b28yT1ZCUGZTTDBzLVJFdXVYN0NRVWlKQkpKTGhKS21JMlFKcDN5WHo2dXhkWF9scGFjeXBLNkZDVmNmUlBlUkNkUDZkeFYtbHFsMGhDX1ZKRWRremhNVEZabVl2SnlqZTVmQ3FmQXdrVUVyMUxDLVB4NkxXei1nMTZyamlJLXhHcV9WWkgwY1JBajBDeURZSWZ5bjlYd3pkTnFmQ25DMS1kV1RMZGpVOE92ckZDWVdiS1M4X1RGWXZtek5TS09YUU1kbThMRGJIWnJLSXc?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
       "image": {
         "url": "./data/news-images/0806e185956f79c5585ae596.jpg",
         "page": "https://valor.globo.com/financas/intraday/post/2026/12/ipca-15-reacende-temor-do-mercado-sobre-efeito-inflacionario-do-fim-da-6x1.ghtml",
@@ -1484,7 +1598,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/onda-de-calor-no-brasil-impulsiona-precos-da-soja-em-chicago-veja-cotacoes/",
       "published_at": "2026-12-23T22:06:06+00:00",
-      "collected_at": "2026-12-24T22:01:37.832108+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
       "regions": [
         "Brasil"
       ],
@@ -1578,7 +1692,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-preve-biodiesel-a-20-ate-2030-e-pode-aquecer-mercado-da-soja/",
       "published_at": "2026-12-23T21:03:15+00:00",
-      "collected_at": "2026-12-24T22:01:37.832108+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
       "regions": [
         "Global"
       ],
@@ -3098,7 +3212,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/colheita-antecipada-da-soja-em-mt-esbarra-em-falta-de-chuva-e-credito-caro/",
       "published_at": "2026-12-23T12:01:00+00:00",
-      "collected_at": "2026-12-24T22:01:37.832108+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
       "regions": [
         "Global"
       ],
@@ -3372,36 +3486,6 @@
       }
     },
     {
-      "id": "8d3c51920b18fc7148",
-      "title_original": "China: exportações no lugar de imóveis",
-      "title_pt": "China: exportações no lugar de imóveis",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/opiniao/coluna/china-exportacoes-no-lugar-de-imoveis.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-23T08:00:00+00:00",
-      "collected_at": "2026-12-23T10:15:28.677630+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/opiniao/coluna/china-exportacoes-no-lugar-de-imoveis.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "5a059e361447fc5727",
       "title_original": "Por que os juros são tão altos? - Valor Econômico",
       "title_pt": "Por que os juros são tão altos? - Valor Econômico",
@@ -3429,6 +3513,36 @@
       "image": {
         "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
         "page": "https://valor.globo.com/brasil/coluna/por-que-os-juros-sao-tao-altos.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "8d3c51920b18fc7148",
+      "title_original": "China: exportações no lugar de imóveis",
+      "title_pt": "China: exportações no lugar de imóveis",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/opiniao/coluna/china-exportacoes-no-lugar-de-imoveis.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-23T08:00:00+00:00",
+      "collected_at": "2026-12-23T10:15:28.677630+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
+        "page": "https://valor.globo.com/opiniao/coluna/china-exportacoes-no-lugar-de-imoveis.ghtml",
         "author": "Valor Econômico",
         "kind": "publisher"
       }
@@ -4588,7 +4702,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-queda-em-chicago-pressiona-precos-no-brasil-e-negocios-devem-ser-retomados-apenas-em-janeiro/",
       "published_at": "2026-12-22T21:14:33+00:00",
-      "collected_at": "2026-12-24T22:01:37.832108+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
       "regions": [
         "Brasil"
       ],
@@ -5712,7 +5826,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/seis-estados-ja-atingiram-100-do-plantio-de-soja-mas-semeadura-apresenta-atraso-no-brasil/",
       "published_at": "2026-12-22T13:45:26+00:00",
-      "collected_at": "2026-12-24T22:01:37.832108+00:00",
+      "collected_at": "2026-12-25T02:39:47.735890+00:00",
       "regions": [
         "Brasil"
       ],
@@ -5943,128 +6057,6 @@
       "image": {
         "url": "./data/news-images/b15ed6c72497666ff62ddfa4.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/22/juros-futuros-iniciam-sessao-em-alta-em-mais-um-dia-de-liquidez-baixa.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "8118de5a78b6f26bb3",
-      "title_original": "China ameaça retaliar caso EUA sancionem novas restrições à exportação de chips",
-      "title_pt": "China ameaça retaliar caso EUA sancionem novas restrições à exportação de chips",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/mundo/noticia/2026/12/22/china-ameaa-retaliar-caso-eua-sancionem-novas-restries-exportao-de-chips.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-22T12:30:21+00:00",
-      "collected_at": "2026-12-22T17:49:51.019453+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/901c3ab1e3f6aba713af00b1.jpg",
-        "page": "https://valor.globo.com/mundo/noticia/2026/12/22/china-ameaa-retaliar-caso-eua-sancionem-novas-restries-exportao-de-chips.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "bc9768d191e74af1de",
-      "title_original": "Concurso em São Miguel dos Milagres exige registro ativo no CRT-08 e atualiza requisitos para cargos de topógrafo e eletricista; inscrições até 23 de dezembro.",
-      "title_pt": "Concurso em São Miguel dos Milagres exige registro ativo no CRT-08 e atualiza requisitos para cargos de topógrafo e eletricista; inscrições até 23 de dezembro.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/concurso-em-sao-miguel-dos-milagres-exige-registro-ativo-no-crt-08-e-atualiza-requisitos-para-cargos-de-topografo-e-eletricista-inscricoes-ate-23-de-dezembro/",
-      "link_kind": "article",
-      "published_at": "2026-12-22T11:45:17+00:00",
-      "collected_at": "2026-12-22T17:49:51.019453+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Logística",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/49664554d8e9353a1d47a51b.jpg",
-        "page": "https://reportermaceio.com.br/concurso-em-sao-miguel-dos-milagres-exige-registro-ativo-no-crt-08-e-atualiza-requisitos-para-cargos-de-topografo-e-eletricista-inscricoes-ate-23-de-dezembro/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "e439476f8360fe7d3f",
-      "title_original": "Temperaturas Favoráveis e Tempo Firme Marcam Previsão para Maragogi e Porto Calvo nesta Terça-Feira, 22 de Dezembro de 2026",
-      "title_pt": "Temperaturas Favoráveis e Tempo Firme Marcam Previsão para Maragogi e Porto Calvo nesta Terça-Feira, 22 de Dezembro de 2026",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/temperaturas-favoraveis-e-tempo-firme-marcam-previsao-para-maragogi-e-porto-calvo-nesta-terca-feira-22-de-dezembro-de-2026/",
-      "link_kind": "article",
-      "published_at": "2026-12-22T11:24:38+00:00",
-      "collected_at": "2026-12-22T17:49:51.019453+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Logística",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/9f2dfe0cee1a4f160edda24a.jpg",
-        "page": "https://reportermaceio.com.br/temperaturas-favoraveis-e-tempo-firme-marcam-previsao-para-maragogi-e-porto-calvo-nesta-terca-feira-22-de-dezembro-de-2026/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "242efce73c84d4083c",
-      "title_original": "Petróleo sobe com o aumento dos riscos ao fluxo da commodity no Oriente Médio",
-      "title_pt": "Petróleo sobe com o aumento dos riscos ao fluxo da commodity no Oriente Médio",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/22/petrleo-sobe-com-o-aumento-dos-riscos-ao-fluxo-da-commodity-no-oriente-mdio.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-22T11:22:19+00:00",
-      "collected_at": "2026-12-22T17:49:51.019453+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/d2ef0938cc7f7afa1d8ce7ce.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/22/petrleo-sobe-com-o-aumento-dos-riscos-ao-fluxo-da-commodity-no-oriente-mdio.ghtml",
         "author": "Valor Econômico",
         "kind": "publisher"
       }
