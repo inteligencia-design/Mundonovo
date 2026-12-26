@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-26T15:45:24.068952+00:00",
+  "updated_at_utc": "2026-12-26T19:53:33.163573+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
   "errors": [],
@@ -7,23 +7,23 @@
     "category": {
       "Aviação": 0,
       "Biodiesel": 2,
-      "Comércio exterior": 17,
+      "Comércio exterior": 15,
       "Conflitos Internacionais": 0,
-      "Câmbio": 9,
-      "Economia Brasileira": 64,
-      "Logística": 9,
-      "Mercado Financeiro Global": 79,
+      "Câmbio": 8,
+      "Economia Brasileira": 65,
+      "Logística": 8,
+      "Mercado Financeiro Global": 76,
       "Petróleo": 11,
       "Soja": 10,
       "Óleo de palma": 10
     },
     "region": {
-      "Global": 141,
+      "Global": 134,
       "Malásia": 2,
       "Indonésia": 1,
       "China": 0,
       "Índia": 0,
-      "Brasil": 67,
+      "Brasil": 68,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
@@ -31,10 +31,40 @@
     "impact": {
       "Alto": 1,
       "Médio": 15,
-      "Baixo": 195
+      "Baixo": 189
     }
   },
   "news": [
+    {
+      "id": "e4b34d056693537cf9",
+      "title_original": "Lula lamenta incêndio em lar de idosos de SC e promete fiscalização",
+      "title_pt": "Lula lamenta incêndio em lar de idosos de SC e promete fiscalização",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/lula-lamenta-incendio-em-lar-de-idosos-de-sc-e-promete-fiscalizacao",
+      "link_kind": "article",
+      "published_at": "2026-12-26T15:44:00+00:00",
+      "collected_at": "2026-12-26T19:53:33.163573+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/b05f3eadec10269247d5f395.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/lula-lamenta-incendio-em-lar-de-idosos-de-sc-e-promete-fiscalizacao",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "3203b00c1ba8f6c978",
       "title_original": "Casa de idosos em Porto Belo estava com alvará regular, diz prefeitura",
@@ -654,7 +684,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/mt-fecha-2026-com-recordes-na-producao-de-soja-e-salto-na-demanda-da-industria-de-biodiesel/",
       "published_at": "2026-12-25T14:01:00+00:00",
-      "collected_at": "2026-12-26T15:45:24.068952+00:00",
+      "collected_at": "2026-12-26T19:53:33.163573+00:00",
       "regions": [
         "Global"
       ],
@@ -1348,28 +1378,30 @@
       }
     },
     {
-      "id": "0cc83d8c0e8db46c39",
-      "title_original": "Ouro fecha em alta com dólar fraco, mas acumula queda na semana",
-      "title_pt": "Ouro fecha em alta com dólar fraco, mas acumula queda na semana",
+      "id": "f9d4df7179d3be8a85",
+      "title_original": "Ouro fecha em alta com dólar fraco, mas acumula queda na semana - Valor Econômico",
+      "title_pt": "Ouro fecha em alta com dólar fraco, mas acumula queda na semana - Valor Econômico",
       "summary_pt": null,
       "summary_original": null,
       "source": "Valor Econômico",
       "url": "https://valor.globo.com/financas/noticia/2026/12/24/ouro-fecha-em-alta-com-dolar-fraco-mas-acumula-queda-na-semana.ghtml",
-      "link_kind": "article",
       "published_at": "2026-12-24T18:14:05+00:00",
-      "collected_at": "2026-12-24T22:01:37.832108+00:00",
+      "collected_at": "2026-12-26T19:53:33.163573+00:00",
       "regions": [
-        "Global"
+        "Brasil"
       ],
-      "category": "Câmbio",
+      "category": "Economia Brasileira",
       "commodities": [],
       "impact": "Baixo",
       "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
       "context_confirmed": null,
       "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
       "language": "pt",
-      "source_type": "RSS do veículo",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPc202Y0Z5QTBFd2RLWEJ6a2Y3T1JVeUZzMTZNWmhuYTFrOElLQWJlS29idFI0eVU4WE1EOTNXbEd1MlJQNzRnczRtMXpPWkZYU2lmU3dvS25IWm05dDhYTlg3eHhyVURMRGN2bUpGTnNpTzdNT2xKemZXQ24xaHZFbkJmUWp4Q2R3bThlcVJWTjZncVBGam5xN3dnM19jTlB3U0otcTlaV1lyVjVYM1RmT2g1cm5PSzRJTUtTR9IBywFBVV95cUxPTzVPSEloLUYtX1BzZXlQRlpYb1Bja0dXa3JBZ2hNZUtpUkdiNndzN1hsVUZRQ2ZxNGpqZ2IyaGppSkVzTmtXYmQ1dVFQbWctdGRfNEYzdnR5cUlKTmVhcDFTSDZ6elk2NkhIS09EZmJMVm42Y0U1MDhHQkdFUnhQSnZlZUlMN1Y4MF9UV3Z2N3hZMkRyQS1XNU4zVU9nR05wWnliNWhEajZoOU4tNzUyRFUyVGQxRm9zWEZGMUlNb0txNDhMVTdEYjFKQQ?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
       "image": {
         "url": "./data/news-images/918aaa58b248a2875603e779.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/24/ouro-fecha-em-alta-com-dolar-fraco-mas-acumula-queda-na-semana.ghtml",
@@ -2548,7 +2580,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/onda-de-calor-no-brasil-impulsiona-precos-da-soja-em-chicago-veja-cotacoes/",
       "published_at": "2026-12-23T22:06:06+00:00",
-      "collected_at": "2026-12-26T15:45:24.068952+00:00",
+      "collected_at": "2026-12-26T19:53:33.163573+00:00",
       "regions": [
         "Brasil"
       ],
@@ -2642,7 +2674,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-preve-biodiesel-a-20-ate-2030-e-pode-aquecer-mercado-da-soja/",
       "published_at": "2026-12-23T21:03:15+00:00",
-      "collected_at": "2026-12-26T15:45:24.068952+00:00",
+      "collected_at": "2026-12-26T19:53:33.163573+00:00",
       "regions": [
         "Global"
       ],
@@ -3558,7 +3590,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-bahia-amplia-prazo-de-plantio-apos-impactos-do-el-nino/",
       "published_at": "2026-12-23T15:17:18+00:00",
-      "collected_at": "2026-12-26T15:45:24.068952+00:00",
+      "collected_at": "2026-12-26T19:53:33.163573+00:00",
       "regions": [
         "Global"
       ],
@@ -4164,7 +4196,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/colheita-antecipada-da-soja-em-mt-esbarra-em-falta-de-chuva-e-credito-caro/",
       "published_at": "2026-12-23T12:01:00+00:00",
-      "collected_at": "2026-12-26T15:45:24.068952+00:00",
+      "collected_at": "2026-12-26T19:53:33.163573+00:00",
       "regions": [
         "Global"
       ],
@@ -4344,38 +4376,6 @@
       }
     },
     {
-      "id": "fdc7fded8f68b5bf8a",
-      "title_original": "Trabuco avança na escolha de equipe da Fazenda - Valor Econômico",
-      "title_pt": "Trabuco avança na escolha de equipe da Fazenda - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/23/trabuco-avanca-na-escolha-de-equipe-da-fazenda.ghtml",
-      "published_at": "2026-12-23T08:00:01+00:00",
-      "collected_at": "2026-12-23T10:15:28.677630+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObTJ0V0tMd19uYk1lUm5WV182TFlFZG42RVF5VXV2dXNvQXBnSTV5djhMOTNfeGVZZHU4QkJXOEhKazR5U1RCTDZwVnViV1gyQWV2RzFPQkhkVThZLXdmN3ZNelBRZ0czeVdRcjRUc3lIRS1uSzhLOVFpc2xTd0tXaDlHWm5zbUgyX2QxV2VGMF9td2hOT3NQOHVUUkxYemw3cmlLS9IBswFBVV95cUxQc0tFc2hETG0xZnNnb09ic3QwZ1dVZW0wSlMwNVVjR0dEdWE4MEEzNzJqbzVyekRxTEtQYmpKY1h6NVdOY2dZRExFam04clVNQUlYWkZLRG9RM25jelBlYVVieGh6UUR0V2QtWTA4Qm05bEpzSnlOVkszM1BfZW9pVEc1U0lNOUlZeHhsWnRpbGNrMUVUdV9tTzVkSnFaQjY5UmJ6QWpUUjlQYW12QjlzNERnZw?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/b31643012c49fe42a96e43d9.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/23/trabuco-avanca-na-escolha-de-equipe-da-fazenda.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "4f9869d46d00905dd4",
       "title_original": "Fazenda precisa voltar a defender o Orçamento - Valor Econômico",
       "title_pt": "Fazenda precisa voltar a defender o Orçamento - Valor Econômico",
@@ -4403,6 +4403,38 @@
       "image": {
         "url": "./data/news-images/5cbe08be39afb19ffb358bd0.jpg",
         "page": "https://valor.globo.com/opiniao/coluna/fazenda-precisa-voltar-a-defender-o-orcamento.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "fdc7fded8f68b5bf8a",
+      "title_original": "Trabuco avança na escolha de equipe da Fazenda - Valor Econômico",
+      "title_pt": "Trabuco avança na escolha de equipe da Fazenda - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/12/23/trabuco-avanca-na-escolha-de-equipe-da-fazenda.ghtml",
+      "published_at": "2026-12-23T08:00:01+00:00",
+      "collected_at": "2026-12-23T10:15:28.677630+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObTJ0V0tMd19uYk1lUm5WV182TFlFZG42RVF5VXV2dXNvQXBnSTV5djhMOTNfeGVZZHU4QkJXOEhKazR5U1RCTDZwVnViV1gyQWV2RzFPQkhkVThZLXdmN3ZNelBRZ0czeVdRcjRUc3lIRS1uSzhLOVFpc2xTd0tXaDlHWm5zbUgyX2QxV2VGMF9td2hOT3NQOHVUUkxYemw3cmlLS9IBswFBVV95cUxQc0tFc2hETG0xZnNnb09ic3QwZ1dVZW0wSlMwNVVjR0dEdWE4MEEzNzJqbzVyekRxTEtQYmpKY1h6NVdOY2dZRExFam04clVNQUlYWkZLRG9RM25jelBlYVVieGh6UUR0V2QtWTA4Qm05bEpzSnlOVkszM1BfZW9pVEc1U0lNOUlZeHhsWnRpbGNrMUVUdV9tTzVkSnFaQjY5UmJ6QWpUUjlQYW12QjlzNERnZw?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/b31643012c49fe42a96e43d9.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2026/12/23/trabuco-avanca-na-escolha-de-equipe-da-fazenda.ghtml",
         "author": "Valor Econômico",
         "kind": "publisher"
       }
@@ -6074,36 +6106,6 @@
         "url": "./data/news-images/7a8b3c19ed73abf278eb8be7.jpg",
         "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-consultoria-ve-cenario-de-ajustes-nos-precos-e-oportunidades-de-valorizacao-em-2027/",
         "author": "Canal Rural",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "da02df39aa59e3694c",
-      "title_original": "Réveillon 2027 no Rio: 2,5 milhões de pessoas e espetáculo inédito de drones em Copacabana prometem uma virada memorável com grandes atrações musicais.",
-      "title_pt": "Réveillon 2027 no Rio: 2,5 milhões de pessoas e espetáculo inédito de drones em Copacabana prometem uma virada memorável com grandes atrações musicais.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/reveillon-2027-no-rio-25-milhoes-de-pessoas-e-espetaculo-inedito-de-drones-em-copacabana-prometem-uma-virada-memoravel-com-grandes-atracoes-musicais/",
-      "link_kind": "article",
-      "published_at": "2026-12-22T18:51:34+00:00",
-      "collected_at": "2026-12-22T22:42:32.775515+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/957c93a3b07babefea6d1ce6.jpg",
-        "page": "https://reportermaceio.com.br/reveillon-2027-no-rio-25-milhoes-de-pessoas-e-espetaculo-inedito-de-drones-em-copacabana-prometem-uma-virada-memoravel-com-grandes-atracoes-musicais/",
-        "author": "Repórter Maceió",
         "kind": "publisher"
       }
     },
