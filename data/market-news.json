@@ -1,8 +1,10 @@
 {
-  "updated_at_utc": "2026-12-26T19:53:33.163573+00:00",
+  "updated_at_utc": "2026-12-26T23:19:28.832496+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [],
+  "errors": [
+    "Aviação: HTTP Error 429: Too Many Requests"
+  ],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
@@ -10,20 +12,20 @@
       "Comércio exterior": 15,
       "Conflitos Internacionais": 0,
       "Câmbio": 8,
-      "Economia Brasileira": 65,
+      "Economia Brasileira": 66,
       "Logística": 8,
-      "Mercado Financeiro Global": 76,
+      "Mercado Financeiro Global": 75,
       "Petróleo": 11,
       "Soja": 10,
       "Óleo de palma": 10
     },
     "region": {
-      "Global": 134,
+      "Global": 133,
       "Malásia": 2,
       "Indonésia": 1,
       "China": 0,
       "Índia": 0,
-      "Brasil": 68,
+      "Brasil": 69,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
@@ -35,6 +37,38 @@
     }
   },
   "news": [
+    {
+      "id": "afdc79aab01d974711",
+      "title_original": "Alckmin diz que não há decisão sobre transferir Coaf e que órgão costuma ficar na Fazenda ou no BC - Valor Econômico",
+      "title_pt": "Alckmin diz que não há decisão sobre transferir Coaf e que órgão costuma ficar na Fazenda ou no BC - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/politica/noticia/2026/12/26/alckmin-diz-que-no-h-deciso-sobre-transferir-coaf-e-que-rgo-costuma-ficar-na-fazenda-ou-no-bc.ghtml",
+      "published_at": "2026-12-26T22:01:09+00:00",
+      "collected_at": "2026-12-26T23:19:28.832496+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQbUF6elg4VmcycUxRNWFZSVo1cnMwR2pqUi1pLXRmMjhSdThYd0V3QV80RmNFQzNoeTBIMDA4aHh1Sl9jMmRCZlVVWFoxdG5POHNxaVB0RFZaUll1OWJudzFXYkNVbm5ndWdpM21GZGU4UmIxYTY3SHc3R1NZSzd0ejJYWW00UGNFMHM3TWQtaXp5TTFhVUJCQU5YazEzRUVRWFJKVEZFcGk4ZmZQbVp4b2xsMVNtMURURlo1c1h6QVc3OE41RGgwLUFnYnRSOWpCZkJreWkwMXhXNGVpRWs2U0kzUC0wd9IB9AFBVV95cUxNZm5SNTlISFV4cmZLblh3VnRZOUNQNnZ6eFFudkpkMDR2RjRSRmxyaGdNU0c5R0wwV2RPZ0V5U1lOcHpmZExZVExDbEN1ZjFLSTdnUGV1bEJGSWdjeVNVaGRxZ1ZHZ2pfRTNsanh1cU93cDVLRy1vTG1FdVpDRmFTRmw1WDF0N0kyWXZXU284MG9aM3RrbDNTcmRsdS1OM2VOOV9XNVRtV2kwMHZkZXJwV2o1WmMzZk9RVFQ4M01rNmdMTzFXWEVZSFRvMHEzaU5yUGt0ZkNSUFUtMFdwSmJWWFd1cm93SmQ4cW52NkU0QkZWTHVy?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/e41c4ab10d17cb901f0a174c.jpg",
+        "page": "https://valor.globo.com/politica/noticia/2026/12/26/alckmin-diz-que-no-h-deciso-sobre-transferir-coaf-e-que-rgo-costuma-ficar-na-fazenda-ou-no-bc.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "e4b34d056693537cf9",
       "title_original": "Lula lamenta incêndio em lar de idosos de SC e promete fiscalização",
@@ -684,7 +718,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/mt-fecha-2026-com-recordes-na-producao-de-soja-e-salto-na-demanda-da-industria-de-biodiesel/",
       "published_at": "2026-12-25T14:01:00+00:00",
-      "collected_at": "2026-12-26T19:53:33.163573+00:00",
+      "collected_at": "2026-12-26T23:19:28.832496+00:00",
       "regions": [
         "Global"
       ],
@@ -2580,7 +2614,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/onda-de-calor-no-brasil-impulsiona-precos-da-soja-em-chicago-veja-cotacoes/",
       "published_at": "2026-12-23T22:06:06+00:00",
-      "collected_at": "2026-12-26T19:53:33.163573+00:00",
+      "collected_at": "2026-12-26T23:19:28.832496+00:00",
       "regions": [
         "Brasil"
       ],
@@ -2674,7 +2708,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-preve-biodiesel-a-20-ate-2030-e-pode-aquecer-mercado-da-soja/",
       "published_at": "2026-12-23T21:03:15+00:00",
-      "collected_at": "2026-12-26T19:53:33.163573+00:00",
+      "collected_at": "2026-12-26T23:19:28.832496+00:00",
       "regions": [
         "Global"
       ],
@@ -3590,7 +3624,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-bahia-amplia-prazo-de-plantio-apos-impactos-do-el-nino/",
       "published_at": "2026-12-23T15:17:18+00:00",
-      "collected_at": "2026-12-26T19:53:33.163573+00:00",
+      "collected_at": "2026-12-26T23:19:28.832496+00:00",
       "regions": [
         "Global"
       ],
@@ -4196,7 +4230,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/colheita-antecipada-da-soja-em-mt-esbarra-em-falta-de-chuva-e-credito-caro/",
       "published_at": "2026-12-23T12:01:00+00:00",
-      "collected_at": "2026-12-26T19:53:33.163573+00:00",
+      "collected_at": "2026-12-26T23:19:28.832496+00:00",
       "regions": [
         "Global"
       ],
@@ -6074,38 +6108,6 @@
         "url": "./data/news-images/73e178bd2b827624fb080747.jpg",
         "page": "https://www.cnnbrasil.com.br/economia/money/negocios/decimo-terceiro-salario-em-dolar-como-parte-do-bonus-pode-virar-reserva-internacional/",
         "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "3306e2ba9d766b1943",
-      "title_original": "Soja: consultoria vê cenário de ajustes nos preços e oportunidades de valorização em 2027",
-      "title_pt": "Soja: consultoria vê cenário de ajustes nos preços e oportunidades de valorização em 2027",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-consultoria-ve-cenario-de-ajustes-nos-precos-e-oportunidades-de-valorizacao-em-2027/",
-      "link_kind": "article",
-      "published_at": "2026-12-22T18:55:28+00:00",
-      "collected_at": "2026-12-22T22:42:32.775515+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/7a8b3c19ed73abf278eb8be7.jpg",
-        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-consultoria-ve-cenario-de-ajustes-nos-precos-e-oportunidades-de-valorizacao-em-2027/",
-        "author": "Canal Rural",
         "kind": "publisher"
       }
     },
