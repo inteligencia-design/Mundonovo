@@ -1,24 +1,31 @@
 {
-  "updated_at_utc": "2026-12-26T02:24:06.763976+00:00",
+  "updated_at_utc": "2026-12-26T09:01:07.881762+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [],
+  "errors": [
+    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests",
+    "Economia Brasileira: HTTP Error 429: Too Many Requests",
+    "Óleo de palma: HTTP Error 429: Too Many Requests",
+    "Biodiesel: HTTP Error 429: Too Many Requests",
+    "Câmbio: HTTP Error 429: Too Many Requests",
+    "Comércio exterior: HTTP Error 429: Too Many Requests"
+  ],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 3,
-      "Comércio exterior": 16,
+      "Comércio exterior": 17,
       "Conflitos Internacionais": 0,
       "Câmbio": 10,
       "Economia Brasileira": 63,
       "Logística": 6,
-      "Mercado Financeiro Global": 82,
+      "Mercado Financeiro Global": 79,
       "Petróleo": 10,
       "Soja": 9,
-      "Óleo de palma": 8
+      "Óleo de palma": 9
     },
     "region": {
-      "Global": 139,
+      "Global": 138,
       "Malásia": 1,
       "Indonésia": 1,
       "China": 0,
@@ -30,11 +37,41 @@
     },
     "impact": {
       "Alto": 1,
-      "Médio": 13,
-      "Baixo": 193
+      "Médio": 14,
+      "Baixo": 191
     }
   },
   "news": [
+    {
+      "id": "59a5a80d4e396d83f6",
+      "title_original": "Promessa de Lula, tarifa zero está travada no Congresso há cinco anos",
+      "title_pt": "Promessa de Lula, tarifa zero está travada no Congresso há cinco anos",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/politica/promessa-de-lula-tarifa-zero-esta-travada-no-congresso-ha-cinco-anos/",
+      "link_kind": "article",
+      "published_at": "2026-12-26T06:00:00+00:00",
+      "collected_at": "2026-12-26T09:01:07.881762+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/67f853320bd7920065bfee43.jpg",
+        "page": "https://www.cnnbrasil.com.br/politica/promessa-de-lula-tarifa-zero-esta-travada-no-congresso-ha-cinco-anos/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "566e57b76b68fd8e72",
       "title_original": "Incêndio em casa de repouso deixa 13 mortos em Porto Belo, Santa Catarina",
@@ -62,6 +99,38 @@
         "url": "./data/news-images/dbda1220d8bdb3c721c28990.jpg",
         "page": "https://www.cnnbrasil.com.br/nacional/sul/sc/incendio-em-casa-de-repouso-deixa-13-mortos-em-porto-belo-santa-catarina/",
         "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "cdf62b531314d76ff2",
+      "title_original": "Palm firm near $1,051 as Indonesia policy demand meets heavy stocks",
+      "title_pt": null,
+      "summary_pt": null,
+      "source": "Palm Oil Economics",
+      "url": "https://palmoileconomics.com/news/2026-12-26-market-brief",
+      "link_kind": "article",
+      "published_at": "2026-12-26T00:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-26T09:01:07.881762+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Boletim de mercado do óleo de palma.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Título, data e endereço conferidos no editor.",
+      "language": "en",
+      "source_type": "Boletim direto do editor",
+      "image": {
+        "url": "./data/news-images/53634d54a38afa730dbed335.jpg",
+        "page": "https://palmoileconomics.com/news/2026-12-26-market-brief",
+        "author": "Palm Oil Economics",
         "kind": "publisher"
       }
     },
@@ -2238,7 +2307,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/onda-de-calor-no-brasil-impulsiona-precos-da-soja-em-chicago-veja-cotacoes/",
       "published_at": "2026-12-23T22:06:06+00:00",
-      "collected_at": "2026-12-26T02:24:06.763976+00:00",
+      "collected_at": "2026-12-26T09:01:07.881762+00:00",
       "regions": [
         "Brasil"
       ],
@@ -3248,7 +3317,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-bahia-amplia-prazo-de-plantio-apos-impactos-do-el-nino/",
       "published_at": "2026-12-23T15:17:18+00:00",
-      "collected_at": "2026-12-26T02:24:06.763976+00:00",
+      "collected_at": "2026-12-26T09:01:07.881762+00:00",
       "regions": [
         "Global"
       ],
@@ -3854,7 +3923,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/colheita-antecipada-da-soja-em-mt-esbarra-em-falta-de-chuva-e-credito-caro/",
       "published_at": "2026-12-23T12:01:00+00:00",
-      "collected_at": "2026-12-26T02:24:06.763976+00:00",
+      "collected_at": "2026-12-26T09:01:07.881762+00:00",
       "regions": [
         "Global"
       ],
@@ -5344,7 +5413,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-queda-em-chicago-pressiona-precos-no-brasil-e-negocios-devem-ser-retomados-apenas-em-janeiro/",
       "published_at": "2026-12-22T21:14:33+00:00",
-      "collected_at": "2026-12-26T02:24:06.763976+00:00",
+      "collected_at": "2026-12-26T09:01:07.881762+00:00",
       "regions": [
         "Brasil"
       ],
@@ -6034,66 +6103,6 @@
         "url": "./data/news-images/2ed165aa5449fb5ed36e48c2.jpg",
         "page": "https://www.cnnbrasil.com.br/esportes/futebol/gremio/gremio-perde-18-posicoes-em-ranking-das-americas-e-e-unico-clube-das-duas-edicoes-a-ter-queda-de-receita-em-dolar/",
         "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "3bf9185ed99f788bcd",
-      "title_original": "Associação de semicondutores da China pede medidas de retaliação contra ações dos EUA",
-      "title_pt": "Associação de semicondutores da China pede medidas de retaliação contra ações dos EUA",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/22/associacao-de-semicondutores-da-china-pede-medidas-de-retaliacao-contra-acoes-dos-eua.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-22T16:36:49+00:00",
-      "collected_at": "2026-12-22T17:49:51.019453+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/8e1cbd2859f3ffe32d2f70fe.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/22/associacao-de-semicondutores-da-china-pede-medidas-de-retaliacao-contra-acoes-dos-eua.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "26afc7848a991eeb43",
-      "title_original": "Mulher vietnamita é presa no Galeão com 4 kg de cocaína escondidos em mala durante fiscalização da Polícia Federal",
-      "title_pt": "Mulher vietnamita é presa no Galeão com 4 kg de cocaína escondidos em mala durante fiscalização da Polícia Federal",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/mulher-vietnamita-e-presa-no-galeao-com-4-kg-de-cocaina-escondidos-em-mala-durante-fiscalizacao-da-policia-federal/",
-      "link_kind": "article",
-      "published_at": "2026-12-22T16:32:52+00:00",
-      "collected_at": "2026-12-22T17:49:51.019453+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/2539ad35593f919d575785e2.jpg",
-        "page": "https://reportermaceio.com.br/mulher-vietnamita-e-presa-no-galeao-com-4-kg-de-cocaina-escondidos-em-mala-durante-fiscalizacao-da-policia-federal/",
-        "author": "Repórter Maceió",
         "kind": "publisher"
       }
     },
