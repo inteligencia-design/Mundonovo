@@ -1,15 +1,8 @@
 {
-  "updated_at_utc": "2026-12-26T09:01:07.881762+00:00",
+  "updated_at_utc": "2026-12-26T10:03:48.509434+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests",
-    "Economia Brasileira: HTTP Error 429: Too Many Requests",
-    "Óleo de palma: HTTP Error 429: Too Many Requests",
-    "Biodiesel: HTTP Error 429: Too Many Requests",
-    "Câmbio: HTTP Error 429: Too Many Requests",
-    "Comércio exterior: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
@@ -17,28 +10,28 @@
       "Comércio exterior": 17,
       "Conflitos Internacionais": 0,
       "Câmbio": 10,
-      "Economia Brasileira": 63,
+      "Economia Brasileira": 62,
       "Logística": 6,
-      "Mercado Financeiro Global": 79,
+      "Mercado Financeiro Global": 78,
       "Petróleo": 10,
       "Soja": 9,
-      "Óleo de palma": 9
+      "Óleo de palma": 10
     },
     "region": {
-      "Global": 138,
-      "Malásia": 1,
+      "Global": 137,
+      "Malásia": 2,
       "Indonésia": 1,
       "China": 0,
       "Índia": 0,
-      "Brasil": 66,
+      "Brasil": 65,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 1,
-      "Médio": 14,
-      "Baixo": 191
+      "Médio": 15,
+      "Baixo": 189
     }
   },
   "news": [
@@ -69,6 +62,38 @@
         "url": "./data/news-images/67f853320bd7920065bfee43.jpg",
         "page": "https://www.cnnbrasil.com.br/politica/promessa-de-lula-tarifa-zero-esta-travada-no-congresso-ha-cinco-anos/",
         "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "23e45572c3a16d0348",
+      "title_original": "Projeção: FCPO entre MYR 4.600 e 4.780/t na semana de 28/12; exportações malaias de 1 a 25/12 estimadas em alta de 10,5% ante igual período de novembro",
+      "title_pt": "Projeção: FCPO entre MYR 4.600 e 4.780/t na semana de 28/12; exportações malaias de 1 a 25/12 estimadas em alta de 10,5% ante igual período de novembro",
+      "summary_pt": null,
+      "source": "Bernama",
+      "url": "https://www.bernama.com/en/market/news.php?id=2652013",
+      "link_kind": "article",
+      "published_at": "2026-12-26T03:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-26T10:03:48.509434+00:00",
+      "regions": [
+        "Malásia"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Classificação editorial indicativa do tema.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Endereço direto conferido na fonte.",
+      "language": "pt",
+      "source_type": "Seleção editorial",
+      "image": {
+        "url": "./data/news-images/3ca88a722ad240fa8e8e1568.jpg",
+        "page": "https://www.bernama.com/en/market/news.php?id=2652013",
+        "author": "Bernama",
         "kind": "publisher"
       }
     },
@@ -415,7 +440,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/mt-fecha-2026-com-recordes-na-producao-de-soja-e-salto-na-demanda-da-industria-de-biodiesel/",
       "published_at": "2026-12-25T14:01:00+00:00",
-      "collected_at": "2026-12-26T02:24:06.763976+00:00",
+      "collected_at": "2026-12-26T10:03:48.509434+00:00",
       "regions": [
         "Global"
       ],
@@ -2307,7 +2332,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/onda-de-calor-no-brasil-impulsiona-precos-da-soja-em-chicago-veja-cotacoes/",
       "published_at": "2026-12-23T22:06:06+00:00",
-      "collected_at": "2026-12-26T09:01:07.881762+00:00",
+      "collected_at": "2026-12-26T10:03:48.509434+00:00",
       "regions": [
         "Brasil"
       ],
@@ -2401,7 +2426,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-preve-biodiesel-a-20-ate-2030-e-pode-aquecer-mercado-da-soja/",
       "published_at": "2026-12-23T21:03:15+00:00",
-      "collected_at": "2026-12-26T02:24:06.763976+00:00",
+      "collected_at": "2026-12-26T10:03:48.509434+00:00",
       "regions": [
         "Global"
       ],
@@ -3317,7 +3342,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-bahia-amplia-prazo-de-plantio-apos-impactos-do-el-nino/",
       "published_at": "2026-12-23T15:17:18+00:00",
-      "collected_at": "2026-12-26T09:01:07.881762+00:00",
+      "collected_at": "2026-12-26T10:03:48.509434+00:00",
       "regions": [
         "Global"
       ],
@@ -3923,7 +3948,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/colheita-antecipada-da-soja-em-mt-esbarra-em-falta-de-chuva-e-credito-caro/",
       "published_at": "2026-12-23T12:01:00+00:00",
-      "collected_at": "2026-12-26T09:01:07.881762+00:00",
+      "collected_at": "2026-12-26T10:03:48.509434+00:00",
       "regions": [
         "Global"
       ],
@@ -5413,7 +5438,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-queda-em-chicago-pressiona-precos-no-brasil-e-negocios-devem-ser-retomados-apenas-em-janeiro/",
       "published_at": "2026-12-22T21:14:33+00:00",
-      "collected_at": "2026-12-26T09:01:07.881762+00:00",
+      "collected_at": "2026-12-26T10:03:48.509434+00:00",
       "regions": [
         "Brasil"
       ],
@@ -6073,36 +6098,6 @@
         "url": "./data/news-images/52c7456788cb3578c5416301.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/22/bolsas-na-europa-sobem-com-apoio-de-setor-bancario-e-de-automoveis-e-apesar-do-mau-humor-com-tecnologia.ghtml",
         "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "6f9f2f08824046bc18",
-      "title_original": "Grêmio perde 18 posições em ranking das Américas e é único clube das duas edições a ter queda de receita em dólar",
-      "title_pt": "Grêmio perde 18 posições em ranking das Américas e é único clube das duas edições a ter queda de receita em dólar",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/esportes/futebol/gremio/gremio-perde-18-posicoes-em-ranking-das-americas-e-e-unico-clube-das-duas-edicoes-a-ter-queda-de-receita-em-dolar/",
-      "link_kind": "article",
-      "published_at": "2026-12-22T16:59:30+00:00",
-      "collected_at": "2026-12-22T17:49:51.019453+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/2ed165aa5449fb5ed36e48c2.jpg",
-        "page": "https://www.cnnbrasil.com.br/esportes/futebol/gremio/gremio-perde-18-posicoes-em-ranking-das-americas-e-e-unico-clube-das-duas-edicoes-a-ter-queda-de-receita-em-dolar/",
-        "author": "CNN Brasil",
         "kind": "publisher"
       }
     },
