@@ -6,18 +6,18 @@
   "instrument": "Futuro contínuo de soja (vencimento pode mudar por rolagem)",
   "price_type": "Fechamento diário indicativo; não settlement oficial",
   "unit": "centavos de USD/bushel",
-  "updated_at_utc": "2026-12-25T11:08:48.482439+00:00",
+  "updated_at_utc": "2026-12-27T06:38:34.393454+00:00",
   "latest": {
     "date": "2026-12-24",
-    "value": 1279.0
+    "value": 1276.5
   },
   "baseline_30d": {
-    "date": "2026-11-25",
-    "value": 1244.0
+    "date": "2026-11-27",
+    "value": 1266.25
   },
-  "target_30d": "2026-11-25",
-  "change_30d_absolute": 35.0,
-  "change_30d_percent": 2.8135,
+  "target_30d": "2026-11-27",
+  "change_30d_absolute": 10.25,
+  "change_30d_percent": 0.8095,
   "last_three": [
     {
       "date": "2026-12-22",
@@ -29,7 +29,7 @@
     },
     {
       "date": "2026-12-24",
-      "value": 1279.0
+      "value": 1276.5
     }
   ],
   "converted_last_three": [
@@ -49,26 +49,26 @@
     },
     {
       "date": "2026-12-24",
-      "value": 1279.0,
-      "brl_per_60kg_bag": 160.1004,
+      "value": 1276.5,
+      "brl_per_60kg_bag": 159.7875,
       "ptax_date": "2026-12-24",
       "ptax_brl_usd": 5.6779
     }
   ],
   "converted_baseline_30d": {
-    "date": "2026-11-25",
-    "value": 1244.0,
-    "brl_per_60kg_bag": 161.3305,
-    "ptax_date": "2026-11-25",
-    "ptax_brl_usd": 5.8825
+    "date": "2026-11-27",
+    "value": 1266.25,
+    "brl_per_60kg_bag": 154.7386,
+    "ptax_date": "2026-11-27",
+    "ptax_brl_usd": 5.543
   },
   "converted_latest": {
     "date": "2026-12-24",
-    "value": 1279.0,
-    "brl_per_60kg_bag": 160.1004,
+    "value": 1276.5,
+    "brl_per_60kg_bag": 159.7875,
     "ptax_date": "2026-12-24",
     "ptax_brl_usd": 5.6779
   },
-  "average_last_three_brl_per_60kg_bag": 159.5272,
+  "average_last_three_brl_per_60kg_bag": 159.4229,
   "conversion_method": "CBOT US¢/bushel / 100 × (60 / 27.2155422) × PTAX venda BRL/USD na data ou último pregão anterior (até 5 dias)"
 }
