@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-27T02:51:05.690128+00:00",
+  "updated_at_utc": "2026-12-27T09:45:03.755368+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
   "errors": [],
@@ -7,7 +7,7 @@
     "category": {
       "Aviação": 0,
       "Biodiesel": 2,
-      "Comércio exterior": 15,
+      "Comércio exterior": 16,
       "Conflitos Internacionais": 0,
       "Câmbio": 8,
       "Economia Brasileira": 66,
@@ -15,10 +15,10 @@
       "Mercado Financeiro Global": 75,
       "Petróleo": 11,
       "Soja": 10,
-      "Óleo de palma": 9
+      "Óleo de palma": 10
     },
     "region": {
-      "Global": 132,
+      "Global": 134,
       "Malásia": 2,
       "Indonésia": 1,
       "China": 0,
@@ -30,11 +30,73 @@
     },
     "impact": {
       "Alto": 1,
-      "Médio": 14,
-      "Baixo": 189
+      "Médio": 15,
+      "Baixo": 190
     }
   },
   "news": [
+    {
+      "id": "8889cda77ac52dada1",
+      "title_original": "Tarifa zero, marco da IA e supersalários: as prioridades do governo no Congresso em 2027",
+      "title_pt": "Tarifa zero, marco da IA e supersalários: as prioridades do governo no Congresso em 2027",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/politica/tarifa-zero-marco-da-ia-e-supersalarios-as-prioridades-do-governo-no-congresso-em-2027/",
+      "link_kind": "article",
+      "published_at": "2026-12-27T06:25:30+00:00",
+      "collected_at": "2026-12-27T09:45:03.755368+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/ab590da1ee02495486792dae.jpg",
+        "page": "https://www.cnnbrasil.com.br/politica/tarifa-zero-marco-da-ia-e-supersalarios-as-prioridades-do-governo-no-congresso-em-2027/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "fe90beb1fade65f2fc",
+      "title_original": "Palm consolidates after nine-week high as Indonesia's export overhaul approaches",
+      "title_pt": null,
+      "summary_pt": null,
+      "source": "Palm Oil Economics",
+      "url": "https://palmoileconomics.com/news/2026-12-27-market-brief",
+      "link_kind": "article",
+      "published_at": "2026-12-27T00:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2026-12-27T09:45:03.755368+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Boletim de mercado do óleo de palma.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Título, data e endereço conferidos no editor.",
+      "language": "en",
+      "source_type": "Boletim direto do editor",
+      "image": {
+        "url": "./data/news-images/216dc6cbf7b5907460c3a4ad.jpg",
+        "page": "https://palmoileconomics.com/news/2026-12-27-market-brief",
+        "author": "Palm Oil Economics",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "afdc79aab01d974711",
       "title_original": "Alckmin diz que não há decisão sobre transferir Coaf e que órgão costuma ficar na Fazenda ou no BC - Valor Econômico",
@@ -716,7 +778,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/mt-fecha-2026-com-recordes-na-producao-de-soja-e-salto-na-demanda-da-industria-de-biodiesel/",
       "published_at": "2026-12-25T14:01:00+00:00",
-      "collected_at": "2026-12-27T02:51:05.690128+00:00",
+      "collected_at": "2026-12-27T09:45:03.755368+00:00",
       "regions": [
         "Global"
       ],
@@ -2612,7 +2674,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/onda-de-calor-no-brasil-impulsiona-precos-da-soja-em-chicago-veja-cotacoes/",
       "published_at": "2026-12-23T22:06:06+00:00",
-      "collected_at": "2026-12-27T02:51:05.690128+00:00",
+      "collected_at": "2026-12-27T09:45:03.755368+00:00",
       "regions": [
         "Brasil"
       ],
@@ -2706,7 +2768,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-preve-biodiesel-a-20-ate-2030-e-pode-aquecer-mercado-da-soja/",
       "published_at": "2026-12-23T21:03:15+00:00",
-      "collected_at": "2026-12-27T02:51:05.690128+00:00",
+      "collected_at": "2026-12-27T09:45:03.755368+00:00",
       "regions": [
         "Global"
       ],
@@ -4228,7 +4290,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/colheita-antecipada-da-soja-em-mt-esbarra-em-falta-de-chuva-e-credito-caro/",
       "published_at": "2026-12-23T12:01:00+00:00",
-      "collected_at": "2026-12-27T02:51:05.690128+00:00",
+      "collected_at": "2026-12-27T09:45:03.755368+00:00",
       "regions": [
         "Global"
       ],
@@ -4408,38 +4470,6 @@
       }
     },
     {
-      "id": "4f9869d46d00905dd4",
-      "title_original": "Fazenda precisa voltar a defender o Orçamento - Valor Econômico",
-      "title_pt": "Fazenda precisa voltar a defender o Orçamento - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/opiniao/coluna/fazenda-precisa-voltar-a-defender-o-orcamento.ghtml",
-      "published_at": "2026-12-23T08:00:01+00:00",
-      "collected_at": "2026-12-23T10:15:28.677630+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbmloMXQ4OFFSM1BkbVdQQkxBYzlOOUVhVndnNjdhU0ZuQ3lRT0dKZFFUYjZHcXhsaTZ3elVxTE0yT3Jmcmw5Z1VoVjJsSlcyU3FnN3ItcElaQlZLbUpMTmhpUXBNVnVUeHZvT2J3VUg2YkkzQ00xeVgxcWNtQThUdml5Tk1keDQtUnExMGtiVC0zUHpP0gGjAUFVX3lxTE5GOGhLUVNDRjVnNEMxcEVjX0w1cFJXZlFPME5Kak51RElVeXlfZEw5SjlrMTY1UHM2aEgzaFEwdC1iRkJSb1A5Vl9hYVhEQnN0dTNXTWZ2WHJ2aEVxMmJJeE9CRUEybjMtMWVPeTU4VWFSZ0NuOFNWWlgxczFzTVduZDU1QzBCT2dBQ2l3WkJ5TmVpN3RwdzFqT3NtaHlLdFZaN2s?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/5cbe08be39afb19ffb358bd0.jpg",
-        "page": "https://valor.globo.com/opiniao/coluna/fazenda-precisa-voltar-a-defender-o-orcamento.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "fdc7fded8f68b5bf8a",
       "title_original": "Trabuco avança na escolha de equipe da Fazenda - Valor Econômico",
       "title_pt": "Trabuco avança na escolha de equipe da Fazenda - Valor Econômico",
@@ -4467,6 +4497,38 @@
       "image": {
         "url": "./data/news-images/b31643012c49fe42a96e43d9.jpg",
         "page": "https://valor.globo.com/brasil/noticia/2026/12/23/trabuco-avanca-na-escolha-de-equipe-da-fazenda.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "4f9869d46d00905dd4",
+      "title_original": "Fazenda precisa voltar a defender o Orçamento - Valor Econômico",
+      "title_pt": "Fazenda precisa voltar a defender o Orçamento - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/opiniao/coluna/fazenda-precisa-voltar-a-defender-o-orcamento.ghtml",
+      "published_at": "2026-12-23T08:00:01+00:00",
+      "collected_at": "2026-12-23T10:15:28.677630+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbmloMXQ4OFFSM1BkbVdQQkxBYzlOOUVhVndnNjdhU0ZuQ3lRT0dKZFFUYjZHcXhsaTZ3elVxTE0yT3Jmcmw5Z1VoVjJsSlcyU3FnN3ItcElaQlZLbUpMTmhpUXBNVnVUeHZvT2J3VUg2YkkzQ00xeVgxcWNtQThUdml5Tk1keDQtUnExMGtiVC0zUHpP0gGjAUFVX3lxTE5GOGhLUVNDRjVnNEMxcEVjX0w1cFJXZlFPME5Kak51RElVeXlfZEw5SjlrMTY1UHM2aEgzaFEwdC1iRkJSb1A5Vl9hYVhEQnN0dTNXTWZ2WHJ2aEVxMmJJeE9CRUEybjMtMWVPeTU4VWFSZ0NuOFNWWlgxczFzTVduZDU1QzBCT2dBQ2l3WkJ5TmVpN3RwdzFqT3NtaHlLdFZaN2s?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/5cbe08be39afb19ffb358bd0.jpg",
+        "page": "https://valor.globo.com/opiniao/coluna/fazenda-precisa-voltar-a-defender-o-orcamento.ghtml",
         "author": "Valor Econômico",
         "kind": "publisher"
       }
@@ -6046,66 +6108,6 @@
         "url": "./data/news-images/32cd752758bea888da34a2f1.jpg",
         "page": "https://valor.globo.com/brasil/noticia/2026/12/22/mme-abre-consulta-pblica-sobre-exportao-de-energia-elica-e-solar-para-reduzir-cortes-de-gerao.ghtml",
         "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "a23e5f7d97ca31b0a9",
-      "title_original": "Festas de final de ano: cuidados essenciais com empréstimos e antecipações financeiras para evitar dívidas em janeiro e garantir um 2024 equilibrado.",
-      "title_pt": "Festas de final de ano: cuidados essenciais com empréstimos e antecipações financeiras para evitar dívidas em janeiro e garantir um 2024 equilibrado.",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/festas-de-final-de-ano-cuidados-essenciais-com-emprestimos-e-antecipacoes-financeiras-para-evitar-dividas-em-janeiro-e-garantir-um-2024-equilibrado/",
-      "link_kind": "article",
-      "published_at": "2026-12-22T19:02:38+00:00",
-      "collected_at": "2026-12-22T22:42:32.775515+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/6094a30bfb6e172d16f6b15c.jpg",
-        "page": "https://reportermaceio.com.br/festas-de-final-de-ano-cuidados-essenciais-com-emprestimos-e-antecipacoes-financeiras-para-evitar-dividas-em-janeiro-e-garantir-um-2024-equilibrado/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "92c6aa991133adba56",
-      "title_original": "Décimo terceiro salário em dólar: como parte do bônus pode virar reserva internacional",
-      "title_pt": "Décimo terceiro salário em dólar: como parte do bônus pode virar reserva internacional",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/negocios/decimo-terceiro-salario-em-dolar-como-parte-do-bonus-pode-virar-reserva-internacional/",
-      "link_kind": "article",
-      "published_at": "2026-12-22T19:00:53+00:00",
-      "collected_at": "2026-12-22T22:42:32.775515+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Câmbio",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/73e178bd2b827624fb080747.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/negocios/decimo-terceiro-salario-em-dolar-como-parte-do-bonus-pode-virar-reserva-internacional/",
-        "author": "CNN Brasil",
         "kind": "publisher"
       }
     },
