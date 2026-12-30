@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "model_version": 4,
-  "generated_at": "2026-12-30T02:59:27.675368+00:00",
+  "generated_at": "2026-12-30T17:00:28.713261+00:00",
   "cutoff": "2026-12-30",
   "method_note": "Combinação de tendências amortecidas, reversão à média e referência ingênua. Pesos calibrados por erro histórico; intervalos empíricos sujeitos a mudança de regime.",
   "assets": [
@@ -13,8 +13,8 @@
       "source": "BCB · PTAX venda",
       "source_url": "https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes",
       "refresh_error": null,
-      "last_date": "2026-12-29",
-      "last_value": 5.6797,
+      "last_date": "2026-12-30",
+      "last_value": 5.6768,
       "history": [
         {
           "date": "2025-12-30",
@@ -1011,6 +1011,10 @@
         {
           "date": "2026-12-29",
           "value": 5.6797
+        },
+        {
+          "date": "2026-12-30",
+          "value": 5.6768
         }
       ],
       "status": "estimated",
@@ -1019,26 +1023,26 @@
           "days": 30,
           "target": "2027-01-29",
           "status": "estimated",
-          "central": 5.696727935057066,
-          "change_pct": 0.29980342372071256,
+          "central": 5.693219219692942,
+          "change_pct": 0.28923371781535145,
           "method": "ensemble",
           "origins": 59,
           "weights": {
-            "naive": 0.289920345557406,
-            "trend_short": 0.09523892229242203,
-            "trend_long": 0.1780821483035487,
-            "reversion": 0.4367585838466233
+            "naive": 0.28932507878202934,
+            "trend_short": 0.09474731814330777,
+            "trend_long": 0.18002506638317506,
+            "reversion": 0.4359025366914878
           },
           "validation": "holdout",
-          "lower": 5.568106353119815,
-          "upper": 6.430296800271319,
+          "lower": 5.5646505985502905,
+          "upper": 6.426322640258311,
           "nominal_interval": 0.8,
-          "mae": 0.2847478171146524,
-          "naive_mae": 0.2846661016949152,
-          "rmse": 0.37625691127439326,
-          "bias": -0.20375576836369239,
-          "mase": 9.383507001931232,
-          "wape": 0.05179590590159062,
+          "mae": 0.28504156445811807,
+          "naive_mae": 0.2851779661016949,
+          "rmse": 0.37634003810594463,
+          "bias": -0.20396527943511755,
+          "mase": 9.427430006916488,
+          "wape": 0.051777025507370004,
           "direction_accuracy": 0.4406779661016949,
           "calibration_coverage": 0.7966101694915254
         },
@@ -1046,8 +1050,8 @@
           "days": 60,
           "target": "2027-02-28",
           "status": "estimated",
-          "central": 5.705575594578418,
-          "change_pct": 0.4555803049178353,
+          "central": 5.702391874184131,
+          "change_pct": 0.45081514557727687,
           "method": "ensemble",
           "origins": 53,
           "weights": {
@@ -1057,14 +1061,14 @@
             "reversion": 0.451358322731016
           },
           "validation": "holdout",
-          "lower": 5.586905703092701,
-          "upper": 6.54632522724482,
+          "lower": 5.583788200689473,
+          "upper": 6.542672367197987,
           "nominal_interval": 0.8,
           "mae": 0.4726779206718648,
           "naive_mae": 0.47086415094339623,
           "rmse": 0.5183624276380029,
           "bias": -0.4444553871990532,
-          "mase": 15.576507743681333,
+          "mase": 15.633292012763922,
           "wape": 0.08460685764484419,
           "direction_accuracy": 0.5094339622641509,
           "calibration_coverage": 0.8113207547169812
@@ -1073,54 +1077,54 @@
           "days": 90,
           "target": "2027-03-30",
           "status": "estimated",
-          "central": 5.895138976338692,
-          "change_pct": 3.793140066177636,
+          "central": 5.844158879071199,
+          "change_pct": 2.948120051282399,
           "method": "ensemble",
           "origins": 47,
           "weights": {
-            "naive": 0.23527313307243822,
-            "trend_short": 0.044553827207382,
-            "trend_long": 0.5729499096980404,
-            "reversion": 0.14722313002213944
+            "naive": 0.259734440695906,
+            "trend_short": 0.044414241918153206,
+            "trend_long": 0.4826096424706819,
+            "reversion": 0.21324167491525894
           },
           "validation": "holdout",
           "contributions_pp": {
             "naive": 0.0,
-            "trend_short": 0.018613836341522225,
-            "trend_long": 4.1227075809557805,
-            "reversion": -0.34818135111966264
+            "trend_short": 0.0018161302974234162,
+            "trend_long": 3.4197174952266978,
+            "reversion": -0.4734135742417288
           },
-          "lower": 6.305093541623034,
-          "upper": 6.674441395450138,
+          "lower": 6.255943994561864,
+          "upper": 6.6144658343124805,
           "nominal_interval": 0.8,
-          "mae": 0.49596913676300947,
-          "naive_mae": 0.5064936170212766,
-          "rmse": 0.5165039193579589,
-          "bias": -0.49596913676300947,
-          "mase": 16.344040543368255,
-          "wape": 0.0877815200262602,
-          "direction_accuracy": 0.851063829787234,
+          "mae": 0.5009864585008554,
+          "naive_mae": 0.5079553191489361,
+          "rmse": 0.5205205143556704,
+          "bias": -0.5009864585008554,
+          "mase": 16.569565147134014,
+          "wape": 0.08861077323255435,
+          "direction_accuracy": 0.7872340425531915,
           "calibration_coverage": 0.7872340425531915
         },
         {
           "days": 120,
           "target": "2027-04-29",
           "status": "reference",
-          "central": 5.743797924045039,
-          "change_pct": 1.1285441844646638,
+          "central": 5.7387905407792985,
+          "change_pct": 1.0919979703230442,
           "method": "ensemble",
-          "origins": 134,
+          "origins": 135,
           "weights": {
-            "naive": 0.2599704153244934,
-            "trend_short": 0.18184091823902362,
-            "trend_long": 0.247107468812042,
-            "reversion": 0.311081197624441
+            "naive": 0.259765502809166,
+            "trend_short": 0.18341585619046538,
+            "trend_long": 0.2474630240131518,
+            "reversion": 0.3093556169872168
           },
           "validation": "limited",
-          "lower": 5.360562993574872,
-          "upper": 6.267748650289692,
+          "lower": 5.3558897105339405,
+          "upper": 6.2622844922325385,
           "band_method": "historical_scenario",
-          "band_samples": 168
+          "band_samples": 169
         }
       ]
     },
