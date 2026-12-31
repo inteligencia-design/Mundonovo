@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "model_version": 4,
-  "generated_at": "2026-12-30T17:00:28.713261+00:00",
-  "cutoff": "2026-12-30",
+  "generated_at": "2026-12-31T00:58:25.363565+00:00",
+  "cutoff": "2026-12-31",
   "method_note": "Combinação de tendências amortecidas, reversão à média e referência ingênua. Pesos calibrados por erro histórico; intervalos empíricos sujeitos a mudança de regime.",
   "assets": [
     {
@@ -16,10 +16,6 @@
       "last_date": "2026-12-30",
       "last_value": 5.6768,
       "history": [
-        {
-          "date": "2025-12-30",
-          "value": 5.5024
-        },
         {
           "date": "2025-12-31",
           "value": 5.5024
@@ -1021,110 +1017,110 @@
       "horizons": [
         {
           "days": 30,
-          "target": "2027-01-29",
+          "target": "2027-01-30",
           "status": "estimated",
-          "central": 5.693219219692942,
-          "change_pct": 0.28923371781535145,
+          "central": 5.694068963861384,
+          "change_pct": 0.3042024355514483,
           "method": "ensemble",
           "origins": 59,
           "weights": {
-            "naive": 0.28932507878202934,
-            "trend_short": 0.09474731814330777,
-            "trend_long": 0.18002506638317506,
-            "reversion": 0.4359025366914878
+            "naive": 0.2875613815038283,
+            "trend_short": 0.09524311337822564,
+            "trend_long": 0.18317704452802486,
+            "reversion": 0.4340184605899212
           },
           "validation": "holdout",
-          "lower": 5.5646505985502905,
-          "upper": 6.426322640258311,
+          "lower": 5.565490473928698,
+          "upper": 6.427397363588718,
           "nominal_interval": 0.8,
-          "mae": 0.28504156445811807,
+          "mae": 0.28503966025149896,
           "naive_mae": 0.2851779661016949,
-          "rmse": 0.37634003810594463,
-          "bias": -0.20396527943511755,
-          "mase": 9.427430006916488,
-          "wape": 0.051777025507370004,
-          "direction_accuracy": 0.4406779661016949,
+          "rmse": 0.3763745724731168,
+          "bias": -0.20372268265715338,
+          "mase": 9.389506115661852,
+          "wape": 0.051776679613412833,
+          "direction_accuracy": 0.423728813559322,
           "calibration_coverage": 0.7966101694915254
         },
         {
           "days": 60,
-          "target": "2027-02-28",
+          "target": "2027-03-01",
           "status": "estimated",
-          "central": 5.702391874184131,
-          "change_pct": 0.45081514557727687,
+          "central": 5.692454854469589,
+          "change_pct": 0.2757689978436506,
           "method": "ensemble",
           "origins": 53,
           "weights": {
-            "naive": 0.2535195517789862,
-            "trend_short": 0.09294114727129553,
-            "trend_long": 0.20218097821870232,
-            "reversion": 0.451358322731016
+            "naive": 0.25346233678314517,
+            "trend_short": 0.08846358105285118,
+            "trend_long": 0.18072034448777846,
+            "reversion": 0.47735373767622513
           },
           "validation": "holdout",
-          "lower": 5.583788200689473,
-          "upper": 6.542672367197987,
+          "lower": 5.576002959409339,
+          "upper": 6.5287376686629015,
           "nominal_interval": 0.8,
-          "mae": 0.4726779206718648,
+          "mae": 0.47265531566241414,
           "naive_mae": 0.47086415094339623,
-          "rmse": 0.5183624276380029,
-          "bias": -0.4444553871990532,
-          "mase": 15.633292012763922,
-          "wape": 0.08460685764484419,
+          "rmse": 0.5181139404610343,
+          "bias": -0.4447406457641654,
+          "mase": 15.569763074712275,
+          "wape": 0.08460281146723991,
           "direction_accuracy": 0.5094339622641509,
           "calibration_coverage": 0.8113207547169812
         },
         {
           "days": 90,
-          "target": "2027-03-30",
+          "target": "2027-03-31",
           "status": "estimated",
-          "central": 5.844158879071199,
-          "change_pct": 2.948120051282399,
+          "central": 5.818561155481068,
+          "change_pct": 2.4972018651540973,
           "method": "ensemble",
           "origins": 47,
           "weights": {
-            "naive": 0.259734440695906,
-            "trend_short": 0.044414241918153206,
-            "trend_long": 0.4826096424706819,
-            "reversion": 0.21324167491525894
+            "naive": 0.2727368297009466,
+            "trend_short": 0.04434177367032763,
+            "trend_long": 0.43009514678719124,
+            "reversion": 0.25282624984153446
           },
           "validation": "holdout",
           "contributions_pp": {
             "naive": 0.0,
-            "trend_short": 0.0018161302974234162,
-            "trend_long": 3.4197174952266978,
-            "reversion": -0.4734135742417288
+            "trend_short": 0.0018134542490013813,
+            "trend_long": 3.0614962794448664,
+            "reversion": -0.5661078685397665
           },
-          "lower": 6.255943994561864,
-          "upper": 6.6144658343124805,
+          "lower": 6.231114662217708,
+          "upper": 6.584151441095016,
           "nominal_interval": 0.8,
-          "mae": 0.5009864585008554,
+          "mae": 0.5027264453097282,
           "naive_mae": 0.5079553191489361,
-          "rmse": 0.5205205143556704,
-          "bias": -0.5009864585008554,
-          "mase": 16.569565147134014,
-          "wape": 0.08861077323255435,
-          "direction_accuracy": 0.7872340425531915,
+          "rmse": 0.5219525046308271,
+          "bias": -0.5027264453097282,
+          "mase": 16.56033770379788,
+          "wape": 0.08891852920865405,
+          "direction_accuracy": 0.6382978723404256,
           "calibration_coverage": 0.7872340425531915
         },
         {
           "days": 120,
-          "target": "2027-04-29",
+          "target": "2027-04-30",
           "status": "reference",
-          "central": 5.7387905407792985,
-          "change_pct": 1.0919979703230442,
+          "central": 5.7379671371230545,
+          "change_pct": 1.0774932554089345,
           "method": "ensemble",
-          "origins": 135,
+          "origins": 134,
           "weights": {
-            "naive": 0.259765502809166,
-            "trend_short": 0.18341585619046538,
-            "trend_long": 0.2474630240131518,
-            "reversion": 0.3093556169872168
+            "naive": 0.25835893170460233,
+            "trend_short": 0.18100813072594213,
+            "trend_long": 0.247038407922225,
+            "reversion": 0.31359452964723056
           },
           "validation": "limited",
-          "lower": 5.3558897105339405,
-          "upper": 6.2622844922325385,
+          "lower": 5.356376704250167,
+          "upper": 6.231461292503376,
           "band_method": "historical_scenario",
-          "band_samples": 169
+          "band_samples": 168
         }
       ]
     },
@@ -2184,7 +2180,7 @@
       "horizons": [
         {
           "days": 30,
-          "target": "2027-01-29",
+          "target": "2027-01-30",
           "status": "estimated",
           "central": 4.162116514362566,
           "change_pct": -0.09321857026967084,
@@ -2211,10 +2207,10 @@
         },
         {
           "days": 60,
-          "target": "2027-02-28",
+          "target": "2027-03-01",
           "status": "estimated",
-          "central": 4.156282776356949,
-          "change_pct": -0.23325068754322942,
+          "central": 4.156100420873406,
+          "change_pct": -0.23762791950538986,
           "method": "ensemble",
           "origins": 56,
           "weights": {
@@ -2224,8 +2220,8 @@
             "reversion": 0.5326993852806213
           },
           "validation": "holdout",
-          "lower": 4.153901377660973,
-          "upper": 4.259449099072451,
+          "lower": 4.153719126660481,
+          "upper": 4.259262217201826,
           "nominal_interval": 0.8,
           "mae": 0.049411092984346316,
           "naive_mae": 0.050575,
@@ -2238,10 +2234,10 @@
         },
         {
           "days": 90,
-          "target": "2027-03-30",
+          "target": "2027-03-31",
           "status": "estimated",
-          "central": 4.153493961166231,
-          "change_pct": -0.3001929628845268,
+          "central": 4.153374215343752,
+          "change_pct": -0.3030673225215663,
           "method": "ensemble",
           "origins": 50,
           "weights": {
@@ -2253,12 +2249,12 @@
           "validation": "holdout",
           "contributions_pp": {
             "naive": 0.0,
-            "trend_short": 0.035674400490763765,
-            "trend_long": 0.012302602236396525,
-            "reversion": -0.3481699656116991
+            "trend_short": 0.03567951647651216,
+            "trend_long": 0.012355136095190027,
+            "reversion": -0.3511019750932805
           },
-          "lower": 4.137351328530804,
-          "upper": 4.262375117972852,
+          "lower": 4.137232048102724,
+          "upper": 4.262252233091115,
           "nominal_interval": 0.8,
           "mae": 0.05607748554890156,
           "naive_mae": 0.05874600000000006,
@@ -2271,10 +2267,10 @@
         },
         {
           "days": 120,
-          "target": "2027-04-29",
+          "target": "2027-04-30",
           "status": "estimated",
-          "central": 4.1274935826647825,
-          "change_pct": -0.9243019043499223,
+          "central": 4.127299379029074,
+          "change_pct": -0.9289635374682303,
           "method": "ensemble",
           "origins": 43,
           "weights": {
@@ -2284,8 +2280,8 @@
             "reversion": 0.9659020132459528
           },
           "validation": "holdout",
-          "lower": 4.16031754473679,
-          "upper": 4.243622289497082,
+          "lower": 4.160121796693405,
+          "upper": 4.243422621863277,
           "nominal_interval": 0.8,
           "mae": 0.07452040639257376,
           "naive_mae": 0.054676744186046525,
@@ -2750,7 +2746,7 @@
       "horizons": [
         {
           "days": 30,
-          "target": "2027-01-29",
+          "target": "2027-01-30",
           "status": "reference",
           "central": 4637.7018775047745,
           "change_pct": -0.5211952487178317,
@@ -2770,10 +2766,10 @@
         },
         {
           "days": 60,
-          "target": "2027-02-28",
+          "target": "2027-03-01",
           "status": "reference",
-          "central": 4692.72378100234,
-          "change_pct": 0.6590257615259443,
+          "central": 4692.352020611407,
+          "change_pct": 0.651051493166177,
           "method": "ensemble",
           "origins": 34,
           "weights": {
@@ -2783,17 +2779,17 @@
             "reversion": 0.21694707748007588
           },
           "validation": "limited",
-          "lower": 4259.082511768806,
-          "upper": 4911.7065072760515,
+          "lower": 4258.745104699164,
+          "upper": 4911.317398942277,
           "band_method": "historical_scenario",
           "band_samples": 68
         },
         {
           "days": 90,
-          "target": "2027-03-30",
+          "target": "2027-03-31",
           "status": "reference",
-          "central": 4611.966386132133,
-          "change_pct": -1.073222090687831,
+          "central": 4611.460964832471,
+          "change_pct": -1.084063388406875,
           "method": "ensemble",
           "origins": 12,
           "weights": {
@@ -2805,18 +2801,18 @@
           "validation": "limited",
           "contributions_pp": {
             "naive": 0.0,
-            "trend_short": 0.5584790136656014,
-            "trend_long": -0.22073662607943115,
-            "reversion": -1.4109644782740043
+            "trend_short": 0.5585236475487089,
+            "trend_long": -0.22146866807790774,
+            "reversion": -1.421118367877686
           },
-          "lower": 4194.996593076117,
-          "upper": 5041.170162452727,
+          "lower": 4194.536867125702,
+          "upper": 5040.61770509246,
           "band_method": "historical_scenario",
           "band_samples": 46
         },
         {
           "days": 120,
-          "target": "2027-04-29",
+          "target": "2027-04-30",
           "status": "reference",
           "central": 4662.0,
           "change_pct": 0.0,
@@ -3893,7 +3889,7 @@
       "horizons": [
         {
           "days": 30,
-          "target": "2027-01-29",
+          "target": "2027-01-30",
           "status": "estimated",
           "central": 92.45808314730775,
           "change_pct": -0.6361277299218204,
@@ -3920,10 +3916,10 @@
         },
         {
           "days": 60,
-          "target": "2027-02-28",
+          "target": "2027-03-01",
           "status": "estimated",
-          "central": 93.49955222575521,
-          "change_pct": 0.4831297428857795,
+          "central": 93.52803572847483,
+          "change_pct": 0.5137407076569955,
           "method": "ensemble",
           "origins": 56,
           "weights": {
@@ -3933,8 +3929,8 @@
             "reversion": 0.40142764582956786
           },
           "validation": "holdout",
-          "lower": 68.72816360240493,
-          "upper": 133.08183305301048,
+          "lower": 68.74910080251213,
+          "upper": 133.12237481672446,
           "nominal_interval": 0.8,
           "mae": 27.598496978843418,
           "naive_mae": 28.338035714285716,
@@ -3947,10 +3943,10 @@
         },
         {
           "days": 90,
-          "target": "2027-03-30",
+          "target": "2027-03-31",
           "status": "estimated",
-          "central": 98.00765723679214,
-          "change_pct": 5.327949744000149,
+          "central": 98.0499541386798,
+          "change_pct": 5.373405844900381,
           "method": "ensemble",
           "origins": 49,
           "weights": {
@@ -3962,12 +3958,12 @@
           "validation": "holdout",
           "contributions_pp": {
             "naive": 0.0,
-            "trend_short": -0.2840389302770069,
-            "trend_long": -0.39593513000943586,
-            "reversion": 6.007923804286606
+            "trend_short": -0.28406273065193943,
+            "trend_long": -0.3972007041224453,
+            "reversion": 6.054669279674771
           },
-          "lower": 85.05284302055198,
-          "upper": 130.73008516016168,
+          "lower": 85.08954904799853,
+          "upper": 130.78650399254357,
           "nominal_interval": 0.8,
           "mae": 14.314133748434564,
           "naive_mae": 16.72612244897959,
@@ -3980,10 +3976,10 @@
         },
         {
           "days": 120,
-          "target": "2027-04-29",
+          "target": "2027-04-30",
           "status": "reference",
-          "central": 101.60704432793015,
-          "change_pct": 9.196178751133965,
+          "central": 101.64786680446171,
+          "change_pct": 9.240050300334989,
           "method": "ensemble",
           "origins": 141,
           "weights": {
@@ -3993,8 +3989,8 @@
             "reversion": 0.9640637377347366
           },
           "validation": "limited",
-          "lower": 70.00799588363121,
-          "upper": 157.05293765595155,
+          "lower": 70.03612286821073,
+          "upper": 157.1160365277284,
           "band_method": "historical_scenario",
           "band_samples": 175
         }
@@ -5056,7 +5052,7 @@
       "horizons": [
         {
           "days": 30,
-          "target": "2027-01-29",
+          "target": "2027-01-30",
           "status": "estimated",
           "central": 86.42686269943296,
           "change_pct": -0.24600334783823063,
@@ -5083,10 +5079,10 @@
         },
         {
           "days": 60,
-          "target": "2027-02-28",
+          "target": "2027-03-01",
           "status": "estimated",
-          "central": 86.71710437809546,
-          "change_pct": 0.08899397287103206,
+          "central": 86.7250754971812,
+          "change_pct": 0.09819424882409056,
           "method": "ensemble",
           "origins": 56,
           "weights": {
@@ -5096,8 +5092,8 @@
             "reversion": 0.2956524366314229
           },
           "validation": "holdout",
-          "lower": 69.76335857178044,
-          "upper": 108.03067041602046,
+          "lower": 69.76977128635372,
+          "upper": 108.04060069845983,
           "nominal_interval": 0.8,
           "mae": 15.705814382155669,
           "naive_mae": 15.545892857142857,
@@ -5110,10 +5106,10 @@
         },
         {
           "days": 90,
-          "target": "2027-03-30",
+          "target": "2027-03-31",
           "status": "estimated",
-          "central": 88.08697266402062,
-          "change_pct": 1.67009771932205,
+          "central": 88.10073658981368,
+          "change_pct": 1.6859840602651,
           "method": "ensemble",
           "origins": 49,
           "weights": {
@@ -5125,12 +5121,12 @@
           "validation": "holdout",
           "contributions_pp": {
             "naive": 0.0,
-            "trend_short": -0.12521674846193587,
-            "trend_long": -0.504709114679506,
-            "reversion": 2.300023582463475
+            "trend_short": -0.12522756280666927,
+            "trend_long": -0.5063804964158861,
+            "reversion": 2.317592119487646
           },
-          "lower": 75.91460386615024,
-          "upper": 108.15589659919291,
+          "lower": 75.92646581284478,
+          "upper": 108.1727963709736,
           "nominal_interval": 0.8,
           "mae": 10.854011843273923,
           "naive_mae": 12.659387755102042,
@@ -5143,10 +5139,10 @@
         },
         {
           "days": 120,
-          "target": "2027-04-29",
+          "target": "2027-04-30",
           "status": "reference",
-          "central": 90.65695349013376,
-          "change_pct": 4.636372911050035,
+          "central": 90.67570479189668,
+          "change_pct": 4.658015687784722,
           "method": "ensemble",
           "origins": 142,
           "weights": {
@@ -5156,8 +5152,8 @@
             "reversion": 0.9213386732854786
           },
           "validation": "limited",
-          "lower": 73.05944737943159,
-          "upper": 148.23511469406634,
+          "lower": 73.07455884845524,
+          "upper": 148.26577534678495,
           "band_method": "historical_scenario",
           "band_samples": 176
         }
@@ -5899,7 +5895,7 @@
       "horizons": [
         {
           "days": 30,
-          "target": "2027-01-29",
+          "target": "2027-01-30",
           "status": "estimated",
           "central": 138.2887163638424,
           "change_pct": 0.20921475640753862,
@@ -5927,10 +5923,10 @@
         },
         {
           "days": 60,
-          "target": "2027-02-28",
+          "target": "2027-03-01",
           "status": "estimated",
-          "central": 138.12923816100385,
-          "change_pct": 0.09365084130714685,
+          "central": 138.34535886723143,
+          "change_pct": 0.25026004871842034,
           "method": "ensemble",
           "origins": 44,
           "weights": {
@@ -5941,8 +5937,8 @@
             "seasonal": 0.03868181669467411
           },
           "validation": "holdout",
-          "lower": 112.82354158591625,
-          "upper": 154.3027763249147,
+          "lower": 113.00006832139438,
+          "upper": 154.54420258220966,
           "nominal_interval": 0.8,
           "mae": 9.39675692518354,
           "naive_mae": 9.25,
@@ -5955,7 +5951,7 @@
         },
         {
           "days": 90,
-          "target": "2027-03-30",
+          "target": "2027-03-31",
           "status": "estimated",
           "central": 138.0785000372052,
           "change_pct": 0.05688408493129682,
@@ -5990,7 +5986,7 @@
         },
         {
           "days": 120,
-          "target": "2027-04-29",
+          "target": "2027-04-30",
           "status": "estimated",
           "central": 137.14814638850322,
           "change_pct": -0.6172852257223083,
@@ -7505,7 +7501,7 @@
       "horizons": [
         {
           "days": 30,
-          "target": "2027-01-29",
+          "target": "2027-01-30",
           "status": "reference",
           "central": 58.69946889583376,
           "change_pct": -2.036934419503078,
@@ -7525,7 +7521,7 @@
         },
         {
           "days": 60,
-          "target": "2027-02-28",
+          "target": "2027-03-01",
           "status": "reference",
           "central": 58.840842292911844,
           "change_pct": -1.8009975084915864,
@@ -7545,7 +7541,7 @@
         },
         {
           "days": 90,
-          "target": "2027-03-30",
+          "target": "2027-03-31",
           "status": "reference",
           "central": 59.210041819440185,
           "change_pct": -1.1848434255003593,
@@ -7571,7 +7567,7 @@
         },
         {
           "days": 120,
-          "target": "2027-04-29",
+          "target": "2027-04-30",
           "status": "reference",
           "central": 59.67241662495646,
           "change_pct": -0.41318987824355835,
