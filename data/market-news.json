@@ -1,42 +1,412 @@
 {
-  "updated_at_utc": "2026-12-31T15:46:54.935663+00:00",
+  "updated_at_utc": "2026-12-31T21:42:07.941775+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Câmbio: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
-      "Biodiesel": 2,
+      "Biodiesel": 1,
       "Comércio exterior": 16,
       "Conflitos Internacionais": 0,
       "Câmbio": 7,
-      "Economia Brasileira": 61,
-      "Logística": 14,
-      "Mercado Financeiro Global": 87,
-      "Petróleo": 18,
-      "Soja": 9,
+      "Economia Brasileira": 56,
+      "Logística": 12,
+      "Mercado Financeiro Global": 84,
+      "Petróleo": 19,
+      "Soja": 10,
       "Óleo de palma": 8
     },
     "region": {
-      "Global": 159,
+      "Global": 155,
       "Malásia": 1,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 62,
+      "Brasil": 57,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 25,
-      "Baixo": 197
+      "Médio": 24,
+      "Baixo": 189
     }
   },
   "news": [
+    {
+      "id": "96f3e9fb0c01bbb9b3",
+      "title_original": "Receita divulga cartilhas de orientação sobre reforma tributária - Valor Econômico",
+      "title_pt": "Receita divulga cartilhas de orientação sobre reforma tributária - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/legislacao/noticia/2026/12/31/receita-divulga-cartilhas-de-orientao-sobre-reforma-tributria.ghtml",
+      "published_at": "2026-12-31T21:36:35+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbXVrejBYeFZSZTdlZlNKcDZJbmMzT2hnOWY3bng0RTh2c3JibTdVVThqWnRQVExoNVdwTkdMRWdqbklkNGxmM3lBLTZUbEFhZ1hhbTh2QlFxdzVEU3RxVDE4dGN4aVdOd1hMT0xMN2ZWOE04U0l2NWlBc2NibDAwc1FpcTBBSDNtWUpnSVB2VjdSOTV0M003ZFhOOVBENDlBNE41N0dIR0NkOEZfOGRYb0FoMDU5b0lrckJRY01n0gHMAUFVX3lxTFB1X2VmV3dHZEtpenB3eDhZNm9hS3lWejBzMmpWeHF5ZlRDZHUtUFUxR2Y1S2JzamU4eFhYUEo1aFlMOHloNHhwcEM3MG0zV3NWN1BZSVN4c3Z1dXVQQ0pJMjhnZURXVHBlaDRaVFJuMzhoamVoZ3Bnd3ExUXRDYUNJZzlIMGE0YTlKVkRGLUt3SzRTMjg0NnlZSVhoZ2tlRXlUc25lZlFxcndEblphOU5qRE5PWEZIX0pzMXZiVTc1cExTdl9zRWY5RWNpWQ?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/b1fa8f6e483a6ce4ce7499ed.jpg",
+        "page": "https://valor.globo.com/legislacao/noticia/2026/12/31/receita-divulga-cartilhas-de-orientao-sobre-reforma-tributria.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "a3f5c1444bd9fc53f2",
+      "title_original": "Bolsas de NY caem com alta do petróleo e dos juros dos Treasuries; S&P sobe 6,14% no ano - Valor Econômico",
+      "title_pt": "Bolsas de NY caem com alta do petróleo e dos juros dos Treasuries; S&P sobe 6,14% no ano - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/31/bolsas-de-ny-caem-com-alta-do-petroleo-e-dos-juros-dos-treasuries-sandp-sobe-614percent-no-ano.ghtml",
+      "published_at": "2026-12-31T21:17:26+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: juros",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQRk5ncVphLTBDOURFNzZNdkpRMTZxTkUtMDktMFZRUmpSeUF0NVp0eGJsRTBFWmgxc0dVOUVBclN4TUh0bEZRTEJObjVkSWJIZHFXeEh2RUt1cDNjYWUxUUNNWWloZlhSckNhZV9nTVlZVUREUE5JTlh6ZXBWbVc4VGtHTURWUHRPSHFuaU10SFQ5OEtucXpQNnhDdHdraEloMEJBYTdNMExEN0FsYlNLdFIxQk11VEQzX2ltR0s1YWtENDRlbVp6MFpXMG9PV0QzWHVyNmsxUXNONUdLZFdJYng2ejBpMGfSAfYBQVVfeXFMUEowbDZva0k0T1FMcUpQYXZpTVJTaXJlSEZhY0JKY0dfVEVGMEtLY1ZwVkl1b09vWFZoY2c2a3hGWnQxTVJMMnlSSWpqSExpR0RmSDB0YmxjQS02UlM2M1J1eXcxeGVTWk5IdVlPVlE5ZGpkNmNmbEN0dXp3ZWxNamxEMHBoQ3pndmhUUHR2SU5UaGZUVkpVTm1scjF3Ylg0Mm9fYWJEMmVpVjlfcHVqa2NDQ3d1dGxreE9iSXo5WEp4d1lyeUlKUDlDblozaUstNWRmamRTeHFyendiajNKZ0J1Ukg0WVlzc1p2MEd1QzdJS1A0VXFR?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/82576a25018c3284eeb7b4f3.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/31/bolsas-de-ny-caem-com-alta-do-petroleo-e-dos-juros-dos-treasuries-sandp-sobe-614percent-no-ano.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "fa62d33b5aae474386",
+      "title_original": "Petróleo dispara com Trump avaliando novos ataques ao Irã e Brent sobe 48% no ano",
+      "title_pt": "Petróleo dispara com Trump avaliando novos ataques ao Irã e Brent sobe 48% no ano",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/31/petrleo-dispara-com-trump-avaliando-novos-ataques-ao-ir-e-brent-sobe-48-pontos-percentuais-no-ano.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-31T21:13:10+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/eec1d6f4e58adeae86ab5fc6.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/31/petrleo-dispara-com-trump-avaliando-novos-ataques-ao-ir-e-brent-sobe-48-pontos-percentuais-no-ano.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "cdd43a1c2cf6e32613",
+      "title_original": "Soja no DF apresenta boas condições, mas previsão de calor e tempo seco preocupa produtores",
+      "title_pt": "Soja no DF apresenta boas condições, mas previsão de calor e tempo seco preocupa produtores",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-no-df-apresenta-boas-condicoes-mas-previsao-de-calor-e-tempo-seco-preocupa-produtores/",
+      "link_kind": "article",
+      "published_at": "2026-12-31T21:11:48+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/d8be025ccb95e0b6636480a8.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-no-df-apresenta-boas-condicoes-mas-previsao-de-calor-e-tempo-seco-preocupa-produtores/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "ca76c48506f041f073",
+      "title_original": "Soja sobe e milho e trigo recuam no último pregão do ano em Chicago",
+      "title_pt": "Soja sobe e milho e trigo recuam no último pregão do ano em Chicago",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/agro/soja-sobe-e-milho-e-trigo-recuam-no-ultimo-pregao-do-ano-em-chicago/",
+      "link_kind": "article",
+      "published_at": "2026-12-31T20:33:17+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/8ff3fe6fa1ee88f0aabc533d.jpg",
+        "page": "https://www.cnnbrasil.com.br/agro/soja-sobe-e-milho-e-trigo-recuam-no-ultimo-pregao-do-ano-em-chicago/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "882366c9bc1cb522cd",
+      "title_original": "Petróleo sobe 7% enquanto Trump avalia retomar ataques ao Irã",
+      "title_pt": "Petróleo sobe 7% enquanto Trump avalia retomar ataques ao Irã",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/petroleo-sobe-7-enquanto-trump-avalia-retomar-ataques-ao-ira/",
+      "link_kind": "article",
+      "published_at": "2026-12-31T19:34:48+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/30eea1f7ea168bfb49a5551a.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/mercado/petroleo-sobe-7-enquanto-trump-avalia-retomar-ataques-ao-ira/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "bfe378e802c0a9e1f8",
+      "title_original": "Porto Alegre decreta situação de emergência após temporal",
+      "title_pt": "Porto Alegre decreta situação de emergência após temporal",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/porto-alegre-decreta-situacao-de-emergencia-apos-temporal",
+      "link_kind": "article",
+      "published_at": "2026-12-31T19:25:00+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/e94ee93f043341c683171739.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/porto-alegre-decreta-situacao-de-emergencia-apos-temporal",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "739ef8ad7ab4e38522",
+      "title_original": "Companhias aéreas dos EUA pedem para Trump não impor tarifas de 10% sobre aeronaves da Embraer",
+      "title_pt": "Companhias aéreas dos EUA pedem para Trump não impor tarifas de 10% sobre aeronaves da Embraer",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/negocios/companhias-aereas-dos-eua-pedem-para-trump-nao-impor-tarifas-de-10-sobre-aeronaves-da-embraer/",
+      "link_kind": "article",
+      "published_at": "2026-12-31T19:09:32+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/6f5d67dd393631a1e9d7309b.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/negocios/companhias-aereas-dos-eua-pedem-para-trump-nao-impor-tarifas-de-10-sobre-aeronaves-da-embraer/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "5fe82f8b1cb8cafd31",
+      "title_original": "Porto Alegre decreta emergência após vendaval devastar cidade; festa de Réveillon foi cancelada",
+      "title_pt": "Porto Alegre decreta emergência após vendaval devastar cidade; festa de Réveillon foi cancelada",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/nacional/sul/rs/porto-alegre-decreta-emergencia-apos-vendaval-devastar-cidade-festa-de-reveillon-foi-cancelada/",
+      "link_kind": "article",
+      "published_at": "2026-12-31T18:08:58+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/131310d8ff480c25cfffd29d.jpg",
+        "page": "https://www.cnnbrasil.com.br/nacional/sul/rs/porto-alegre-decreta-emergencia-apos-vendaval-devastar-cidade-festa-de-reveillon-foi-cancelada/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "579920da98ba517a54",
+      "title_original": "Parte de Porto Alegre pode passar virada do ano sem água e luz",
+      "title_pt": "Parte de Porto Alegre pode passar virada do ano sem água e luz",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/parte-de-porto-alegre-pode-passar-virada-de-ano-sem-agua-e-luz",
+      "link_kind": "article",
+      "published_at": "2026-12-31T17:56:00+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Logística",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/e94ee93f043341c683171739.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/parte-de-porto-alegre-pode-passar-virada-de-ano-sem-agua-e-luz",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "805b90f7fe1f7a2622",
+      "title_original": "Caixa participa das negociações para demolição do Estádio Olímpico, do Grêmio, e construção de prédio residencial",
+      "title_pt": "Caixa participa das negociações para demolição do Estádio Olímpico, do Grêmio, e construção de prédio residencial",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/31/caixa-participa-das-negociaes-para-demolio-do-estdio-olmpico-do-grmio-e-construo-de-prdio-residencial.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-31T16:10:32+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/40f2aa96f3de1093d06a0632.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2026/12/31/caixa-participa-das-negociaes-para-demolio-do-estdio-olmpico-do-grmio-e-construo-de-prdio-residencial.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "e581112e8d05f1f861",
+      "title_original": "Audi aumenta investimento em marketing em 30,8% e soma 16 milhões de visualizações com ações de F1",
+      "title_pt": "Audi aumenta investimento em marketing em 30,8% e soma 16 milhões de visualizações com ações de F1",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/empresas/marketing/noticia/2026/12/31/audi-aumenta-investimento-em-marketing-em-308percent-e-soma-16-milhoes-de-visualizacoes-com-acoes-de-f1.ghtml",
+      "link_kind": "article",
+      "published_at": "2026-12-31T15:58:19+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/92421b415eb892e8c29368ce.jpg",
+        "page": "https://valor.globo.com/empresas/marketing/noticia/2026/12/31/audi-aumenta-investimento-em-marketing-em-308percent-e-soma-16-milhoes-de-visualizacoes-com-acoes-de-f1.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "514b9f57dc6372c96f",
       "title_original": "CVM restringe operações de fundo de investimento por suspeita de uso de recursos de terceiros em transações com criptoativos",
@@ -1422,7 +1792,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/adeus-ao-recorde-onda-de-calor-e-falta-de-chuva-motivam-cortes-na-producao-de-soja/",
       "published_at": "2026-12-30T19:30:00+00:00",
-      "collected_at": "2026-12-31T15:46:54.935663+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
       "regions": [
         "Global"
       ],
@@ -2860,7 +3230,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/perdi-100-da-soja-produtor-do-rs-relata-drama-apos-enchentes-que-alagaram-lavouras/",
       "published_at": "2026-12-29T20:49:48+00:00",
-      "collected_at": "2026-12-31T15:46:54.935663+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
       "regions": [
         "Global"
       ],
@@ -3510,7 +3880,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/plantio-de-soja-chega-a-96-no-brasil-mas-avanco-ainda-e-desigual-veja-estados-que-lideram/",
       "published_at": "2026-12-29T14:34:30+00:00",
-      "collected_at": "2026-12-31T15:46:54.935663+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
       "regions": [
         "Brasil"
       ],
@@ -3574,7 +3944,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/safra-brasileira-de-soja-cai-para-1767-milhoes-de-toneladas-diz-agresource/",
       "published_at": "2026-12-29T13:44:04+00:00",
-      "collected_at": "2026-12-31T15:46:54.935663+00:00",
+      "collected_at": "2026-12-31T21:42:07.941775+00:00",
       "regions": [
         "Global"
       ],
@@ -5618,40 +5988,6 @@
       }
     },
     {
-      "id": "af9a1ca2211b69f92a",
-      "title_original": "Soja encerra 2026 com recuperação dos preços, aponta Cepea - Canal Rural",
-      "title_pt": "Soja encerra 2026 com recuperação dos preços, aponta Cepea - Canal Rural",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/agricultura/soja/soja-encerra-2026-com-recuperacao-dos-precos-aponta-cepea/",
-      "published_at": "2026-12-28T11:22:17+00:00",
-      "collected_at": "2026-12-31T15:46:54.935663+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Soja",
-      "commodities": [
-        "Soja"
-      ],
-      "impact": "Médio",
-      "impact_reason": "A manchete menciona fatores de mercado: preço",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOHFJU3lwSTA3Z1B4ak1nSG9MZkdrRmN1VE1rS1JXU1Npc0JDY3g3QkNtcjFKMXI2WWVmalJ5U2huQWNzR2hrV2duUG1xR0ZTMVg1Yk5FTnlRTGJWRU5WMHNxWkticWpkUHpXaHdtNl93Mnl4VF9IVjVTaTNKMVhWYWZzcC1hOG1nLUZHS2JsRDVWeFNMRDJDbGhIdVBWN1dISmN0b1N4ODE?oc=5",
-      "publisher_url": "https://www.canalrural.com.br",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/5886399d98be4b5cfe349165.jpg",
-        "page": "https://www.canalrural.com.br/agricultura/soja/soja-encerra-2026-com-recuperacao-dos-precos-aponta-cepea/",
-        "author": "Canal Rural",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "ab8e7c4d5344dfa6a7",
       "title_original": "Com equipe da Fazenda, Lula 4 emula Lula 1 - Valor Econômico",
       "title_pt": "Com equipe da Fazenda, Lula 4 emula Lula 1 - Valor Econômico",
@@ -5776,246 +6112,6 @@
       }
     },
     {
-      "id": "de3b2dd4d7355c118a",
-      "title_original": "BC cria grupo para análise de autorização de nova bolsa",
-      "title_pt": "BC cria grupo para análise de autorização de nova bolsa",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/28/bc-cria-grupo-para-analise-de-autorizacao-de-nova-bolsa.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T08:00:00+00:00",
-      "collected_at": "2026-12-28T08:50:58.358387+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/28/bc-cria-grupo-para-analise-de-autorizacao-de-nova-bolsa.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "280a1e943b66781b96",
-      "title_original": "Proventos recuam 40% sob impacto de tributação e juros",
-      "title_pt": "Proventos recuam 40% sob impacto de tributação e juros",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/28/proventos-recuam-40-sob-impacto-de-tributacao-e-juros.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T08:00:00+00:00",
-      "collected_at": "2026-12-28T08:50:58.358387+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/d407ae79698640bafe45f3b5.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/28/proventos-recuam-40-sob-impacto-de-tributacao-e-juros.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "8f9b33784f5b2b4db1",
-      "title_original": "Adiar início da reforma tributária é gesto de boa-fé, afirma Ceron",
-      "title_pt": "Adiar início da reforma tributária é gesto de boa-fé, afirma Ceron",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/brasil/noticia/2026/12/28/adiar-inicio-da-reforma-tributaria-e-gesto-de-boa-fe-afirma-ceron.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T08:00:00+00:00",
-      "collected_at": "2026-12-28T08:50:58.358387+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/9f7f3de0be8aab0927d53fab.jpg",
-        "page": "https://valor.globo.com/brasil/noticia/2026/12/28/adiar-inicio-da-reforma-tributaria-e-gesto-de-boa-fe-afirma-ceron.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "f5d9d1eadc905821d0",
-      "title_original": "Trump anuncia ataque contra instalações militares em Cuba",
-      "title_pt": "Trump anuncia ataque contra instalações militares em Cuba",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/internacional/eua-lancam-ataque-contra-cuba/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T07:21:16+00:00",
-      "collected_at": "2026-12-28T08:50:58.358387+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/3b7331ec35731781ce06f742.jpg",
-        "page": "https://www.cnnbrasil.com.br/internacional/eua-lancam-ataque-contra-cuba/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "bb0ce748814ee906d5",
-      "title_original": "Entenda ponto a ponto do novo calendário da reforma tributária para 2027",
-      "title_pt": "Entenda ponto a ponto do novo calendário da reforma tributária para 2027",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/entenda-ponto-a-ponto-do-novo-calendario-da-reforma-tributaria-para-2027/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T07:05:55+00:00",
-      "collected_at": "2026-12-28T08:50:58.358387+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/bce04ba137dc1edeccd073a9.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/entenda-ponto-a-ponto-do-novo-calendario-da-reforma-tributaria-para-2027/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "b33305a8cabd463f2e",
-      "title_original": "Ex-premiê de Bangladesh condenada à pena de morte no país chega à fronteira com a Índia em meio a agitações",
-      "title_pt": "Ex-premiê de Bangladesh condenada à pena de morte no país chega à fronteira com a Índia em meio a agitações",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/internacional/ex-premie-de-bangladesh-condenada-a-pena-de-morte-no-pais-chega-a-fronteira-com-a-india-em-meio-a-agitacoes/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T06:31:08+00:00",
-      "collected_at": "2026-12-28T08:50:58.358387+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/dd827f911ce36f5aaacb942f.jpg",
-        "page": "https://www.cnnbrasil.com.br/internacional/ex-premie-de-bangladesh-condenada-a-pena-de-morte-no-pais-chega-a-fronteira-com-a-india-em-meio-a-agitacoes/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "bc9b6c680f6d4ec334",
-      "title_original": "Guto Ferreira detalha planejamento do Vila para Série A com espinha dorsal do acesso e contratações pontuais",
-      "title_pt": "Guto Ferreira detalha planejamento do Vila para Série A com espinha dorsal do acesso e contratações pontuais",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/esportes/futebol/guto-ferreira-detalha-planejamento-do-vila-para-serie-a-com-espinha-dorsal-do-acesso-e-contratacoes-pontuais/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T00:45:42+00:00",
-      "collected_at": "2026-12-28T01:19:30.121128+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/29a04a9341531d1a237d8017.jpg",
-        "page": "https://www.cnnbrasil.com.br/esportes/futebol/guto-ferreira-detalha-planejamento-do-vila-para-serie-a-com-espinha-dorsal-do-acesso-e-contratacoes-pontuais/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "f1281efe589b463aa7",
-      "title_original": "Houthis e forças do governo iemenita trocam acusações sobre ataque no mercado de Taiz",
-      "title_pt": "Houthis e forças do governo iemenita trocam acusações sobre ataque no mercado de Taiz",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/mundo/noticia/2026/12/27/houthis-e-foras-do-governo-iemenita-trocam-acusaes-sobre-ataque-no-mercado-de-taiz.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T00:11:20+00:00",
-      "collected_at": "2026-12-28T01:19:30.121128+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/9506caa5a195d28b89eff74b.jpg",
-        "page": "https://valor.globo.com/mundo/noticia/2026/12/27/houthis-e-foras-do-governo-iemenita-trocam-acusaes-sobre-ataque-no-mercado-de-taiz.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "ba7fd40f77aa12ca9d",
       "title_original": "Palm holds near range top as policy tightens supply outlook",
       "title_pt": null,
@@ -6048,66 +6144,6 @@
       }
     },
     {
-      "id": "ff2cc4bcd4472d2f97",
-      "title_original": "Trump sinaliza que permitirá reforço de controle de exportações de chips de IA, mas afirma que não assinará lei",
-      "title_pt": "Trump sinaliza que permitirá reforço de controle de exportações de chips de IA, mas afirma que não assinará lei",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/mundo/noticia/2026/12/27/nao-vou-assinar-diz-trump-sobre-projeto-de-lei-que-reforca-controle-de-exportacao-de-chips-de-ia.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-27T22:13:41+00:00",
-      "collected_at": "2026-12-28T01:19:30.121128+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/1bc0f1ef06ff06e91b3e8ddc.jpg",
-        "page": "https://valor.globo.com/mundo/noticia/2026/12/27/nao-vou-assinar-diz-trump-sobre-projeto-de-lei-que-reforca-controle-de-exportacao-de-chips-de-ia.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "959f84a76fab193853",
-      "title_original": "EUA pediram ao Irã negociações diretas, afirma alto funcionário iraniano",
-      "title_pt": "EUA pediram ao Irã negociações diretas, afirma alto funcionário iraniano",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/mundo/noticia/2026/12/27/eua-pediram-ao-ir-negociaes-diretas-afirma-alto-funcionrio-iraniano.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-27T21:26:39+00:00",
-      "collected_at": "2026-12-28T01:19:30.121128+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/ea022549f903095d0814df9c.jpg",
-        "page": "https://valor.globo.com/mundo/noticia/2026/12/27/eua-pediram-ao-ir-negociaes-diretas-afirma-alto-funcionrio-iraniano.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
       "id": "23e45572c3a16d0348",
       "title_original": "Projeção: FCPO entre MYR 4.600 e 4.780/t na semana de 28/12; exportações malaias de 1 a 25/12 estimadas em alta de 10,5% ante igual período de novembro",
       "title_pt": "Projeção: FCPO entre MYR 4.600 e 4.780/t na semana de 28/12; exportações malaias de 1 a 25/12 estimadas em alta de 10,5% ante igual período de novembro",
@@ -6136,38 +6172,6 @@
         "url": "./data/news-images/3ca88a722ad240fa8e8e1568.jpg",
         "page": "https://www.bernama.com/en/market/news.php?id=2652013",
         "author": "Bernama",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "82096e80d06cf53893",
-      "title_original": "MT fecha 2026 com recordes na produção de soja e salto na demanda da indústria de biodiesel - Canal Rural",
-      "title_pt": "MT fecha 2026 com recordes na produção de soja e salto na demanda da indústria de biodiesel - Canal Rural",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Canal Rural",
-      "url": "https://www.canalrural.com.br/agricultura/soja/mt-fecha-2026-com-recordes-na-producao-de-soja-e-salto-na-demanda-da-industria-de-biodiesel/",
-      "published_at": "2026-12-25T14:01:00+00:00",
-      "collected_at": "2026-12-31T15:46:54.935663+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Biodiesel",
-      "commodities": [],
-      "impact": "Médio",
-      "impact_reason": "A manchete menciona fatores de mercado: demand, biodiesel",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNenhkVjBhNmJSTHFjLWlublVhYmtuZWZxeGxzMlBGN2w1MndweFhPWmZCa25QcFRiVG1fWnUzSGE2ZHlMUy1aTldDX0FjbVhMSmhDU1Q3MDhPaVF6Yll5a3V2b0dXdHlQa0hYdVQ5SEVVUDNaYkNMM2x6a1R5VW5TV2NXVVJlQzM2YUtobTlpd284VG9OSkx4ZXg4aG10NWpHR3k4U1V5X3pLRzJLMFNSTGFfa0tReXF3QlNHd2o2ZUg1LVp2NEZTc09CMWVVZ2RsbndyMkVn?oc=5",
-      "publisher_url": "https://www.canalrural.com.br",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/95d74fb098056d59dd021f21.jpg",
-        "page": "https://www.canalrural.com.br/agricultura/soja/mt-fecha-2026-com-recordes-na-producao-de-soja-e-salto-na-demanda-da-industria-de-biodiesel/",
-        "author": "Canal Rural",
         "kind": "publisher"
       }
     }
