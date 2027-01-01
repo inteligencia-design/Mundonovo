@@ -1058,7 +1058,7 @@ function route(page){if(page==='boletim-mercado')return 'portal-v7.html?v=202612
 async function financeRequest(action){
  const url=new URL(endpoint.replace(/portal-v7$/,'mn-finance-dashboard'));
  url.searchParams.set('action',action);
- return fetch(url,{method:'POST',headers:{Authorization:'Bearer '+mainToken},cache:'no-store',signal:AbortSignal.timeout(55000)});
+ return fetch(url,{method:'POST',headers:{Authorization:'Bearer '+mainToken},cache:'no-store',signal:AbortSignal.timeout(action==='access'?8000:55000)});
 }
 async function openFinance(){
  document.title='Gestão Financeira | Mundo Novo';
@@ -1729,7 +1729,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   bulletinCard.style.setProperty('background-position','center,center 55%','important');
   cs.textContent+='body[data-portal-page="home"] #mn-boletim-mercado-card::after{background-image:linear-gradient(90deg,#080c0ee8 0%,#080c0eb8 36%,#080c0e18 70%,transparent 100%),var(--banner);background-position:center,center 55%;background-size:cover}';
   webCard.before(bulletinCard);
-  financeRequest('access').then(response=>{
+  await financeRequest('access').then(response=>{
    if(response.status!==204||!webCard.isConnected)return;
    const financeCard=buildIntelligenceCard('mn-finance-card','finance',null,'GESTÃO FINANCEIRA','Duplicatas a vencer e mercadorias faturadas','ABRIR EM NOVA ABA ↗','');
    financeCard.target='_blank';
