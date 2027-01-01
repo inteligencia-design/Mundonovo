@@ -1,40 +1,199 @@
 {
-  "updated_at_utc": "2027-01-01T02:23:24.469362+00:00",
+  "updated_at_utc": "2027-01-01T10:11:09.886439+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [],
+  "errors": [
+    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests",
+    "Aviação: HTTP Error 429: Too Many Requests",
+    "Conflitos Internacionais: HTTP Error 429: Too Many Requests",
+    "Óleo de palma: HTTP Error 429: Too Many Requests",
+    "Soja: HTTP Error 429: Too Many Requests",
+    "Comércio exterior: HTTP Error 429: Too Many Requests"
+  ],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
       "Biodiesel": 2,
-      "Comércio exterior": 17,
+      "Comércio exterior": 18,
       "Conflitos Internacionais": 0,
-      "Câmbio": 7,
-      "Economia Brasileira": 53,
+      "Câmbio": 6,
+      "Economia Brasileira": 47,
       "Logística": 12,
-      "Mercado Financeiro Global": 83,
-      "Petróleo": 20,
+      "Mercado Financeiro Global": 84,
+      "Petróleo": 21,
       "Soja": 10,
-      "Óleo de palma": 7
+      "Óleo de palma": 8
     },
     "region": {
-      "Global": 156,
+      "Global": 159,
       "Malásia": 1,
       "Indonésia": 0,
       "China": 0,
       "Índia": 0,
-      "Brasil": 54,
+      "Brasil": 48,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 23,
-      "Baixo": 188
+      "Médio": 24,
+      "Baixo": 184
     }
   },
   "news": [
+    {
+      "id": "9323d391148afc1245",
+      "title_original": "Ações de mineradoras com projetos de terras raras no Brasil encerram 2026 com altas de até 157%",
+      "title_pt": "Ações de mineradoras com projetos de terras raras no Brasil encerram 2026 com altas de até 157%",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/infra/acoes-de-mineradoras-com-projetos-de-terras-raras-no-brasil-encerram-2026-com-altas-de-ate-157/",
+      "link_kind": "article",
+      "published_at": "2027-01-01T09:00:21+00:00",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/928203747bb21eeab38eb793.jpg",
+        "page": "https://www.cnnbrasil.com.br/infra/acoes-de-mineradoras-com-projetos-de-terras-raras-no-brasil-encerram-2026-com-altas-de-ate-157/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "3d525210b765206912",
+      "title_original": "Por que algumas pessoas conseguem tirar você do sério? Entenda a psicologia das provocações",
+      "title_pt": "Por que algumas pessoas conseguem tirar você do sério? Entenda a psicologia das provocações",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/saude/por-que-algumas-pessoas-conseguem-tirar-voce-do-serio-entenda-a-psicologia-das-provocacoes/",
+      "link_kind": "article",
+      "published_at": "2027-01-01T08:00:33+00:00",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/6d3fb2516301d649dd03649d.jpg",
+        "page": "https://www.cnnbrasil.com.br/saude/por-que-algumas-pessoas-conseguem-tirar-voce-do-serio-entenda-a-psicologia-das-provocacoes/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "e660a6bd3f4940805a",
+      "title_original": "Janeiro Branco: campanha alerta para importância dos cuidados com a saúde mental",
+      "title_pt": "Janeiro Branco: campanha alerta para importância dos cuidados com a saúde mental",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/saude/janeiro-branco-campanha-alerta-para-importancia-dos-cuidados-com-a-saude-mental/",
+      "link_kind": "article",
+      "published_at": "2027-01-01T07:30:16+00:00",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/d4c86642224af81c7bd541fc.jpg",
+        "page": "https://www.cnnbrasil.com.br/saude/janeiro-branco-campanha-alerta-para-importancia-dos-cuidados-com-a-saude-mental/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "064d017158ab67c7a3",
+      "title_original": "Com Esplanada definida, Lula deve reunir aliados para discutir indicações a bancos públicos e agências reguladoras",
+      "title_pt": "Com Esplanada definida, Lula deve reunir aliados para discutir indicações a bancos públicos e agências reguladoras",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/politica/com-esplanada-definida-lula-deve-reunir-aliados-para-discutir-indicacoes-a-bancos-publicos-e-agencias-reguladoras/",
+      "link_kind": "article",
+      "published_at": "2027-01-01T06:30:56+00:00",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/7df8b190c5a26b757f1d9c7c.jpg",
+        "page": "https://www.cnnbrasil.com.br/politica/com-esplanada-definida-lula-deve-reunir-aliados-para-discutir-indicacoes-a-bancos-publicos-e-agencias-reguladoras/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "d2ff3784dc4f9a1a08",
+      "title_original": "Análise: a “frágil torre de Jenga” que ainda segura os preços do petróleo",
+      "title_pt": "Análise: a “frágil torre de Jenga” que ainda segura os preços do petróleo",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/analise-a-fragil-torre-de-jenga-que-ainda-segura-os-precos-do-petroleo/",
+      "link_kind": "article",
+      "published_at": "2027-01-01T06:18:48+00:00",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/6b82df13c13e34d3ecb8d9d3.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/money/mercado/analise-a-fragil-torre-de-jenga-que-ainda-segura-os-precos-do-petroleo/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "4e6a601c54a26161f1",
       "title_original": "Lei da Dosimetria permite diferentes interpretações, diz professora da FGV a respeito da decisão de Moraes sobre Bolsonaro",
@@ -122,6 +281,38 @@
         "url": "./data/news-images/b1d6521806f9739fd22a1e2e.jpg",
         "page": "https://www.cnnbrasil.com.br/internacional/trump-pressiona-por-investigacoes-federais-sobre-cuba-com-base-em-lei-da-epoca-da-guerra-fria/",
         "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "03c51bd1cedd62bdfb",
+      "title_original": "Palm oil opens 2027 chasing a higher benchmark as loose stocks cap the rally",
+      "title_pt": null,
+      "summary_pt": null,
+      "source": "Palm Oil Economics",
+      "url": "https://palmoileconomics.com/news/2027-01-01-market-brief",
+      "link_kind": "article",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Boletim de mercado do óleo de palma.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Título, data e endereço conferidos no editor.",
+      "language": "en",
+      "source_type": "Boletim direto do editor",
+      "image": {
+        "url": "./data/news-images/4ec88c1dc6ec341f10f3ab59.jpg",
+        "page": "https://palmoileconomics.com/news/2027-01-01-market-brief",
+        "author": "Palm Oil Economics",
         "kind": "publisher"
       }
     },
@@ -2064,7 +2255,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/adeus-ao-recorde-onda-de-calor-e-falta-de-chuva-motivam-cortes-na-producao-de-soja/",
       "published_at": "2026-12-30T19:30:00+00:00",
-      "collected_at": "2027-01-01T02:23:24.469362+00:00",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
       "regions": [
         "Global"
       ],
@@ -3502,7 +3693,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/perdi-100-da-soja-produtor-do-rs-relata-drama-apos-enchentes-que-alagaram-lavouras/",
       "published_at": "2026-12-29T20:49:48+00:00",
-      "collected_at": "2027-01-01T02:23:24.469362+00:00",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
       "regions": [
         "Global"
       ],
@@ -4152,7 +4343,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/plantio-de-soja-chega-a-96-no-brasil-mas-avanco-ainda-e-desigual-veja-estados-que-lideram/",
       "published_at": "2026-12-29T14:34:30+00:00",
-      "collected_at": "2027-01-01T02:23:24.469362+00:00",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
       "regions": [
         "Brasil"
       ],
@@ -4216,7 +4407,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/safra-brasileira-de-soja-cai-para-1767-milhoes-de-toneladas-diz-agresource/",
       "published_at": "2026-12-29T13:44:04+00:00",
-      "collected_at": "2027-01-01T02:23:24.469362+00:00",
+      "collected_at": "2027-01-01T10:11:09.886439+00:00",
       "regions": [
         "Global"
       ],
@@ -5954,190 +6145,6 @@
         "url": "./data/news-images/bd252beb7720f8d1f1984597.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/28/bolsas-de-ny-caem-com-preocupacoes-sobre-ia-e-ataque-dos-eua-contra-cuba.ghtml",
         "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "7c213a6f2c55bf55a3",
-      "title_original": "Tecnologia a bordo ganha importância para 76% dos brasileiros, aponta pesquisa",
-      "title_pt": "Tecnologia a bordo ganha importância para 76% dos brasileiros, aponta pesquisa",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Repórter Maceió",
-      "url": "https://reportermaceio.com.br/tecnologia-a-bordo-ganha-importancia-para-76-dos-brasileiros-aponta-pesquisa/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T14:25:31+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/564045d245197af60700253b.jpg",
-        "page": "https://reportermaceio.com.br/tecnologia-a-bordo-ganha-importancia-para-76-dos-brasileiros-aponta-pesquisa/",
-        "author": "Repórter Maceió",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "a7d0f4fbd2e57327fc",
-      "title_original": "Balança comercial de bens dos EUA tem déficit de US$ 162,7 bi em novembro",
-      "title_pt": "Balança comercial de bens dos EUA tem déficit de US$ 162,7 bi em novembro",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/mundo/noticia/2026/12/28/balanca-comercial-de-bens-dos-eua-tem-deficit-de-us-1627-bi-em-novembro.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T13:54:03+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/463d02a2a3f72f10ca72d586.jpg",
-        "page": "https://valor.globo.com/mundo/noticia/2026/12/28/balanca-comercial-de-bens-dos-eua-tem-deficit-de-us-1627-bi-em-novembro.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "3c8d6a45ef6129a81b",
-      "title_original": "Brasil e outros 8 grandes produtores ampliam dependência da China para exportar minerais críticos, mostra estudo",
-      "title_pt": "Brasil e outros 8 grandes produtores ampliam dependência da China para exportar minerais críticos, mostra estudo",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/28/brasil-e-outros-8-grandes-produtores-ampliam-dependencia-da-china-para-exportar-minerais-criticos-mostra-estudo.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T13:32:06+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Comércio exterior",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/0dcbd6506da947c1a7ce1a18.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/28/brasil-e-outros-8-grandes-produtores-ampliam-dependencia-da-china-para-exportar-minerais-criticos-mostra-estudo.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "d26abe963356e484de",
-      "title_original": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed - Valor Econômico",
-      "title_pt": "Para a T.Rowe Price, real deve se desvalorizar diante de combinação de cortes na Selic e alta de juros do Fed - Valor Econômico",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/28/para-a-trowe-price-real-deve-se-desvalorizar-diante-de-combinao-de-cortes-na-selic-e-alta-de-juros-do-fed.ghtml",
-      "published_at": "2026-12-28T13:19:59+00:00",
-      "collected_at": "2026-12-29T02:45:28.922573+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Médio",
-      "impact_reason": "A manchete menciona fatores de mercado: price, juros",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
-      "language": "pt",
-      "source_type": "Google News RSS (agregador)",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPWEtsUmpBMFJ5aENsWjlzMURvWlRuSmtJV1pUTkpnaHBBODcyUm1KQkptYVBYQUU4TDl4RHF4YWxnY0JGZmJuRVMwMkp5cW52bnBNbVpsQjRHQmhGcHlUNzN5MzNfa2F6VzdzTk12WDd4X2w1YmJ5WGFtUEU3bk1xR21Mcllqb1FtNmhuaThDVDVxUl9QUDlNVXEybHd0S3BIZlBVS3dXYm9fNW1Gal96NzZEekFScGFzTTY1eV8zQ3hpdnRYZEVBUTk3cXN6SEhxcFhUN1B4Nk9hZGtnMDR2NDVWeV90WGNHQlBTTnA5RWhFcUVLV3fSAYQCQVVfeXFMTjhmV3E2dE82YmctNWt3dGFWQUVsVW82TEJnVEw5RmhJbWtieVlKRFVjMWRLSkFuRzdodG1MQ0V6bWJIUUhQVXIyQnplem5pQ0d6QlctRkdfMHpPeVZJVXRBRXEwOTR1NnFGVGFpeUxid0hMaHd5anF1V1pKaXBnekcwMmd2Mm9HR1FfN19BTkRNc24wQjhiYlB4bXJrQV94UWVfN0ZpOWZhNmozZzNrcTlWMkZWUkw0SmZPektJa0FCVmxYamcxUk9BR19ueElydm5JNklrLWdadEY3ak0zYldaR1ZuWkhaOENpNGxPMEs5Z3J6QkRWeVpfNGNlelR6SUdNS1o?oc=5",
-      "publisher_url": "https://valor.globo.com",
-      "link_kind": "article",
-      "image": {
-        "url": "./data/news-images/31da6069888b3c3ae303c095.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/28/para-a-trowe-price-real-deve-se-desvalorizar-diante-de-combinao-de-cortes-na-selic-e-alta-de-juros-do-fed.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "f098e54d85277f594e",
-      "title_original": "Veja as principais reações ao ataque dos EUA a Cuba",
-      "title_pt": "Veja as principais reações ao ataque dos EUA a Cuba",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/mundo/noticia/2026/12/28/veja-as-principais-reacoes-ao-ataque-dos-eua-a-cuba.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T13:10:07+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/ec057e8aef597578d7ee51d6.jpg",
-        "page": "https://valor.globo.com/mundo/noticia/2026/12/28/veja-as-principais-reacoes-ao-ataque-dos-eua-a-cuba.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "ba7fd40f77aa12ca9d",
-      "title_original": "Palm holds near range top as policy tightens supply outlook",
-      "title_pt": null,
-      "summary_pt": null,
-      "source": "Palm Oil Economics",
-      "url": "https://palmoileconomics.com/news/2026-12-28-market-brief",
-      "link_kind": "article",
-      "published_at": "2026-12-28T00:00:00+00:00",
-      "published_precision": "date",
-      "collected_at": "2026-12-28T08:50:58.358387+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Óleo de palma",
-      "commodities": [
-        "Óleo de palma"
-      ],
-      "impact": "Médio",
-      "impact_reason": "Boletim de mercado do óleo de palma.",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Título, data e endereço conferidos no editor.",
-      "language": "en",
-      "source_type": "Boletim direto do editor",
-      "image": {
-        "url": "./data/news-images/e39b4027f499c194d1af5180.jpg",
-        "page": "https://palmoileconomics.com/news/2026-12-28-market-brief",
-        "author": "Palm Oil Economics",
         "kind": "publisher"
       }
     },
