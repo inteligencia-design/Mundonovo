@@ -1079,11 +1079,18 @@ async function openFinance(){
   frame.title='Gestão Financeira';
   frame.setAttribute('sandbox','allow-scripts');
   frame.srcdoc=await response.text();
+  window.addEventListener('message',event=>{
+   if(frame.isConnected&&event.source===frame.contentWindow&&event.origin==='null'&&event.data?.mnFinanceReturn===true){
+    location.assign(back.href);
+   }
+  });
   document.body.append(frame);
+  back.hidden=true;
   notice.textContent='';
   window.addEventListener('storage',event=>{
    if((event.key===key||event.key===null)&&localStorage.getItem(key)!==mainToken){
     frame.remove();
+    back.hidden=false;
     notice.textContent='Sessão encerrada. Volte à Central para entrar novamente.';
    }
   });
