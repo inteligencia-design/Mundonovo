@@ -1055,6 +1055,43 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  window.addEventListener('online',refresh);
 }
 function route(page){if(page==='boletim-mercado')return 'portal-v7.html?v=20261221-boletim-capa-porto-2&page=boletim-mercado';if(page==='mundo-novo-web')return 'portal-v7.html?v='+mundoNovoWebVersion+'&page=mundo-novo-web';if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'noticias-cafe-jornais-20261204':page==='stocks'?'overview-reguas-principal-20261204':!page||page==='home'?'home-cafe-jornais-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+async function financeRequest(action){
+ const url=new URL(endpoint.replace(/portal-v7$/,'mn-finance-dashboard'));
+ url.searchParams.set('action',action);
+ return fetch(url,{method:'POST',headers:{Authorization:'Bearer '+mainToken},cache:'no-store',signal:AbortSignal.timeout(55000)});
+}
+async function openFinance(){
+ document.title='Gestão Financeira | Mundo Novo';
+ const back=document.createElement('a');
+ back.href=route('home');back.textContent='Voltar à Central';
+ back.style.cssText='align-self:flex-start;margin:10px 15px;color:#ebc477';
+ notice.after(back);
+ try{
+  notice.textContent='Carregando a versão mais recente da planilha…';
+  const response=await financeRequest('open');
+  if(!response.ok){
+   notice.textContent=response.status===401?'Entre novamente no portal para abrir Gestão Financeira.':
+    response.status===403?'O acesso à Gestão Financeira exige permissão financeira e uma sessão válida.':
+    'Não foi possível carregar a planilha do OneDrive. Tente novamente mais tarde.';
+   return;
+  }
+  const frame=document.createElement('iframe');
+  frame.title='Gestão Financeira';
+  frame.setAttribute('sandbox','allow-scripts');
+  frame.srcdoc=await response.text();
+  document.body.append(frame);
+  notice.textContent='';
+  window.addEventListener('storage',event=>{
+   if((event.key===key||event.key===null)&&localStorage.getItem(key)!==mainToken){
+    frame.remove();
+    notice.textContent='Sessão encerrada. Volte à Central para entrar novamente.';
+   }
+  });
+ }catch{
+  notice.textContent='Não foi possível carregar a Gestão Financeira. Atualize a página para tentar novamente.';
+ }
+}
+
 async function api(action,target=screen){return fetch(endpoint,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,screen:target,...(target==='contracts'?{contract_proof:contractProof()}: {})})})}
 async function stepup(action,body={}){
  const r=await fetch(endpoint.replace(/portal-v7$/,'mn-contract-stepup'),{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,proof:contractProof(),...body})});
@@ -1101,6 +1138,7 @@ document.querySelector('#logout').onclick=async()=>{try{await logoutAll();locati
  // Somente a demonstração de convite pode abrir sem uma sessão.
  if(screen==='users'&&q.get('preview')==='invite'){showInvitePreview();return}
  if(!token){if(embeddedNewsTest)window.parent.postMessage({mnNewsReady:false},location.origin);else login();return}
+ if(screen==='finance'){await openFinance();return;}
  const returning=sessionStorage.getItem('mn.v7.return');sessionStorage.removeItem('mn.v7.return');
  if(screen==='home'&&sessionStorage.getItem('mn.v7.newsExpansionTest')==='1'){
   sessionStorage.removeItem('mn.v7.newsExpansionTest');
@@ -1691,6 +1729,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   bulletinCard.style.setProperty('background-position','center,center 55%','important');
   cs.textContent+='body[data-portal-page="home"] #mn-boletim-mercado-card::after{background-image:linear-gradient(90deg,#080c0ee8 0%,#080c0eb8 36%,#080c0e18 70%,transparent 100%),var(--banner);background-position:center,center 55%;background-size:cover}';
   webCard.before(bulletinCard);
+  financeRequest('access').then(response=>{
+   if(response.status!==204||!webCard.isConnected)return;
+   const financeCard=buildIntelligenceCard('mn-finance-card','finance',null,'GESTÃO FINANCEIRA','Duplicatas a vencer e mercadorias faturadas','ABRIR EM NOVA ABA ↗','');
+   financeCard.target='_blank';
+   financeCard.rel='noopener noreferrer';
+   financeCard.style.setProperty('--banner','url("'+earthPoster+'")');
+   cs.textContent+='body[data-portal-page="home"] #mn-finance-card::after{background-image:linear-gradient(90deg,#080808eb,#08080855),var(--banner);background-size:cover;background-position:center}';
+   webCard.before(financeCard);
+  }).catch(()=>{});
   const brainCard=buildIntelligenceCard('mn-cerebro-card','cerebro',null,'SISTEMA CENTRAL','Conectividade, diagnóstico e memória operacional','ACESSAR SISTEMA CENTRAL','<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16v68m0-48L27 26l-10 20 9 28 24 10 24-10 9-28-10-20-23 10m-33 10 33 12 33-12m-57 28 24-16 24 16"/><circle cx="50" cy="58" r="7"/></svg>');
   brainCard.style.setProperty('--banner','url("'+earthPoster+'")');
   cs.textContent+='body[data-portal-page="home"] #mn-cerebro-card::after{background-image:linear-gradient(90deg,#080808e8,#0808084d 74%),var(--banner);background-size:cover;background-position:center 53%}';
