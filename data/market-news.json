@@ -1,15 +1,8 @@
 {
-  "updated_at_utc": "2027-01-01T10:11:09.886439+00:00",
+  "updated_at_utc": "2027-01-01T18:18:17.118448+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
-  "errors": [
-    "Mercado Financeiro Global: HTTP Error 429: Too Many Requests",
-    "Aviação: HTTP Error 429: Too Many Requests",
-    "Conflitos Internacionais: HTTP Error 429: Too Many Requests",
-    "Óleo de palma: HTTP Error 429: Too Many Requests",
-    "Soja: HTTP Error 429: Too Many Requests",
-    "Comércio exterior: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "coverage_7d": {
     "category": {
       "Aviação": 0,
@@ -19,13 +12,13 @@
       "Câmbio": 6,
       "Economia Brasileira": 47,
       "Logística": 12,
-      "Mercado Financeiro Global": 84,
-      "Petróleo": 21,
-      "Soja": 10,
+      "Mercado Financeiro Global": 87,
+      "Petróleo": 22,
+      "Soja": 11,
       "Óleo de palma": 8
     },
     "region": {
-      "Global": 159,
+      "Global": 164,
       "Malásia": 1,
       "Indonésia": 0,
       "China": 0,
@@ -38,10 +31,286 @@
     "impact": {
       "Alto": 0,
       "Médio": 24,
-      "Baixo": 184
+      "Baixo": 189
     }
   },
   "news": [
+    {
+      "id": "033e9504ec7d14aaee",
+      "title_original": "Executivos de Wall Street embolsam US$ 3,2 bilhões em meio à guerra por talentos",
+      "title_pt": "Executivos de Wall Street embolsam US$ 3,2 bilhões em meio à guerra por talentos",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2027/01/01/executivos-de-wall-street-embolsam-us-32-bilhoes-em-meio-a-guerra-por-talentos.ghtml",
+      "link_kind": "article",
+      "published_at": "2027-01-01T17:40:01+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/ff9554fd7f9cb02cac5978cc.jpg",
+        "page": "https://valor.globo.com/financas/noticia/2027/01/01/executivos-de-wall-street-embolsam-us-32-bilhoes-em-meio-a-guerra-por-talentos.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "0d778df59c7a7f39b2",
+      "title_original": "Após 12 anos, governo aprova avaliação ambiental que abre caminho para leilão de 29 blocos de petróleo e gás no Nordeste",
+      "title_pt": "Após 12 anos, governo aprova avaliação ambiental que abre caminho para leilão de 29 blocos de petróleo e gás no Nordeste",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/infra/apos-12-anos-governo-aprova-avaliacao-ambiental-que-abre-caminho-para-leilao-de-29-blocos-de-petroleo-e-gas-no-nordeste/",
+      "link_kind": "article",
+      "published_at": "2027-01-01T17:07:13+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Petróleo",
+      "commodities": [
+        "Petróleo"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/80f1116d3a3a682f4ef109b0.jpg",
+        "page": "https://www.cnnbrasil.com.br/infra/apos-12-anos-governo-aprova-avaliacao-ambiental-que-abre-caminho-para-leilao-de-29-blocos-de-petroleo-e-gas-no-nordeste/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "41b4cb0db0c643a6d7",
+      "title_original": "Indústria de eletrodomésticos projeta alta de até 10% em 2027, apesar dos juros - Valor Econômico",
+      "title_pt": "Indústria de eletrodomésticos projeta alta de até 10% em 2027, apesar dos juros - Valor Econômico",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/empresas/noticia/2027/01/01/indstria-de-eletrodomsticos-projeta-alta-de-at-10-pontos-percentuais-em-2027-apesar-dos-juros.ghtml",
+      "published_at": "2027-01-01T17:00:46+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Médio",
+      "impact_reason": "A manchete menciona fatores de mercado: juros",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link direto conferido na fonte. Texto integral não verificado pelo portal.",
+      "language": "pt",
+      "source_type": "Google News RSS (agregador)",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNVk5zd3pVbW9Wenprc0FnYXlkYl9ybjVURWNBRWdCQjlVejB0alV1TWY2T3F2bFhCVDdQUFNlQ05SakVURmVBYURSbHlSYzMyaW5TN3hSSDFteERQUzJuNnpBd1A1UHhDRFhEMUlPRmpCa3hxT2ROTU9PZ0pNc0xwLTVVRVRIQU1teXFyTHZWTy1zenloWXFVcHlDRmNxc2MxTmJ2ZlJUbDRPRWYyMl9XbEhzUVFBekpaNUpGMXgtR0N5aWJGbmQwbGlISlR2NnN5WGFpaFN1ZW04UDEtejJJY252X0hVZ9IB9AFBVV95cUxQVkV4T3hadUw4X1FYYThPODl3YjNSeWt5N2Z5UGJ2SFRVSUNjMEMzUVBzNmI5RDhrUjdqd0JDRXBrYzIxRGNjVDctRFhZblJfUHYwMG9xSVRxRWlGT1JmY0JNc1V0cU1YUmZ0emg3bFZRQjQtMmFjMWhEaXF1eUhiQlIxUC1EWFFrUDRJRzBkcW11NngwSmpOeXdWMmZVN2JjM1NSRURaWTNDWW44RFI0Q3pMNFoxZVhGeHpsOTQwR0ZmTWJxOUItRnFEWUhobDJEeVJWdFRoN094RDdyQWwzaGM1VDJxMDdXYnVNTHg1aF81VHNN?oc=5",
+      "publisher_url": "https://valor.globo.com",
+      "link_kind": "article",
+      "image": {
+        "url": "./data/news-images/5223cb1c4fab109f39ebc4aa.jpg",
+        "page": "https://valor.globo.com/empresas/noticia/2027/01/01/indstria-de-eletrodomsticos-projeta-alta-de-at-10-pontos-percentuais-em-2027-apesar-dos-juros.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "d910332dcaed1528d2",
+      "title_original": "Notificações de multas passam a ser digitais a partir desta sexta",
+      "title_pt": "Notificações de multas passam a ser digitais a partir desta sexta",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/notificacoes-de-multas-passam-ser-digitais-partir-desta-sexta",
+      "link_kind": "article",
+      "published_at": "2027-01-01T17:00:00+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/a816409363276382350c76e6.jpg",
+        "page": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/notificacoes-de-multas-passam-ser-digitais-partir-desta-sexta",
+        "author": "Agência Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "291011d60df9a7114b",
+      "title_original": "Trump anuncia tarifas de 35% sobre automóveis do Canadá",
+      "title_pt": "Trump anuncia tarifas de 35% sobre automóveis do Canadá",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/mundo/noticia/2027/01/01/trump-anuncia-tarifas-de-35-pontos-percentuais-sobre-automveis-do-canad.ghtml",
+      "link_kind": "article",
+      "published_at": "2027-01-01T15:33:23+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Comércio exterior",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/9cd8aa89ed64ce07d8b5d943.jpg",
+        "page": "https://valor.globo.com/mundo/noticia/2027/01/01/trump-anuncia-tarifas-de-35-pontos-percentuais-sobre-automveis-do-canad.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "829e4ef15be3bf1dc9",
+      "title_original": "El Niño ameaça safra de soja e pode impulsionar preços em 2027",
+      "title_pt": "El Niño ameaça safra de soja e pode impulsionar preços em 2027",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Canal Rural",
+      "url": "https://www.canalrural.com.br/agricultura/soja/el-nino-ameaca-safra-de-soja-e-pode-impulsionar-precos-em-2027/",
+      "link_kind": "article",
+      "published_at": "2027-01-01T15:04:40+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Soja",
+      "commodities": [
+        "Soja"
+      ],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/d32a8637f63d6f91ba3e2112.jpg",
+        "page": "https://www.canalrural.com.br/agricultura/soja/el-nino-ameaca-safra-de-soja-e-pode-impulsionar-precos-em-2027/",
+        "author": "Canal Rural",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "63da5ca2dc40035c06",
+      "title_original": "Aneel marca fiscalização presencial no Rio de Janeiro após quedas de energia",
+      "title_pt": "Aneel marca fiscalização presencial no Rio de Janeiro após quedas de energia",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2027/01/01/aneel-marca-fiscalizao-presencial-no-rio-de-janeiro-aps-quedas-de-energia.ghtml",
+      "link_kind": "article",
+      "published_at": "2027-01-01T13:37:36+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
+      "regions": [
+        "Brasil"
+      ],
+      "category": "Economia Brasileira",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/86b70c7c9d5d7fedb5c787a2.jpg",
+        "page": "https://valor.globo.com/brasil/noticia/2027/01/01/aneel-marca-fiscalizao-presencial-no-rio-de-janeiro-aps-quedas-de-energia.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "4ba82bfaa143a71750",
+      "title_original": "Rússia e Ucrânia trocam acusações de violações da trégua de Ano Novo",
+      "title_pt": "Rússia e Ucrânia trocam acusações de violações da trégua de Ano Novo",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "Valor Econômico",
+      "url": "https://valor.globo.com/mundo/noticia/2027/01/01/rssia-e-ucrnia-trocam-acusaes-de-violaes-da-trgua-de-ano-novo.ghtml",
+      "link_kind": "article",
+      "published_at": "2027-01-01T13:23:18+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/e28e5208e1144e0ccca6aea4.jpg",
+        "page": "https://valor.globo.com/mundo/noticia/2027/01/01/rssia-e-ucrnia-trocam-acusaes-de-violaes-da-trgua-de-ano-novo.ghtml",
+        "author": "Valor Econômico",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "2e3775d739410a79e4",
+      "title_original": "Bolsa Família 2027: Veja calendário completo de pagamentos e datas para janeiro",
+      "title_pt": "Bolsa Família 2027: Veja calendário completo de pagamentos e datas para janeiro",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/bolsa-familia-2027-veja-calendario-completo-de-pagamentos-e-datas-para-janeiro/",
+      "link_kind": "article",
+      "published_at": "2027-01-01T12:41:33+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/c0eaa9c8fe6a2668b04a2188.jpg",
+        "page": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/bolsa-familia-2027-veja-calendario-completo-de-pagamentos-e-datas-para-janeiro/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "9323d391148afc1245",
       "title_original": "Ações de mineradoras com projetos de terras raras no Brasil encerram 2026 com altas de até 157%",
@@ -2255,7 +2524,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/adeus-ao-recorde-onda-de-calor-e-falta-de-chuva-motivam-cortes-na-producao-de-soja/",
       "published_at": "2026-12-30T19:30:00+00:00",
-      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
       "regions": [
         "Global"
       ],
@@ -3693,7 +3962,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/perdi-100-da-soja-produtor-do-rs-relata-drama-apos-enchentes-que-alagaram-lavouras/",
       "published_at": "2026-12-29T20:49:48+00:00",
-      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
       "regions": [
         "Global"
       ],
@@ -4343,7 +4612,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/plantio-de-soja-chega-a-96-no-brasil-mas-avanco-ainda-e-desigual-veja-estados-que-lideram/",
       "published_at": "2026-12-29T14:34:30+00:00",
-      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
       "regions": [
         "Brasil"
       ],
@@ -4407,7 +4676,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/safra-brasileira-de-soja-cai-para-1767-milhoes-de-toneladas-diz-agresource/",
       "published_at": "2026-12-29T13:44:04+00:00",
-      "collected_at": "2027-01-01T10:11:09.886439+00:00",
+      "collected_at": "2027-01-01T18:18:17.118448+00:00",
       "regions": [
         "Global"
       ],
@@ -5872,278 +6141,6 @@
       "image": {
         "url": "./data/news-images/edfb776d972aa7d8eee288bf.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/28/petrleo-recua-mais-de-1-pontos-percentuais-com-impacto-limitado-do-ataque-dos-eua-a-cuba.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "6c85ff0f8d4d58141f",
-      "title_original": "Enchente invade batalhão da PM na zona Norte de SP e atinge instalações",
-      "title_pt": "Enchente invade batalhão da PM na zona Norte de SP e atinge instalações",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/enchente-invade-batalhao-da-pm-na-zona-norte-de-sp-e-atinge-instalacoes/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T17:03:12+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/0053288b5c01ef0ba4da5e16.jpg",
-        "page": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/enchente-invade-batalhao-da-pm-na-zona-norte-de-sp-e-atinge-instalacoes/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "329aade5887670084d",
-      "title_original": "Bolsas europeias sobem com menor exposição às preocupações com IA",
-      "title_pt": "Bolsas europeias sobem com menor exposição às preocupações com IA",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/28/bolsas-europeias-sobem-com-menor-exposicao-as-preocupacoes-com-ia.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T16:56:27+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/702b108c2178937b33ef1432.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/28/bolsas-europeias-sobem-com-menor-exposicao-as-preocupacoes-com-ia.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "468f18744da39aacc4",
-      "title_original": "ANP aprova planejamento de fiscalização do setor de petróleo e gás natural para 2027",
-      "title_pt": "ANP aprova planejamento de fiscalização do setor de petróleo e gás natural para 2027",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/infra/anp-aprova-planejamento-de-fiscalizacao-do-setor-de-petroleo-e-gas-natural-para-2027/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T16:34:57+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Petróleo",
-      "commodities": [
-        "Petróleo"
-      ],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/14024fc618c2d8a809f2ace9.jpg",
-        "page": "https://www.cnnbrasil.com.br/infra/anp-aprova-planejamento-de-fiscalizacao-do-setor-de-petroleo-e-gas-natural-para-2027/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "ce9d24428a7c17d49c",
-      "title_original": "Ações da Nvidia enfrentam tempestade de notícias negativas e caminham para 1ª queda anual desde 2022",
-      "title_pt": "Ações da Nvidia enfrentam tempestade de notícias negativas e caminham para 1ª queda anual desde 2022",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/28/acoes-da-nvidia-enfrentam-tempestade-de-noticias-negativas-e-caminham-para-1a-queda-anual-desde-2022.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T16:03:42+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/b214f14c674f0ed95643de3a.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/28/acoes-da-nvidia-enfrentam-tempestade-de-noticias-negativas-e-caminham-para-1a-queda-anual-desde-2022.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "0fa4d57a27551c599c",
-      "title_original": "Programa de drones e alusão ao Irã: quais são as alegações de Trump para os bombardeios em Cuba",
-      "title_pt": "Programa de drones e alusão ao Irã: quais são as alegações de Trump para os bombardeios em Cuba",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/internacional/programa-de-drones-e-alusao-ao-ira-quais-sao-as-alegacoes-de-trump-para-os-bombardeios-em-cuba/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T15:44:07+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/469fd4687c728393fc18eab2.jpg",
-        "page": "https://www.cnnbrasil.com.br/internacional/programa-de-drones-e-alusao-ao-ira-quais-sao-as-alegacoes-de-trump-para-os-bombardeios-em-cuba/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "cb274e08ead9b89c32",
-      "title_original": "B3 dá prazo até junho de 2027 para CVC regularizar cotação das ações",
-      "title_pt": "B3 dá prazo até junho de 2027 para CVC regularizar cotação das ações",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/b3-da-prazo-ate-junho-de-2027-para-cvc-regularizar-cotacao-das-acoes/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T15:33:40+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/3b23820bd9e07e562a79cc2b.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/mercado/b3-da-prazo-ate-junho-de-2027-para-cvc-regularizar-cotacao-das-acoes/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "a2d59a2a35bb649ad5",
-      "title_original": "Líderes cubanos “lutarão e morrerão em Cuba se necessário”, diz ministro das Relações Exteriores",
-      "title_pt": "Líderes cubanos “lutarão e morrerão em Cuba se necessário”, diz ministro das Relações Exteriores",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/internacional/lideres-cubanos-lutarao-e-morrerao-em-cuba-se-necessario-diz-ministro-das-relacoes-exteriores/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T15:10:07+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/fdecf64161daff2020bda1af.jpg",
-        "page": "https://www.cnnbrasil.com.br/internacional/lideres-cubanos-lutarao-e-morrerao-em-cuba-se-necessario-diz-ministro-das-relacoes-exteriores/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "ac546c2cc1ac1de075",
-      "title_original": "CVC recebe ofício da B3 para reenquadrar valor das ações no mínimo de R$ 1",
-      "title_pt": "CVC recebe ofício da B3 para reenquadrar valor das ações no mínimo de R$ 1",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/empresas/noticia/2026/12/28/cvc-recebe-oficio-da-b3-para-reenquadrar-valor-das-acoes-no-minimo-de-r-1.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T14:59:57+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/c1b99cdaf224b857f478b849.jpg",
-        "page": "https://valor.globo.com/empresas/noticia/2026/12/28/cvc-recebe-oficio-da-b3-para-reenquadrar-valor-das-acoes-no-minimo-de-r-1.ghtml",
-        "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "c50212f1fb13520190",
-      "title_original": "Bolsas de NY recuam com perdas em techs e aversão a risco após ataque dos EUA a Cuba",
-      "title_pt": "Bolsas de NY recuam com perdas em techs e aversão a risco após ataque dos EUA a Cuba",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "Valor Econômico",
-      "url": "https://valor.globo.com/financas/noticia/2026/12/28/bolsas-de-ny-caem-com-preocupacoes-sobre-ia-e-ataque-dos-eua-contra-cuba.ghtml",
-      "link_kind": "article",
-      "published_at": "2026-12-28T14:43:36+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/bd252beb7720f8d1f1984597.jpg",
-        "page": "https://valor.globo.com/financas/noticia/2026/12/28/bolsas-de-ny-caem-com-preocupacoes-sobre-ia-e-ataque-dos-eua-contra-cuba.ghtml",
         "author": "Valor Econômico",
         "kind": "publisher"
       }
