@@ -586,6 +586,176 @@ async function offerContractsLogin(){
    }
  };
 }
+function mountFinancialOverview() {
+ const panel=document.getElementById('mn-financial-overview');
+ if(!panel||panel.dataset.mounted)return;
+ panel.dataset.mounted='1';
+ const assets=[
+  ['FX_IDC:USDBRL','Dólar comercial','BRL/USD'],
+  ['BMFBOVESPA:IBOV','Ibovespa','Pontos'],
+  ['BMFBOVESPA:DOL1!','Dólar futuro','BRL por USD 1.000'],
+  ['MYX:FCPO1!','Palma futura','MYR/t · FCPO'],
+  ['MYX:FUPO1!','Palma futura em dólar','USD/t · FUPO'],
+  ['MYX:FPOL1!','Oleína RBD futura','USD/t · FPOL'],
+  ['MYX:FPKO1!','Palmiste bruto futuro','MYR/t · FPKO'],
+  ['CBOT:ZL1!','Óleo de soja futuro','US¢/lb'],
+  ['CBOT:ZS1!','Soja futura','US¢/bushel'],
+  ['CBOT:ZM1!','Farelo de soja futuro','USD/ton curta'],
+  ['ICEEUR:BRN1!','Brent futuro','USD/barril'],
+  ['NYMEX:CL1!','WTI futuro','USD/barril'],
+  ['TVC:DXY','Índice do dólar','Pontos'],
+  ['FOREXCOM:SPXUSD','S&P 500 · referência','Pontos'],
+  ['BMFBOVESPA:IND1!','Ibovespa futuro','Pontos'],
+  ['BMFBOVESPA:DI11!','DI futuro','Taxa anual'],
+  ['FX_IDC:USDMYR','Dólar / ringgit','MYR/USD']
+ ];
+ const assetMap=new Map(assets.map(item=>[item[0],item]));
+ const byId=id=>panel.querySelector('#'+id);
+ const symbolUrl=(symbol,suffix='')=>'https://br.tradingview.com/symbols/'+encodeURIComponent(symbol.replace(':','-'))+'/'+suffix;
+ const link=(label,href)=>{
+  const a=document.createElement('a');a.href=href;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';return a;
+ };
+ function widget(target,type,options,fallbackUrl){
+  target.replaceChildren();
+  const wrapper=document.createElement('div');wrapper.className='tradingview-widget-container mn-fin-tv-wrap';
+  const host=document.createElement('div');host.className='tradingview-widget-container__widget';
+  const copyright=document.createElement('div');copyright.className='tradingview-widget-copyright mn-fin-tv-credit';
+  copyright.append(link('TradingView',fallbackUrl));
+  const fallback=document.createElement('p');fallback.className='mn-fin-widget-fallback';fallback.textContent='Carregando dados do TradingView…';
+  fallback.append(document.createTextNode(' '),link('Abrir fonte',fallbackUrl));
+  const script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+type+'.js';script.async=true;
+  script.textContent=JSON.stringify(options);
+  const settle=()=>{
+   if(host.querySelector('iframe')){fallback.hidden=true;observer.disconnect();clearTimeout(timer);}
+  };
+  const observer=new MutationObserver(settle);observer.observe(host,{childList:true,subtree:true});
+  const timer=setTimeout(()=>{if(!host.querySelector('iframe'))fallback.firstChild.textContent='Dados do widget indisponíveis. ';},12000);
+  script.addEventListener('error',()=>{fallback.firstChild.textContent='Dados do widget indisponíveis. ';},{once:true});
+  wrapper.append(host,copyright);target.append(wrapper,fallback);wrapper.append(script);
+ }
+ const common={locale:'br',colorTheme:'dark',isTransparent:true,width:'100%'};
+ const quotes=byId('mn-fin-quotes');
+ for(const [symbol,label,unit] of assets.slice(0,4)){
+  const card=document.createElement('article');card.className='mn-fin-quote';
+  const title=document.createElement('h3');title.textContent=label;
+  const caption=document.createElement('small');caption.textContent=unit;
+  const target=document.createElement('div');target.className='mn-fin-single';
+  card.append(title,caption,target);quotes.append(card);
+  widget(target,'single-quote',{...common,symbol},symbolUrl(symbol));
+ }
+ const chartSelect=byId('mn-fin-chart-select');
+ for(const [symbol,label,unit] of assets)chartSelect.add(new Option(label+' · '+unit,symbol));
+ const chartPeriod=byId('mn-fin-chart-period');
+ const chartLink=byId('mn-fin-chart-link');
+ function updateChart(){
+  const symbol=chartSelect.value;
+  chartLink.href=symbolUrl(symbol);
+  byId('mn-fin-chart-caption').textContent=assetMap.get(symbol)[2];
+  widget(byId('mn-fin-chart'),'advanced-chart',{
+   autosize:true,symbol,interval:chartPeriod.value,theme:'dark',style:'1',locale:'br',timezone:'America/Sao_Paulo',
+   backgroundColor:'#111518',gridColor:'rgba(207,177,96,.11)',hide_side_toolbar:true,allow_symbol_change:false,withdateranges:true,
+   support_host:'https://www.tradingview.com'
+  },symbolUrl(symbol));
+ }
+ chartSelect.addEventListener('change',updateChart);chartPeriod.addEventListener('change',updateChart);updateChart();
+ const newsSelect=byId('mn-fin-news-select');
+ newsSelect.add(new Option('Mercado geral',''));
+ for(const symbol of ['FX_IDC:USDBRL','BMFBOVESPA:IBOV','MYX:FCPO1!','CBOT:ZL1!','ICEEUR:BRN1!'])newsSelect.add(new Option(assetMap.get(symbol)[1],symbol));
+ function updateNews(){
+  const symbol=newsSelect.value;
+  widget(byId('mn-fin-news-widget'),'timeline',{
+   ...common,height:'100%',displayMode:'regular',feedMode:symbol?'symbol':'all_symbols',...(symbol?{symbol}:{})
+  },symbol?symbolUrl(symbol,'news/'):'https://br.tradingview.com/news/');
+ }
+ newsSelect.addEventListener('change',updateNews);updateNews();
+ function group(name,symbols){return {name,symbols:symbols.map(symbol=>({name:symbol,displayName:assetMap.get(symbol)?.[1]||symbol.split(':')[1]}))};}
+ const watchGroups=[
+  group('Câmbio e bolsas',['FX_IDC:USDBRL','BMFBOVESPA:IBOV','BMFBOVESPA:DOL1!','BMFBOVESPA:IND1!','TVC:DXY','FOREXCOM:SPXUSD','FX_IDC:USDMYR','BMFBOVESPA:DI11!']),
+  group('Óleos vegetais',['MYX:FCPO1!','MYX:FUPO1!','MYX:FPOL1!','MYX:FPKO1!','CBOT:ZL1!','CBOT:ZS1!','CBOT:ZM1!']),
+  group('Energia',['ICEEUR:BRN1!','NYMEX:CL1!'])
+ ];
+ const monthCodes='FGHJKMNQUVXZ';
+ const now=new Date();
+ function futureMonths(prefix){
+  return Array.from({length:6},(_,i)=>{
+   const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+i+1,1));
+   const label=new Intl.DateTimeFormat('pt-BR',{month:'short',year:'numeric',timeZone:'UTC'}).format(d);
+   return {name:prefix+monthCodes[d.getUTCMonth()]+d.getUTCFullYear(),displayName:label};
+  });
+ }
+ const futureGroups=[{name:'Dólar · B3',symbols:futureMonths('BMFBOVESPA:DOL')},{name:'Palma · Bursa',symbols:futureMonths('MYX:FCPO')}];
+ const lazy=(target,callback)=>{
+  if(!('IntersectionObserver' in window)){callback();return;}
+  const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();callback();}},{rootMargin:'200px'});
+  observer.observe(target);
+ };
+ const watch=byId('mn-fin-watch');
+ lazy(watch,()=>widget(watch,'market-quotes',{...common,height:'100%',showSymbolLogo:true,symbolsGroups:watchGroups},'https://br.tradingview.com/markets/'));
+ const future=byId('mn-fin-futures');
+ lazy(future,()=>widget(future,'market-quotes',{...common,height:'100%',showSymbolLogo:false,symbolsGroups:futureGroups},symbolUrl('BMFBOVESPA:DOL1!','contracts/')));
+ const calendar=byId('mn-fin-calendar');
+ lazy(calendar,()=>widget(calendar,'events',{...common,height:'100%',importanceFilter:'0,1',countryFilter:'br,us,cn,my,id,eu'},'https://br.tradingview.com/economic-calendar/'));
+ const form=byId('mn-fin-risk-form');
+ const inputs=[...form.querySelectorAll('input')];
+ const fmt=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+ function calculate(){
+  const [usd,currency,freight,volume,fxChange,commodityChange,freightChange]=inputs.map(input=>input.valueAsNumber);
+  const output=byId('mn-fin-risk-output');
+  if([usd,currency,freight,volume,fxChange,commodityChange,freightChange].some(value=>!Number.isFinite(value))||!form.checkValidity()||usd<=0||currency<=0||volume<=0){output.textContent='Preencha os valores-base para calcular o cenário.';return;}
+  const base=(usd+freight)*currency;
+  const scenario=(usd*(1+commodityChange/100)+freight*(1+freightChange/100))*currency*(1+fxChange/100);
+  output.replaceChildren();
+  const cost=document.createElement('strong');cost.textContent=fmt.format(scenario)+'/t';
+  const comparison=document.createElement('span');comparison.textContent='Base '+fmt.format(base)+'/t · Impacto total '+fmt.format((scenario-base)*volume);
+  output.append(cost,comparison);
+ }
+ form.addEventListener('input',calculate);form.addEventListener('submit',event=>event.preventDefault());
+ calculate();
+ const percent=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const bcbSeries='https://api.bcb.gov.br/dados/serie/bcdata.sgs.';
+ const focusBase='https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais';
+ const focusPage='https://www.bcb.gov.br/publicacoes/focus';
+ const isoDate=value=>String(value).split('/').reverse().join('-');
+ const dateBR=value=>String(value).split('-').reverse().join('/');
+ async function json(url){
+  const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error('Fonte indisponível');
+  return response.json();
+ }
+ function showMacro(key,value,reference,source,url,isCurrency=false){
+  if(!Number.isFinite(value))throw Error('Valor indisponível');
+  panel.querySelector('[data-macro="'+key+'"]').textContent=isCurrency?fmt.format(value):percent.format(value)+'%';
+  const caption=panel.querySelector('[data-macro-date="'+key+'"]');
+  caption.replaceChildren(document.createTextNode(reference+' · '),link(source,url));
+ }
+ async function refreshMacro(){
+  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+  const targetYear=today.slice(0,4);
+  const sgs=(code,limit)=>json(bcbSeries+code+'/dados/ultimos/'+limit+'?formato=json').then(rows=>rows.filter(row=>isoDate(row.data)<=today&&row.valor!==null&&row.valor!==''&&Number.isFinite(Number(row.valor))).sort((a,b)=>isoDate(a.data).localeCompare(isoDate(b.data))));
+  const jobs={
+   selic:async()=>{const data=await sgs(432,65);const row=data.at(-1);showMacro('selic',Number(row?.valor),row?.data+' · % a.a.','BCB','https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom');},
+   ipca:async()=>{const data=(await sgs(433,24)).slice(-12);if(data.length!==12)throw Error('Histórico insuficiente');const months=data.map(row=>isoDate(row.data).slice(0,7));const first=Date.parse(months[0]+'-01'),last=Date.parse(months.at(-1)+'-01');if(new Set(months).size!==12||last-first<330*86400000||last-first>340*86400000)throw Error('Períodos incompletos');const rate=(data.reduce((factor,row)=>factor*(1+Number(row.valor)/100),1)-1)*100;showMacro('ipca',rate,months.at(-1).split('-').reverse().join('/'),'IBGE / BCB','https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html');},
+   pib:async()=>{const rows=await json('https://apisidra.ibge.gov.br/values/t/5932/n1/1/v/6562/p/last%201/c11255/90707');const row=rows.find(item=>item.D2C==='6562'&&item.D4C==='90707');if(!row||row.V==='')throw Error('PIB indisponível');showMacro('pib',Number(row.V),row.D3N,'IBGE','https://sidra.ibge.gov.br/tabela/5932');},
+   ptax:async()=>{const rows=await sgs(1,20);const row=rows.at(-1);showMacro('ptax',Number(row?.valor),row?.data,'BCB','https://dadosabertos.bcb.gov.br/dataset/dolar-americano-usd-todos-os-boletins-diarios',true);}
+  };
+  for(const [key,indicator,currency] of [['focus-pib','PIB Total',false],['focus-ipca','IPCA',false],['focus-selic','Selic',false],['focus-fx','Câmbio',true]]){
+   jobs[key]=async()=>{
+    const url=new URL(focusBase);
+    url.searchParams.set('$filter',"Indicador eq '"+indicator+"' and DataReferencia eq '"+targetYear+"' and baseCalculo eq 0 and Data le '"+today+"'");
+    url.searchParams.set('$orderby','Data desc');url.searchParams.set('$top','1');url.searchParams.set('$format','json');
+    const row=(await json(url)).value?.[0];
+    if(row?.Mediana===null||row?.Mediana===undefined)throw Error('Focus indisponível');
+    showMacro(key,Number(row.Mediana),targetYear+' · mediana '+dateBR(row.Data),'Focus',focusPage,currency);
+   };
+  }
+  await Promise.allSettled(Object.entries(jobs).map(async([key,run])=>{
+   try{await run();}catch{const value=panel.querySelector('[data-macro="'+key+'"]');if(value.textContent==='—')panel.querySelector('[data-macro-date="'+key+'"]').textContent='Fonte temporariamente indisponível';}
+  }));
+ }
+ refreshMacro();
+ setInterval(refreshMacro,1800000);
+}
+
 function mountOverviewMarketPanel(dataRoot, compareEnabled) {
  const panel=document.getElementById('mn-market-panel');
  if(!panel)return;
@@ -1054,7 +1224,7 @@ function mountHomeMarketTapes(catalogHtml,dataRoot) {
  setInterval(refresh,900000);
  window.addEventListener('online',refresh);
 }
-function route(page){if(page==='boletim-mercado')return 'portal-v7.html?v=20261221-boletim-capa-porto-2&page=boletim-mercado';if(page==='mundo-novo-web')return 'portal-v7.html?v='+mundoNovoWebVersion+'&page=mundo-novo-web';if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'noticias-cafe-jornais-20261204':page==='stocks'?'overview-reguas-principal-20261204':!page||page==='home'?'home-cafe-jornais-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
+function route(page){if(page==='boletim-mercado')return 'portal-v7.html?v=20261221-boletim-capa-porto-2&page=boletim-mercado';if(page==='mundo-novo-web')return 'portal-v7.html?v='+mundoNovoWebVersion+'&page=mundo-novo-web';if(commercialMode&&page==='contracts')page='commercial';const version=page==='news'?'noticias-cafe-jornais-20261204':page==='stocks'?'overview-financeiro-20270101':!page||page==='home'?'home-cafe-jornais-20261204':'20261202-banners-v5';return 'portal-v7.html?v='+version+(page&&page!=='home'?'&page='+encodeURIComponent(page):'')}
 async function financeRequest(action){
  const url=new URL(endpoint.replace(/portal-v7$/,'mn-finance-dashboard'));
  url.searchParams.set('action',action);
@@ -2168,6 +2338,17 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  }
  const newsAnchor=doc.querySelector('#mn-news');
  const marketScreen=doc.getElementById('market-screen');
+ const financialMarkup=doc.createElement('template');
+ financialMarkup.innerHTML="\u003csection id=\"mn-financial-overview\" aria-labelledby=\"mn-fin-title\">\n \u003cdiv class=\"mn-fin-heading\">\u003cdiv>\u003cdiv class=\"mn-fin-kicker\">MUNDO NOVO TRADE · OVERVIEW\u003c/div>\u003ch2 id=\"mn-fin-title\">INTELIGÊNCIA FINANCEIRA\u003c/h2>\u003c/div>\u003ca href=\"https://br.tradingview.com/markets/\" target=\"_blank\" rel=\"noopener noreferrer\">TradingView ↗\u003c/a>\u003c/div>\n \u003cdiv class=\"mn-fin-quotes\" id=\"mn-fin-quotes\" aria-label=\"Indicadores de mercado\">\u003c/div>\n \u003cp class=\"mn-fin-meta\">Cotações do TradingView · dados em tempo real ou com atraso conforme a bolsa. Contratos contínuos identificados por 1!.\u003c/p>\n \u003cdiv class=\"mn-fin-macro-heading\">\u003ch3>ECONOMIA BRASILEIRA\u003c/h3>\u003ca href=\"https://www.bcb.gov.br/publicacoes/focus\" target=\"_blank\" rel=\"noopener noreferrer\">Relatório Focus ↗\u003c/a>\u003c/div>\n \u003cdiv class=\"mn-fin-macro\" id=\"mn-fin-macro\" aria-label=\"Indicadores econômicos brasileiros\">\n  \u003carticle>\u003csmall>SELIC META · COPOM\u003c/small>\u003cstrong data-macro=\"selic\">—\u003c/strong>\u003cspan data-macro-date=\"selic\">Consultando BCB…\u003c/span>\u003c/article>\n  \u003carticle>\u003csmall>INFLAÇÃO · IPCA 12 MESES\u003c/small>\u003cstrong data-macro=\"ipca\">—\u003c/strong>\u003cspan data-macro-date=\"ipca\">Consultando IBGE / BCB…\u003c/span>\u003c/article>\n  \u003carticle>\u003csmall>PIB · ACUMULADO EM 4 TRIMESTRES\u003c/small>\u003cstrong data-macro=\"pib\">—\u003c/strong>\u003cspan data-macro-date=\"pib\">Consultando IBGE…\u003c/span>\u003c/article>\n  \u003carticle>\u003csmall>EXPECTATIVA PIB · FOCUS\u003c/small>\u003cstrong data-macro=\"focus-pib\">—\u003c/strong>\u003cspan data-macro-date=\"focus-pib\">Consultando BCB…\u003c/span>\u003c/article>\n  \u003carticle>\u003csmall>EXPECTATIVA IPCA · FOCUS\u003c/small>\u003cstrong data-macro=\"focus-ipca\">—\u003c/strong>\u003cspan data-macro-date=\"focus-ipca\">Consultando BCB…\u003c/span>\u003c/article>\n  \u003carticle>\u003csmall>EXPECTATIVA SELIC · FOCUS\u003c/small>\u003cstrong data-macro=\"focus-selic\">—\u003c/strong>\u003cspan data-macro-date=\"focus-selic\">Consultando BCB…\u003c/span>\u003c/article>\n  \u003carticle>\u003csmall>PTAX · DÓLAR VENDA\u003c/small>\u003cstrong data-macro=\"ptax\">—\u003c/strong>\u003cspan data-macro-date=\"ptax\">Consultando BCB…\u003c/span>\u003c/article>\n  \u003carticle>\u003csmall>EXPECTATIVA CÂMBIO · FOCUS\u003c/small>\u003cstrong data-macro=\"focus-fx\">—\u003c/strong>\u003cspan data-macro-date=\"focus-fx\">Consultando BCB…\u003c/span>\u003c/article>\n \u003c/div>\n \u003cp class=\"mn-fin-meta\">Indicadores oficiais · realização e expectativas de mercado exibidas com seus períodos de referência.\u003c/p>\n \u003cdiv class=\"mn-fin-primary\">\n  \u003carticle class=\"mn-fin-panel\">\u003cdiv class=\"mn-fin-headline\">\u003ch3>CÂMBIO, BOLSAS E COMMODITIES\u003c/h3>\u003ca id=\"mn-fin-chart-link\" href=\"https://br.tradingview.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Gráfico completo ↗\u003c/a>\u003c/div>\u003cdiv class=\"mn-fin-controls\">\u003clabel>Ativo\u003cselect id=\"mn-fin-chart-select\" aria-label=\"Ativo do gráfico\">\u003c/select>\u003c/label>\u003clabel>Intervalo\u003cselect id=\"mn-fin-chart-period\" aria-label=\"Intervalo do gráfico\">\u003coption value=\"15\">15 minutos\u003c/option>\u003coption value=\"60\">1 hora\u003c/option>\u003coption value=\"D\" selected>Diário\u003c/option>\u003coption value=\"W\">Semanal\u003c/option>\u003coption value=\"M\">Mensal\u003c/option>\u003c/select>\u003c/label>\u003c/div>\u003cp class=\"mn-fin-meta\" id=\"mn-fin-chart-caption\">\u003c/p>\u003cdiv id=\"mn-fin-chart\" class=\"mn-fin-chart\">\u003c/div>\u003c/article>\n  \u003carticle class=\"mn-fin-panel\">\u003cdiv class=\"mn-fin-headline\">\u003ch3>NOTÍCIAS FINANCEIRAS\u003c/h3>\u003ca href=\"https://br.tradingview.com/news/\" target=\"_blank\" rel=\"noopener noreferrer\">Todos os temas ↗\u003c/a>\u003c/div>\u003clabel class=\"mn-fin-field\">Mercado\u003cselect id=\"mn-fin-news-select\">\u003c/select>\u003c/label>\u003cdiv class=\"mn-fin-news-widget\" id=\"mn-fin-news-widget\">\u003c/div>\u003c/article>\n \u003c/div>\n \u003cdiv class=\"mn-fin-secondary\">\n  \u003carticle class=\"mn-fin-panel\">\u003cdiv class=\"mn-fin-headline\">\u003ch3>MONITOR DE MERCADO\u003c/h3>\u003ca href=\"https://br.tradingview.com/markets/\" target=\"_blank\" rel=\"noopener noreferrer\">Mercados ↗\u003c/a>\u003c/div>\u003cp class=\"mn-fin-meta\">Câmbio, bolsas, óleos vegetais e energia. As referências físicas permanecem no painel de commodities.\u003c/p>\u003cdiv id=\"mn-fin-watch\" class=\"mn-fin-data\">\u003c/div>\u003c/article>\n  \u003carticle class=\"mn-fin-panel\">\u003cdiv class=\"mn-fin-headline\">\u003ch3>MERCADO FUTURO · VENCIMENTOS\u003c/h3>\u003c/div>\u003cp class=\"mn-fin-meta\">Dólar em BRL por USD 1.000 · palma bruta em MYR/t · próximos seis meses.\u003c/p>\u003cdiv class=\"mn-fin-curve-links\">\u003ca href=\"https://br.tradingview.com/symbols/BMFBOVESPA-DOL1%21/forward-curve/\" target=\"_blank\" rel=\"noopener noreferrer\">Curva futura do dólar ↗\u003c/a>\u003ca href=\"https://br.tradingview.com/symbols/MYX-FCPO1%21/forward-curve/\" target=\"_blank\" rel=\"noopener noreferrer\">Curva futura da palma ↗\u003c/a>\u003c/div>\u003cdiv id=\"mn-fin-futures\" class=\"mn-fin-data\">\u003c/div>\u003c/article>\n \u003c/div>\n \u003cdiv class=\"mn-fin-secondary\">\n  \u003carticle class=\"mn-fin-panel\">\u003cdiv class=\"mn-fin-headline\">\u003ch3>AGENDA ECONÔMICA\u003c/h3>\u003ca href=\"https://br.tradingview.com/economic-calendar/\" target=\"_blank\" rel=\"noopener noreferrer\">Calendário ↗\u003c/a>\u003c/div>\u003cdiv id=\"mn-fin-calendar\" class=\"mn-fin-calendar\">\u003c/div>\u003c/article>\n  \u003carticle class=\"mn-fin-panel\">\u003cdiv class=\"mn-fin-headline\">\u003ch3>SIMULADOR DE CUSTO E EXPOSIÇÃO\u003c/h3>\u003c/div>\u003cp class=\"mn-fin-meta\">Cenário FOB + frete, com valores inseridos manualmente.\u003c/p>\u003cform id=\"mn-fin-risk-form\" class=\"mn-fin-risk\">\u003clabel>Commodity · USD/t\u003cinput type=\"number\" min=\"0.01\" step=\"any\" required placeholder=\"Preço FOB\">\u003c/label>\u003clabel>USD/BRL\u003cinput type=\"number\" min=\"0.01\" step=\"any\" required placeholder=\"Câmbio\">\u003c/label>\u003clabel>Frete · USD/t\u003cinput type=\"number\" min=\"0\" step=\"any\" required placeholder=\"Frete\">\u003c/label>\u003clabel>Volume · toneladas\u003cinput type=\"number\" min=\"0.01\" step=\"any\" required placeholder=\"Volume\">\u003c/label>\u003clabel>Variação do câmbio (%)\u003cinput type=\"number\" min=\"-99.99\" step=\"any\" value=\"0\" required>\u003c/label>\u003clabel>Variação da commodity (%)\u003cinput type=\"number\" min=\"-99.99\" step=\"any\" value=\"0\" required>\u003c/label>\u003clabel>Variação do frete (%)\u003cinput type=\"number\" min=\"-100\" step=\"any\" value=\"0\" required>\u003c/label>\u003cdiv class=\"mn-fin-risk-output\" id=\"mn-fin-risk-output\" role=\"status\">\u003c/div>\u003c/form>\u003cp class=\"mn-fin-meta\">Seguro, tributos e despesas locais não estão incluídos no cálculo.\u003c/p>\u003c/article>\n \u003c/div>\n\u003c/section>";
+ const financialStyle=doc.createElement('style');
+ financialStyle.id='mn-financial-overview-css';
+ financialStyle.textContent="#mn-financial-overview{--mn-fin-gold:#edc35e;color:#f7f5ed;background:linear-gradient(135deg,#18160f,#0b0d0f 35%);border:1px solid #63512e;border-radius:13px;margin:14px 0;padding:clamp(12px,1.7vw,24px);box-sizing:border-box;font:14px/1.4 system-ui,sans-serif;min-width:0}\n#mn-financial-overview *{box-sizing:border-box}\n#mn-financial-overview a{color:#edc35e;text-decoration:none;font-size:12px;overflow-wrap:anywhere}\n#mn-financial-overview a:hover{text-decoration:underline;color:#ffe09b}\n#mn-financial-overview .mn-fin-heading,#mn-financial-overview .mn-fin-headline,#mn-financial-overview .mn-fin-macro-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}\n#mn-financial-overview .mn-fin-heading{border-bottom:1px solid #514325;margin-bottom:12px;padding-bottom:12px}\n#mn-financial-overview .mn-fin-kicker{font-size:10px;font-weight:750;letter-spacing:.13em;color:#edc35e}\n#mn-financial-overview h2{margin:3px 0 0;color:#fff;font-size:clamp(20px,3vw,34px);line-height:1.1;letter-spacing:.015em}\n#mn-financial-overview h3{font-size:clamp(13px,1.3vw,17px);font-weight:750;color:#edc35e;margin:0;line-height:1.25}\n#mn-financial-overview .mn-fin-quotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}\n#mn-financial-overview .mn-fin-quote,#mn-financial-overview .mn-fin-panel,#mn-financial-overview .mn-fin-macro article{background:#111518;border:1px solid #51462d;border-radius:9px;min-width:0;overflow:hidden;padding:12px}\n#mn-financial-overview .mn-fin-quote h3{font-size:13px;text-transform:uppercase}\n#mn-financial-overview .mn-fin-quote small{display:block;margin:3px 0;color:#bcb9b1;font-size:11px}\n#mn-financial-overview .mn-fin-single{min-height:112px;position:relative}\n#mn-financial-overview .mn-fin-meta{color:#b8b9b9;font-size:11px;margin:7px 0;line-height:1.5}\n#mn-financial-overview .mn-fin-macro-heading{margin-top:16px;margin-bottom:8px}\n#mn-financial-overview .mn-fin-macro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}\n#mn-financial-overview .mn-fin-macro article{border-top:2px solid #ab8d49;padding:10px}\n#mn-financial-overview .mn-fin-macro small,#mn-financial-overview .mn-fin-macro span{display:block;color:#c1c2c0;font-size:10px;line-height:1.4;overflow-wrap:anywhere}\n#mn-financial-overview .mn-fin-macro strong{display:block;font-size:clamp(18px,2.1vw,25px);margin:5px 0;color:#fff;font-variant-numeric:tabular-nums}\n#mn-financial-overview .mn-fin-primary,#mn-financial-overview .mn-fin-secondary{display:grid;gap:10px;margin-top:10px;align-items:stretch}\n#mn-financial-overview .mn-fin-primary{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}\n#mn-financial-overview .mn-fin-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}\n#mn-financial-overview .mn-fin-headline{padding-bottom:9px;border-bottom:1px solid #37352b;margin-bottom:8px}\n#mn-financial-overview .mn-fin-controls,#mn-financial-overview .mn-fin-risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}\n#mn-financial-overview label{color:#d8d6ca;font-size:11px;display:grid;gap:5px;min-width:0}\n#mn-financial-overview select,#mn-financial-overview input{width:100%;min-width:0;border:1px solid #5e5033;border-radius:6px;background:#0b1014;color:#f1f2ef;padding:8px 9px;font:13px system-ui,sans-serif;min-height:36px}\n#mn-financial-overview select:focus-visible,#mn-financial-overview input:focus-visible,#mn-financial-overview a:focus-visible{outline:2px solid #edc35e;outline-offset:2px}\n#mn-financial-overview .mn-fin-chart,#mn-financial-overview .mn-fin-news-widget,#mn-financial-overview .mn-fin-data,#mn-financial-overview .mn-fin-calendar{height:415px;min-width:0;position:relative;background:#0c1013;border-radius:5px;overflow:hidden}\n#mn-financial-overview .mn-fin-news-widget{height:445px;margin-top:9px}\n#mn-financial-overview .mn-fin-data{height:360px;margin-top:9px}\n#mn-financial-overview .mn-fin-calendar{height:330px}\n#mn-financial-overview .mn-fin-tv-wrap{height:100%;width:100%;display:flex;flex-direction:column;min-width:0}\n#mn-financial-overview .mn-fin-tv-wrap .tradingview-widget-container__widget{width:100%;min-height:0;flex:1}\n#mn-financial-overview .mn-fin-single .mn-fin-tv-wrap{min-height:106px;height:auto;display:block}\n#mn-financial-overview .mn-fin-tv-credit{flex:none;text-align:right;padding:3px 6px;font-size:10px}\n#mn-financial-overview .mn-fin-tv-credit a{font-size:10px;color:#c8c7c1}\n#mn-financial-overview .mn-fin-widget-fallback{position:absolute;z-index:1;top:8px;left:8px;right:8px;font-size:11px;color:#c8cac7;padding:7px;background:#161b1e;border:1px solid #4d4530;border-radius:6px}\n#mn-financial-overview [hidden]{display:none!important}\n#mn-financial-overview .mn-fin-curve-links{display:flex;gap:8px;flex-wrap:wrap}\n#mn-financial-overview .mn-fin-curve-links a{border:1px solid #6c5630;background:#211c12;padding:6px 8px;border-radius:6px}\n#mn-financial-overview .mn-fin-risk-output{grid-column:1/-1;border-left:3px solid #edc35e;background:#201c12;padding:12px;display:grid;gap:5px;margin-top:3px;min-height:65px}\n#mn-financial-overview .mn-fin-risk-output strong{font-size:24px;color:#edc35e;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n#mn-financial-overview .mn-fin-risk-output span{color:#e1dfd5;font-size:12px}\n@media(max-width:1100px){#mn-financial-overview .mn-fin-macro{grid-template-columns:repeat(3,minmax(0,1fr))}}\n@media(max-width:850px){#mn-financial-overview .mn-fin-quotes{grid-template-columns:repeat(2,minmax(0,1fr))}#mn-financial-overview .mn-fin-primary,#mn-financial-overview .mn-fin-secondary{grid-template-columns:1fr}#mn-financial-overview .mn-fin-chart,#mn-financial-overview .mn-fin-news-widget{height:360px}}\n@media(max-width:480px){#mn-financial-overview .mn-fin-macro{grid-template-columns:repeat(2,minmax(0,1fr))}#mn-financial-overview .mn-fin-quote,#mn-financial-overview .mn-fin-panel{padding:9px}#mn-financial-overview .mn-fin-controls{grid-template-columns:1fr}#mn-financial-overview .mn-fin-risk{grid-template-columns:1fr}}\n.market-tv #mn-financial-overview{display:none!important}";
+ doc.head.append(financialStyle);
+ if(newsAnchor)newsAnchor.before(financialMarkup.content);
+ else (marketScreen||doc.body).prepend(financialMarkup.content);
+ const financialScript=doc.createElement('script');
+ financialScript.textContent='('+mountFinancialOverview.toString()+')();';
+ doc.body.append(financialScript);
  if(newsAnchor)newsAnchor.after(marketPanel.content);
  else (marketScreen||doc.body).append(marketPanel.content);
  const marketScript=doc.createElement('script');
