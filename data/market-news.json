@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2027-01-02T04:33:18.544747+00:00",
+  "updated_at_utc": "2027-01-02T11:45:20.444026+00:00",
   "feed": "Feeds dos veículos com links diretos; descoberta via Google News RSS",
   "limitations": "Manchetes traduzidas automaticamente quando disponível; original preservado; resumo e análise não gerados sem acesso ao texto. Classificação heurística, não avaliação factual do impacto.",
   "errors": [],
@@ -10,12 +10,12 @@
       "Comércio exterior": 18,
       "Conflitos Internacionais": 0,
       "Câmbio": 6,
-      "Economia Brasileira": 48,
+      "Economia Brasileira": 47,
       "Logística": 12,
       "Mercado Financeiro Global": 81,
-      "Petróleo": 22,
+      "Petróleo": 21,
       "Soja": 11,
-      "Óleo de palma": 6
+      "Óleo de palma": 7
     },
     "region": {
       "Global": 155,
@@ -23,18 +23,48 @@
       "Indonésia": 0,
       "China": 1,
       "Índia": 0,
-      "Brasil": 50,
+      "Brasil": 49,
       "Estados Unidos": 0,
       "Argentina": 0,
       "União Europeia": 0
     },
     "impact": {
       "Alto": 0,
-      "Médio": 23,
-      "Baixo": 183
+      "Médio": 24,
+      "Baixo": 181
     }
   },
   "news": [
+    {
+      "id": "85fcea7e19c21d94cc",
+      "title_original": "Países do Golfo relatam interceptações enquanto Irã afirma ter atacado instalações militares dos EUA",
+      "title_pt": "Países do Golfo relatam interceptações enquanto Irã afirma ter atacado instalações militares dos EUA",
+      "summary_pt": null,
+      "summary_original": null,
+      "source": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/internacional/paises-do-golfo-relatam-interceptacoes-enquanto-ira-afirma-ter-atacado-instalacoes-militares-dos-eua/",
+      "link_kind": "article",
+      "published_at": "2027-01-02T05:25:11+00:00",
+      "collected_at": "2027-01-02T11:45:20.444026+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Mercado Financeiro Global",
+      "commodities": [],
+      "impact": "Baixo",
+      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Link publicado diretamente no RSS do veículo.",
+      "language": "pt",
+      "source_type": "RSS do veículo",
+      "image": {
+        "url": "./data/news-images/3b098e292bab4745deb63bf9.jpg",
+        "page": "https://www.cnnbrasil.com.br/internacional/paises-do-golfo-relatam-interceptacoes-enquanto-ira-afirma-ter-atacado-instalacoes-militares-dos-eua/",
+        "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
     {
       "id": "a118a64515ecc1c2be",
       "title_original": "Ministério das Relações Exteriores do Irã diz que ataque dos EUA é “violação flagrante” da Carta da ONU",
@@ -154,6 +184,38 @@
         "url": "./data/news-images/ccaf007ef8f1eb09fe321ffe.jpg",
         "page": "https://www.cnnbrasil.com.br/internacional/eua-tem-como-alvo-instalacoes-quimicas-e-nucleares-alem-de-instalacoes-relacionadas-a-drones-e-misseis-no-ira/",
         "author": "CNN Brasil",
+        "kind": "publisher"
+      }
+    },
+    {
+      "id": "675f3b4ea5b2309a09",
+      "title_original": "Palm oil: stale benchmark masks year-end jump as stocks stay ample",
+      "title_pt": null,
+      "summary_pt": null,
+      "source": "Palm Oil Economics",
+      "url": "https://palmoileconomics.com/news/2027-01-02-market-brief",
+      "link_kind": "article",
+      "published_at": "2027-01-02T00:00:00+00:00",
+      "published_precision": "date",
+      "collected_at": "2027-01-02T11:45:20.444026+00:00",
+      "regions": [
+        "Global"
+      ],
+      "category": "Óleo de palma",
+      "commodities": [
+        "Óleo de palma"
+      ],
+      "impact": "Médio",
+      "impact_reason": "Boletim de mercado do óleo de palma.",
+      "context_confirmed": null,
+      "commercial_analysis": null,
+      "verification": "Título, data e endereço conferidos no editor.",
+      "language": "en",
+      "source_type": "Boletim direto do editor",
+      "image": {
+        "url": "./data/news-images/b8c274f3e099eafe4d55c5b2.jpg",
+        "page": "https://palmoileconomics.com/news/2027-01-02-market-brief",
+        "author": "Palm Oil Economics",
         "kind": "publisher"
       }
     },
@@ -444,7 +506,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/el-nino-ameaca-safra-de-soja-e-pode-impulsionar-precos-em-2027/",
       "published_at": "2027-01-01T15:04:40+00:00",
-      "collected_at": "2027-01-02T04:33:18.544747+00:00",
+      "collected_at": "2027-01-02T11:45:20.444026+00:00",
       "regions": [
         "Global"
       ],
@@ -1610,7 +1672,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/tem-podcast-novo-do-soja-brasil-no-ar-bioinsumos-nutricao-e-produtividade-sao-temas/",
       "published_at": "2026-12-31T13:48:24+00:00",
-      "collected_at": "2027-01-02T04:33:18.544747+00:00",
+      "collected_at": "2027-01-02T11:45:20.444026+00:00",
       "regions": [
         "Brasil"
       ],
@@ -2776,7 +2838,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/adeus-ao-recorde-onda-de-calor-e-falta-de-chuva-motivam-cortes-na-producao-de-soja/",
       "published_at": "2026-12-30T19:30:00+00:00",
-      "collected_at": "2027-01-02T04:33:18.544747+00:00",
+      "collected_at": "2027-01-02T11:45:20.444026+00:00",
       "regions": [
         "Global"
       ],
@@ -4182,7 +4244,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/soja-sobe-em-chicago-com-compras-da-china-mas-mercado-brasileiro-tem-pouca-movimentacao/",
       "published_at": "2026-12-29T21:15:09+00:00",
-      "collected_at": "2027-01-02T04:33:18.544747+00:00",
+      "collected_at": "2027-01-02T11:45:20.444026+00:00",
       "regions": [
         "China"
       ],
@@ -4216,7 +4278,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/projeto-soja-brasil/perdi-100-da-soja-produtor-do-rs-relata-drama-apos-enchentes-que-alagaram-lavouras/",
       "published_at": "2026-12-29T20:49:48+00:00",
-      "collected_at": "2027-01-02T04:33:18.544747+00:00",
+      "collected_at": "2027-01-02T11:45:20.444026+00:00",
       "regions": [
         "Global"
       ],
@@ -4930,7 +4992,7 @@
       "source": "Canal Rural",
       "url": "https://www.canalrural.com.br/agricultura/soja/safra-brasileira-de-soja-cai-para-1767-milhoes-de-toneladas-diz-agresource/",
       "published_at": "2026-12-29T13:44:04+00:00",
-      "collected_at": "2027-01-02T04:33:18.544747+00:00",
+      "collected_at": "2027-01-02T11:45:20.444026+00:00",
       "regions": [
         "Global"
       ],
@@ -6122,66 +6184,6 @@
         "url": "./data/news-images/41e7dd4c83d8ffc51196e11a.jpg",
         "page": "https://valor.globo.com/financas/noticia/2026/12/28/banco-central-autoriza-fusao-entre-embracon-e-cnp.ghtml",
         "author": "Valor Econômico",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "f591e4f0e4d9f13266",
-      "title_original": "Equipe econômica de Trabuco: O que pensam nomes escolhidos para compor a Fazenda",
-      "title_pt": "Equipe econômica de Trabuco: O que pensam nomes escolhidos para compor a Fazenda",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/equipe-economica-de-trabuco-o-que-pensam-nomes-escolhidos-para-compor-a-fazenda/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T18:25:27+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Brasil"
-      ],
-      "category": "Economia Brasileira",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/7a9f85080be456bf22c65728.jpg",
-        "page": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/equipe-economica-de-trabuco-o-que-pensam-nomes-escolhidos-para-compor-a-fazenda/",
-        "author": "CNN Brasil",
-        "kind": "publisher"
-      }
-    },
-    {
-      "id": "ddc3ec9f46490767ae",
-      "title_original": "São Paulo apresenta ações de segurança no CNN Talks",
-      "title_pt": "São Paulo apresenta ações de segurança no CNN Talks",
-      "summary_pt": null,
-      "summary_original": null,
-      "source": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/branded-content/nacional/sao-paulo-apresenta-acoes-de-seguranca-no-cnn-talks/",
-      "link_kind": "article",
-      "published_at": "2026-12-28T18:16:07+00:00",
-      "collected_at": "2026-12-28T19:41:58.980462+00:00",
-      "regions": [
-        "Global"
-      ],
-      "category": "Mercado Financeiro Global",
-      "commodities": [],
-      "impact": "Baixo",
-      "impact_reason": "Monitoramento informativo; impacto econômico não confirmado",
-      "context_confirmed": null,
-      "commercial_analysis": null,
-      "verification": "Link publicado diretamente no RSS do veículo.",
-      "language": "pt",
-      "source_type": "RSS do veículo",
-      "image": {
-        "url": "./data/news-images/4e641d0c2a8aaf9a154f429f.jpg",
-        "page": "https://www.cnnbrasil.com.br/branded-content/nacional/sao-paulo-apresenta-acoes-de-seguranca-no-cnn-talks/",
-        "author": "CNN Brasil",
         "kind": "publisher"
       }
     }
