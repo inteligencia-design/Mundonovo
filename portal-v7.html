@@ -748,7 +748,7 @@ function mountFinancialOverview() {
     const url=new URL(focusBase);
     url.searchParams.set('$filter',"Indicador eq '"+indicator+"' and DataReferencia eq '"+targetYear+"' and baseCalculo eq 0 and Data le '"+today+"'");
     url.searchParams.set('$orderby','Data desc');url.searchParams.set('$top','1');url.searchParams.set('$format','json');
-    const row=(await json(url)).value?.[0];
+    const row=(await json(url.href.replace(/\+/g,'%20'))).value?.[0];
     if(row?.Mediana===null||row?.Mediana===undefined)throw Error('Focus indisponível');
     showMacro(key,Number(row.Mediana),targetYear+' · mediana '+dateBR(row.Data),'Focus',focusPage,currency);
    };
